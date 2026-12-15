@@ -24,7 +24,7 @@ class PaginasInstitucionaisTests {
 	@Test
 	void sobreMostraColecoesNoArEOProjeto() throws Exception {
 		mvc.perform(get("/sobre")).andExpect(status().isOk()).andExpect(content().string(allOf(
-				containsString("Imortal Tricolor"), containsString("Escola Técnica José César de Mesquita"),
+				containsString("Coleção Geek"), containsString("Escola Técnica José César de Mesquita"),
 				not(containsString("{parcelas}")), not(containsString("{freteSul}")))));
 	}
 

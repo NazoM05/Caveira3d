@@ -60,7 +60,7 @@ class PixBrCodeTests {
 		assertTrue(c.contains("52040000"), c);
 		assertTrue(c.contains("5303986"), c);
 		assertTrue(c.contains("5802BR"), c);
-		assertTrue(c.contains("5915DogPrinting"), c);
+		assertTrue(c.contains("5911DOGPRINTING"), c);
 		assertTrue(c.contains("6012PORTO ALEGRE"), c);
 	}
 

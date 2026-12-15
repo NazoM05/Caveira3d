@@ -121,8 +121,12 @@ public class CarrinhoContaService {
 			}
 			Produto p = produtoRepository.findById(id).orElse(null);
 			if (p == null || !p.isStatus()) continue;
-			String tam = it[1];
-			if (!p.getTamanhosDisponiveis().isEmpty() && !p.getTamanhosDisponiveis().contains(tam)) continue;
+			// O tamanho foi guardado em maiúsculas ("ÚNICO"): volta para a grafia do cadastro ("Único") antes de ler o estoque
+			String tam = p.resolverTamanho(it[1]);
+			if (tam == null) {
+				if (!p.getTamanhosDisponiveis().isEmpty()) continue;
+				tam = it[1];
+			}
 			Integer estoque = p.getEstoque() == null ? null : p.getEstoque().get(tam);
 			String imagem = p.getImagemFrente() == null || p.getImagemFrente().isBlank() ? "" : "/img/" + p.getImagemFrente();
 			saida.add(new Item(String.valueOf(p.getId()), p.getNome(), p.getPrecoComDescontoOutlet(), tam, imagem,

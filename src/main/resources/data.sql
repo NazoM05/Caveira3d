@@ -72,6 +72,12 @@ WHERE NOT EXISTS (SELECT 1 FROM produto p WHERE p.nome = v.nome);
 -- Data de cadastro para o selo "Novo" e o carrossel de Novidades (só preenche se estiver vazia).
 UPDATE produto SET criado_em = CURRENT_TIMESTAMP WHERE criado_em IS NULL;
 
+-- Contas: NÃO são criadas aqui. O primeiro administrador vem de ADMIN_INICIAL_EMAIL / ADMIN_INICIAL_SENHA
+-- (AdministradorInicial.java); no perfil dev, UsuariosDevInitializer cria admin, separador e user.
+-- Bancos que já existiam: desativa qualquer conta que ainda use o hash da senha de teste antiga.
+UPDATE USUARIO SET ativo = FALSE
+ WHERE senha = '$2a$10$oz8mJWjsca2yd5hdU5pvzO123repm3JNyZ9fxbFzMs5wVaaccsiZG';
+
 -- =====================================================================
 -- ESTOQUE POR TAMANHO: fica NO FIM das cargas de produtos. Uma linha em PRODUTO_ESTOQUE para cada tamanho
 -- que o produto oferece (coluna tamanho, separada por vírgula). Quantidade calculada a partir do id e da

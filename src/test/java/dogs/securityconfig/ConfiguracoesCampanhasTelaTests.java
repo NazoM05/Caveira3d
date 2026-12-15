@@ -34,7 +34,7 @@ class ConfiguracoesCampanhasTelaTests {
 		mvc.perform(get("/admin/configuracoes").param("secao", "campanhas").with(user("admin").roles("ADMIN")))
 				.andExpect(status().isOk())
 				.andExpect(content().string(containsString("1800 × 600 px")))
-				.andExpect(content().string(containsString("Imortal Tricolor")))
+				.andExpect(content().string(containsString("Coleção Geek")))
 				.andExpect(content().string(containsString("/colecao/card-games")));
 	}
 

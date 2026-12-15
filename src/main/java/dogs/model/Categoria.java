@@ -64,6 +64,9 @@ public enum Categoria {
 		}
 		String t = java.text.Normalizer.normalize(texto.trim(), java.text.Normalizer.Form.NFD)
 				.replaceAll("\\p{M}", "").toLowerCase(java.util.Locale.ROOT);
+		if (t.length() > 5 && (t.endsWith("res") || t.endsWith("zes"))) {
+			return t.substring(0, t.length() - 2); // "organizadores" → "organizador", "contadores" → "contador"
+		}
 		if (t.endsWith("ns")) {
 			return t.substring(0, t.length() - 2) + "m";
 		}

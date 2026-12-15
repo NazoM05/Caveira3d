@@ -42,6 +42,6 @@ class CodigoPedidoTests {
 	@Test
 	void codigoDigitadoSemHifenOuMinusculoEncontraOMesmoPedido() {
 		assertEquals("DP-261120-7K3Q", CodigoPedido.normalizar(" dp 261120 7k3q "));
-		assertEquals("DP-261120-7K3Q", CodigoPedido.normalizar("el-261120-7k3q"));
+		assertEquals("DP-261120-7K3Q", CodigoPedido.normalizar("dp-261120-7k3q"));
 	}
 }

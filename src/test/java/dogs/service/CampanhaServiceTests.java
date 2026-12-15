@@ -49,7 +49,7 @@ class CampanhaServiceTests {
 		assertEquals(3, s.todas().size());
 		assertTrue(s.todas().stream().allMatch(Campanha::fixa));
 		assertEquals(3, s.noCarrossel().size());
-		assertTrue(s.cssAcentos().contains("--pm-acento:#7CC4F2"));
+		assertTrue(s.cssAcentos().contains("--pm-acento:#E53935"));
 	}
 
 	@Test
