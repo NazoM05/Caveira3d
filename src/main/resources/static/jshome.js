@@ -241,6 +241,27 @@ if (searchForm && !buscaNoServidor) {
         });
     });
 
+    // Material: soma o acréscimo no preço mostrado e no que vai para o carrinho (o servidor confere de novo)
+    const caixaProduto = document.querySelector('[data-preco-base]');
+    const materiais = document.querySelectorAll('.detalhes-materiais input[name="material"]');
+    const reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    function aplicarMaterial(radio) {
+        if (!caixaProduto || !radio) return;
+        const extra = Number(radio.getAttribute('data-acrescimo')) || 0;
+        const preco = Number(caixaProduto.getAttribute('data-preco-base')) + extra;
+        caixaProduto.setAttribute('data-produto-preco', preco.toFixed(2));
+        const atual = document.querySelector('.detalhes-preco > span');
+        if (atual) atual.textContent = reais(preco);
+        document.querySelectorAll('.preco-outlet-antigo, .preco-antigo-outlet').forEach((el) => {
+            el.textContent = reais(Number(caixaProduto.getAttribute('data-preco-cheio')) + extra);
+        });
+        const ajuda = document.querySelector('.detalhes-material-ajuda');
+        const rotulo = radio.closest('label');
+        if (ajuda && rotulo && rotulo.title) ajuda.textContent = rotulo.title;
+    }
+    materiais.forEach((r) => r.addEventListener('change', () => aplicarMaterial(r)));
+    aplicarMaterial(document.querySelector('.detalhes-materiais input[name="material"]:checked'));
+
     const ativoInicial = document.querySelector('.detalhes-tamanhos button.ativo');
     if (ativoInicial) {
         sincronizarTamanho(ativoInicial.getAttribute('data-tamanho') || ativoInicial.textContent.trim());

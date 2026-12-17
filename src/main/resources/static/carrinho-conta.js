@@ -21,8 +21,8 @@
             return [];
         }
     };
-    const chave = (i) => String(i.id) + "__" + String(i.tamanho || "UNICO").toUpperCase();
-    const minimo = (lista) => lista.map((i) => ({ id: i.id, tamanho: i.tamanho, quantidade: i.quantidade }));
+    const chave = (i) => String(i.id) + "__" + String(i.tamanho || "UNICO").toUpperCase() + "__" + String(i.material || "");
+    const minimo = (lista) => lista.map((i) => ({ id: i.id, tamanho: i.tamanho, quantidade: i.quantidade, material: i.material || "" }));
 
     function enviar(lista) {
         const h = { "Content-Type": "application/json" };

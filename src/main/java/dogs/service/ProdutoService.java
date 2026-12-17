@@ -254,6 +254,29 @@ public class ProdutoService {
 		return lista;
 	}
 
+	/** Ficha técnica e materiais vindos do formulário: valores fora da faixa são recusados; materiais viram a lista limpa. */
+	static void validarFicha(Produto form) {
+		if (fora(form.getPesoGramas(), 0, 20000) || fora(form.getTempoImpressaoMin(), 0, 10000) || fora(form.getPreenchimentoPct(), 0, 100)
+				|| (form.getAlturaCamadaMm() != null && (form.getAlturaCamadaMm().signum() <= 0 || form.getAlturaCamadaMm().compareTo(java.math.BigDecimal.ONE) > 0))) {
+			throw new IllegalArgumentException("Ficha técnica com valor fora da faixa.");
+		}
+		if (form.getDimensoes() != null) {
+			String d = form.getDimensoes().trim();
+			form.setDimensoes(d.isEmpty() ? null : d.substring(0, Math.min(d.length(), 60)));
+		}
+		String materiais = form.getMateriais() == null ? null : form.getMateriais().trim();
+		if (materiais == null || materiais.isEmpty()) {
+			form.setMateriais(null);
+		} else {
+			// Guarda só os válidos, na ordem do enum: o primeiro é o padrão (getMateriaisDisponiveis)
+			form.setMateriais(String.join(",", form.getMateriaisDisponiveis().stream().map(Enum::name).toList()));
+		}
+	}
+
+	private static boolean fora(Integer v, int min, int max) {
+		return v != null && (v < min || v > max);
+	}
+
 	/**
 	 * Salva o que veio dos formulários de cadastro e edição.
 	 * Na edição, carrega o produto do banco e atualiza só os campos do formulário, para não
@@ -271,6 +294,7 @@ public class ProdutoService {
 		} else {
 			form.setDescontoOutlet(null);
 		}
+		validarFicha(form);
 		Map<String, Integer> estoque = estoqueDosTamanhosMarcados(form);
 		if (form.getId() == null) {
 			form.setEstoque(estoque);
@@ -294,6 +318,12 @@ public class ProdutoService {
 		atual.setOutlet(form.isOutlet());
 		atual.setDescontoOutlet(form.isOutlet() ? form.getDescontoOutlet() : null);
 		atual.setDescricao(form.getDescricao());
+		atual.setMateriais(form.getMateriais());
+		atual.setPesoGramas(form.getPesoGramas());
+		atual.setTempoImpressaoMin(form.getTempoImpressaoMin());
+		atual.setAlturaCamadaMm(form.getAlturaCamadaMm());
+		atual.setPreenchimentoPct(form.getPreenchimentoPct());
+		atual.setDimensoes(form.getDimensoes());
 		// Imagens: só troca a que veio preenchida (arquivo novo enviado). Vazio/nulo significa
 		// "não alterada", então a imagem já salva no produto é mantida.
 		atual.setImagemFrente(manterSeVazio(form.getImagemFrente(), atual.getImagemFrente()));

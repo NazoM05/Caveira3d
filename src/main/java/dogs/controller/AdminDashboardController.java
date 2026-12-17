@@ -45,6 +45,9 @@ public class AdminDashboardController {
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private dogs.service.AvaliacaoService avaliacaoService;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private dogs.service.FilamentoService filamentoService;
+
     /** Tamanhos com até esta quantidade entram no alerta de estoque baixo. */
     static final int LIMITE_ESTOQUE_BAIXO = 2;
 
@@ -88,6 +91,7 @@ public class AdminDashboardController {
         model.addAttribute("estornosPendentes",
                 pedidoRepository.findAllByEstornoStatusIsNotNullAndEstornoStatusNotOrderByCriadoEmDescIdDesc("CONFIRMADO"));
         model.addAttribute("avaliacoesPendentes", avaliacaoService == null ? 0L : avaliacaoService.totalPendentes());
+        model.addAttribute("filamentosAcabando", filamentoService == null ? 0L : filamentoService.totalAcabando());
         // Alerta de estoque: tamanhos esgotados ou quase (produtos ativos)
         var baixo = produtoService.estoqueBaixo(LIMITE_ESTOQUE_BAIXO);
         model.addAttribute("estoqueBaixo", baixo.stream().limit(12).toList());

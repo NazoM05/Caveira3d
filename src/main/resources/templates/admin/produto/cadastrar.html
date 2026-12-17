@@ -75,6 +75,7 @@
                 <div th:replace="~{fragments/campos-produto :: outlet(${produto})}"></div>
                 <div th:replace="~{fragments/campos-produto :: descricao(${produto})}"></div>
                 <div th:replace="~{fragments/campos-produto :: tamanhos(${produto})}"></div>
+                <div th:replace="~{fragments/campos-produto :: impressao3d(${produto})}"></div>
 
                 <div th:replace="~{fragments/campos-produto :: imagens(${produto})}"></div>
 
@@ -118,7 +119,7 @@
     <div th:replace="~{fragments/fragmentos :: sidebar}" ></div>
     <div class="overlay" id="overlay"></div>
  
-    <script th:src="@{/jshome.js(v=14)}"></script>
+    <script th:src="@{/jshome.js(v=15)}"></script>
     <script>
         // Filtra os cards já cadastrados e anuncia quando não há correspondências.
         const filtro = document.getElementById('filtro');

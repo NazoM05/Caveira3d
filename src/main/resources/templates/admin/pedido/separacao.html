@@ -36,6 +36,8 @@
                 <div class="filtro-menu" role="radiogroup" aria-label="Etapa">
                     <label class="filtro-op"><input type="radio" name="etapa" value="TODOS" checked><span>Todas</span><em class="filtro-op-cont" data-cont="TODOS">0</em><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
                     <label class="filtro-op"><input type="radio" name="etapa" value="NOVOS"><span>Novos / Aguardando</span><em class="filtro-op-cont" data-cont="NOVOS">0</em><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
+                    <label class="filtro-op"><input type="radio" name="etapa" value="IMPRIMINDO"><span>Imprimindo</span><em class="filtro-op-cont" data-cont="IMPRIMINDO">0</em><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
+                    <label class="filtro-op"><input type="radio" name="etapa" value="ACABAMENTO"><span>Acabamento</span><em class="filtro-op-cont" data-cont="ACABAMENTO">0</em><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
                     <label class="filtro-op"><input type="radio" name="etapa" value="EM_SEPARACAO"><span>Em separação</span><em class="filtro-op-cont" data-cont="EM_SEPARACAO">0</em><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
                     <label class="filtro-op"><input type="radio" name="etapa" value="SEPARADO"><span>Separado</span><em class="filtro-op-cont" data-cont="SEPARADO">0</em><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
                     <label class="filtro-op"><input type="radio" name="etapa" value="ENVIADO"><span>Enviado</span><em class="filtro-op-cont" data-cont="ENVIADO">0</em><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
@@ -48,6 +50,8 @@
 
         <div class="sep-quadro" id="quadro" role="region" aria-label="Quadro de pedidos por etapa">
             <section class="sep-coluna" data-coluna="NOVOS"><h2><span class="status-pedido status-pedido-pago">Novos / Aguardando</span></h2><div class="sep-lista"></div></section>
+            <section class="sep-coluna" data-coluna="IMPRIMINDO"><h2><span class="status-pedido status-pedido-imprimindo">Imprimindo</span></h2><div class="sep-lista"></div></section>
+            <section class="sep-coluna" data-coluna="ACABAMENTO"><h2><span class="status-pedido status-pedido-acabamento">Acabamento</span></h2><div class="sep-lista"></div></section>
             <section class="sep-coluna" data-coluna="EM_SEPARACAO"><h2><span class="status-pedido status-pedido-separacao">Em separação</span></h2><div class="sep-lista"></div></section>
             <section class="sep-coluna" data-coluna="SEPARADO"><h2><span class="status-pedido status-pedido-separado">Separado</span></h2><div class="sep-lista"></div></section>
             <section class="sep-coluna" data-coluna="ENVIADO"><h2><span class="status-pedido status-pedido-enviado">Enviado</span></h2><div class="sep-lista"></div></section>
@@ -57,7 +61,7 @@
 
     <div th:replace="~{fragments/fragmentos :: sidebar}"></div>
     <div class="overlay" id="overlay"></div>
-    <script th:src="@{/jshome.js(v=14)}"></script>
+    <script th:src="@{/jshome.js(v=15)}"></script>
     <script th:src="@{/admin-filtros.js(v=1)}"></script>
     <script th:inline="javascript">
     (function () {
@@ -74,8 +78,10 @@
         var aviso = document.getElementById('aviso');
         // Arrays com espaço depois do "[": "[[" seria lido pelo Thymeleaf como expressão e quebraria a página
         var acoes = {
-            NOVOS: [ ['EM_SEPARACAO', 'Iniciar separação', true] ],
-            EM_SEPARACAO: [ ['PAGO', '← Voltar'], ['SEPARADO', 'Marcar separado', true] ],
+            NOVOS: [ ['IMPRIMINDO', 'Iniciar impressão', true] ],
+            IMPRIMINDO: [ ['PAGO', '← Voltar'], ['ACABAMENTO', 'Impressão concluída', true] ],
+            ACABAMENTO: [ ['IMPRIMINDO', '← Voltar'], ['EM_SEPARACAO', 'Pronto para embalar', true] ],
+            EM_SEPARACAO: [ ['ACABAMENTO', '← Voltar'], ['SEPARADO', 'Marcar separado', true] ],
             SEPARADO: [ ['EM_SEPARACAO', '← Voltar'], ['ENVIADO', 'Marcar enviado', true] ],
             ENVIADO: [ ['SEPARADO', '← Voltar'] ]
         };
@@ -85,8 +91,8 @@
         // Chamado pelo AdminFiltros (v = busca e etapa); devolve quantos cartões ficaram visíveis
         function desenhar(v) {
             var filtro = v.etapa, termo = v.termo.replace(/-/g, '');
-            var cont = { TODOS: 0, NOVOS: 0, EM_SEPARACAO: 0, SEPARADO: 0, ENVIADO: 0 };
-            var html = { NOVOS: '', EM_SEPARACAO: '', SEPARADO: '', ENVIADO: '' };
+            var cont = { TODOS: 0, NOVOS: 0, IMPRIMINDO: 0, ACABAMENTO: 0, EM_SEPARACAO: 0, SEPARADO: 0, ENVIADO: 0 };
+            var html = { NOVOS: '', IMPRIMINDO: '', ACABAMENTO: '', EM_SEPARACAO: '', SEPARADO: '', ENVIADO: '' };
             pedidos.forEach(function (p) {
                 var c = coluna(p.status);
                 if (!html.hasOwnProperty(c)) return;

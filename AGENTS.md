@@ -162,6 +162,22 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `Aparencia.COR_PADRAO`). Mascote buldogue das páginas de erro mantido.
 - Banners e faixas das coleções (`static/img/banner-*.jpg`, `faixa-*.jpg`) gerados a partir das fotos das peças.
 
+### Recursos de impressão 3D (2026-12-17)
+
+- **Material** (`model/Material`: PLA, PETG + R$ 8,00, PLA Silk + R$ 5,00). `Produto.materiais` guarda os oferecidos;
+  o primeiro (ordem do enum) é o padrão e já está no preço (`Produto.acrescimoDo` soma só a diferença). O carrinho
+  manda `id:tamanho:quantidade:material` (o 4º campo é opcional); `PedidoService.conferir` recusa material não
+  oferecido; `ItemPedido.material` guarda o escolhido.
+- **Ficha técnica** no produto (peso, tempo de impressão, altura de camada, preenchimento, medidas): cadastro em
+  `campos-produto :: impressao3d`, exibição em `detalhes.html` (`.detalhes-ficha`).
+- **Etapas de produção**: `StatusPedido.IMPRIMINDO` e `ACABAMENTO` entre PAGO e EM_SEPARACAO, com colunas no quadro
+  de separação.
+- **Estoque de filamentos** (`/admin/filamentos`, `Filamento`, `FilamentoService`): carretéis por material + cor,
+  entrada/uso manual e baixa automática (peso x quantidade) quando o pedido entra em "Imprimindo", uma vez por
+  pedido (`Pedido.filamentoBaixado`). Atalho no painel com o número de carretéis acabando.
+- Banco: colunas novas criadas pelo Hibernate; `db/migration/V17__impressao_3d.sql` para o perfil prod; `data.sql`
+  carrega materiais, ficha técnica e carretéis iniciais uma vez (marcador `impressao3d-v1`).
+
 ### Pendências conhecidas
 
 - [ ] Cartazes da "Sessão da Matilha" (`static/img/sessao/`) ainda são paródias de roupas do ELS.
@@ -173,6 +189,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 - 2026-12-15 — Portabilidade do ELS para o DogSpringing (pedido do responsável). Ver seção 2.
   Evidência: CI do GitHub Actions na branch `feat/funcoes-els` (ver `ci-resultados`).
+- 2026-12-17 — Recursos de impressão 3D (material, ficha técnica, etapas de produção, estoque de filamentos), pedido
+  do responsável. Teste novo: `ImpressaoRecursosTests`. Evidência: CI na branch `feat/recursos-3d`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 

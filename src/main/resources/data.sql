@@ -107,6 +107,52 @@ INSERT INTO seed_controle (chave)
 SELECT 'estoque-dog-v1' WHERE NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'estoque-dog-v1');
 
 -- =====================================================================
+-- IMPRESSÃO 3D (uma vez, marcador 'impressao3d-v1'): materiais de cada peça, ficha técnica e os carretéis
+-- iniciais do estoque de filamento. Depois disso, o que o admin mudar no painel fica como está.
+-- Dourado já é PLA Silk (o preço cadastrado inclui o Silk); as demais cores aceitam PLA e PETG.
+-- =====================================================================
+-- Bancos criados antes das etapas Imprimindo/Acabamento: a checagem antiga da coluna recusaria os novos valores
+ALTER TABLE pedido DROP CONSTRAINT IF EXISTS pedido_status_check;
+ALTER TABLE historico_pedido DROP CONSTRAINT IF EXISTS historico_pedido_status_check;
+ALTER TABLE historico_pedido DROP CONSTRAINT IF EXISTS historico_pedido_status_anterior_check;
+
+UPDATE produto SET materiais = CASE WHEN cor = 'Dourado' THEN 'SILK' ELSE 'PLA,PETG' END
+ WHERE materiais IS NULL AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+
+UPDATE produto SET peso_gramas = 145, tempo_impressao_min = 540, altura_camada_mm = 0.20, preenchimento_pct = 20, dimensoes = '10 x 8 x 7 cm'
+ WHERE nome LIKE 'Case Commander%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 40, tempo_impressao_min = 240, altura_camada_mm = 0.12, preenchimento_pct = 25, dimensoes = '2 x 2 x 2 cm (cada)'
+ WHERE nome LIKE 'Contadores Spindown%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 85, tempo_impressao_min = 300, altura_camada_mm = 0.20, preenchimento_pct = 20, dimensoes = '8 x 8 x 9 cm'
+ WHERE nome LIKE 'Suporte de Celular%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 8, tempo_impressao_min = 45, altura_camada_mm = 0.12, preenchimento_pct = 30, dimensoes = '5 x 4 x 0,5 cm'
+ WHERE nome LIKE 'Chaveiro%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 120, tempo_impressao_min = 420, altura_camada_mm = 0.24, preenchimento_pct = 15, dimensoes = '12 x 12 x 12 cm (tam. M)'
+ WHERE nome LIKE 'Vaso Geom%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 30, tempo_impressao_min = 120, altura_camada_mm = 0.20, preenchimento_pct = 25, dimensoes = '12 x 3 x 2 cm'
+ WHERE nome LIKE 'Organizador de Cabos%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 160, tempo_impressao_min = 600, altura_camada_mm = 0.24, preenchimento_pct = 20, dimensoes = '12 x 10 x 25 cm'
+ WHERE nome LIKE 'Suporte de Fone%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+
+INSERT INTO filamento (material, cor, marca, peso_carretel_gramas, restante_gramas, minimo_gramas, atualizado_em)
+SELECT v.* FROM (VALUES
+    ('PLA', 'Preto', CAST(NULL AS VARCHAR(60)), 1000, 820, 200, CURRENT_TIMESTAMP),
+    ('PLA', 'Branco', NULL, 1000, 640, 200, CURRENT_TIMESTAMP),
+    ('PLA', 'Vermelho', NULL, 1000, 150, 200, CURRENT_TIMESTAMP),
+    ('PLA', 'Azul', NULL, 1000, 900, 200, CURRENT_TIMESTAMP),
+    ('PETG', 'Preto', NULL, 1000, 1000, 200, CURRENT_TIMESTAMP),
+    ('PETG', 'Branco', NULL, 1000, 1000, 200, CURRENT_TIMESTAMP),
+    ('PETG', 'Vermelho', NULL, 1000, 1000, 200, CURRENT_TIMESTAMP),
+    ('PETG', 'Azul', NULL, 1000, 1000, 200, CURRENT_TIMESTAMP),
+    ('SILK', 'Dourado', NULL, 1000, 450, 200, CURRENT_TIMESTAMP)
+) AS v(material, cor, marca, peso_carretel_gramas, restante_gramas, minimo_gramas, atualizado_em)
+WHERE NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1')
+  AND NOT EXISTS (SELECT 1 FROM filamento);
+
+INSERT INTO seed_controle (chave)
+SELECT 'impressao3d-v1' WHERE NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+
+-- =====================================================================
 -- ENDEREÇOS SALVOS (vários por cliente). Contas que já tinham endereço no perfil ganham esse endereço
 -- como o primeiro da lista, já marcado como padrão. Só para quem ainda não tem nenhum endereço salvo,
 -- então pode rodar várias vezes. (Ao excluir o último endereço, os campos do perfil também são limpos,

@@ -105,6 +105,7 @@ final class EmailPedidoTemplate {
 		for (ItemPedido i : p.getItens()) {
 			sb.append("- ").append(i.getQuantidade()).append("x ").append(i.getNomeProduto())
 					.append(i.getTamanho() == null || i.getTamanho().isBlank() ? "" : " (" + i.getTamanho() + ")")
+					.append(i.getMaterialRotulo() == null ? "" : " em " + i.getMaterialRotulo())
 					.append(" - ").append(dinheiro(i.getTotal())).append("\n");
 		}
 		sb.append("\nFrete: ").append(dinheiro(p.getFrete())).append("\nTotal: ").append(dinheiro(p.getTotal())).append("\n");
@@ -124,6 +125,7 @@ final class EmailPedidoTemplate {
 			linhas.append("<tr><td style=\"padding:8px 0;border-bottom:1px solid #eeeeee;font-size:14px;\">")
 					.append(i.getQuantidade()).append("x ").append(esc(i.getNomeProduto()))
 					.append(i.getTamanho() == null || i.getTamanho().isBlank() ? "" : " <span style=\"color:#888888;\">(" + esc(i.getTamanho()) + ")</span>")
+					.append(i.getMaterialRotulo() == null ? "" : " <span style=\"color:#888888;\">em " + esc(i.getMaterialRotulo()) + "</span>")
 					.append("</td><td align=\"right\" style=\"padding:8px 0;border-bottom:1px solid #eeeeee;font-size:14px;white-space:nowrap;\">")
 					.append(esc(dinheiro(i.getTotal()))).append("</td></tr>");
 		}

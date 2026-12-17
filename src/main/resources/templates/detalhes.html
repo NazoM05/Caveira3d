@@ -62,6 +62,8 @@
              th:attr="data-produto-id=${produto.id},
                       data-produto-nome=${produto.nome},
                       data-produto-preco=${produto.precoComDescontoOutlet},
+                      data-preco-base=${produto.precoComDescontoOutlet},
+                      data-preco-cheio=${produto.preco},
                       data-produto-imagem=${imgCarr},
                       data-produto-link=@{'/detalhes/' + ${produto.id}}">
 
@@ -155,6 +157,19 @@
                 </div>
                 <p class="detalhes-sem-tamanho" th:if="${produto.tamanhoInicial == null}">Nenhum tamanho disponível no momento.</p>
 
+                <!-- Material do filamento: o preço da página e do carrinho soma o acréscimo do escolhido (jshome.js) -->
+                <fieldset class="detalhes-materiais">
+                    <legend class="detalhes-opcao">Material:</legend>
+                    <label class="detalhes-material" th:each="m, st : ${produto.materiaisDisponiveis}"
+                           th:with="extra=${produto.acrescimoDo(m)}" th:title="${m.descricao}">
+                        <input type="radio" name="material" th:value="${m.name()}" th:checked="${st.first}"
+                               th:attr="data-acrescimo=${extra}">
+                        <span class="detalhes-material-nome" th:text="${m.rotulo}">PLA</span>
+                        <small th:if="${extra.signum() > 0}" th:text="${'+ R$ ' + #numbers.formatDecimal(extra, 1, 'POINT', 2, 'COMMA')}">+ R$ 8,00</small>
+                    </label>
+                    <p class="detalhes-material-ajuda" th:text="${produto.materiaisDisponiveis[0].descricao}">Fosco e rígido.</p>
+                </fieldset>
+
 
                 <!-- Bloco de Quantidade e Botões de Ação Vermelhos -->
                 <div class="detalhes-acoes-compra">
@@ -228,6 +243,18 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Ficha técnica da impressão: só os campos preenchidos no cadastro -->
+                <section class="detalhes-ficha" th:if="${produto.temFichaTecnica}" aria-labelledby="fichaTitulo">
+                    <h2 class="detalhes-subtitulo" id="fichaTitulo">Ficha técnica</h2>
+                    <dl>
+                        <div th:if="${!#strings.isEmpty(produto.dimensoes)}"><dt>Medidas</dt><dd th:text="${produto.dimensoes}">10 x 8 x 7 cm</dd></div>
+                        <div th:if="${produto.pesoGramas != null}"><dt>Peso</dt><dd th:text="${produto.pesoGramas} + ' g'">85 g</dd></div>
+                        <div th:if="${produto.tempoImpressaoTexto != null}"><dt>Tempo de impressão</dt><dd th:text="${produto.tempoImpressaoTexto}">6 h</dd></div>
+                        <div th:if="${produto.alturaCamadaMm != null}"><dt>Altura de camada</dt><dd th:text="${#numbers.formatDecimal(produto.alturaCamadaMm, 1, 'POINT', 2, 'COMMA')} + ' mm'">0,20 mm</dd></div>
+                        <div th:if="${produto.preenchimentoPct != null}"><dt>Preenchimento</dt><dd th:text="${produto.preenchimentoPct} + '%'">20%</dd></div>
+                    </dl>
+                </section>
 
                 <!-- Informações extras ficam recolhidas (menos escolhas ao mesmo tempo); um toque abre -->
                 <details class="detalhes-mais">
@@ -338,6 +365,6 @@
         <button type="button" class="zoom-nav zoom-prox" id="zoomProx" aria-label="Próxima foto">&#8250;</button>
     </div>
 
-    <script th:src="@{/jshome.js(v=14)}"></script>
+    <script th:src="@{/jshome.js(v=15)}"></script>
 </body>
 </html>

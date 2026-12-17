@@ -108,6 +108,16 @@ public class ResumoCheckout {
 			return this;
 		}
 
+		/** Material escolhido; null em linhas com erro de produto. */
+		private Material material;
+
+		public Linha comMaterial(Material material) {
+			this.material = material;
+			return this;
+		}
+
+		public Material getMaterial() { return material; }
+
 		public BigDecimal getPrecoOriginal() { return precoOriginal; }
 		public boolean isEmPromocao() { return precoOriginal != null; }
 
@@ -130,7 +140,7 @@ public class ResumoCheckout {
 		}
 
 		public String getParametro() {
-			return produtoId + ":" + tamanho + ":" + quantidade;
+			return produtoId + ":" + tamanho + ":" + quantidade + (material == null ? "" : ":" + material.name());
 		}
 	}
 }

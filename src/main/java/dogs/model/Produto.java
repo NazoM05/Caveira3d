@@ -98,6 +98,19 @@ public class Produto {
 	@Column(length = 1000)
 	private String descricao;
 
+	// Materiais oferecidos, separados por vírgula (ex.: "PLA,PETG"). Vazio = só PLA.
+	@Column(length = 60)
+	private String materiais;
+
+	// Ficha técnica da peça (todos opcionais): mostrada na página do produto; o peso também dá baixa no filamento.
+	private Integer pesoGramas;
+	private Integer tempoImpressaoMin;
+	@Column(precision = 4, scale = 2)
+	private BigDecimal alturaCamadaMm;
+	private Integer preenchimentoPct;
+	@Column(length = 60)
+	private String dimensoes;
+
 	// Estoque por tamanho (ex.: P=10, M=3). Só guarda tamanhos que o admin informou a quantidade.
 	@ElementCollection(fetch = FetchType.EAGER)
 	@CollectionTable(name = "produto_estoque", joinColumns = @JoinColumn(name = "produto_id"))
@@ -184,6 +197,11 @@ public class Produto {
 	 */
 	@Transient
 	public String getCorCss() {
+		return corCss(cor);
+	}
+
+	/** Mesma regra de getCorCss para qualquer texto de cor (usada também nos carretéis de filamento). */
+	public static String corCss(String cor) {
 		if (cor == null) {
 			return null;
 		}
@@ -313,6 +331,57 @@ public class Produto {
 		if (arquivo != null && !arquivo.isBlank()) {
 			itens.add(new ImagemGaleria(chave, rotulo, rotuloCurto, arquivo.trim()));
 		}
+	}
+
+	/** Materiais oferecidos, na ordem do enum; sem cadastro vale só PLA. */
+	@Transient
+	public List<Material> getMateriaisDisponiveis() {
+		List<Material> lista = new ArrayList<>();
+		if (materiais != null) {
+			for (String m : materiais.split(",")) {
+				Material mat = Material.deTexto(m);
+				if (mat != null && !lista.contains(mat)) lista.add(mat);
+			}
+		}
+		if (lista.isEmpty()) lista.add(Material.PLA);
+		lista.sort(null);
+		return lista;
+	}
+
+	/** Todos os materiais, para as flags do cadastro. */
+	@Transient
+	public List<Material> getMateriaisOpcoes() {
+		return List.of(Material.values());
+	}
+
+	/** Material pedido, se o produto o oferece; vazio = o primeiro oferecido; não oferecido = null. */
+	public Material resolverMaterial(String informado) {
+		if (informado == null || informado.isBlank()) return getMateriaisDisponiveis().get(0);
+		Material m = Material.deTexto(informado);
+		return m != null && getMateriaisDisponiveis().contains(m) ? m : null;
+	}
+
+	/**
+	 * Quanto o material soma ao preço cadastrado. O preço já vale para o material padrão (o primeiro oferecido),
+	 * então a conta é a diferença entre os acréscimos: peça dourada (só PLA Silk) não paga o Silk duas vezes.
+	 */
+	public BigDecimal acrescimoDo(Material material) {
+		return material.getAcrescimo().subtract(getMateriaisDisponiveis().get(0).getAcrescimo());
+	}
+
+		/** Tempo de impressão para a tela, ex.: "2 h 30 min"; null sem cadastro. */
+	@Transient
+	public String getTempoImpressaoTexto() {
+		if (tempoImpressaoMin == null || tempoImpressaoMin <= 0) return null;
+		int h = tempoImpressaoMin / 60, m = tempoImpressaoMin % 60;
+		return h == 0 ? m + " min" : m == 0 ? h + " h" : h + " h " + m + " min";
+	}
+
+	/** Há algum dado de ficha técnica para mostrar. */
+	@Transient
+	public boolean isTemFichaTecnica() {
+		return pesoGramas != null || tempoImpressaoMin != null || alturaCamadaMm != null || preenchimentoPct != null
+				|| (dimensoes != null && !dimensoes.isBlank());
 	}
 
 	/** Preço promocional calculado para exibição quando o produto está no Outlet. */

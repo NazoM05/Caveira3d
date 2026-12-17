@@ -50,6 +50,9 @@ public class Pedido {
 	@Column(length = 30, nullable = false)
 	private StatusPedido status = StatusPedido.AGUARDANDO_PAGAMENTO;
 
+	// true depois que o pedido entrou em "Imprimindo" e o filamento foi descontado (evita baixa em dobro)
+	private Boolean filamentoBaixado;
+
 	/** Código de rastreio dos Correios/transportadora, preenchido pela equipe no envio. */
 	@Column(length = 40)
 	private String codigoRastreio;

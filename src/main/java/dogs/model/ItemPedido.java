@@ -40,10 +40,21 @@ public class ItemPedido {
 
 	private int quantidade;
 
+	// Material escolhido (nome da constante de Material); null em pedidos anteriores à escolha de material.
+	@Column(length = 10)
+	private String material;
+
 	@Column(precision = 10, scale = 2, nullable = false)
 	private BigDecimal precoUnitario;
 
 	private String imagem; // nome do arquivo em /img/{nome}, copiado do produto
+
+	/** Rótulo do material para as telas (ex.: "PLA Silk"); null quando não há. */
+	@Transient
+	public String getMaterialRotulo() {
+		Material m = Material.deTexto(material);
+		return m == null ? null : m.getRotulo();
+	}
 
 	@Transient
 	public BigDecimal getTotal() {

@@ -21,6 +21,7 @@ import dogs.model.Categoria;
 import dogs.model.DadosEntrega;
 import dogs.model.FormaPagamento;
 import dogs.model.ItemCarrinho;
+import dogs.model.Material;
 import dogs.model.ItemPedido;
 import dogs.model.OpcaoFrete;
 import dogs.model.Pacote;
@@ -87,8 +88,8 @@ public class PedidoService {
 	// ---------------------------------------------------------------- leitura do carrinho
 
 	/**
-	 * Converte os parâmetros "item" (formato id:tamanho:quantidade) em itens do carrinho.
-	 * Valores malformados são ignorados; o mesmo produto+tamanho repetido é somado numa linha só.
+	 * Converte os parâmetros "item" (formato id:tamanho:quantidade[:material]) em itens do carrinho.
+	 * Valores malformados são ignorados; o mesmo produto+tamanho+material repetido é somado numa linha só.
 	 */
 	public static List<ItemCarrinho> lerItens(List<String> brutos) {
 		Map<String, ItemCarrinho> porChave = new LinkedHashMap<>();
@@ -99,25 +100,27 @@ public class PedidoService {
 			if (bruto == null) {
 				continue;
 			}
-			int primeiro = bruto.indexOf(':');
-			int ultimo = bruto.lastIndexOf(':');
-			if (primeiro <= 0 || ultimo <= primeiro) {
+			// id:tamanho:quantidade, com o material opcional no fim (id:tamanho:quantidade:material)
+			String[] partes = bruto.split(":", -1);
+			if (partes.length != 3 && partes.length != 4) {
 				continue;
 			}
 			try {
-				long id = Long.parseLong(bruto.substring(0, primeiro).trim());
-				String tamanho = bruto.substring(primeiro + 1, ultimo).trim();
-				long quantidadeBruta = Long.parseLong(bruto.substring(ultimo + 1).trim());
+				long id = Long.parseLong(partes[0].trim());
+				String tamanho = partes[1].trim();
+				long quantidadeBruta = Long.parseLong(partes[2].trim());
+				String material = partes.length == 4 && !partes[3].isBlank() ? partes[3].trim() : null;
 				if (id <= 0 || quantidadeBruta <= 0 || tamanho.isEmpty()) {
 					continue;
 				}
 				// Satura em LIMITE+1 em vez de truncar para int: valores enormes não viram negativos nem somem em silêncio.
 				int quantidade = (int) Math.min(quantidadeBruta, QUANTIDADE_LIMITE_LEITURA);
-				String chave = id + "|" + Produto.normalizarTamanho(tamanho);
+				Material mat = Material.deTexto(material);
+				String chave = id + "|" + Produto.normalizarTamanho(tamanho) + "|" + (mat == null ? String.valueOf(material) : mat.name());
 				ItemCarrinho atual = porChave.get(chave);
 				// As duas parcelas são <= LIMITE+1, então a soma não estoura int; depois satura de novo.
 				int soma = Math.min((atual == null ? 0 : atual.quantidade()) + quantidade, QUANTIDADE_LIMITE_LEITURA);
-				porChave.put(chave, new ItemCarrinho(id, atual == null ? tamanho : atual.tamanho(), soma));
+				porChave.put(chave, new ItemCarrinho(id, atual == null ? tamanho : atual.tamanho(), soma, material));
 			} catch (NumberFormatException e) {
 				// item malformado: ignora
 			}
@@ -267,6 +270,7 @@ public class PedidoService {
 			item.setProduto(produto);
 			item.setNomeProduto(produto.getNome());
 			item.setTamanho(tamanho);
+			item.setMaterial(linha.getMaterial() == null ? null : linha.getMaterial().name());
 			item.setQuantidade(linha.getQuantidade());
 			item.setPrecoUnitario(linha.getPrecoUnitario());
 			item.setImagem(produto.getImagemFrente());
@@ -325,6 +329,13 @@ public class PedidoService {
 			return new ResumoCheckout.Linha(produto.getId(), produto.getNome(), produto.getImagemFrente(),
 					item.tamanho(), item.quantidade(), preco, 0, "Este tamanho não está disponível para o produto.").comPrecoOriginal(cheio);
 		}
+		Material material = produto.resolverMaterial(item.material());
+		if (material == null) {
+			return new ResumoCheckout.Linha(produto.getId(), produto.getNome(), produto.getImagemFrente(),
+					tamanho, item.quantidade(), preco, 0, "Este material não está disponível para a peça.").comPrecoOriginal(cheio);
+		}
+		preco = preco.add(produto.acrescimoDo(material));
+		cheio = cheio == null ? null : cheio.add(produto.acrescimoDo(material));
 		int disponivel = Math.max(produto.estoqueDoTamanho(tamanho) - jaReservado, 0);
 		String erro = null;
 		if (item.quantidade() <= 0) {
@@ -337,7 +348,7 @@ public class PedidoService {
 			erro = disponivel == 1 ? "Só resta 1 unidade neste tamanho." : "Só restam " + disponivel + " unidades neste tamanho.";
 		}
 		return new ResumoCheckout.Linha(produto.getId(), produto.getNome(), produto.getImagemFrente(), tamanho,
-				item.quantidade(), preco, disponivel, erro).comPrecoOriginal(cheio);
+				item.quantidade(), preco, disponivel, erro).comPrecoOriginal(cheio).comMaterial(material);
 	}
 
 	private ResumoCheckout resumir(List<ResumoCheckout.Linha> linhas, Pacote pacote, DadosEntrega dados) {

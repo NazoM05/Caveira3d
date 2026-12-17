@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import dogs.model.CarrinhoSalvo;
+import dogs.model.Material;
 import dogs.model.Produto;
 import dogs.repository.CarrinhoSalvoRepository;
 import dogs.repository.ProdutoRepository;
@@ -27,11 +28,12 @@ public class CarrinhoContaService {
 	private static final Pattern TAMANHO = Pattern.compile("[A-Z0-9ÚÇ _./-]{1,20}");
 
 	/** Item como o carrinho do navegador espera. */
-	public record Item(String id, String nome, double preco, String tamanho, String imagem, int quantidade, Integer estoque) {
+	public record Item(String id, String nome, double preco, String tamanho, String imagem, int quantidade, Integer estoque,
+			String material) {
 	}
 
 	/** Entrada mínima vinda do navegador. */
-	public record Entrada(Object id, Object tamanho, Object quantidade) {
+	public record Entrada(Object id, Object tamanho, Object quantidade, Object material) {
 	}
 
 	private final CarrinhoSalvoRepository repositorio;
@@ -67,10 +69,12 @@ public class CarrinhoContaService {
 				if (!id.matches("\\d{1,18}") || !TAMANHO.matcher(tam).matches() || qtd < 1) {
 					continue;
 				}
-				String chave = id + "__" + tam;
+				Material mat = Material.deTexto(e.material() == null ? null : String.valueOf(e.material()));
+				String material = mat == null ? "" : mat.name();
+				String chave = id + "__" + tam + "__" + material;
 				int[] atual = limpo.computeIfAbsent(chave, k -> new int[1]);
 				atual[0] = Math.min(MAX_QTD, Math.max(atual[0], qtd));
-				chaves.put(chave, new String[] { id, tam });
+				chaves.put(chave, new String[] { id, tam, material });
 			}
 		}
 		if (limpo.isEmpty()) {
@@ -82,6 +86,7 @@ public class CarrinhoContaService {
 			String[] it = chaves.get(k);
 			if (sb.length() > 0) sb.append(';');
 			sb.append(it[0]).append(':').append(it[1].replace(";", "").replace(":", "")).append(':').append(q[0]);
+			if (!it[2].isEmpty()) sb.append(':').append(it[2]);
 		});
 		CarrinhoSalvo c = repositorio.findById(usuarioId).orElseGet(CarrinhoSalvo::new);
 		c.setUsuarioId(usuarioId);
@@ -103,7 +108,7 @@ public class CarrinhoContaService {
 		if (texto == null || texto.isBlank()) return lista;
 		for (String parte : texto.split(";")) {
 			String[] c = parte.split(":");
-			if (c.length == 3) lista.add(c);
+			if (c.length == 3 || c.length == 4) lista.add(c);
 		}
 		return lista;
 	}
@@ -127,10 +132,12 @@ public class CarrinhoContaService {
 				if (!p.getTamanhosDisponiveis().isEmpty()) continue;
 				tam = it[1];
 			}
+			Material mat = p.resolverMaterial(it.length == 4 ? it[3] : null);
+			if (mat == null) mat = p.getMateriaisDisponiveis().get(0); // material saiu da peça: volta ao padrão
 			Integer estoque = p.getEstoque() == null ? null : p.getEstoque().get(tam);
 			String imagem = p.getImagemFrente() == null || p.getImagemFrente().isBlank() ? "" : "/img/" + p.getImagemFrente();
-			saida.add(new Item(String.valueOf(p.getId()), p.getNome(), p.getPrecoComDescontoOutlet(), tam, imagem,
-					estoque == null ? qtd : Math.min(qtd, Math.max(estoque, 0)), estoque));
+			saida.add(new Item(String.valueOf(p.getId()), p.getNome(), p.getPrecoComDescontoOutlet() + p.acrescimoDo(mat).doubleValue(),
+					tam, imagem, estoque == null ? qtd : Math.min(qtd, Math.max(estoque, 0)), estoque, mat.name()));
 		}
 		saida.removeIf(i -> i.quantidade() < 1);
 		return saida;

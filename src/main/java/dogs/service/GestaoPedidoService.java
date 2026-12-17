@@ -31,6 +31,7 @@ public class GestaoPedidoService {
 	private final ProdutoRepository produtoRepository;
 	@Autowired(required = false) private PagamentoAsaasService pagamentoAsaasService;
 	@Autowired(required = false) private CarteiraService carteiraService;
+	@Autowired(required = false) private FilamentoService filamentoService;
 	@Autowired(required = false) private org.springframework.context.ApplicationEventPublisher eventos;
 
 	public GestaoPedidoService(PedidoRepository pedidoRepository, ProdutoRepository produtoRepository) {
@@ -127,10 +128,19 @@ public class GestaoPedidoService {
 			devolverEstoque(pedido);
 			if (carteiraService != null) carteiraService.tratarCancelamentoPedido(pedido.getUsuario().getId(), pedido.getId(), pedido.getCashbackUsado());
 		}
+		String baixaFilamento = null;
+		if (mudouStatus && novoStatus == StatusPedido.IMPRIMINDO && !Boolean.TRUE.equals(pedido.getFilamentoBaixado())
+				&& filamentoService != null) {
+			baixaFilamento = filamentoService.darBaixa(pedido);
+			pedido.setFilamentoBaixado(true);
+		}
 		pedido.setStatus(novoStatus);
 		pedido.setCodigoRastreio(rastreioNovo.isEmpty() ? null : rastreioNovo);
 
 		StringBuilder texto = new StringBuilder();
+		if (baixaFilamento != null) {
+			texto.append(baixaFilamento);
+		}
 		if (mudouRastreio) {
 			texto.append(rastreioNovo.isEmpty() ? "Código de rastreio removido." : "Rastreio: " + rastreioNovo + ".");
 		}
