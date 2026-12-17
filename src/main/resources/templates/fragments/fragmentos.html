@@ -167,7 +167,7 @@
         <!-- Logado: o carrinho também fica salvo na conta (carrinho-conta.js) -->
         <span id="carrinhoConta" hidden sec:authorize="hasAnyRole('ADMIN', 'USUARIO')"
               th:attr="data-url=@{/minha-conta/carrinho},data-csrf=${_csrf != null} ? ${_csrf.token} : '',data-csrf-header=${_csrf != null} ? ${_csrf.headerName} : ''"></span>
-        <script sec:authorize="hasAnyRole('ADMIN', 'USUARIO')" th:src="@{/carrinho-conta.js(v=1)}" defer></script>
+        <script sec:authorize="hasAnyRole('ADMIN', 'USUARIO')" th:src="@{/carrinho-conta.js(v=2)}" defer></script>
 
         <script>
             (() => {
@@ -212,14 +212,16 @@
                     if (!Number.isFinite(preco) || preco < 0) return null;
                     if (!Number.isFinite(quantidade) || quantidade < 1) return null;
                     const tamanho = String(bruto.tamanho == null ? "UNICO" : bruto.tamanho).trim().toUpperCase().slice(0, 20) || "UNICO";
+                    const material = String(bruto.material || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 10);
                     const estoque = bruto.estoque === null || bruto.estoque === undefined || !Number.isFinite(Number(bruto.estoque))
                         ? null : Math.max(0, Math.floor(Number(bruto.estoque)));
                     return {
-                        chave: id + "__" + tamanho,
+                        chave: construirChave(id, tamanho, material),
                         id: id,
                         nome: String(bruto.nome == null ? "" : bruto.nome).slice(0, 200),
                         preco: preco,
                         tamanho: tamanho,
+                        material: material,
                         imagem: IMAGEM_PERMITIDA.test(String(bruto.imagem || "")) ? String(bruto.imagem) : "",
                         quantidade: Math.min(quantidade, MAX_QTD_ITEM),
                         estoque: estoque,
@@ -245,15 +247,18 @@
                     const base = btnFinalizar?.getAttribute("data-base") || "/checkout";
                     const params = new URLSearchParams();
                     lerCarrinho().forEach((item) => {
-                        params.append("item", `${item.id}:${item.tamanho}:${item.quantidade}`);
+                        params.append("item", `${item.id}:${item.tamanho}:${item.quantidade}` + (item.material ? `:${item.material}` : ""));
                     });
                     const query = params.toString();
                     return query ? `${base}?${query}` : base;
                 }
 
-                function construirChave(id, tamanho) {
-                    return `${String(id).trim()}__${String(tamanho || "UNICO").trim().toUpperCase()}`;
+                function construirChave(id, tamanho, material) {
+                    return `${String(id).trim()}__${String(tamanho || "UNICO").trim().toUpperCase()}__${material || ""}`;
                 }
+
+                // Rótulo do material no carrinho (as constantes vêm de dogs.model.Material)
+                const MATERIAIS = { PLA: "PLA", PETG: "PETG", SILK: "PLA Silk" };
 
                 function mostrarToast(mensagem = "Produto adicionado") {
                     if (!toast) return;
@@ -286,7 +291,7 @@
 
                 // Visitante sem login pode navegar por tudo (inclusive coleções). O produto escolhido é guardado
                 // no carrinho (localStorage) e, em seguida, ele é levado ao login: o item continua lá depois de entrar.
-                function adicionarItem({ id, nome, preco, tamanho, imagem, quantidade = 1, estoque = null, irCheckout = false }) {
+                function adicionarItem({ id, nome, preco, tamanho, material = "", imagem, quantidade = 1, estoque = null, irCheckout = false }) {
                     const precoNum = Number(String(preco).replace(",", "."));
                     const qtdAdd = Math.max(1, parseInt(quantidade, 10) || 1);
                     const tamNorm = String(tamanho || "UNICO").trim().toUpperCase();
@@ -300,7 +305,8 @@
                         return false;
                     }
 
-                    const chave = construirChave(id, tamNorm);
+                    const matNorm = String(material || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 10);
+                    const chave = construirChave(id, tamNorm, matNorm);
                     const itens = lerCarrinho();
                     const existente = itens.find((item) => item.chave === chave);
 
@@ -327,6 +333,7 @@
                             nome: String(nome),
                             preco: precoNum,
                             tamanho: tamNorm,
+                            material: matNorm,
                             imagem: imagem || "",
                             quantidade: Math.min(qtdAdd, limite),
                             estoque: estoqueNum,
@@ -427,6 +434,10 @@
                         info.appendChild(criar("h4", "", item.nome));
                         const meta = criar("div", "el-cart-item-meta", "Tamanho: ");
                         meta.appendChild(criar("strong", "", item.tamanho));
+                        if (MATERIAIS[item.material]) {
+                            meta.appendChild(document.createTextNode(" · "));
+                            meta.appendChild(criar("strong", "", MATERIAIS[item.material]));
+                        }
                         meta.appendChild(document.createTextNode(" · Unit.: " + formatarBRL(item.preco)));
                         info.appendChild(meta);
                         info.appendChild(criar("div", "el-cart-item-price", formatarBRL(item.preco * item.quantidade)));
@@ -497,6 +508,9 @@
                         btn.getAttribute("data-tamanho") ||
                         "UNICO";
 
+                    const materialMarcado = container.querySelector('input[name="material"]:checked');
+                    const material = materialMarcado?.value || btn.getAttribute("data-material") || "";
+
                     const inputQtd = container.querySelector(".js-qtd-input");
                     const quantidade = inputQtd ? parseInt(inputQtd.value, 10) || 1 : 1;
                     const estoqueTam = tamanhoAtivoBtn ? tamanhoAtivoBtn.getAttribute("data-estoque") : null;
@@ -507,6 +521,7 @@
                         preco: container.getAttribute("data-produto-preco"),
                         imagem: container.getAttribute("data-produto-imagem"),
                         tamanho,
+                        material,
                         quantidade,
                         estoque: estoqueTam,
                         irCheckout: btn.hasAttribute("data-ir-checkout"),

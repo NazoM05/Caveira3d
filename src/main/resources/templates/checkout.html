@@ -264,6 +264,7 @@
                             <a th:href="@{'/detalhes/' + ${linha.produtoId}}" th:text="${linha.nome}">Produto</a>
                             <p>
                                 Tam. <strong th:text="${linha.tamanho}">M</strong>
+                                <th:block th:if="${linha.material != null}">· <strong th:text="${linha.material.rotulo}">PLA</strong></th:block>
                                 · Qtd. <strong th:text="${linha.quantidade}">1</strong>
                             </p>
                             <p class="checkout-item-aviso" th:if="${linha.erro != null}" th:text="${linha.erro}">Esgotado</p>
@@ -353,7 +354,7 @@
     <th:block th:replace="~{fragments/fragmentos :: carrinho-drawer}"></th:block>
     <div class="overlay" id="overlay"></div>
 
-    <script th:src="@{/jshome.js(v=14)}"></script>
+    <script th:src="@{/jshome.js(v=15)}"></script>
     <script th:src="@{/js/cartao.js(v=1)}"></script>
     <script th:src="@{/js/cartao-salvo.js(v=2)}"></script>
     <script th:src="@{/js/parcelas.js(v=1)}"></script>

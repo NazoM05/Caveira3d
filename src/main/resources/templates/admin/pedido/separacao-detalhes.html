@@ -70,6 +70,7 @@
                                 <span class="sepd-item-nome" th:text="${item.nomeProduto}">Produto</span>
                                 <div class="sepd-item-dados">
                                     <span class="sepd-chip">Tamanho <strong th:text="${item.tamanho}">M</strong></span>
+                                    <span class="sepd-chip" th:if="${item.materialRotulo != null}">Material <strong th:text="${item.materialRotulo}">PLA</strong></span>
                                     <span class="sepd-chip sepd-chip-qtd">Quantidade <strong th:text="${item.quantidade}">1</strong></span>
                                 </div>
                                 <span class="sepd-item-unit" th:text="${'Unitário R$ ' + #numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}">Unitário R$ 0,00</span>
@@ -174,7 +175,7 @@
 
     <div th:replace="~{fragments/fragmentos :: sidebar}"></div>
     <div class="overlay" id="overlay"></div>
-    <script th:src="@{/jshome.js(v=14)}"></script>
+    <script th:src="@{/jshome.js(v=15)}"></script>
     <script>
     (function () {
         function copiar(botao, texto, rotuloOriginal) {

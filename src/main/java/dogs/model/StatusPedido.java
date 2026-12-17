@@ -9,6 +9,9 @@ import java.util.Locale;
 public enum StatusPedido {
 	AGUARDANDO_PAGAMENTO("Aguardando pagamento", "aguardando"),
 	PAGO("Pagamento confirmado", "pago"),
+	// Produção da peça 3D: entrar em IMPRIMINDO dá baixa no filamento (uma vez por pedido)
+	IMPRIMINDO("Imprimindo", "imprimindo"),
+	ACABAMENTO("Acabamento", "acabamento"),
 	EM_SEPARACAO("Em separação", "separacao"),
 	SEPARADO("Separado", "separado"),
 	ENVIADO("Enviado", "enviado"),
@@ -34,7 +37,8 @@ public enum StatusPedido {
 
 	/** Pedido ainda precisa de ação da equipe. */
 	public boolean isEmAberto() {
-		return this == AGUARDANDO_PAGAMENTO || this == PAGO || this == EM_SEPARACAO || this == SEPARADO;
+		return this == AGUARDANDO_PAGAMENTO || this == PAGO || this == IMPRIMINDO || this == ACABAMENTO
+				|| this == EM_SEPARACAO || this == SEPARADO;
 	}
 
 	/** Vazio ou desconhecido vira null. */

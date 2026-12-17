@@ -60,7 +60,8 @@ public class AdminPedidoController {
 
 	// ---------------------------------------------------------------- separação (Kanban)
 	private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
-	private static final List<StatusPedido> ETAPAS = List.of(StatusPedido.PAGO, StatusPedido.EM_SEPARACAO,
+	private static final List<StatusPedido> ETAPAS = List.of(StatusPedido.PAGO, StatusPedido.IMPRIMINDO,
+			StatusPedido.ACABAMENTO, StatusPedido.EM_SEPARACAO,
 			StatusPedido.SEPARADO, StatusPedido.ENVIADO);
 
 	// ---------------------------------------------------------------- histórico
