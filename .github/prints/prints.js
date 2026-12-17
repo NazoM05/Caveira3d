@@ -49,12 +49,19 @@ async function login(page, user, senha) {
       await shot(p, `${tipo}-10-checkout`, '/checkout', true);
       await p.goto(BASE + '/perfil'); await p.locator('form[action="/logout"]').first().evaluate(f => f.requestSubmit()).catch(() => {});
     } catch (e) { erros.push(tipo + ' carrinho: ' + e.message); }
+    await shot(p, `${tipo}-14-detalhes-dourado`, '/detalhes/5', true);
+    // Admin em sessão nova (o cliente acima continua logado na outra)
+    const ca = await browser.newContext(ctx);
+    const pa = await ca.newPage();
+    pa.on('pageerror', e => erros.push(tipo + ' admin ' + pa.url() + ' ' + e.message));
     try {
-      await login(p, 'admin', '1234');
-      await shot(p, `${tipo}-11-admin-dashboard`, '/admin/dashboard');
-      await shot(p, `${tipo}-12-admin-produtos`, '/admin/produto/listar');
-      await shot(p, `${tipo}-13-admin-produto-form`, '/admin/produto/editar/1', true);
+      await login(pa, 'admin', '1234');
+      await shot(pa, `${tipo}-11-admin-dashboard`, '/admin/dashboard', true);
+      await shot(pa, `${tipo}-12-admin-filamentos`, '/admin/filamentos', true);
+      await shot(pa, `${tipo}-13-admin-produto-form`, '/admin/produto/editar/1', true);
+      await shot(pa, `${tipo}-15-separacao`, '/admin/separacao');
     } catch (e) { erros.push(tipo + ' admin: ' + e.message); }
+    await ca.close();
     await c.close();
   }
   await browser.close();
