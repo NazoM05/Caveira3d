@@ -167,21 +167,3 @@ jobs:
           path: app-*.log
           if-no-files-found: ignore
 
-
-      - name: Publicar resumo na branch ci-resultados
-        if: always() && github.event_name == 'push'
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p /tmp/res
-          { echo "sha: $GITHUB_SHA"; echo "branch: $GITHUB_REF_NAME"; echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > /tmp/res/resumo.txt
-          cp build.log test.log app-*.log /tmp/res/ 2>/dev/null || true
-          if ls target/surefire-reports/*.txt >/dev/null 2>&1; then
-            grep -l -E "FAILURE|ERROR" target/surefire-reports/*.txt | xargs -r cat > /tmp/res/falhas.txt
-            grep -h "Tests run:" target/surefire-reports/*.txt | awk -F'[ ,]+' '{t+=$3; f+=$5; e+=$7; s+=$9} END {print "testes:", t, "falhas:", f, "erros:", e, "pulados:", s}' >> /tmp/res/resumo.txt
-          fi
-          cd /tmp/res
-          git init -q && git checkout -q -b ci-resultados
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "CI $GITHUB_SHA"
-          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-resultados
