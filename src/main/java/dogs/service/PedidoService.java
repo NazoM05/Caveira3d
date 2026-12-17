@@ -120,7 +120,7 @@ public class PedidoService {
 				ItemCarrinho atual = porChave.get(chave);
 				// As duas parcelas são <= LIMITE+1, então a soma não estoura int; depois satura de novo.
 				int soma = Math.min((atual == null ? 0 : atual.quantidade()) + quantidade, QUANTIDADE_LIMITE_LEITURA);
-				porChave.put(chave, new ItemCarrinho(id, atual == null ? tamanho : atual.tamanho(), soma, material));
+				porChave.put(chave, new ItemCarrinho(id, atual == null ? tamanho : atual.tamanho(), soma, mat == null ? material : mat.name()));
 			} catch (NumberFormatException e) {
 				// item malformado: ignora
 			}

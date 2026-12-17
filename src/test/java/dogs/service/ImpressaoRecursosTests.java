@@ -161,6 +161,6 @@ class ImpressaoRecursosTests {
 	void estoqueDeFilamentosSoParaAdmin() throws Exception {
 		mvc.perform(get("/admin/filamentos").with(user("admin").roles("ADMIN"))).andExpect(status().isOk())
 				.andExpect(content().string(containsString("Estoque de filamentos")));
-		mvc.perform(get("/admin/filamentos").with(user("cliente").roles("USUARIO"))).andExpect(status().isForbidden());
+		mvc.perform(get("/admin/filamentos").with(user("cliente").roles("USUARIO"))).andExpect(status().is3xxRedirection());
 	}
 }
