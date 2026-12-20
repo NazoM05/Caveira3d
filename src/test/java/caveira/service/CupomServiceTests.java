@@ -83,7 +83,7 @@ class CupomServiceTests {
 		p.setNome("Peça Cupom " + System.nanoTime());
 		p.setPreco(preco);
 		p.setTamanho("M");
-		p.setCategoria(Categoria.SUPORTE);
+		p.setCategoria(Categoria.ESTATUA);
 		p.setGenero(Genero.UNISSEX);
 		if (emOutlet) {
 			p.setOutlet(true);

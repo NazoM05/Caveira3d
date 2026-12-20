@@ -152,12 +152,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   (`site.css` `:root` e `Aparencia.COR_PADRAO`).
 - Contato padrão (Configurações › Textos): WhatsApp (51) 9913-3678, Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
   Loja 12, Gravataí/RS, das 10h às 19h. Sem e-mail cadastrado: os links de contato das páginas institucionais caem no WhatsApp.
-- Categorias (`model/Categoria`): IMPRESSORA e FILAMENTO (revenda) + CASE, CHAVEIRO, CONTADOR, DECORACAO, ORGANIZADOR e
-  SUPORTE (peças impressas). `Categoria.isImpressa()` decide quem tem escolha de material, ficha de impressão e baixa de
+- Categorias (`model/Categoria`): IMPRESSORA e FILAMENTO (revenda) + ESTATUA, BUSTO e MINIATURA (peças impressas). `Categoria.isImpressa()` decide quem tem escolha de material, ficha de impressão e baixa de
   filamento; impressoras e filamentos não têm.
-- Catálogo inicial (`data.sql`): 6 impressoras (4 novas, 2 seminovas), 8 carretéis de filamento (PLA, PETG, PLA Silk) e as
-  7 peças impressas em 5 cores. **Preços de exemplo**: a loja confere e ajusta no painel. Imagens das impressoras e dos
-  carretéis são ilustrações (`/home/claude/scripts/produtos_caveira.py` gerou); trocar por fotos reais.
+- Catálogo inicial (`data.sql`): 6 impressoras (4 novas, 2 seminovas), 8 carretéis de filamento (PLA, PETG, PLA Silk) e
+  8 personagens originais de exemplo (3 estátuas, 3 bustos, 2 miniaturas de RPG), cada um em Cinza, Branco e Dourado (Silk).
+  **Preços e produtos de exemplo**: a loja troca pelos reais no painel. As imagens são ilustrações geradas por script; trocar por fotos.
 - Coleções fixas: Impressoras 3D (`/colecao/impressoras`), Feirão de Filamentos (`/colecao/filamentos`) e Peças 3D
   (`/colecao/pecas-3d`); a home e o Outlet mostram tudo.
 - Código do pedido começa com `CV-`; referências no Asaas com `CAV3D-`.
@@ -192,6 +191,7 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Evidência: CI do GitHub Actions na branch `feat/funcoes-els` (ver `ci-resultados`).
 - 2026-12-20 — Repositório novo da Caveira 3D a partir do DogSpringing (marca, contato, catálogo de impressoras e
   filamentos, coleções). Evidência: CI no repositório `NazoM05/Caveira3D`.
+- 2026-12-20 — Peças do DogPrinting trocadas por estátuas, bustos e miniaturas de personagens originais (pedido do responsável).
 - 2026-12-17 — Recursos de impressão 3D (material, ficha técnica, etapas de produção, estoque de filamentos), pedido
   do responsável. Teste novo: `ImpressaoRecursosTests`. Evidência: CI na branch `feat/recursos-3d`.
 

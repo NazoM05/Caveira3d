@@ -27,9 +27,9 @@ class PaginaNaoEncontradaTests {
 				.andExpect(content().string(containsString("Não encontramos nenhuma página nem produto")))
 				.andExpect(content().string(containsString("&lt;b&gt;qwzxkj&lt;/b&gt;")))
 				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("<b>qwzxkj</b>"))));
-		mvc.perform(get("/pesquisa").param("p", "Commander").param("origem", "404"))
+		mvc.perform(get("/pesquisa").param("p", "Golem").param("origem", "404"))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl("/home?busca=Commander"));
+				.andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl("/home?busca=Golem"));
 	}
 
 	@Test

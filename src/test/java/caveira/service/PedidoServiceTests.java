@@ -46,7 +46,7 @@ class PedidoServiceTests {
 		p.setNome("Produto teste " + System.nanoTime());
 		p.setPreco(60.0f);
 		p.setTamanho("P,M,Único");
-		p.setCategoria(Categoria.SUPORTE);
+		p.setCategoria(Categoria.ESTATUA);
 		p.setGenero(Genero.UNISSEX);
 		Map<String, Integer> estoque = new LinkedHashMap<>();
 		estoque.put("P", 1);

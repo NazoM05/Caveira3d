@@ -33,27 +33,27 @@ class MelhoriasCatalogoTests {
 
 	@Test
 	void buscaDaHomeAchaPecasDasColecoesECorrigeDigitacao() throws Exception {
-		mvc.perform(get("/home").param("busca", "Commander")).andExpect(status().isOk())
-				.andExpect(content().string(containsString("Case Commander +100 Preto")));
-		mvc.perform(get("/home").param("busca", "chaverio")).andExpect(status().isOk())
+		mvc.perform(get("/home").param("busca", "Dragão")).andExpect(status().isOk())
+				.andExpect(content().string(containsString("Estátua Dragão Ancestral Cinza")));
+		mvc.perform(get("/home").param("busca", "cavalero")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("Mostrando resultados para")))
-				.andExpect(content().string(containsString("Chaveiro Pikachu 3D")));
-		mvc.perform(get("/home").param("busca", "Pikachu")).andExpect(status().isOk())
-				.andExpect(content().string(containsString("Chaveiro Pikachu 3D Azul")));
+				.andExpect(content().string(containsString("Estátua Cavaleiro Rúnico")));
+		mvc.perform(get("/home").param("busca", "Golem")).andExpect(status().isOk())
+				.andExpect(content().string(containsString("Miniatura Golem de Pedra Branco")));
 	}
 
 	@Test
 	void filtroAceitaVariasCategoriasAoMesmoTempo() throws Exception {
-		org.junit.jupiter.api.Assertions.assertEquals(java.util.List.of(Categoria.ORGANIZADOR, Categoria.SUPORTE),
-				Categoria.listaDeTexto("suporte,ORGANIZADOR,,sapato,organizador"));
-		var pagina = produtoService.filtrarCategorias("", java.util.List.of(Categoria.ORGANIZADOR, Categoria.CHAVEIRO), null,
+		org.junit.jupiter.api.Assertions.assertEquals(java.util.List.of(Categoria.ESTATUA, Categoria.BUSTO),
+				Categoria.listaDeTexto("estatua,BUSTO,,sapato,busto"));
+		var pagina = produtoService.filtrarCategorias("", java.util.List.of(Categoria.BUSTO, Categoria.MINIATURA), null,
 				caveira.model.Ordenacao.PADRAO, 0, false, null);
 		org.junit.jupiter.api.Assertions.assertTrue(pagina.getTotalElements() > 0);
 		org.junit.jupiter.api.Assertions.assertTrue(pagina.getContent().stream()
-				.allMatch(p -> p.getCategoria() == Categoria.ORGANIZADOR || p.getCategoria() == Categoria.CHAVEIRO));
-		org.junit.jupiter.api.Assertions.assertTrue(pagina.getContent().stream().anyMatch(p -> p.getCategoria() == Categoria.ORGANIZADOR)
-				&& pagina.getContent().stream().anyMatch(p -> p.getCategoria() == Categoria.CHAVEIRO));
-		mvc.perform(get("/home").param("categoria", "ORGANIZADOR").param("categoria", "CHAVEIRO")).andExpect(status().isOk())
+				.allMatch(p -> p.getCategoria() == Categoria.BUSTO || p.getCategoria() == Categoria.MINIATURA));
+		org.junit.jupiter.api.Assertions.assertTrue(pagina.getContent().stream().anyMatch(p -> p.getCategoria() == Categoria.BUSTO)
+				&& pagina.getContent().stream().anyMatch(p -> p.getCategoria() == Categoria.MINIATURA));
+		mvc.perform(get("/home").param("categoria", "BUSTO").param("categoria", "MINIATURA")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("2 selecionadas")))
 				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("novidades-trilho"))));
 	}
@@ -66,7 +66,7 @@ class MelhoriasCatalogoTests {
 		mvc.perform(get("/home")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("novidades-trilho")))
 				.andExpect(content().string(containsString(novidades.get(0).getNome())));
-		mvc.perform(get("/home").param("busca", "vaso")).andExpect(status().isOk())
+		mvc.perform(get("/home").param("busca", "dragão")).andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("novidades-trilho"))));
 		mvc.perform(get("/home").param("pagina", "2")).andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("novidades-trilho"))));
@@ -74,12 +74,12 @@ class MelhoriasCatalogoTests {
 
 	@Test
 	void completeOLookSugerePecasQueCombinamDaMesmaColecao() throws Exception {
-		Produto organizador = produtoRepository.findByNome("Organizador de Cabos de Mesa Preto").orElseThrow();
+		Produto organizador = produtoRepository.findByNome("Busto Pirata Caveira Cinza").orElseThrow();
 		var sugestoes = produtoService.completeOLook(organizador, 4);
 		org.junit.jupiter.api.Assertions.assertEquals(4, sugestoes.size());
 		org.junit.jupiter.api.Assertions.assertTrue(sugestoes.stream().allMatch(p -> organizador.getColecao().equals(p.getColecao())));
-		org.junit.jupiter.api.Assertions.assertEquals(Categoria.SUPORTE, sugestoes.get(0).getCategoria(),
-				"organizador pede suporte primeiro");
+		org.junit.jupiter.api.Assertions.assertEquals(Categoria.ESTATUA, sugestoes.get(0).getCategoria(),
+				"busto pede estátua primeiro");
 		org.junit.jupiter.api.Assertions.assertTrue(sugestoes.stream().noneMatch(p -> p.getId().equals(organizador.getId())));
 		mvc.perform(get("/detalhes/" + organizador.getId())).andExpect(status().isOk())
 				.andExpect(content().string(containsString("Combina com")))
@@ -116,13 +116,13 @@ class MelhoriasCatalogoTests {
 
 	@Test
 	void buscarONomeDeUmaCategoriaAbreAVitrineComOFiltroMarcado() throws Exception {
-		mvc.perform(get("/home").param("busca", "suportes"))
+		mvc.perform(get("/home").param("busca", "estátuas"))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(header().string("Location", "/home?categoria=SUPORTE"));
-		mvc.perform(get("/pesquisa").param("p", "Chaveiros").param("origem", "404"))
+				.andExpect(header().string("Location", "/home?categoria=ESTATUA"));
+		mvc.perform(get("/pesquisa").param("p", "Miniaturas").param("origem", "404"))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(header().string("Location", "/home?categoria=CHAVEIRO"));
-		mvc.perform(get("/home").param("busca", "suporte preto")).andExpect(status().isOk());
+				.andExpect(header().string("Location", "/home?categoria=MINIATURA"));
+		mvc.perform(get("/home").param("busca", "estátua cinza")).andExpect(status().isOk());
 	}
 
 	@Test

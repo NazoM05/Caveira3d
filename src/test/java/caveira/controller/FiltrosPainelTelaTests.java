@@ -56,7 +56,7 @@ class FiltrosPainelTelaTests {
 	void produtosTemSituacaoCategoriaEPaginacao() throws Exception {
 		String h = html("/admin/produto/listar");
 		temBarra(h, "situacao", "categoria");
-		assertTrue(h.contains("value=\"SUPORTE\"") && !h.contains("name=\"genero\""));
+		assertTrue(h.contains("value=\"ESTATUA\"") && !h.contains("name=\"genero\""));
 		assertTrue(h.contains("id=\"paginacaoProdutos\""));
 	}
 

@@ -179,12 +179,9 @@ public class ProdutoService {
 				m.put(c, List.copyOf(lista));
 			}
 		};
-		por.accept("CASE", new String[] { "CONTADOR", "ORGANIZADOR", "SUPORTE" });
-		por.accept("CONTADOR", new String[] { "CASE", "ORGANIZADOR" });
-		por.accept("SUPORTE", new String[] { "ORGANIZADOR", "DECORACAO", "CHAVEIRO" });
-		por.accept("CHAVEIRO", new String[] { "SUPORTE", "DECORACAO" });
-		por.accept("DECORACAO", new String[] { "SUPORTE", "ORGANIZADOR" });
-		por.accept("ORGANIZADOR", new String[] { "SUPORTE", "DECORACAO", "CASE" });
+		por.accept("ESTATUA", new String[] { "BUSTO", "MINIATURA" });
+		por.accept("BUSTO", new String[] { "ESTATUA", "MINIATURA" });
+		por.accept("MINIATURA", new String[] { "ESTATUA", "BUSTO" });
 		return m;
 	}
 

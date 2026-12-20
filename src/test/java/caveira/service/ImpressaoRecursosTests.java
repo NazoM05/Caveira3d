@@ -62,7 +62,7 @@ class ImpressaoRecursosTests {
 		p.setPreco(50.0f);
 		p.setTamanho("M");
 		p.setCor(cor);
-		p.setCategoria(Categoria.SUPORTE);
+		p.setCategoria(Categoria.ESTATUA);
 		p.setGenero(Genero.UNISSEX);
 		p.setMateriais("PLA,PETG");
 		p.setPesoGramas(100);

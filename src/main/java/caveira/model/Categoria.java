@@ -2,19 +2,16 @@ package caveira.model;
 
 /**
  * Categoria do produto: impressoras e filamentos de revenda, ou um tipo de peça impressa em 3D na loja.
- * Gravada no banco pelo nome da constante (ex.: SUPORTE);
+ * Gravada no banco pelo nome da constante (ex.: ESTATUA);
  * o rótulo é o texto mostrado nas telas e nos filtros da loja.
  * Para criar uma categoria nova, basta acrescentar uma linha aqui.
  */
 public enum Categoria {
 	IMPRESSORA("Impressoras 3D", false),
 	FILAMENTO("Filamentos", false),
-	CASE("Cases e Deck Boxes", true),
-	CHAVEIRO("Chaveiro", true),
-	CONTADOR("Contadores e Dados", true),
-	DECORACAO("Decoração", true),
-	ORGANIZADOR("Organizador", true),
-	SUPORTE("Suporte", true);
+	ESTATUA("Estátuas", true),
+	BUSTO("Bustos", true),
+	MINIATURA("Miniaturas", true);
 
 	private final String rotulo;
 	// true = peça impressa pela loja: tem escolha de material, ficha de impressão e baixa de filamento
@@ -46,7 +43,7 @@ public enum Categoria {
 	}
 
 	/**
-	 * Busca que é só o nome de uma categoria ("suportes", "Suporte", "chaveiros", "organizador", "decoração") vira essa categoria;
+	 * Busca que é só o nome de uma categoria ("estátuas", "Busto", "miniaturas", "impressoras") vira essa categoria;
 	 * qualquer outra coisa (inclusive "suporte preto") devolve null e segue como busca por nome.
 	 */
 	public static Categoria daBusca(String termo) {
@@ -75,7 +72,7 @@ public enum Categoria {
 		String t = java.text.Normalizer.normalize(texto.trim(), java.text.Normalizer.Form.NFD)
 				.replaceAll("\\p{M}", "").toLowerCase(java.util.Locale.ROOT);
 		if (t.length() > 5 && (t.endsWith("res") || t.endsWith("zes"))) {
-			return t.substring(0, t.length() - 2); // "organizadores" → "organizador", "contadores" → "contador"
+			return t.substring(0, t.length() - 2); // ex.: "contadores" → "contador"
 		}
 		if (t.endsWith("ns")) {
 			return t.substring(0, t.length() - 2) + "m";
@@ -84,8 +81,8 @@ public enum Categoria {
 	}
 
 	/**
-	 * Várias categorias de uma vez: aceita "SUPORTE,CHAVEIRO" (o Spring junta com vírgula os valores repetidos de
-	 * ?categoria=SUPORTE&categoria=CHAVEIRO). Ignora vazios e desconhecidos; sem repetição, na ordem da lista de categorias.
+	 * Várias categorias de uma vez: aceita "ESTATUA,MINIATURA" (o Spring junta com vírgula os valores repetidos de
+	 * ?categoria=ESTATUA&categoria=MINIATURA). Ignora vazios e desconhecidos; sem repetição, na ordem da lista de categorias.
 	 */
 	public static java.util.List<Categoria> listaDeTexto(String texto) {
 		if (texto == null || texto.isBlank()) {

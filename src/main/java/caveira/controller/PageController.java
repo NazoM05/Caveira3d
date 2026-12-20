@@ -235,7 +235,7 @@ public class PageController {
 				|| ordem != Ordenacao.PADRAO);
 	}
 
-	/** Categorias escolhidas no formato da URL ("SUPORTE,CHAVEIRO"); nenhuma = null (sem o parâmetro). */
+	/** Categorias escolhidas no formato da URL ("ESTATUA,MINIATURA"); nenhuma = null (sem o parâmetro). */
 	private static String juntar(List<Categoria> categorias) {
 		return categorias.isEmpty() ? null
 				: String.join(",", categorias.stream().map(Categoria::name).toList());

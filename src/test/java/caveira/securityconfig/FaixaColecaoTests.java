@@ -30,14 +30,14 @@ class FaixaColecaoTests {
 
 	@Test
 	void colecoesFixasMostramAFaixa() throws Exception {
-		// Peças 3D tem 35 produtos (mais de uma página): a busca deixa na tela os que o teste confere
-		mvc.perform(get("/colecao/pecas-3d").param("busca", "Mesa")).andExpect(status().isOk())
+		// A busca deixa na tela só os bustos, que o teste confere
+		mvc.perform(get("/colecao/pecas-3d").param("busca", "Busto")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("class=\"faixa-colecao")))
-				.andExpect(content().string(containsString("vasos e organizadores")))
+				.andExpect(content().string(containsString("bustos e miniaturas de personagens")))
 				.andExpect(content().string(containsString("/img/faixa-pecas-3d.jpg")))
-				.andExpect(content().string(containsString("Suporte de Fone de Ouvido de Mesa Dourado")))
-				.andExpect(content().string(containsString("Suporte de Fone de Ouvido de Mesa Preto")))
-				.andExpect(content().string(containsString("Organizador de Cabos de Mesa Branco")));
+				.andExpect(content().string(containsString("Busto Pirata Caveira Dourado")))
+				.andExpect(content().string(containsString("Busto Astronauta Explorador Cinza")))
+				.andExpect(content().string(containsString("Busto Bruxa da Floresta Branco")));
 		mvc.perform(get("/sobre")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("href=\"/colecao/pecas-3d\"")));
 		mvc.perform(get("/colecao/impressoras")).andExpect(status().isOk())

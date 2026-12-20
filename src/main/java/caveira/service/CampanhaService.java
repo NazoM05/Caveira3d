@@ -85,9 +85,9 @@ public class CampanhaService {
 						"Carretéis de filamento PLA, PETG e PLA Silk em várias cores", "",
 						null, null, true, true, true),
 				new Campanha("a0000003", "pecas-3d", "Peças 3D", "IMPRESSO NA", "CAVEIRA 3D.",
-						"PEÇAS SOB ENCOMENDA", "Deck boxes, suportes, vasos e organizadores na cor que você quiser.", "VER PEÇAS",
+						"ESTÁTUAS E MINIATURAS", "Estátuas, bustos e miniaturas de personagens, prontos para pintar.", "VER PEÇAS",
 						"#7C9CFF", "static:banner-pecas-3d.jpg?v=1",
-						"Peças impressas em 3D: deck box, suporte de fone, vaso e organizador de cabos", "",
+						"Estátuas impressas em 3D: cavaleiro, dragão e busto de caveira pirata", "",
 						null, null, true, true, true));
 	}
 

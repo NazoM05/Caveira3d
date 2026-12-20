@@ -79,7 +79,7 @@ class NotificacaoPedidoTests {
 
 	@Test
 	void pedidoEnviadoTrazRastreioItensETotal() {
-		Pedido p = pedido("Maria da Silva", "Case Commander +100 Preto");
+		Pedido p = pedido("Maria da Silva", "Estátua Dragão Ancestral Cinza");
 		p.setCodigoRastreio("AB123456789BR");
 		Optional<MensagemEmail> m = EmailPedidoTemplate.montar(p, StatusPedido.ENVIADO, "cliente@teste.com", "https://loja.exemplo/");
 
@@ -88,7 +88,7 @@ class NotificacaoPedidoTests {
 		assertTrue(m.get().assunto().contains("NM-ABC123"));
 		for (String corpo : new String[] { m.get().texto(), m.get().html() }) {
 			assertTrue(corpo.contains("AB123456789BR"), "rastreio");
-			assertTrue(corpo.contains("Case Commander +100 Preto"), "item");
+			assertTrue(corpo.contains("Estátua Dragão Ancestral Cinza"), "item");
 			assertTrue(corpo.contains("Olá, Maria"), "primeiro nome");
 			assertFalse(corpo.contains("da Silva"));
 		}
@@ -151,12 +151,12 @@ class NotificacaoPedidoTests {
 
 	@Test
 	void compraConfirmadaAgradeceEListaOsItens() {
-		Pedido p = pedido("Maria da Silva", "Case Commander +100 Preto");
+		Pedido p = pedido("Maria da Silva", "Estátua Dragão Ancestral Cinza");
 		MensagemEmail m = EmailPedidoTemplate.montar(p, StatusPedido.PAGO, "cliente@teste.com", "").orElseThrow();
 		assertTrue(m.assunto().startsWith("Compra confirmada"));
 		for (String corpo : new String[] { m.texto(), m.html() }) {
 			assertTrue(corpo.contains("Obrigado pela sua compra") || corpo.contains("agradecemos"), "agradecimento");
-			assertTrue(corpo.contains("Case Commander +100 Preto"), "item comprado");
+			assertTrue(corpo.contains("Estátua Dragão Ancestral Cinza"), "item comprado");
 		}
 	}
 

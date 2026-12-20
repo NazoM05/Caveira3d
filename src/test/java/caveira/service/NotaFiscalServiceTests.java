@@ -116,7 +116,7 @@ class NotaFiscalServiceTests {
 		p.setNome("Camiseta Nota " + System.nanoTime());
 		p.setPreco(50.0f);
 		p.setTamanho("P,M");
-		p.setCategoria(Categoria.SUPORTE);
+		p.setCategoria(Categoria.ESTATUA);
 		p.setGenero(Genero.UNISSEX);
 		Map<String, Integer> estoque = new LinkedHashMap<>();
 		estoque.put("M", 5);

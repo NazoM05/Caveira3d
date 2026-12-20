@@ -23,12 +23,10 @@ public final class EmbalagemFrete {
 		// Impressora de mesa na caixa original (média de Ender 3 / Bambu A1) e carretel de 1 kg na caixa
 		MEDIDAS.put(Categoria.IMPRESSORA, new Medida(9000, 55, 50, 30));
 		MEDIDAS.put(Categoria.FILAMENTO, new Medida(1300, 21, 21, 8));
-		MEDIDAS.put(Categoria.CASE, new Medida(180, 18, 12, 10));
-		MEDIDAS.put(Categoria.CHAVEIRO, new Medida(30, 16, 11, 2));
-		MEDIDAS.put(Categoria.CONTADOR, new Medida(60, 16, 11, 4));
-		MEDIDAS.put(Categoria.DECORACAO, new Medida(250, 20, 16, 18));
-		MEDIDAS.put(Categoria.ORGANIZADOR, new Medida(120, 20, 15, 6));
-		MEDIDAS.put(Categoria.SUPORTE, new Medida(150, 20, 15, 10));
+		// Estátua (~18 cm), busto (~14 cm) e miniatura de RPG em caixa com calço
+		MEDIDAS.put(Categoria.ESTATUA, new Medida(350, 20, 16, 22));
+		MEDIDAS.put(Categoria.BUSTO, new Medida(200, 16, 14, 16));
+		MEDIDAS.put(Categoria.MINIATURA, new Medida(40, 12, 10, 6));
 	}
 
 	/** Peso da caixa/saco de envio, somado uma vez por pedido. */
@@ -54,8 +52,8 @@ public final class EmbalagemFrete {
 			if (qtd <= 0) {
 				continue;
 			}
-			Medida m = MEDIDAS.getOrDefault(e.getKey() == null ? Categoria.SUPORTE : e.getKey(),
-					MEDIDAS.get(Categoria.SUPORTE));
+			Medida m = MEDIDAS.getOrDefault(e.getKey() == null ? Categoria.ESTATUA : e.getKey(),
+					MEDIDAS.get(Categoria.ESTATUA));
 			peso += m.peso() * qtd;
 			comprimento = Math.max(comprimento, m.comprimento());
 			largura = Math.max(largura, m.largura());

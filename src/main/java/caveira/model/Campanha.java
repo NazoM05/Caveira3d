@@ -78,7 +78,7 @@ public record Campanha(String id, String slug, String nome, String titulo1, Stri
 	private static final java.util.Map<String, String> FAIXAS_FIXAS = java.util.Map.of(
 			"impressoras", "Impressoras 3D de mesa lado a lado na vitrine da Caveira 3D",
 			"filamentos", "Carretéis de filamento em várias cores enfileirados",
-			"pecas-3d", "Peças impressas em 3D: deck box, vaso, suporte de fone e organizador de cabos");
+			"pecas-3d", "Estátuas, bustos e miniaturas de personagens impressos em 3D");
 
 	public String link() {
 		return "/colecao/" + slug;

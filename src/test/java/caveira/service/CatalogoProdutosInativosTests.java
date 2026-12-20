@@ -31,7 +31,7 @@ class CatalogoProdutosInativosTests {
 		p.setNome(nome);
 		p.setPreco(40.0f);
 		p.setTamanho("P,M");
-		p.setCategoria(Categoria.SUPORTE);
+		p.setCategoria(Categoria.ESTATUA);
 		p.setGenero(Genero.UNISSEX);
 		p.setStatus(ativo);
 		Map<String, Integer> estoque = new LinkedHashMap<>();

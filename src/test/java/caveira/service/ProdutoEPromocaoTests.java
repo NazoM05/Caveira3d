@@ -56,7 +56,7 @@ class ProdutoEPromocaoTests {
 			Produto p = new Produto();
 			p.setNome("Camiseta Básica");
 			p.setPreco(49.9f);
-			p.setCategoria(Categoria.SUPORTE);
+			p.setCategoria(Categoria.ESTATUA);
 			p.setGenero(Genero.UNISSEX);
 			p.setTamanho("P,M,G");
 			Map<String, Integer> estoque = new HashMap<>();

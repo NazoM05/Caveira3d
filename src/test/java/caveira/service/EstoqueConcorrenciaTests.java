@@ -93,7 +93,7 @@ class EstoqueConcorrenciaTests {
 		p.setNome("Camiseta Concorrência " + System.nanoTime());
 		p.setPreco(50.0f);
 		p.setTamanho("M");
-		p.setCategoria(Categoria.SUPORTE);
+		p.setCategoria(Categoria.ESTATUA);
 		p.setGenero(Genero.UNISSEX);
 		Map<String, Integer> estoque = new LinkedHashMap<>();
 		estoque.put("M", ESTOQUE);

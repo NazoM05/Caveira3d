@@ -65,7 +65,7 @@ class AvaliacaoServiceTests {
 		p.setNome("Camiseta Avaliação " + System.nanoTime());
 		p.setPreco(60.0f);
 		p.setTamanho("M");
-		p.setCategoria(Categoria.SUPORTE);
+		p.setCategoria(Categoria.ESTATUA);
 		p.setGenero(Genero.UNISSEX);
 		Map<String, Integer> estoque = new LinkedHashMap<>();
 		estoque.put("M", 5);

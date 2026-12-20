@@ -38,11 +38,11 @@ import lombok.Setter;
 @Setter
 @Inheritance(strategy = InheritanceType.JOINED)
 public class Produto {
-	/** Impressoras 3D: cases, deck boxes e contadores para jogos de cartas (coluna colecao). */
+	/** Impressoras 3D novas e seminovas (coluna colecao). */
 	public static final String COLECAO_IMPRESSORAS = "IMPRESSORAS";
-	/** Feirão de Filamentos: peças temáticas de games e anime. */
+	/** Feirão de Filamentos: carretéis de PLA, PETG e PLA Silk. */
 	public static final String COLECAO_FILAMENTOS = "FILAMENTOS";
-	/** Coleção Peças 3D: vasos, suportes e organizadores para a mesa. */
+	/** Coleção Peças 3D: estátuas, bustos e miniaturas impressos pela loja. */
 	public static final String COLECAO_PECAS = "PECAS";
 
 	@Id

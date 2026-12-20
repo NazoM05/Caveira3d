@@ -22,8 +22,8 @@ ALTER TABLE cartao_salvo DROP CONSTRAINT IF EXISTS ukf2hbpqiprlysaghfqvyv1f401;
 ALTER TABLE cartao_salvo DROP CONSTRAINT IF EXISTS cartao_salvo_asaas_token_key;
 
 -- =====================================================================
--- Carga inicial do catálogo Caveira 3D: 6 impressoras (novas e seminovas), 8 carretéis de filamento e 7 peças
--- impressas em 3D, cada peça em 5 cores (Preto, Branco, Vermelho e Azul em PLA; Dourado em PLA Silk, R$ 5,00 a mais).
+-- Carga inicial do catálogo Caveira 3D: 8 estátuas, bustos e miniaturas de personagens originais (exemplos), cada um
+-- em 3 cores (Cinza e Branco em PLA; Dourado em PLA Silk, R$ 5,00 a mais), 6 impressoras e 8 carretéis de filamento.
 -- Preços de exemplo: a loja confere e ajusta no painel.
 -- INSERT ... WHERE NOT EXISTS: só cria o produto que ainda não existe (o nome é único). Produto que já está
 -- no banco NÃO é alterado: preço, status, cor etc. editados pelo admin sobrevivem a reinícios. H2 e PostgreSQL.
@@ -32,41 +32,30 @@ ALTER TABLE cartao_salvo DROP CONSTRAINT IF EXISTS cartao_salvo_asaas_token_key;
 -- =====================================================================
 INSERT INTO produto (nome, tamanho, preco, tipo, imagem_frente, status, cor, categoria, genero, colecao, outlet, desconto_outlet, descricao)
 SELECT v.* FROM (VALUES
-    ('Case Commander +100 Preto', 'Único', 89.90, 'PLA', 'case-commander-preto.png', TRUE, 'Preto', 'CASE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Deck box para até 100 cartas com sleeves, no formato Commander. Tampa de encaixe firme e espaço para dados e contadores.'),
-    ('Case Commander +100 Branco', 'Único', 89.90, 'PLA', 'case-commander-branco.png', TRUE, 'Branco', 'CASE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Deck box para até 100 cartas com sleeves, no formato Commander. Tampa de encaixe firme e espaço para dados e contadores.'),
-    ('Case Commander +100 Vermelho', 'Único', 89.90, 'PLA', 'case-commander-vermelho.png', TRUE, 'Vermelho', 'CASE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Deck box para até 100 cartas com sleeves, no formato Commander. Tampa de encaixe firme e espaço para dados e contadores.'),
-    ('Case Commander +100 Azul', 'Único', 89.90, 'PLA', 'case-commander-azul.png', TRUE, 'Azul', 'CASE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Deck box para até 100 cartas com sleeves, no formato Commander. Tampa de encaixe firme e espaço para dados e contadores.'),
-    ('Case Commander +100 Dourado', 'Único', 94.90, 'PLA Silk', 'case-commander-dourado.png', TRUE, 'Dourado', 'CASE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Deck box para até 100 cartas com sleeves, no formato Commander. Tampa de encaixe firme e espaço para dados e contadores. Acabamento acetinado do filamento PLA Silk.'),
-    ('Contadores Spindown (6 un.) Preto', 'Único', 24.90, 'PLA', 'contadores-spindown-preto.png', TRUE, 'Preto', 'CONTADOR', 'UNISSEX', 'PECAS', FALSE, NULL, 'Seis contadores giratórios de 1 a 20 para marcar vida e marcadores durante a partida.'),
-    ('Contadores Spindown (6 un.) Branco', 'Único', 24.90, 'PLA', 'contadores-spindown-branco.png', TRUE, 'Branco', 'CONTADOR', 'UNISSEX', 'PECAS', TRUE, 15, 'Seis contadores giratórios de 1 a 20 para marcar vida e marcadores durante a partida.'),
-    ('Contadores Spindown (6 un.) Vermelho', 'Único', 24.90, 'PLA', 'contadores-spindown-vermelho.png', TRUE, 'Vermelho', 'CONTADOR', 'UNISSEX', 'PECAS', FALSE, NULL, 'Seis contadores giratórios de 1 a 20 para marcar vida e marcadores durante a partida.'),
-    ('Contadores Spindown (6 un.) Azul', 'Único', 24.90, 'PLA', 'contadores-spindown-azul.png', TRUE, 'Azul', 'CONTADOR', 'UNISSEX', 'PECAS', FALSE, NULL, 'Seis contadores giratórios de 1 a 20 para marcar vida e marcadores durante a partida.'),
-    ('Contadores Spindown (6 un.) Dourado', 'Único', 29.90, 'PLA Silk', 'contadores-spindown-dourado.png', TRUE, 'Dourado', 'CONTADOR', 'UNISSEX', 'PECAS', FALSE, NULL, 'Seis contadores giratórios de 1 a 20 para marcar vida e marcadores durante a partida. Acabamento acetinado do filamento PLA Silk.'),
-    ('Suporte de Celular Pokébola Preto', 'Único', 34.90, 'PLA', 'suporte-pokebola-preto.png', TRUE, 'Preto', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa para celular inspirado na Pokébola, com apoio inclinado para vídeos e chamadas.'),
-    ('Suporte de Celular Pokébola Branco', 'Único', 34.90, 'PLA', 'suporte-pokebola-branco.png', TRUE, 'Branco', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa para celular inspirado na Pokébola, com apoio inclinado para vídeos e chamadas.'),
-    ('Suporte de Celular Pokébola Vermelho', 'Único', 34.90, 'PLA', 'suporte-pokebola-vermelho.png', TRUE, 'Vermelho', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa para celular inspirado na Pokébola, com apoio inclinado para vídeos e chamadas.'),
-    ('Suporte de Celular Pokébola Azul', 'Único', 34.90, 'PLA', 'suporte-pokebola-azul.png', TRUE, 'Azul', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa para celular inspirado na Pokébola, com apoio inclinado para vídeos e chamadas.'),
-    ('Suporte de Celular Pokébola Dourado', 'Único', 39.90, 'PLA Silk', 'suporte-pokebola-dourado.png', TRUE, 'Dourado', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa para celular inspirado na Pokébola, com apoio inclinado para vídeos e chamadas. Acabamento acetinado do filamento PLA Silk.'),
-    ('Chaveiro Pikachu 3D Preto', 'Único', 17.90, 'PLA', 'chaveiro-pikachu-preto.png', TRUE, 'Preto', 'CHAVEIRO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Chaveiro leve impresso em 3D, com argola de metal inclusa.'),
-    ('Chaveiro Pikachu 3D Branco', 'Único', 17.90, 'PLA', 'chaveiro-pikachu-branco.png', TRUE, 'Branco', 'CHAVEIRO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Chaveiro leve impresso em 3D, com argola de metal inclusa.'),
-    ('Chaveiro Pikachu 3D Vermelho', 'Único', 17.90, 'PLA', 'chaveiro-pikachu-vermelho.png', TRUE, 'Vermelho', 'CHAVEIRO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Chaveiro leve impresso em 3D, com argola de metal inclusa.'),
-    ('Chaveiro Pikachu 3D Azul', 'Único', 17.90, 'PLA', 'chaveiro-pikachu-azul.png', TRUE, 'Azul', 'CHAVEIRO', 'UNISSEX', 'PECAS', TRUE, 20, 'Chaveiro leve impresso em 3D, com argola de metal inclusa.'),
-    ('Chaveiro Pikachu 3D Dourado', 'Único', 22.90, 'PLA Silk', 'chaveiro-pikachu-dourado.png', TRUE, 'Dourado', 'CHAVEIRO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Chaveiro leve impresso em 3D, com argola de metal inclusa. Acabamento acetinado do filamento PLA Silk.'),
-    ('Vaso Geométrico Facetado Preto', 'P,M,G', 44.90, 'PLA', 'vaso-geometrico-preto.png', TRUE, 'Preto', 'DECORACAO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Vaso de faces geométricas para suculentas e plantas pequenas. Disponível em três tamanhos de impressão.'),
-    ('Vaso Geométrico Facetado Branco', 'P,M,G', 44.90, 'PLA', 'vaso-geometrico-branco.png', TRUE, 'Branco', 'DECORACAO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Vaso de faces geométricas para suculentas e plantas pequenas. Disponível em três tamanhos de impressão.'),
-    ('Vaso Geométrico Facetado Vermelho', 'P,M,G', 44.90, 'PLA', 'vaso-geometrico-vermelho.png', TRUE, 'Vermelho', 'DECORACAO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Vaso de faces geométricas para suculentas e plantas pequenas. Disponível em três tamanhos de impressão.'),
-    ('Vaso Geométrico Facetado Azul', 'P,M,G', 44.90, 'PLA', 'vaso-geometrico-azul.png', TRUE, 'Azul', 'DECORACAO', 'UNISSEX', 'PECAS', TRUE, 20, 'Vaso de faces geométricas para suculentas e plantas pequenas. Disponível em três tamanhos de impressão.'),
-    ('Vaso Geométrico Facetado Dourado', 'P,M,G', 49.90, 'PLA Silk', 'vaso-geometrico-dourado.png', TRUE, 'Dourado', 'DECORACAO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Vaso de faces geométricas para suculentas e plantas pequenas. Disponível em três tamanhos de impressão. Acabamento acetinado do filamento PLA Silk.'),
-    ('Organizador de Cabos de Mesa Preto', 'Único', 19.90, 'PLA', 'organizador-cabos-preto.png', TRUE, 'Preto', 'ORGANIZADOR', 'UNISSEX', 'PECAS', FALSE, NULL, 'Prende cabos de carregador e fones na borda da mesa para não caírem no chão.'),
-    ('Organizador de Cabos de Mesa Branco', 'Único', 19.90, 'PLA', 'organizador-cabos-branco.png', TRUE, 'Branco', 'ORGANIZADOR', 'UNISSEX', 'PECAS', FALSE, NULL, 'Prende cabos de carregador e fones na borda da mesa para não caírem no chão.'),
-    ('Organizador de Cabos de Mesa Vermelho', 'Único', 19.90, 'PLA', 'organizador-cabos-vermelho.png', TRUE, 'Vermelho', 'ORGANIZADOR', 'UNISSEX', 'PECAS', TRUE, 20, 'Prende cabos de carregador e fones na borda da mesa para não caírem no chão.'),
-    ('Organizador de Cabos de Mesa Azul', 'Único', 19.90, 'PLA', 'organizador-cabos-azul.png', TRUE, 'Azul', 'ORGANIZADOR', 'UNISSEX', 'PECAS', FALSE, NULL, 'Prende cabos de carregador e fones na borda da mesa para não caírem no chão.'),
-    ('Organizador de Cabos de Mesa Dourado', 'Único', 24.90, 'PLA Silk', 'organizador-cabos-dourado.png', TRUE, 'Dourado', 'ORGANIZADOR', 'UNISSEX', 'PECAS', FALSE, NULL, 'Prende cabos de carregador e fones na borda da mesa para não caírem no chão. Acabamento acetinado do filamento PLA Silk.'),
-    ('Suporte de Fone de Ouvido de Mesa Preto', 'Único', 32.90, 'PLA', 'suporte-fone-preto.png', TRUE, 'Preto', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa com base pesada para pendurar o headset e liberar espaço.'),
-    ('Suporte de Fone de Ouvido de Mesa Branco', 'Único', 32.90, 'PLA', 'suporte-fone-branco.png', TRUE, 'Branco', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa com base pesada para pendurar o headset e liberar espaço.'),
-    ('Suporte de Fone de Ouvido de Mesa Vermelho', 'Único', 32.90, 'PLA', 'suporte-fone-vermelho.png', TRUE, 'Vermelho', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa com base pesada para pendurar o headset e liberar espaço.'),
-    ('Suporte de Fone de Ouvido de Mesa Azul', 'Único', 32.90, 'PLA', 'suporte-fone-azul.png', TRUE, 'Azul', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa com base pesada para pendurar o headset e liberar espaço.'),
-    ('Suporte de Fone de Ouvido de Mesa Dourado', 'Único', 37.90, 'PLA Silk', 'suporte-fone-dourado.png', TRUE, 'Dourado', 'SUPORTE', 'UNISSEX', 'PECAS', FALSE, NULL, 'Suporte de mesa com base pesada para pendurar o headset e liberar espaço. Acabamento acetinado do filamento PLA Silk.'),
+    ('Estátua Cavaleiro Rúnico Cinza', 'P,M,G', 129.90, 'PLA', 'cavaleiro-runico-cinza.png', TRUE, 'Cinza', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Cavaleiro de armadura com runas gravadas no escudo e espada apoiada no chão. Base redonda texturizada. Em PLA cinza, ótimo para pintar.'),
+    ('Estátua Cavaleiro Rúnico Branco', 'P,M,G', 129.90, 'PLA', 'cavaleiro-runico-branco.png', TRUE, 'Branco', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Cavaleiro de armadura com runas gravadas no escudo e espada apoiada no chão. Base redonda texturizada.'),
+    ('Estátua Cavaleiro Rúnico Dourado', 'P,M,G', 134.90, 'PLA Silk', 'cavaleiro-runico-dourado.png', TRUE, 'Dourado', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Cavaleiro de armadura com runas gravadas no escudo e espada apoiada no chão. Base redonda texturizada. Em PLA Silk dourado, com brilho acetinado.'),
+    ('Estátua Dragão Ancestral Cinza', 'P,M,G', 149.90, 'PLA', 'dragao-ancestral-cinza.png', TRUE, 'Cinza', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Dragão de asas abertas sobre uma rocha, com escamas detalhadas e cauda enrolada na base. Em PLA cinza, ótimo para pintar.'),
+    ('Estátua Dragão Ancestral Branco', 'P,M,G', 149.90, 'PLA', 'dragao-ancestral-branco.png', TRUE, 'Branco', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Dragão de asas abertas sobre uma rocha, com escamas detalhadas e cauda enrolada na base.'),
+    ('Estátua Dragão Ancestral Dourado', 'P,M,G', 154.90, 'PLA Silk', 'dragao-ancestral-dourado.png', TRUE, 'Dourado', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Dragão de asas abertas sobre uma rocha, com escamas detalhadas e cauda enrolada na base. Em PLA Silk dourado, com brilho acetinado.'),
+    ('Estátua Samurai Raposa Cinza', 'P,M,G', 129.90, 'PLA', 'samurai-raposa-cinza.png', TRUE, 'Cinza', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Raposa samurai em posição de guarda, com quimono, armadura leve e katana. Em PLA cinza, ótimo para pintar.'),
+    ('Estátua Samurai Raposa Branco', 'P,M,G', 129.90, 'PLA', 'samurai-raposa-branco.png', TRUE, 'Branco', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Raposa samurai em posição de guarda, com quimono, armadura leve e katana.'),
+    ('Estátua Samurai Raposa Dourado', 'P,M,G', 134.90, 'PLA Silk', 'samurai-raposa-dourado.png', TRUE, 'Dourado', 'ESTATUA', 'UNISSEX', 'PECAS', TRUE, 10, 'Raposa samurai em posição de guarda, com quimono, armadura leve e katana. Em PLA Silk dourado, com brilho acetinado.'),
+    ('Busto Pirata Caveira Cinza', 'Único', 89.90, 'PLA', 'pirata-caveira-cinza.png', TRUE, 'Cinza', 'BUSTO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Caveira pirata de chapéu tricórnio e tapa-olho, com dentes de ouro esculpidos. Em PLA cinza, ótimo para pintar.'),
+    ('Busto Pirata Caveira Branco', 'Único', 89.90, 'PLA', 'pirata-caveira-branco.png', TRUE, 'Branco', 'BUSTO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Caveira pirata de chapéu tricórnio e tapa-olho, com dentes de ouro esculpidos.'),
+    ('Busto Pirata Caveira Dourado', 'Único', 94.90, 'PLA Silk', 'pirata-caveira-dourado.png', TRUE, 'Dourado', 'BUSTO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Caveira pirata de chapéu tricórnio e tapa-olho, com dentes de ouro esculpidos. Em PLA Silk dourado, com brilho acetinado.'),
+    ('Busto Astronauta Explorador Cinza', 'Único', 89.90, 'PLA', 'astronauta-explorador-cinza.png', TRUE, 'Cinza', 'BUSTO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Astronauta de capacete com viseira espelhada e emblema de missão no peito. Em PLA cinza, ótimo para pintar.'),
+    ('Busto Astronauta Explorador Branco', 'Único', 89.90, 'PLA', 'astronauta-explorador-branco.png', TRUE, 'Branco', 'BUSTO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Astronauta de capacete com viseira espelhada e emblema de missão no peito.'),
+    ('Busto Astronauta Explorador Dourado', 'Único', 94.90, 'PLA Silk', 'astronauta-explorador-dourado.png', TRUE, 'Dourado', 'BUSTO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Astronauta de capacete com viseira espelhada e emblema de missão no peito. Em PLA Silk dourado, com brilho acetinado.'),
+    ('Busto Bruxa da Floresta Cinza', 'Único', 89.90, 'PLA', 'bruxa-da-floresta-cinza.png', TRUE, 'Cinza', 'BUSTO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Bruxa de chapéu pontudo com folhas e cogumelos crescendo na aba. Em PLA cinza, ótimo para pintar.'),
+    ('Busto Bruxa da Floresta Branco', 'Único', 89.90, 'PLA', 'bruxa-da-floresta-branco.png', TRUE, 'Branco', 'BUSTO', 'UNISSEX', 'PECAS', TRUE, 10, 'Bruxa de chapéu pontudo com folhas e cogumelos crescendo na aba.'),
+    ('Busto Bruxa da Floresta Dourado', 'Único', 94.90, 'PLA Silk', 'bruxa-da-floresta-dourado.png', TRUE, 'Dourado', 'BUSTO', 'UNISSEX', 'PECAS', FALSE, NULL, 'Bruxa de chapéu pontudo com folhas e cogumelos crescendo na aba. Em PLA Silk dourado, com brilho acetinado.'),
+    ('Miniatura Golem de Pedra Cinza', 'Único', 39.90, 'PLA', 'golem-de-pedra-cinza.png', TRUE, 'Cinza', 'MINIATURA', 'UNISSEX', 'PECAS', TRUE, 15, 'Golem de pedra para RPG de mesa, escala 32 mm, com musgo e cristais nos ombros. Em PLA cinza, ótimo para pintar.'),
+    ('Miniatura Golem de Pedra Branco', 'Único', 39.90, 'PLA', 'golem-de-pedra-branco.png', TRUE, 'Branco', 'MINIATURA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Golem de pedra para RPG de mesa, escala 32 mm, com musgo e cristais nos ombros.'),
+    ('Miniatura Golem de Pedra Dourado', 'Único', 44.90, 'PLA Silk', 'golem-de-pedra-dourado.png', TRUE, 'Dourado', 'MINIATURA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Golem de pedra para RPG de mesa, escala 32 mm, com musgo e cristais nos ombros. Em PLA Silk dourado, com brilho acetinado.'),
+    ('Miniatura Robô Sucata Cinza', 'Único', 39.90, 'PLA', 'robo-sucata-cinza.png', TRUE, 'Cinza', 'MINIATURA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Robô montado com sucata para RPG de mesa, escala 32 mm, com antena e braço de garra. Em PLA cinza, ótimo para pintar.'),
+    ('Miniatura Robô Sucata Branco', 'Único', 39.90, 'PLA', 'robo-sucata-branco.png', TRUE, 'Branco', 'MINIATURA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Robô montado com sucata para RPG de mesa, escala 32 mm, com antena e braço de garra.'),
+    ('Miniatura Robô Sucata Dourado', 'Único', 44.90, 'PLA Silk', 'robo-sucata-dourado.png', TRUE, 'Dourado', 'MINIATURA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Robô montado com sucata para RPG de mesa, escala 32 mm, com antena e braço de garra. Em PLA Silk dourado, com brilho acetinado.'),
     ('Impressora 3D Creality Ender 3 V3 SE', 'Único', 1499.90, 'Nova', 'impressora-ender-3-v3-se.png', TRUE, NULL, 'IMPRESSORA', 'UNISSEX', 'IMPRESSORAS', FALSE, NULL, 'Impressora FDM de entrada com nivelamento automático e extrusora direta. Área de impressão 220 x 220 x 250 mm. Nova, com garantia.'),
     ('Impressora 3D Creality K1C', 'Único', 3999.90, 'Nova', 'impressora-creality-k1c.png', TRUE, NULL, 'IMPRESSORA', 'UNISSEX', 'IMPRESSORAS', FALSE, NULL, 'Impressora fechada de alta velocidade, pronta para PLA, PETG e filamentos com fibra. Área de impressão 220 x 220 x 250 mm. Nova, com garantia.'),
     ('Impressora 3D Bambu Lab A1', 'Único', 3799.90, 'Nova', 'impressora-bambu-a1.png', TRUE, NULL, 'IMPRESSORA', 'UNISSEX', 'IMPRESSORAS', FALSE, NULL, 'Impressora de mesa rápida e silenciosa, com calibração automática. Área de impressão 256 x 256 x 256 mm. Nova, com garantia.'),
@@ -134,25 +123,18 @@ ALTER TABLE historico_pedido DROP CONSTRAINT IF EXISTS historico_pedido_status_a
 UPDATE produto SET materiais = CASE WHEN cor = 'Dourado' THEN 'SILK' ELSE 'PLA,PETG' END
  WHERE materiais IS NULL AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
 
-UPDATE produto SET peso_gramas = 145, tempo_impressao_min = 540, altura_camada_mm = 0.20, preenchimento_pct = 20, dimensoes = '10 x 8 x 7 cm'
- WHERE nome LIKE 'Case Commander%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
-UPDATE produto SET peso_gramas = 40, tempo_impressao_min = 240, altura_camada_mm = 0.12, preenchimento_pct = 25, dimensoes = '2 x 2 x 2 cm (cada)'
- WHERE nome LIKE 'Contadores Spindown%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
-UPDATE produto SET peso_gramas = 85, tempo_impressao_min = 300, altura_camada_mm = 0.20, preenchimento_pct = 20, dimensoes = '8 x 8 x 9 cm'
- WHERE nome LIKE 'Suporte de Celular%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
-UPDATE produto SET peso_gramas = 8, tempo_impressao_min = 45, altura_camada_mm = 0.12, preenchimento_pct = 30, dimensoes = '5 x 4 x 0,5 cm'
- WHERE nome LIKE 'Chaveiro%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
-UPDATE produto SET peso_gramas = 120, tempo_impressao_min = 420, altura_camada_mm = 0.24, preenchimento_pct = 15, dimensoes = '12 x 12 x 12 cm (tam. M)'
- WHERE nome LIKE 'Vaso Geom%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
-UPDATE produto SET peso_gramas = 30, tempo_impressao_min = 120, altura_camada_mm = 0.20, preenchimento_pct = 25, dimensoes = '12 x 3 x 2 cm'
- WHERE nome LIKE 'Organizador de Cabos%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
-UPDATE produto SET peso_gramas = 160, tempo_impressao_min = 600, altura_camada_mm = 0.24, preenchimento_pct = 20, dimensoes = '12 x 10 x 25 cm'
- WHERE nome LIKE 'Suporte de Fone%' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 320, tempo_impressao_min = 1080, altura_camada_mm = 0.12, preenchimento_pct = 15, dimensoes = '12 x 10 x 18 cm (tam. M)'
+ WHERE nome LIKE 'Estátua %' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 180, tempo_impressao_min = 600, altura_camada_mm = 0.12, preenchimento_pct = 15, dimensoes = '10 x 8 x 14 cm'
+ WHERE nome LIKE 'Busto %' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+UPDATE produto SET peso_gramas = 15, tempo_impressao_min = 150, altura_camada_mm = 0.08, preenchimento_pct = 20, dimensoes = '3,2 x 3,2 x 5 cm'
+ WHERE nome LIKE 'Miniatura %' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
 
 INSERT INTO filamento (material, cor, marca, peso_carretel_gramas, restante_gramas, minimo_gramas, atualizado_em)
 SELECT v.* FROM (VALUES
     ('PLA', 'Preto', CAST(NULL AS VARCHAR(60)), 1000, 820, 200, CURRENT_TIMESTAMP),
     ('PLA', 'Branco', NULL, 1000, 640, 200, CURRENT_TIMESTAMP),
+    ('PLA', 'Cinza', NULL, 1000, 900, 200, CURRENT_TIMESTAMP),
     ('PLA', 'Vermelho', NULL, 1000, 150, 200, CURRENT_TIMESTAMP),
     ('PLA', 'Azul', NULL, 1000, 900, 200, CURRENT_TIMESTAMP),
     ('PETG', 'Preto', NULL, 1000, 1000, 200, CURRENT_TIMESTAMP),

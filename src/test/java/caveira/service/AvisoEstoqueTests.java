@@ -49,7 +49,7 @@ class AvisoEstoqueTests {
 
 	/** Produto ativo com o tamanho "M" zerado (o seed deixa no máximo um tamanho zerado por produto). */
 	private Produto produtoComMEsgotado() throws Exception {
-		Produto p = produtoRepository.findByNome("Vaso Geométrico Facetado Preto").orElseThrow();
+		Produto p = produtoRepository.findByNome("Estátua Cavaleiro Rúnico Cinza").orElseThrow();
 		Map<String, Integer> estoque = new LinkedHashMap<>(p.getEstoque());
 		estoque.put("M", 0);
 		p.setEstoque(estoque);

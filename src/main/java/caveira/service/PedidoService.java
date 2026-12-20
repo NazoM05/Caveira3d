@@ -375,7 +375,7 @@ public class PedidoService {
 				continue;
 			}
 			Produto produto = produtos.get(linha.getProdutoId());
-			Categoria categoria = produto == null || produto.getCategoria() == null ? Categoria.SUPORTE : produto.getCategoria();
+			Categoria categoria = produto == null || produto.getCategoria() == null ? Categoria.ESTATUA : produto.getCategoria();
 			unidades.merge(categoria, linha.getQuantidade(), Integer::sum);
 		}
 		return EmbalagemFrete.montar(unidades);

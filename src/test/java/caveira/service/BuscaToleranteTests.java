@@ -13,20 +13,20 @@ import caveira.model.Produto;
 /** Correção de digitação da busca, selo calculado do produto e CSV protegido contra fórmula. */
 class BuscaToleranteTests {
 
-	private static final List<String> NOMES = List.of("Suporte de Celular Pokébola Preto", "Chaveiro Pikachu 3D Azul",
-			"Vaso Geométrico Facetado Dourado", "Organizador de Cabos de Mesa Branco");
+	private static final List<String> NOMES = List.of("Estátua Cavaleiro Rúnico Cinza", "Busto Pirata Caveira Dourado",
+			"Miniatura Golem de Pedra Branco", "Busto Astronauta Explorador Cinza");
 
 	@Test
 	void corrigeErroDeDigitacaoEAcento() {
-		assertEquals("suporte", BuscaTolerante.corrigir("supote", NOMES));
-		assertEquals("pokébola", BuscaTolerante.corrigir("pokebola", NOMES));
-		assertEquals("vaso geométrico", BuscaTolerante.corrigir("vazo geometrico", NOMES));
-		assertEquals("organizador de cabos", BuscaTolerante.corrigir("organisador de cabos", NOMES));
+		assertEquals("cavaleiro", BuscaTolerante.corrigir("cavalero", NOMES));
+		assertEquals("rúnico", BuscaTolerante.corrigir("runico", NOMES));
+		assertEquals("golem de pedra", BuscaTolerante.corrigir("golen de pedra", NOMES));
+		assertEquals("astronauta explorador", BuscaTolerante.corrigir("astronalta explorador", NOMES));
 	}
 
 	@Test
 	void naoInventaQuandoNadaParece() {
-		assertNull(BuscaTolerante.corrigir("suporte", NOMES), "já está certo: nada a corrigir");
+		assertNull(BuscaTolerante.corrigir("busto", NOMES), "já está certo: nada a corrigir");
 		assertNull(BuscaTolerante.corrigir("geladeira", NOMES));
 		assertNull(BuscaTolerante.corrigir("", NOMES));
 	}
