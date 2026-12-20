@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Conheça a DogPrinting: peças impressas em 3D para card games, fãs de games e anime, casa e escritório.">
+    <meta name="description" content="Conheça a Caveira 3D, de Gravataí/RS: impressoras 3D novas e seminovas, filamentos, peças impressas e manutenção.">
 
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
-    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.sobre.titulo']})}">Sobre nós - DogPrinting</title>
+    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.sobre.titulo']})}">Sobre nós - Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
     <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
@@ -38,25 +38,25 @@
 
             <header class="inst-hero">
                 <div class="inst-hero-copy">
-                    <p class="institucional-kicker" th:unless="${#strings.isEmpty(txt['pg.sobre.kicker'])}" th:text="${txt['pg.sobre.kicker']}">DogPrinting</p>
+                    <p class="institucional-kicker" th:unless="${#strings.isEmpty(txt['pg.sobre.kicker'])}" th:text="${txt['pg.sobre.kicker']}">Caveira 3D</p>
                     <h1 class="adm-titulo" th:text="${txt['pg.sobre.h1']}">Sobre nós</h1>
                     <p class="institucional-lead" th:text="${txt['pg.sobre.lead']}">Somos uma loja de peças impressas em 3D: acessórios para card games, itens geek e utilidades para a casa e o escritório, feitos sob encomenda.</p>
                     <div class="institucional-acoes"><a class="btn-comprar" th:href="@{/home}" th:text="${txt['pg.sobre.btn']}">Conhecer a coleção</a></div>
                 </div>
-                <aside class="inst-hero-aside"><span class="inst-aside-eyebrow">NOSSA ESSÊNCIA</span><strong>Da impressora para a sua mesa.</strong><p>Cada peça é impressa na cor que você escolher, conferida e embalada com cuidado.</p><span class="inst-aside-mark">DOGPRINTING</span></aside>
+                <aside class="inst-hero-aside"><span class="inst-aside-eyebrow">NOSSA ESSÊNCIA</span><strong>Tudo de impressão 3D num lugar só.</strong><p>Da impressora ao filamento, da peça pronta à manutenção: a gente imprime, testa e conserta.</p><span class="inst-aside-mark">CAVEIRA3D</span></aside>
             </header>
 
-            <section class="inst-section" aria-labelledby="sobre-proposta"><div class="inst-section-heading"><span class="inst-index">01 / A LOJA</span><h2 id="sobre-proposta">Peças úteis, feitas camada por camada</h2><p>Um catálogo pensado para jogar, colecionar e organizar, com cinco cores de filamento em cada peça.</p></div>
+            <section class="inst-section" aria-labelledby="sobre-proposta"><div class="inst-section-heading"><span class="inst-index">01 / A LOJA</span><h2 id="sobre-proposta">Impressoras, filamentos e peças prontas</h2><p>Um catálogo para quem está começando, para quem já imprime e para quem só quer a peça pronta.</p></div>
                 <div class="inst-feature-grid">
-                    <div class="inst-feature-card"><span class="inst-card-number">01</span><h3>Card games</h3><p>Deck boxes e contadores para proteger as cartas e marcar a partida.</p></div>
-                    <div class="inst-feature-card"><span class="inst-card-number">02</span><h3>Geek</h3><p>Suportes e chaveiros temáticos para quem é fã de games e anime.</p></div>
-                    <div class="inst-feature-card"><span class="inst-card-number">03</span><h3>Casa e escritório</h3><p>Vasos, suportes de fone e organizadores de cabos para deixar a mesa em ordem.</p></div>
+                    <div class="inst-feature-card"><span class="inst-card-number">01</span><h3>Impressoras 3D</h3><p>Novas e seminovas, revisadas na nossa oficina antes de sair da loja.</p></div>
+                    <div class="inst-feature-card"><span class="inst-card-number">02</span><h3>Filamentos</h3><p>PLA, PETG e PLA Silk em várias cores, para abastecer a sua impressora.</p></div>
+                    <div class="inst-feature-card"><span class="inst-card-number">03</span><h3>Peças impressas</h3><p>Deck boxes, suportes, vasos e organizadores, impressos na cor que você escolher.</p></div>
                 </div>
             </section>
             <section class="inst-section" aria-labelledby="sobre-experiencia"><div class="inst-section-heading"><span class="inst-index">02 / EXPERIÊNCIA</span><h2 id="sobre-experiencia">Uma compra mais simples, do início ao fim</h2><p>Organizamos informações importantes para que você escolha com mais segurança.</p></div>
                 <div class="inst-benefit-list">
                     <div class="inst-benefit"><span class="inst-icon">✓</span><div><h3>Estoque informado</h3><p>As opções disponíveis são apresentadas na página do produto. Quando uma cor ou tamanho acaba, aparece como esgotado.</p></div></div>
-                    <div class="inst-benefit"><span class="inst-icon">↔</span><div><h3>Cor do filamento</h3><p>Cada peça vem em preto, branco, vermelho, azul ou dourado (PLA Silk); escolha a cor na página do produto.</p></div></div>
+                    <div class="inst-benefit"><span class="inst-icon">↔</span><div><h3>Manutenção de impressoras</h3><p>Sua impressora parou ou está imprimindo mal? Traga na loja ou chame no WhatsApp para um orçamento.</p></div></div>
                     <div class="inst-benefit"><span class="inst-icon">♡</span><div><h3>Compra e pós-venda</h3><p>Você encontra informações sobre pagamento, entrega, trocas e devoluções nas páginas institucionais.</p></div></div>
                 </div>
             </section>
@@ -65,8 +65,8 @@
                     <a class="inst-feature-card" th:each="c, st : ${colecoesMenu}" th:href="@{${c.link()}}"><span class="inst-card-number" th:text="${#numbers.formatInteger(st.count, 2)}">01</span><h3 th:text="${c.nome()}">Coleção</h3><p th:text="${c.texto()}">Frase da coleção.</p></a>
                 </div>
             </section>
-            <section class="inst-section" aria-labelledby="sobre-projeto"><div class="inst-section-heading"><span class="inst-index">04 / O PROJETO</span><h2 id="sobre-projeto">Uma loja feita em sala de aula</h2><p>A DogPrinting é um projeto do curso Técnico em Informática da Escola Técnica José César de Mesquita, desenvolvido na disciplina de Web II. Pagamentos, frete e nota fiscal funcionam em ambiente de testes: nenhuma cobrança real é feita e nenhuma peça é enviada. Veja os <a th:href="@{/termos-e-condicoes}">Termos e Condições</a>.</p></div></section>
-            <section class="inst-contact-panel"><div><span class="inst-index">05 / CONTE COM A GENTE</span><h2>Estamos aqui para ajudar.</h2><p>Dúvidas, sugestões ou elogios? Entre em contato por e-mail. Respondemos em dias úteis.</p></div><a href="mailto:suporteelsonline@gmail.com" th:href="|mailto:${txt['geral.rodapeEmail']}|" class="inst-contact-link">[[${txt['geral.rodapeEmail']}]] <span>↗</span></a></section>
+            <section class="inst-section" aria-labelledby="sobre-projeto"><div class="inst-section-heading"><span class="inst-index">04 / A LOJA FÍSICA</span><h2 id="sobre-projeto">Venha conhecer a oficina</h2><p>Rua Bota Fogo, 761 - Loja 12, Gravataí/RS. Abrimos das 10h às 19h, sem fechar ao meio-dia. Siga <a href="https://www.instagram.com/caveiraa3d/" rel="noopener" target="_blank">@caveiraa3d</a> para ver as novidades. Veja também os <a th:href="@{/termos-e-condicoes}">Termos e Condições</a>.</p></div></section>
+            <section class="inst-contact-panel"><div><span class="inst-index">05 / CONTE COM A GENTE</span><h2>Estamos aqui para ajudar.</h2><p>Dúvidas, sugestões ou elogios? Fale com a gente pelo WhatsApp ou passe na loja.</p></div><a href="#" th:href="${#strings.isEmpty(txt['geral.rodapeEmail'])} ? 'https://wa.me/' + ${txt['geral.whatsappNumero']} : |mailto:${txt['geral.rodapeEmail']}|" class="inst-contact-link">[[${#strings.isEmpty(txt['geral.rodapeEmail'])} ? ${txt['geral.rodapeWhatsapp']} : ${txt['geral.rodapeEmail']}]] <span>↗</span></a></section>
 
         </article>
     </main>

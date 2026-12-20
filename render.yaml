@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: dogprinting
+    name: caveira3d
     runtime: docker
     plan: free
     healthCheckPath: /login

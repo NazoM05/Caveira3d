@@ -8,7 +8,7 @@
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
-    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.criarConta.titulo']})}">Criar conta | DogPrinting</title>
+    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.criarConta.titulo']})}">Criar conta | Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
     <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
@@ -20,8 +20,8 @@
 
         <!-- Painel escuro com a marca (mesmo do login) -->
         <section class="login-marca">
-            <img class="login-marca-fundo" th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-dog-branca-hd.png}" alt="" aria-hidden="true">
-            <a class="login-logo" th:href="@{/}" th:text="${txt['geral.nomeCurto']}">DogPrinting</a>
+            <img class="login-marca-fundo" th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca-hd.png}" alt="" aria-hidden="true">
+            <a class="login-logo" th:href="@{/}" th:text="${txt['geral.nomeCurto']}">Caveira 3D</a>
             <h1 class="login-titulo" th:text="${txt['pg.criarConta.painel']}">Crie<br>sua conta</h1>
         </section>
 

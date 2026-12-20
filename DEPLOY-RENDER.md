@@ -10,7 +10,7 @@ O Render não tem ambiente Java pronto, então o projeto sobe por Docker (`Docke
 ## Criar o serviço
 1. Render > New > **Blueprint** > escolha o repositório. O Render lê o `render.yaml` e pede `KEY_ASAAS`, `ASAAS_WEBHOOK_TOKEN`, `ADMIN_INICIAL_EMAIL` e `ADMIN_INICIAL_SENHA` (senha com 8 a 64 caracteres, letra e número).
    (Alternativa manual: New > Web Service > Docker > Free, e cadastre as variáveis do `render.yaml`.)
-2. Aguarde o build (alguns minutos). A URL será `https://dogprinting.onrender.com` (ou parecida).
+2. Aguarde o build (alguns minutos). A URL será `https://caveira3d.onrender.com` (ou parecida).
 3. No painel Sandbox do Asaas, cadastre o webhook `https://SUA-URL.onrender.com/webhooks/asaas` com o **mesmo token**, eventos `PAYMENT_CONFIRMED`, `PAYMENT_RECEIVED` e `PAYMENT_REFUNDED` (os dois primeiros confirmam o pedido; os demais só atualizam a situação da cobrança). No Render, `/webhooks/asaas` é público: o único controle de acesso é o token, por isso use um valor aleatório de 32+ caracteres e troque-o se vazar.
 
 ## Como funciona neste perfil (`render`)

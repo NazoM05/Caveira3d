@@ -9,7 +9,7 @@
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
-    <title th:replace="~{fragments/fragmentos :: titulo('DANFE simulada')}">DANFE simulada - DogPrinting</title>
+    <title th:replace="~{fragments/fragmentos :: titulo('DANFE simulada')}">DANFE simulada - Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
 </head>
@@ -23,7 +23,7 @@
 
         <section class="ns-bloco">
             <h2>Emitente</h2>
-            <p><strong th:text="${nota.emitente}">DogPrinting</strong></p>
+            <p><strong th:text="${nota.emitente}">Caveira 3D</strong></p>
             <p>CNPJ fictício <span th:text="${#strings.replace(nota.cnpj, '00000000000000', '00.000.000/0000-00')}">00.000.000/0000-00</span></p>
         </section>
 

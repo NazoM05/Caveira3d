@@ -15,8 +15,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap">
-        <link rel="stylesheet" th:href="@{/css/site.css(v=20261217-recursos3d)}">
-        <meta name="dog-recursos" th:content="${recursos.json()}">
+        <link rel="stylesheet" th:href="@{/css/site.css(v=20261220-caveira3d)}">
+        <meta name="cav-recursos" th:content="${recursos.json()}">
         <script th:src="@{/reveal-scroll.js(v=20261213-paginas-legais)}" defer></script>
         <script th:src="@{/js/theme.js(v=7)}"></script>
         <script th:src="@{/js/acessibilidade.js(v=4)}" defer></script>
@@ -26,8 +26,8 @@
         <style th:utext="${campanhasCss}"></style>
         <!-- Prévia ao compartilhar o link (WhatsApp, Safari, Instagram, Facebook...): logo centralizada em fundo claro.
              A página do produto (detalhes.html) tem as suas próprias tags com a foto do produto. -->
-        <th:block th:if="${produto == null}" th:with="lojaNome=${txt != null and txt['geral.nomeLoja'] != null ? txt['geral.nomeLoja'] : 'DogPrinting'}, baseOg=${siteBaseUrl != null ? siteBaseUrl : ''}">
-            <meta name="description" th:content="${lojaNome + ' · Peças impressas em 3D sob encomenda, Pix, cartão e boleto.'}">
+        <th:block th:if="${produto == null}" th:with="lojaNome=${txt != null and txt['geral.nomeLoja'] != null ? txt['geral.nomeLoja'] : 'Caveira 3D'}, baseOg=${siteBaseUrl != null ? siteBaseUrl : ''}">
+            <meta name="description" th:content="${lojaNome + ' · Impressoras 3D, filamentos e peças impressas em Gravataí/RS. Pix, cartão e boleto.'}">
             <meta property="og:site_name" th:content="${lojaNome}">
             <meta property="og:type" content="website">
             <meta property="og:title" th:content="${lojaNome}">

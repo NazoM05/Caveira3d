@@ -8,7 +8,7 @@
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
-    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.perfil.titulo']})}">Meu perfil | DogPrinting</title>
+    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.perfil.titulo']})}">Meu perfil | Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
     <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
@@ -315,7 +315,7 @@
                 <svg class="usuario-secao-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
                 <span>Área perigosa</span>
             </h2>
-            <p>Se você não quiser mais utilizar a DogPrinting, poderá solicitar o encerramento da sua conta.</p>
+            <p>Se você não quiser mais utilizar a Caveira 3D, poderá solicitar o encerramento da sua conta.</p>
             <details class="conta-encerramento" th:open="${abrirAreaPerigosa == true}">
                 <summary>Encerrar minha conta</summary>
                 <div class="conta-encerramento-conteudo">

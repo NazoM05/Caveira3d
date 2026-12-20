@@ -107,7 +107,7 @@
     });
 
     document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else restart(); });
-    document.addEventListener('dog-acess', restart);
+    document.addEventListener('cav-acess', restart);
 
     marcar();
     restart();

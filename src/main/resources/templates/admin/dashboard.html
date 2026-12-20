@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <th:block th:replace="~{fragments/css :: css}"></th:block>
-<title>Painel administrativo | DogPrinting</title>
+<title>Painel administrativo | Caveira 3D</title>
 </head>
 <body class="admin-dashboard-page">
 <!-- Mesma barra superior das demais páginas (menu + logo); o menu administrativo abre como gaveta, em qualquer tela -->
@@ -18,7 +18,7 @@
     <!-- Camada com rolagem: no celular termina acima da barra do Safari; o fundo preto do aside vai até o fim da tela -->
     <div class="adm-sidebar-rolagem">
     <a class="adm-brand" th:href="@{/admin/dashboard}">
-      <img class="adm-brand-logo" th:src="@{/brand/logo-dog-branca.png}" alt="DogPrinting"><span><b>DOG<span>PRINTING</span></b><small>Painel administrativo</small></span>
+      <img class="adm-brand-logo" th:src="@{/brand/logo-caveira-branca.png}" alt="Caveira 3D"><span><b>CAVEIRA<span>3D</span></b><small>Painel administrativo</small></span>
     </a>
     <nav class="adm-nav" aria-label="Navegação administrativa">
       <span class="adm-nav-label">PAINEL</span>
@@ -40,7 +40,7 @@
       <a th:href="@{/home}"><svg th:replace="~{fragments/icones :: icone('loja')}"></svg> Visualizar loja</a>
     </nav>
     <form class="adm-logout" th:action="@{/logout}" method="post"><button type="submit"><svg th:replace="~{fragments/icones :: icone('sair')}"></svg> Sair da conta</button></form>
-    <div class="adm-sidebar-foot">DOGPRINTING <span>•</span> ADMIN</div>
+    <div class="adm-sidebar-foot">CAVEIRA3D <span>•</span> ADMIN</div>
     </div>
   </aside>
 
@@ -147,7 +147,7 @@
       <article class="adm-highlight"><div><span class="adm-eyebrow">OPERAÇÃO</span><h2>Pedidos aguardando ação</h2><p>Pedidos que ainda precisam de acompanhamento pela equipe.</p><strong th:text="${pedidosAbertos}">0</strong></div><a th:href="@{/admin/pedidos}">Acompanhar pedidos →</a></article>
       <article class="adm-highlight adm-highlight-soft"><div><span class="adm-eyebrow">LOJA ONLINE</span><h2>Veja sua loja como cliente</h2><p>Acesse a vitrine pública sem sair da área administrativa.</p></div><a th:href="@{/home}">Abrir loja →</a></article>
     </section>
-    <footer class="adm-footer">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> DogPrinting · Painel administrativo</footer>
+    <footer class="adm-footer">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> Caveira 3D · Painel administrativo</footer>
   </main>
 </div>
 <script>

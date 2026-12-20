@@ -1,6 +1,6 @@
 # AGENTS.md — Instruções para IAs (e pessoas) que trabalham neste projeto
 
-Projeto: loja Spring Boot + Thymeleaf (DogPrinting).
+Projeto: loja Spring Boot + Thymeleaf (Caveira 3D).
 Leia este arquivo **antes de qualquer alteração visual**.
 
 ## Regra principal: CSS centralizado em UM único arquivo
@@ -78,13 +78,13 @@ find src/main/resources/static -name '*.css' ! -name site.css
 Os três devem voltar vazios.
 
 Há também um teste automático que quebra o build se a regra for violada:
-`src/test/java/dogs/estilo/CssCentralizadoTests.java`
+`src/test/java/caveira/estilo/CssCentralizadoTests.java`
 (rode com `./mvnw test -Dtest=CssCentralizadoTests`). Não desative nem afrouxe esse teste.
 
 
 ## Entrega
 
-- O código vai para o GitHub (`NazoM05/DogSpringing`): uma branch por mudança e PR para a `master`.
+- O código vai para o GitHub (`NazoM05/Caveira3D`): uma branch por mudança e PR para a `master`.
 - O CI (`.github/workflows/build.yml`) compila, roda `./mvnw test` e sobe a aplicação com PostgreSQL e com H2.
   Em push na `master` ou numa branch `feat/**`, o resumo (erros, testes que falharam e logs) vai para a branch
   `ci-resultados`, para quem não tem acesso à aba Actions.
@@ -95,12 +95,12 @@ Há também um teste automático que quebra o build se a regra for violada:
 
 ## Origem do projeto
 
-O DogSpringing (loja DogPrinting) foi refeito em 2026-12-15 a partir do código do projeto ELS
-(`NazoM05/ELS`, commit `ec504c1`), adaptado para peças impressas em 3D. Tudo o que o ELS já fazia veio junto:
-vitrine, coleções e campanhas, Outlet, favoritos, carrinho na conta, checkout com Pix/cartão/boleto pelo Asaas,
-cartões e endereços salvos, carteira com cashback, cupons, frete pelo Melhor Envio, pedidos, separação, trocas e
-devoluções, avaliações, avise-me, NF-e (Focus NFe ou simulada), e-mails, painel administrativo, personalização,
-acessibilidade e páginas de erro. O histórico detalhado de cada funcionalidade está no `AGENTS.md` do ELS.
+A loja online da **Caveira 3D** (Gravataí/RS: impressoras 3D novas e seminovas, filamentos, peças impressas e
+manutenção) foi criada em 2026-12-20 a partir do DogSpringing (`NazoM05/DogSpringing`, commit `a1bed8a`), que por
+sua vez veio do ELS (`NazoM05/ELS`). Tudo o que eles faziam veio junto: vitrine, coleções e campanhas, Outlet,
+favoritos, carrinho na conta, checkout com Pix/cartão/boleto pelo Asaas, cartões e endereços salvos, carteira com
+cashback, cupons, frete pelo Melhor Envio, pedidos, separação, trocas e devoluções, avaliações, avise-me, NF-e,
+e-mails, painel administrativo, personalização, acessibilidade, páginas de erro e os recursos de impressão 3D.
 
 ## 1. Regras obrigatórias de execução (anti-retrabalho)
 
@@ -144,23 +144,24 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 - `⬜ NÃO INICIADO` · `🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE` · `🟢 CONCLUÍDO E VALIDADO` · `🔴 BLOQUEADO` · `♻️ REABERTO`
 
-## 2. O que é próprio do DogPrinting (diferenças em relação ao ELS)
+## 2. O que é próprio da Caveira 3D
 
-- Pacote Java `dogs`, aplicação `DogPrintingApplication`, artefato `DogPrinting`.
-- Catálogo (`data.sql`): 7 peças, cada uma em 5 cores de filamento. Cada cor é um produto com nome
-  "<peça> <cor>" (ex.: "Case Commander +100 Azul"); a página do produto liga as cores da mesma peça
-  (`ProdutoService.coresDoModelo`, bolinhas `.detalhes-cor-opcao`). Dourado é PLA Silk (R$ 5,00 a mais).
-- Categorias (`model/Categoria`): CASE, CHAVEIRO, CONTADOR, DECORACAO, ORGANIZADOR e SUPORTE. Medidas de
-  embalagem por categoria em `EmbalagemFrete` (ajustar com as medidas reais).
-- Tamanhos: "Único", P, M e G (escala da impressão). O vaso tem P, M e G; o resto é "Único".
-- Gênero não aparece na loja nem no painel (peça 3D não tem público por gênero); a coluna segue no banco como UNISSEX.
-- Coleções fixas: Card Games (`/colecao/card-games`), Geek (`/colecao/geek`) e Casa & Escritório
-  (`/colecao/casa-e-escritorio`). Diferente do ELS, a home e o Outlet mostram também os produtos de coleção
-  (`ProdutoRepository.filtrar` com `colecao` nulo = vitrine inteira).
-- Código do pedido começa com `DP-` (antes `EL-`); referências no Asaas com `DOGP-`.
-- Marca: `static/brand/logo-dog*.png`, favicon da patinha, paleta marrom/creme (`site.css` `:root` e
-  `Aparencia.COR_PADRAO`). Mascote buldogue das páginas de erro mantido.
-- Banners e faixas das coleções (`static/img/banner-*.jpg`, `faixa-*.jpg`) gerados a partir das fotos das peças.
+- Pacote Java `caveira`, aplicação `Caveira3DApplication`, artefato `Caveira3D`.
+- Marca: caveira de cristal azul com boné "3D" (recortada da foto do letreiro da loja) em `static/brand/logo-caveira*.png`,
+  favicon, `og-image.png` e nas páginas de erro (`static/img/mascote-*.png`). Paleta azul-marinho + azul elétrico
+  (`site.css` `:root` e `Aparencia.COR_PADRAO`).
+- Contato padrão (Configurações › Textos): WhatsApp (51) 9913-3678, Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
+  Loja 12, Gravataí/RS, das 10h às 19h. Sem e-mail cadastrado: os links de contato das páginas institucionais caem no WhatsApp.
+- Categorias (`model/Categoria`): IMPRESSORA e FILAMENTO (revenda) + CASE, CHAVEIRO, CONTADOR, DECORACAO, ORGANIZADOR e
+  SUPORTE (peças impressas). `Categoria.isImpressa()` decide quem tem escolha de material, ficha de impressão e baixa de
+  filamento; impressoras e filamentos não têm.
+- Catálogo inicial (`data.sql`): 6 impressoras (4 novas, 2 seminovas), 8 carretéis de filamento (PLA, PETG, PLA Silk) e as
+  7 peças impressas em 5 cores. **Preços de exemplo**: a loja confere e ajusta no painel. Imagens das impressoras e dos
+  carretéis são ilustrações (`/home/claude/scripts/produtos_caveira.py` gerou); trocar por fotos reais.
+- Coleções fixas: Impressoras 3D (`/colecao/impressoras`), Feirão de Filamentos (`/colecao/filamentos`) e Peças 3D
+  (`/colecao/pecas-3d`); a home e o Outlet mostram tudo.
+- Código do pedido começa com `CV-`; referências no Asaas com `CAV3D-`.
+- Tamanhos: "Único", P, M e G (escala da impressão). Gênero não aparece (coluna fica UNISSEX).
 
 ### Recursos de impressão 3D (2026-12-17)
 
@@ -180,15 +181,17 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 ### Pendências conhecidas
 
-- [ ] Cartazes da "Sessão da Matilha" (`static/img/sessao/`) ainda são paródias de roupas do ELS.
-- [ ] Fotos das peças: uma por cor, sem verso nem foto em uso.
+- [ ] Easter egg "Sessão da Matilha" (busca "aproveitando o assunto") ainda é o do buldogue do ELS/DogPrinting.
+- [ ] Fotos reais das impressoras, filamentos e peças (hoje são ilustrações).
+- [ ] Preços, estoque e marcas reais do catálogo; CNPJ e e-mail de contato da loja.
 - [ ] Medidas reais de embalagem por categoria e NCM das peças (provável 3926.90.90, confirmar com o contador).
-- [ ] E-mail de contato padrão (`geral.rodapeEmail`) continua o do ELS; trocar em Configurações › Textos.
 
 ## 3. Registro de execução
 
-- 2026-12-15 — Portabilidade do ELS para o DogSpringing (pedido do responsável). Ver seção 2.
+- 2026-12-15 — Portabilidade do ELS para o Caveira3D (pedido do responsável). Ver seção 2.
   Evidência: CI do GitHub Actions na branch `feat/funcoes-els` (ver `ci-resultados`).
+- 2026-12-20 — Repositório novo da Caveira 3D a partir do DogSpringing (marca, contato, catálogo de impressoras e
+  filamentos, coleções). Evidência: CI no repositório `NazoM05/Caveira3D`.
 - 2026-12-17 — Recursos de impressão 3D (material, ficha técnica, etapas de produção, estoque de filamentos), pedido
   do responsável. Teste novo: `ImpressaoRecursosTests`. Evidência: CI na branch `feat/recursos-3d`.
 

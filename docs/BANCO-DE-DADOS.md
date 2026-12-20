@@ -25,10 +25,10 @@ O repositório ainda **não tem** um `V1` que crie todas as tabelas (só altera�
 
 ## Backup, retenção e restauração
 
-- **Backup lógico diário** (exemplo): `pg_dump --format=custom --no-owner "$DATABASE_URL" -f dogprinting-$(date +%F).dump`
+- **Backup lógico diário** (exemplo): `pg_dump --format=custom --no-owner "$DATABASE_URL" -f caveira3d-$(date +%F).dump`
 - **Retenção sugerida**: 7 diários + 4 semanais + 3 mensais, em armazenamento fora do Render.
 - O Postgres gratuito do Render **expira em 2027-01-03**: antes disso exporte (`pg_dump`) e restaure em um plano pago ou outro provedor.
-- **Restauração**: `createdb dogprinting_restore && pg_restore --no-owner -d dogprinting_restore dogprinting-AAAA-MM-DD.dump`.
+- **Restauração**: `createdb caveira3d_restore && pg_restore --no-owner -d caveira3d_restore caveira3d-AAAA-MM-DD.dump`.
 - **Teste periódico** (mensal): restaurar o último dump em um banco descartável e conferir contagem de `pedido`, `usuario` e `produto`.
 - Arquivos enviados pelo admin (`uploads/`) **não** estão no banco: precisam de backup à parte.
 

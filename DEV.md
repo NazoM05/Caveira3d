@@ -6,7 +6,7 @@
 
 ## Execução
 1. Instale e configure o JDK 25. Confirme com `java -version`.
-2. Abra a pasta `DogSpringing`.
+2. Abra a pasta `Caveira3D`.
 3. Execute `run-dev.bat` (Windows CMD) ou `./run-dev.ps1` (PowerShell).
 4. Acesse http://localhost:8080.
 5. Console H2: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:file:./dados/nmb`, usuário `sa`, senha em branco).

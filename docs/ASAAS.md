@@ -1,4 +1,4 @@
-# Integração Asaas — DogPrinting
+# Integração Asaas — Caveira 3D
 
 A integração utiliza exclusivamente o Asaas para Pix dinâmico. O ambiente padrão é o Sandbox; nenhum pagamento real é processado enquanto `ASAAS_ENABLED=false` ou enquanto forem usadas as credenciais Sandbox.
 

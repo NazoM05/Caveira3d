@@ -1,4 +1,4 @@
-// Prints das telas principais do DogPrinting. Roda no GitHub Actions (prints.yml) com a loja no ar em localhost:8080
+// Prints das telas principais da Caveira 3D. Roda no GitHub Actions (prints.yml) com a loja no ar em localhost:8080
 // (perfil ci: contas admin/user com senha 1234). Saída em prints/, e os erros de JavaScript em prints/erros.txt.
 const { chromium, devices } = require('playwright');
 const fs = require('fs');
@@ -33,7 +33,7 @@ async function login(page, user, senha) {
     p.on('pageerror', e => erros.push(tipo + ' ' + p.url() + ' ' + e.message));
     await shot(p, `${tipo}-01-home`, '/', true);
     await shot(p, `${tipo}-02-detalhes`, '/detalhes/1', true);
-    await shot(p, `${tipo}-03-colecao-geek`, '/colecao/geek');
+    await shot(p, `${tipo}-03-colecao-geek`, '/colecao/filamentos');
     await shot(p, `${tipo}-04-outlet`, '/outlet');
     await shot(p, `${tipo}-05-busca-categoria`, '/home?categoria=SUPORTE');
     await shot(p, `${tipo}-06-sobre`, '/sobre', true);

@@ -6,7 +6,7 @@
     if (!alvo || window.__carrinhoContaIniciado) return;
     window.__carrinhoContaIniciado = true;
 
-    const CHAVE = "dogprinting_carrinho_v1";
+    const CHAVE = "caveira3d_carrinho_v1";
     const url = alvo.getAttribute("data-url");
     const cabecalho = alvo.getAttribute("data-csrf-header");
     const token = alvo.getAttribute("data-csrf");

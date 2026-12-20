@@ -26,7 +26,7 @@ A tela consulta `/pedido/{id}/status` a cada 10 s e se atualiza sozinha quando a
 | Variável | Propriedade | Exemplo |
 |---|---|---|
 | `PIX_CHAVE` | `pix.chave` | CPF/CNPJ só com dígitos, e-mail, celular `+5551999999999` ou chave aleatória |
-| `PIX_NOME` | `pix.nome` | `DogPrinting` (até 25 caracteres; acentos são removidos) |
+| `PIX_NOME` | `pix.nome` | `Caveira 3D` (até 25 caracteres; acentos são removidos) |
 | `PIX_CIDADE` | `pix.cidade` | `Porto Alegre` (até 15 caracteres; acentos são removidos) |
 
 No perfil `dev` há valores fictícios (`dev@example.com`) só para o QR Code aparecer; pagamentos reais não

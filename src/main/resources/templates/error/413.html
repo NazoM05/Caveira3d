@@ -10,7 +10,7 @@
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
-    <title th:replace="~{fragments/fragmentos :: titulo('Arquivo grande demais')}">Arquivo grande demais - DogPrinting</title>
+    <title th:replace="~{fragments/fragmentos :: titulo('Arquivo grande demais')}">Arquivo grande demais - Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
 </head>
@@ -38,7 +38,7 @@
                 <p class="erro-ajuda" th:if="${whatsappLink != null}">Ainda com problema? <a th:href="${whatsappLink}" target="_blank" rel="noopener">Fale com o atendimento</a></p>
             </div>
             <figure class="acesso-negado-mascote">
-                <img th:src="@{/img/mascote-caixa.png(v=2)}" alt="Mascote da DogPrinting, um buldogue de camiseta preta escrita Security, suando para empurrar uma caixa enorme que não passa pela porta" width="813" height="900">
+                <img th:src="@{/img/mascote-caixa.png(v=3)}" alt="Mascote da Caveira 3D: a caveira de cristal azul com boné escrito 3D" width="813" height="900">
                 <figcaption>Não cabe!</figcaption>
             </figure>
         </article>

@@ -8,7 +8,7 @@
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
     <th:block th:with="ogImagem=${not #lists.isEmpty(produto.galeria)} ? @{'/img/' + ${produto.galeria[0].arquivo}} : (${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : @{/img/sem-foto.svg})">
-        <title th:text="${produto.nome} + ' - ' + ${txt['geral.nomeLoja']}">Detalhes do produto - DogPrinting</title>
+        <title th:text="${produto.nome} + ' - ' + ${txt['geral.nomeLoja']}">Detalhes do produto - Caveira 3D</title>
         <meta property="og:title" th:content="${produto.nome} + ' - ' + ${txt['geral.nomeLoja']}">
         <meta property="og:description" th:content="${'R$ ' + #numbers.formatDecimal(produto.precoComDescontoOutlet, 1, 'POINT', 2, 'COMMA') + ' · Confira este produto na ' + txt['geral.nomeLoja']}">
         <meta property="og:image" th:content="${siteBaseUrl + ogImagem}">
@@ -158,7 +158,7 @@
                 <p class="detalhes-sem-tamanho" th:if="${produto.tamanhoInicial == null}">Nenhum tamanho disponível no momento.</p>
 
                 <!-- Material do filamento: o preço da página e do carrinho soma o acréscimo do escolhido (jshome.js) -->
-                <fieldset class="detalhes-materiais">
+                <fieldset class="detalhes-materiais" th:if="${produto.impressa}">
                     <legend class="detalhes-opcao">Material:</legend>
                     <label class="detalhes-material" th:each="m, st : ${produto.materiaisDisponiveis}"
                            th:with="extra=${produto.acrescimoDo(m)}" th:title="${m.descricao}">
@@ -191,7 +191,7 @@
                                 th:attr="data-tamanho=${produto.tamanhoInicial}" th:disabled="${produto.tamanhoInicial == null}" th:text="${txt['pg.detalhes.btnCarrinho']}">Adicionar ao carrinho</button>
                     </div>
 
-                    <p class="detalhes-vendedor"><th:block th:text="${txt['pg.detalhes.vendidoPor']}">Vendido por</th:block> <strong th:text="${txt['geral.nomeLoja']}">DogPrinting</strong></p>
+                    <p class="detalhes-vendedor"><th:block th:text="${txt['pg.detalhes.vendidoPor']}">Vendido por</th:block> <strong th:text="${txt['geral.nomeLoja']}">Caveira 3D</strong></p>
                 </div>
 
                 <!-- Avise-me quando chegar: só se algum tamanho está esgotado. Fica DEPOIS dos botões de compra e fechado

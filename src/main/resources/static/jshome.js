@@ -10,7 +10,7 @@ function fecharSidebar() {
 
 function toggleSidebar() {
     // Fecha o carrinho se estiver aberto para não sobrepor menus
-    window.DogPrintingCarrinho?.fechar();
+    window.CaveiraCarrinho?.fechar();
     sidebar?.classList.toggle('active');
     overlay?.classList.toggle('active');
 }
@@ -270,7 +270,7 @@ if (searchForm && !buscaNoServidor) {
 
 // ===== Lista de desejos (favoritos): coração nos cards e nos detalhes, guardado no localStorage =====
 (function () {
-    const CHAVE = 'dogprinting_wishlist_v1';
+    const CHAVE = 'caveira3d_wishlist_v1';
     const ROTULO_ADD = 'Adicionar aos favoritos';
     const ROTULO_REM = 'Remover dos favoritos';
 
@@ -426,7 +426,7 @@ if (searchForm && !buscaNoServidor) {
     window.addEventListener('pageshow', sincronizar);
 
     sincronizar();
-    window.DogPrintingWishlist = { ler: ler, sincronizar: sincronizar, renderizar: renderizar };
+    window.CaveiraWishlist = { ler: ler, sincronizar: sincronizar, renderizar: renderizar };
 })();
 
 // Carrossel "Novidades" da home: as setas rolam o trilho uma tela de cards por vez (o dedo/rolagem continua livre)
@@ -513,7 +513,7 @@ iniciarNovidades(document);
             iniciarNovidades(novo);
             iniciarMenus();
             if (opcoes.manterMenu && menuAberto > -1 && menus()[menuAberto]) menus()[menuAberto].open = true;
-            if (window.DogPrintingWishlist) window.DogPrintingWishlist.sincronizar();
+            if (window.CaveiraWishlist) window.CaveiraWishlist.sincronizar();
             document.dispatchEvent(new CustomEvent('catalogo:atualizado'));
             const b = barra();
             if (b) {

@@ -7,7 +7,7 @@
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
-    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.adminVisualizar.titulo']})}">Visualizar produto - DogPrinting</title>
+    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.adminVisualizar.titulo']})}">Visualizar produto - Caveira 3D</title>
 
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
@@ -144,7 +144,7 @@
 
             <div th:if="${produto.temAlertaEstoque}" class="cadastro-alerta"
                  th:classappend="${#lists.isEmpty(produto.estoquePorTamanho.?[situacao == 'ESGOTADO'])} ? 'cadastro-alerta-aviso' : 'cadastro-alerta-erro'" role="alert">
-                Atenção: há tamanhos esgotados ou com poucas unidades (até <span th:text="${T(dogs.model.Produto).ESTOQUE_BAIXO}">5</span>).
+                Atenção: há tamanhos esgotados ou com poucas unidades (até <span th:text="${T(caveira.model.Produto).ESTOQUE_BAIXO}">5</span>).
             </div>
 
             <div class="listagem-painel ativo">

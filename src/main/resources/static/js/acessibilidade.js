@@ -1,12 +1,12 @@
 /* Acessibilidade da loja: opção na gaveta Preferências (theme.js) com modos para daltonismo, alto contraste, tamanho do texto,
    reduzir animações e leitura da página em voz alta (audiodescrição). O admin define o que existe
-   (Configurações > Recursos e acessibilidade, lido da meta dog-recursos); a escolha de cada cliente fica no aparelho dele. */
+   (Configurações > Recursos e acessibilidade, lido da meta cav-recursos); a escolha de cada cliente fica no aparelho dele. */
 (function () {
   'use strict';
-  var CHAVE = 'dog-acess';
+  var CHAVE = 'cav-acess';
   var root = document.documentElement;
   var cfg = {};
-  try { var meta = document.querySelector('meta[name="dog-recursos"]'); if (meta) cfg = JSON.parse(meta.content); } catch (_) {}
+  try { var meta = document.querySelector('meta[name="cav-recursos"]'); if (meta) cfg = JSON.parse(meta.content); } catch (_) {}
 
   if (cfg.favoritos === false) { root.setAttribute('data-sem-favoritos', ''); }
   if (!cfg.botao) { return; }
@@ -40,7 +40,7 @@
     root.toggleAttribute('data-acess-contraste', prefs.contraste);
     if (prefs.fonte > 100) { root.setAttribute('data-acess-fonte', String(prefs.fonte)); } else { root.removeAttribute('data-acess-fonte'); }
     root.toggleAttribute('data-acess-animacoes', prefs.animacoes);
-    try { document.dispatchEvent(new CustomEvent('dog-acess')); } catch (_) {}
+    try { document.dispatchEvent(new CustomEvent('cav-acess')); } catch (_) {}
   }
   aplicar();
 
@@ -55,7 +55,7 @@
       svg.setAttribute('class', 'acess-filtros'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
       modos.forEach(function (m) {
         var filtro = document.createElementNS(ns, 'filter');
-        filtro.setAttribute('id', 'dog-f-' + m);
+        filtro.setAttribute('id', 'cav-f-' + m);
         var cm = document.createElementNS(ns, 'feColorMatrix');
         cm.setAttribute('type', 'matrix'); cm.setAttribute('values', MATRIZES[m]);
         filtro.appendChild(cm); svg.appendChild(filtro);
@@ -63,7 +63,7 @@
       document.body.appendChild(svg);
     }
 
-    if (!window.dogPreferencias) { return; }
+    if (!window.cavPreferencias) { return; }
     var fab = document.createElement('button');
     fab.type = 'button'; fab.className = 'pref-op acess-abrir';
     fab.setAttribute('aria-label', 'Abrir o menu de acessibilidade'); fab.setAttribute('aria-expanded', 'false');
@@ -222,7 +222,7 @@
     window.addEventListener('pagehide', function () { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); } });
 
     document.body.appendChild(painel);
-    window.dogPreferencias().appendChild(fab);
+    window.cavPreferencias().appendChild(fab);
   }
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', montar); } else { montar(); }

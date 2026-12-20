@@ -1,4 +1,4 @@
-# Nota fiscal (NF-e) — DogPrinting
+# Nota fiscal (NF-e) — Caveira 3D
 
 Emissão de **NF-e (nota fiscal de produto, modelo 55)** por um provedor fiscal. O provedor implementado é o
 **Focus NFe** (API v2), atrás da interface `EmissorNotaFiscal`: trocar de provedor é escrever outra implementação.

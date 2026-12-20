@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Valores de frete, frete grátis, prazos e como acompanhar a entrega do seu pedido na DogPrinting.">
+    <meta name="description" content="Valores de frete, frete grátis, prazos e como acompanhar a entrega do seu pedido na Caveira 3D.">
 
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
-    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.frete.titulo']})}">Frete e Entrega - DogPrinting</title>
+    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.frete.titulo']})}">Frete e Entrega - Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
     <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
@@ -61,8 +61,8 @@
                 </div>
                 <details class="mapa-frete-lista"><summary>Ver todos os prazos por estado</summary><table><thead><tr><th scope="col">Estado</th><th scope="col">Região</th><th scope="col">Prazo</th></tr></thead><tbody><tr th:each="p : ${prazos}" th:attr="data-uf=${p.uf()},data-nome=${p.nome()},data-regiao=${p.regiao()},data-min=${p.diasMin()},data-max=${p.diasMax()},data-media=${p.mediaTexto()},data-entregas=${p.entregas()}"><td th:text="${p.nome() + ' (' + p.uf() + ')'}">Paraná (PR)</td><td th:text="${p.regiao()}">Sul</td><td ><span th:text="${p.descricao()}">2 a 4 dias úteis</span><small class="mapa-frete-real-lista" th:if="${p.temReal()}" th:text="'Média real: ' + ${p.mediaTexto()} + ' dias (' + ${p.entregas()} + ' entregas)'"></small></td></tr></tbody></table></details>
             </section>
-            <section class="inst-section"><div class="inst-section-heading"><span class="inst-index">04 / RECEBIMENTO</span><h2>Depois que a compra é enviada</h2><p>Alguns cuidados ajudam a evitar problemas no recebimento.</p></div><div class="inst-check-grid"><div><h3>Acompanhe</h3><p>Cada etapa do pedido aparece em <a th:href="@{/meus-pedidos}">Meus pedidos</a> e chega por e-mail. Quando o pedido é enviado, o código de rastreio aparece no pedido e no e-mail de envio. Dúvidas: <a href="mailto:suporteelsonline@gmail.com" th:href="|mailto:${txt['geral.rodapeEmail']}|">[[${txt['geral.rodapeEmail']}]]</a>, com o número do pedido.</p></div><div><h3>Confira o endereço</h3><p>Revise os dados na finalização da compra. Depois do envio, não é possível alterar o endereço de entrega.</p></div><div><h3>Verifique a embalagem</h3><p>Se ninguém puder receber, a transportadora faz novas tentativas. Se o pedido retornar, entramos em contato para combinar o reenvio. Se houver avaria na embalagem, recuse a entrega e nos avise.</p></div></div></section>
-            <div class="inst-bottom-note"><strong>Precisa de ajuda com a entrega?</strong><span>Tenha o número do pedido em mãos para agilizar o atendimento.</span><a href="mailto:suporteelsonline@gmail.com" th:href="|mailto:${txt['geral.rodapeEmail']}|">Falar com atendimento ↗</a></div>
+            <section class="inst-section"><div class="inst-section-heading"><span class="inst-index">04 / RECEBIMENTO</span><h2>Depois que a compra é enviada</h2><p>Alguns cuidados ajudam a evitar problemas no recebimento.</p></div><div class="inst-check-grid"><div><h3>Acompanhe</h3><p>Cada etapa do pedido aparece em <a th:href="@{/meus-pedidos}">Meus pedidos</a> e chega por e-mail. Quando o pedido é enviado, o código de rastreio aparece no pedido e no e-mail de envio. Dúvidas: <a href="#" th:href="${#strings.isEmpty(txt['geral.rodapeEmail'])} ? 'https://wa.me/' + ${txt['geral.whatsappNumero']} : |mailto:${txt['geral.rodapeEmail']}|">[[${#strings.isEmpty(txt['geral.rodapeEmail'])} ? ${txt['geral.rodapeWhatsapp']} : ${txt['geral.rodapeEmail']}]]</a>, com o número do pedido.</p></div><div><h3>Confira o endereço</h3><p>Revise os dados na finalização da compra. Depois do envio, não é possível alterar o endereço de entrega.</p></div><div><h3>Verifique a embalagem</h3><p>Se ninguém puder receber, a transportadora faz novas tentativas. Se o pedido retornar, entramos em contato para combinar o reenvio. Se houver avaria na embalagem, recuse a entrega e nos avise.</p></div></div></section>
+            <div class="inst-bottom-note"><strong>Precisa de ajuda com a entrega?</strong><span>Tenha o número do pedido em mãos para agilizar o atendimento.</span><a href="#" th:href="${#strings.isEmpty(txt['geral.rodapeEmail'])} ? 'https://wa.me/' + ${txt['geral.whatsappNumero']} : |mailto:${txt['geral.rodapeEmail']}|">Falar com atendimento ↗</a></div>
 
         </article>
     </main>

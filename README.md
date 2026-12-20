@@ -1,10 +1,10 @@
-# DogPrinting (DogSpringing)
+# Caveira 3D (Caveira3D)
 
-Loja virtual de **peças impressas em 3D** (acessórios para card games, itens geek e utilidades para casa e escritório),
-desenvolvida como projeto do curso **Técnico em Informática**. Feita em **Java 25 + Spring Boot 4 + Thymeleaf**.
+Loja online da **Caveira 3D**, de Gravataí/RS: **impressoras 3D** novas e seminovas, **filamentos** e **peças impressas
+em 3D**. Feita em **Java 25 + Spring Boot 4 + Thymeleaf**.
 
-O projeto foi refeito em dezembro de 2026 a partir do código do **ELS** (`NazoM05/ELS`), com as mesmas funções,
-adaptadas para impressão 3D: cada peça em 5 cores de filamento, categorias e coleções próprias e a marca DogPrinting.
+Criada em dezembro de 2026 a partir do **DogSpringing** (`NazoM05/DogSpringing`), que veio do **ELS** (`NazoM05/ELS`),
+com as mesmas funções e a marca, o contato e o catálogo da Caveira 3D.
 
 ---
 
@@ -12,9 +12,9 @@ adaptadas para impressão 3D: cada peça em 5 cores de filamento, categorias e c
 
 ### Para o cliente
 - Vitrine com busca (com correção de digitação), filtro por categoria, ordenação, Outlet com preço riscado e coleções
-  temáticas: **Card Games**, **Geek** e **Casa & Escritório**.
-- Página da peça com as **cores de filamento** (preto, branco, vermelho, azul e dourado em PLA Silk), tamanho de
-  impressão, estoque, avaliações, "Combina com" e "Avise-me quando chegar".
+  temáticas: **Impressoras 3D**, **Feirão de Filamentos** e **Peças 3D**.
+- Página do produto com estoque, avaliações, "Combina com" e "Avise-me quando chegar"; nas peças impressas, as
+  **cores de filamento**, a escolha de **material** (PLA, PETG, PLA Silk) e a **ficha técnica**.
 - Favoritos, carrinho (salvo na conta) e checkout com vários endereços salvos.
 - Pagamento por **Pix** (QR Code), **cartão de crédito** (inclusive cartões salvos de forma tokenizada, parcelado) e **boleto**, via Asaas.
 - Frete por várias transportadoras via **Melhor Envio**, com frete grátis configurável.

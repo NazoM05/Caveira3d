@@ -7,7 +7,7 @@
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
 
-    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.adminConfig.titulo']})}">Configurações - DogPrinting</title>
+    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.adminConfig.titulo']})}">Configurações - Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
     <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
@@ -111,14 +111,14 @@
                             <div>
                                 <div class="tema-logo-caixa tema-logo-clara">
                                     <img id="logoPreviaClara" alt="Logo sobre fundo claro"
-                                         th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-dog.png}">
+                                         th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira.png}">
                                 </div>
                                 <p class="tema-logo-legenda">Cabeçalho</p>
                             </div>
                             <div>
                                 <div class="tema-logo-caixa tema-logo-escura">
                                     <img id="logoPreviaEscura" alt="Logo sobre a cor principal"
-                                         th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-dog-branca.png}">
+                                         th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca.png}">
                                 </div>
                                 <p class="tema-logo-legenda">Menu lateral e login</p>
                             </div>

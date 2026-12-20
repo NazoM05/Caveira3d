@@ -1,8 +1,8 @@
 (() => {
   // Gaveta "Preferências" na borda direita (modo escuro + acessibilidade). Criada só quando alguém adiciona uma opção.
-  const logo = new URL('../brand/logo-dog.png', document.currentScript ? document.currentScript.src : location.href).href;
+  const logo = new URL('../brand/logo-caveira.png', document.currentScript ? document.currentScript.src : location.href).href;
   let painelPref = null;
-  window.dogPreferencias = function () {
+  window.cavPreferencias = function () {
     if (painelPref) return painelPref;
     const g = document.createElement('div');
     g.className = 'pref-gaveta';
@@ -26,14 +26,14 @@
     return painelPref;
   };
 
-  const KEY = 'dog-theme';
+  const KEY = 'cav-theme';
   const root = document.documentElement;
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (_) {}
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   // Admin pode desligar o modo noturno (Configurações > Recursos): a loja fica sempre no tema claro.
   let cfg = {};
-  try { const meta = document.querySelector('meta[name="dog-recursos"]'); if (meta) cfg = JSON.parse(meta.content); } catch (_) {}
+  try { const meta = document.querySelector('meta[name="cav-recursos"]'); if (meta) cfg = JSON.parse(meta.content); } catch (_) {}
   const noturnoLigado = cfg.noturno !== false;
   const initial = !noturnoLigado ? 'light' : saved === 'dark' || saved === 'light' ? saved : (mq && mq.matches ? 'dark' : 'light');
 
@@ -69,7 +69,7 @@
     btn.setAttribute('role', 'switch');
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Modo escuro<span class="pref-sw" aria-hidden="true"></span>';
     btn.addEventListener('click', () => choose(current() === 'dark' ? 'light' : 'dark'));
-    window.dogPreferencias().querySelector('.pref-tit').after(btn); // sempre a primeira opção
+    window.cavPreferencias().querySelector('.pref-tit').after(btn); // sempre a primeira opção
     syncButtons();
   }
 

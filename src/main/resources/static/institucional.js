@@ -73,9 +73,9 @@
         });
     }
 
-    // O controle customizado dispara "dog-acess" após atualizar data-acess-animacoes.
+    // O controle customizado dispara "cav-acess" após atualizar data-acess-animacoes.
     // Se a redução for ativada depois do carregamento, revela o conteúdo imediatamente.
-    document.addEventListener('dog-acess', function () {
+    document.addEventListener('cav-acess', function () {
         if (motionIsReduced()) revealAll();
     });
     if (typeof reduceMotion.addEventListener === 'function') {

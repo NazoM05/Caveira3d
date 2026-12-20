@@ -8,10 +8,10 @@
 		<version>4.1.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.dogprinting</groupId>
-	<artifactId>DogPrinting</artifactId>
+	<groupId>com.caveira3d</groupId>
+	<artifactId>Caveira3D</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>DogPrinting</name>
+	<name>Caveira3D</name>
 	<description/>
 	<url/>
 	<licenses>
