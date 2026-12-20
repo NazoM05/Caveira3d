@@ -19,12 +19,12 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_DB: dog
-          POSTGRES_USER: dog
-          POSTGRES_PASSWORD: dog
+          POSTGRES_DB: caveira
+          POSTGRES_USER: caveira
+          POSTGRES_PASSWORD: caveira
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U dog" --health-interval 5s --health-timeout 5s --health-retries 10
+          --health-cmd "pg_isready -U caveira" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -48,10 +48,10 @@ jobs:
       - name: Subir com PostgreSQL (duas vezes, para conferir que os dados ficam)
         env:
           SPRING_PROFILES_ACTIVE: render,ci
-          DB_URL: jdbc:postgresql://localhost:5432/dog
-          DB_USERNAME: dog
-          DB_PASSWORD: dog
-          PGPASSWORD: dog
+          DB_URL: jdbc:postgresql://localhost:5432/caveira
+          DB_USERNAME: caveira
+          DB_PASSWORD: caveira
+          PGPASSWORD: caveira
         run: |
           JAR=$(ls target/*.jar | grep -v plain | head -1)
           csrf() { grep -o 'name="_csrf" value="[^"]*"' | head -1 | sed 's/.*value="//; s/"$//'; }
@@ -68,7 +68,7 @@ jobs:
             grep -q 'class="adm-atalho-painel"' mp-admin.html || { echo "Meus pedidos (admin) sem o botão do painel"; return 1; }
             # Sem pedidos, o atalho "Ver produtos" leva à loja (o "Voltar à loja" do topo só aparece quando há pedidos)
             grep -q 'class="mp-btn mp-btn-destaque" href="/home"' mp-admin.html || { echo "Meus pedidos sem pedidos não leva à loja"; return 1; }
-            ID=$(psql -h localhost -U dog -d dog -tAc "SELECT id FROM usuario WHERE username = 'separador'")
+            ID=$(psql -h localhost -U caveira -d caveira -tAc "SELECT id FROM usuario WHERE username = 'separador'")
             T=$(csrf < usuarios.html)
             curl -fs -c $J -b $J -o /dev/null -D headers.txt \
               --data-urlencode "_csrf=$T" --data-urlencode "nome=Separador Editado" \
@@ -77,11 +77,11 @@ jobs:
               --data-urlencode "dataNascimento=1990-05-20" --data-urlencode "endereco=Rua dos Andradas" \
               --data-urlencode "numero=100" --data-urlencode "bairro=Centro" --data-urlencode "cidade=Porto Alegre" \
               --data-urlencode "uf=RS" http://localhost:8080/admin/usuarios/$ID/dados
-            R=$(psql -h localhost -U dog -d dog -tAc "SELECT nome || '|' || username || '|' || telefone || '|' || cpf || '|' || uf FROM usuario WHERE id = $ID")
+            R=$(psql -h localhost -U caveira -d caveira -tAc "SELECT nome || '|' || username || '|' || telefone || '|' || cpf || '|' || uf FROM usuario WHERE id = $ID")
             echo "Após edição pelo admin: $R"
             test "$R" = "Separador Editado|separador@loja.com|51988887777|11144477735|RS" || return 1
             # O endereço editado pelo admin vira o endereço padrão da lista do cliente
-            E=$(psql -h localhost -U dog -d dog -tAc "SELECT count(*) || '|' || bool_and(padrao) || '|' || max(cep) FROM endereco_usuario WHERE usuario_id = $ID")
+            E=$(psql -h localhost -U caveira -d caveira -tAc "SELECT count(*) || '|' || bool_and(padrao) || '|' || max(cep) FROM endereco_usuario WHERE usuario_id = $ID")
             echo "Endereços do separador: $E"
             test "$E" = "1|true|90010000"
           }
@@ -103,21 +103,21 @@ jobs:
               --data-urlencode "cidade=São Paulo" --data-urlencode "uf=SP"
             add --data-urlencode "tag=CASA" --data-urlencode "cep=20040-020" --data-urlencode "endereco=Rua da Assembleia" \
               --data-urlencode "numero=10" --data-urlencode "bairro=Centro" --data-urlencode "cidade=Rio de Janeiro" --data-urlencode "uf=RJ"
-            UID_=$(psql -h localhost -U dog -d dog -tAc "SELECT id FROM usuario WHERE username = 'user'")
-            SP=$(psql -h localhost -U dog -d dog -tAc "SELECT id FROM endereco_usuario WHERE usuario_id = $UID_ AND uf = 'SP'")
+            UID_=$(psql -h localhost -U caveira -d caveira -tAc "SELECT id FROM usuario WHERE username = 'user'")
+            SP=$(psql -h localhost -U caveira -d caveira -tAc "SELECT id FROM endereco_usuario WHERE usuario_id = $UID_ AND uf = 'SP'")
             curl -fs -c $J -b $J -o /dev/null --data-urlencode "_csrf=$T" http://localhost:8080/perfil/enderecos/$SP/padrao
-            R=$(psql -h localhost -U dog -d dog -tAc "SELECT string_agg(uf || ':' || coalesce(tag,'-') || ':' || padrao, ',' ORDER BY id) FROM endereco_usuario WHERE usuario_id = $UID_")
-            M=$(psql -h localhost -U dog -d dog -tAc "SELECT cep || '|' || uf FROM usuario WHERE id = $UID_")
+            R=$(psql -h localhost -U caveira -d caveira -tAc "SELECT string_agg(uf || ':' || coalesce(tag,'-') || ':' || padrao, ',' ORDER BY id) FROM endereco_usuario WHERE usuario_id = $UID_")
+            M=$(psql -h localhost -U caveira -d caveira -tAc "SELECT cep || '|' || uf FROM usuario WHERE id = $UID_")
             echo "Endereços: $R | perfil espelha: $M"
             test "$R" = "RS:-:false,SP:TRABALHO:true,RJ:CASA:false" || return 1
             test "$M" = "01310100|SP" || return 1
-            ITEM=$(psql -h localhost -U dog -d dog -tAc "SELECT e.produto_id || ':' || e.tamanho || ':1' FROM produto_estoque e JOIN produto p ON p.id = e.produto_id WHERE e.quantidade > 0 AND p.status AND NOT p.outlet ORDER BY e.produto_id LIMIT 1")
+            ITEM=$(psql -h localhost -U caveira -d caveira -tAc "SELECT e.produto_id || ':' || e.tamanho || ':1' FROM produto_estoque e JOIN produto p ON p.id = e.produto_id WHERE e.quantidade > 0 AND p.status AND NOT p.outlet ORDER BY e.produto_id LIMIT 1")
             curl -fs -c $J -b $J -G --data-urlencode "item=$ITEM" http://localhost:8080/checkout > checkout.html
             grep -q 'id="enderecoSalvo"' checkout.html || { echo "Checkout sem a lista de endereços"; return 1; }
             grep -q 'value="01310100"\|value="01310-100"' checkout.html || { echo "Checkout não abriu com o endereço padrão"; return 1; }
             # Excluir o padrão passa o posto para o mais antigo
             curl -fs -c $J -b $J -o /dev/null --data-urlencode "_csrf=$T" http://localhost:8080/perfil/enderecos/$SP/excluir
-            R=$(psql -h localhost -U dog -d dog -tAc "SELECT string_agg(uf || ':' || padrao, ',' ORDER BY id) FROM endereco_usuario WHERE usuario_id = $UID_")
+            R=$(psql -h localhost -U caveira -d caveira -tAc "SELECT string_agg(uf || ':' || padrao, ',' ORDER BY id) FROM endereco_usuario WHERE usuario_id = $UID_")
             echo "Depois de excluir o padrão: $R"
             test "$R" = "RS:true,RJ:false"
           }
@@ -137,13 +137,13 @@ jobs:
             if grep -E " ERROR |Exception" app-$1.log; then echo "Erros no log (execução $1)"; exit 1; fi
           }
           subir 1 admin
-          psql -h localhost -U dog -d dog -c "UPDATE produto SET preco = 1.23 WHERE id = 1; UPDATE usuario SET cpf = '52998224725', telefone = '51999999999' WHERE username = 'user';"
-          P1=$(psql -h localhost -U dog -d dog -tAc "SELECT count(*) FROM produto")
+          psql -h localhost -U caveira -d caveira -c "UPDATE produto SET preco = 1.23 WHERE id = 1; UPDATE usuario SET cpf = '52998224725', telefone = '51999999999' WHERE username = 'user';"
+          P1=$(psql -h localhost -U caveira -d caveira -tAc "SELECT count(*) FROM produto")
           subir 2
-          P2=$(psql -h localhost -U dog -d dog -tAc "SELECT count(*) FROM produto")
-          PRECO=$(psql -h localhost -U dog -d dog -tAc "SELECT preco FROM produto WHERE id = 1")
-          CPF=$(psql -h localhost -U dog -d dog -tAc "SELECT cpf FROM usuario WHERE username = 'user'")
-          ENDS=$(psql -h localhost -U dog -d dog -tAc "SELECT count(*) FROM endereco_usuario e JOIN usuario u ON u.id = e.usuario_id WHERE u.username = 'user'")
+          P2=$(psql -h localhost -U caveira -d caveira -tAc "SELECT count(*) FROM produto")
+          PRECO=$(psql -h localhost -U caveira -d caveira -tAc "SELECT preco FROM produto WHERE id = 1")
+          CPF=$(psql -h localhost -U caveira -d caveira -tAc "SELECT cpf FROM usuario WHERE username = 'user'")
+          ENDS=$(psql -h localhost -U caveira -d caveira -tAc "SELECT count(*) FROM endereco_usuario e JOIN usuario u ON u.id = e.usuario_id WHERE u.username = 'user'")
           echo "produtos: $P1 -> $P2 | preço editado: $PRECO | cpf: $CPF | endereços do cliente após reiniciar: $ENDS"
           test "$P1" -gt 0 && test "$P1" = "$P2" && test "$PRECO" = "1.23" && test "$CPF" = "52998224725" && test "$ENDS" = "2"
 
@@ -167,3 +167,21 @@ jobs:
           path: app-*.log
           if-no-files-found: ignore
 
+
+      - name: Publicar resumo na branch ci-resultados
+        if: always() && github.event_name == 'push'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/res
+          { echo "sha: $GITHUB_SHA"; echo "branch: $GITHUB_REF_NAME"; echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > /tmp/res/resumo.txt
+          cp build.log test.log app-*.log /tmp/res/ 2>/dev/null || true
+          if ls target/surefire-reports/*.txt >/dev/null 2>&1; then
+            grep -l -E "FAILURE|ERROR" target/surefire-reports/*.txt | xargs -r cat > /tmp/res/falhas.txt
+            grep -h "Tests run:" target/surefire-reports/*.txt | awk -F'[ ,]+' '{t+=$3; f+=$5; e+=$7; s+=$9} END {print "testes:", t, "falhas:", f, "erros:", e, "pulados:", s}' >> /tmp/res/resumo.txt
+          fi
+          cd /tmp/res
+          git init -q && git checkout -q -b ci-resultados
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "CI $GITHUB_SHA"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-resultados
