@@ -48,7 +48,7 @@ async function contexto(browser) {
   try {
     await login(p, 'user', '1234');
     await p.goto(BASE + '/detalhes/1', { waitUntil: 'networkidle' });
-    await p.locator('.js-add-carrinho, .btn-vermelho-borda').first().click();
+    await p.getByRole('button', { name: /adicionar ao carrinho/i }).first().click();
     await p.waitForTimeout(800);
     await shot(p, 'carrinho', null);
     for (const [nome, url] of [['checkout', '/checkout'], ['perfil', '/perfil'], ['favoritos', '/favoritos'],
@@ -60,8 +60,8 @@ async function contexto(browser) {
   try {
     await login(pa, 'admin', '1234');
     for (const [nome, url] of [
-      ['admin-painel', '/admin/dashboard'], ['admin-produtos', '/produto/listar'], ['admin-produto-novo', '/produto/cadastrar'],
-      ['admin-produto-editar', '/produto/editar/1'], ['admin-produto-visualizar', '/produto/visualizar/36'],
+      ['admin-painel', '/admin/dashboard'], ['admin-produtos', '/admin/produto/listar'], ['admin-produto-novo', '/admin/produto/cadastrar'],
+      ['admin-produto-editar', '/admin/produto/editar/1'], ['admin-produto-visualizar', '/admin/produto/visualizar/36'],
       ['admin-pedidos', '/admin/pedidos'], ['admin-separacao', '/admin/separacao'], ['admin-filamentos', '/admin/filamentos'],
       ['admin-acoes', '/admin/acoes'], ['admin-comercial', '/admin/comercial'], ['admin-cashback', '/admin/cashback'],
       ['admin-avaliacoes', '/admin/avaliacoes'], ['admin-historico', '/admin/historico'], ['admin-pix', '/admin/pix'],
