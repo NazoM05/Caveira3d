@@ -791,7 +791,7 @@
 
         <div class="rodape-base">
             <p th:unless="${#strings.isEmpty(txt['geral.rodapeCopyright'])}" th:text="${txt['geral.rodapeCopyright']}">© 2026 Caveira 3D. Projeto acadêmico, sem fins comerciais.</p>
-            <p class="rodape-endereco" th:unless="${#strings.isEmpty(txt['geral.rodapeEndereco'])}" th:with="endereco=${txt['geral.rodapeEndereco']}"><span th:text="${#strings.substringBefore(endereco, ' | CEP ')}">Rua Exemplo, 123 - Cidade/UF</span><span class="rodape-cep" th:text="${'CEP ' + #strings.substringAfter(endereco, ' | CEP ')}">CEP 00000-000</span></p>
+            <p class="rodape-endereco" th:unless="${#strings.isEmpty(txt['geral.rodapeEndereco'])}" th:with="endereco=${txt['geral.rodapeEndereco']}"><span th:text="${#strings.contains(endereco, ' | CEP ')} ? ${#strings.substringBefore(endereco, ' | CEP ')} : ${endereco}">Rua Exemplo, 123 - Cidade/UF</span><span class="rodape-cep" th:if="${#strings.contains(endereco, ' | CEP ')}" th:text="${'CEP ' + #strings.substringAfter(endereco, ' | CEP ')}">CEP 00000-000</span></p>
         </div>
     </footer>
 
