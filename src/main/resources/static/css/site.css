@@ -7457,3 +7457,11 @@ html[data-sem-favoritos] a[href$="/favoritos"] { display: none !important; }
 .orc-enviar { min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--primary-color); color: var(--primary-contrast, #fff); font: 800 13px var(--font-body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 .orc-enviar:hover { filter: brightness(1.15); }
 .orc-enviar:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
+/* Menu de filamentos por material e marca (sidebar) e marca na página do produto */
+.sidebar-filamentos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 4px; }
+.sidebar-filamentos .sidebar-filamento-material { flex-basis: 100%; }
+.sidebar-filamento-marca { margin-left: 34px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 12px; text-decoration: none; }
+.sidebar-filamento-marca + .sidebar-filamento-marca { margin-left: 0; }
+.sidebar-filamento-marca:hover, .sidebar-filamento-marca:focus-visible { background: var(--ink); color: #fff; }
+.detalhes-marca { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+.detalhes-marca strong { color: var(--ink); }

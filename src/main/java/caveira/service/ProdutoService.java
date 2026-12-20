@@ -308,6 +308,8 @@ public class ProdutoService {
 		atual.setPreco(form.getPreco());
 		atual.setCor(form.getCor());
 		atual.setTipo(form.getTipo());
+		atual.setMarca(form.getMarca() == null || form.getMarca().isBlank() ? null
+				: form.getMarca().trim().substring(0, Math.min(form.getMarca().trim().length(), 40)));
 		atual.setCategoria(form.getCategoria());
 		atual.setGenero(form.getGenero());
 		atual.setTamanho(form.getTamanho());

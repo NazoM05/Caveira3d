@@ -191,6 +191,7 @@
                                 th:attr="data-tamanho=${produto.tamanhoInicial}" th:disabled="${produto.tamanhoInicial == null}" th:text="${txt['pg.detalhes.btnCarrinho']}">Adicionar ao carrinho</button>
                     </div>
 
+                    <p class="detalhes-marca" th:unless="${#strings.isEmpty(produto.marca)}">Marca: <strong th:text="${produto.marca}">FusionX</strong></p>
                     <p class="detalhes-vendedor"><th:block th:text="${txt['pg.detalhes.vendidoPor']}">Vendido por</th:block> <strong th:text="${txt['geral.nomeLoja']}">Caveira 3D</strong></p>
                 </div>
 

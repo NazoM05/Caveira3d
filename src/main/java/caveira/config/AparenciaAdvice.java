@@ -81,6 +81,20 @@ public class AparenciaAdvice {
 		return campanhaService.todas().stream().filter(c -> c.noAr(hoje)).map(c -> TextosDinamicos.aplicar(c, regras, parcelas)).toList();
 	}
 
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	private caveira.repository.ProdutoRepository produtoRepository;
+
+	/** Menu "Filamentos": material → marcas à venda; o link abre a vitrine filtrada por categoria e busca "PLA FusionX". */
+	@ModelAttribute("filamentosMenu")
+	public Map<String, List<String>> filamentosMenu() {
+		Map<String, List<String>> menu = new java.util.LinkedHashMap<>();
+		if (produtoRepository == null) return menu;
+		for (Object[] l : produtoRepository.materiaisEMarcasDeFilamento()) {
+			menu.computeIfAbsent((String) l[0], k -> new java.util.ArrayList<>()).add((String) l[1]);
+		}
+		return menu;
+	}
+
 	/** Redes sociais do rodapé: só os endereços https preenchidos em Configurações › Textos do site. */
 	@ModelAttribute("redes")
 	public Map<String, String> redes() {

@@ -78,6 +78,14 @@
                     <a class="sidebar-conta-link" th:href="@{${c.link()}}"><svg th:replace="~{fragments/icones :: icone('campanhas')}"></svg><span th:text="${c.nome()}">Coleção</span></a>
                 </th:block>
                 <a class="sidebar-conta-link" th:href="@{/outlet}"><svg th:replace="~{fragments/icones :: icone('outlet')}"></svg><span th:text="${txt['geral.menuOutlet']}">Outlet</span></a>
+                <!-- Filamentos por material e marca (como na vitrine física): só o que está à venda -->
+                <th:block th:unless="${#maps.isEmpty(filamentosMenu)}">
+                    <p class="sidebar-conta-titulo sidebar-filamentos-titulo">Filamentos</p>
+                    <div class="sidebar-filamentos" th:each="g : ${filamentosMenu}">
+                        <a class="sidebar-conta-link sidebar-filamento-material" th:href="@{/home(categoria='FILAMENTO',busca=${g.key})}"><svg th:replace="~{fragments/icones :: icone('filamento')}"></svg><span th:text="${g.key}">PLA</span></a>
+                        <a class="sidebar-filamento-marca" th:each="m : ${g.value}" th:href="@{/home(categoria='FILAMENTO',busca=${g.key + ' ' + m})}" th:text="${m}">FusionX</a>
+                    </div>
+                </th:block>
                 <a class="sidebar-conta-link" th:href="@{/orcamento}"><svg th:replace="~{fragments/icones :: icone('filamento')}"></svg><span>Orçamento</span></a>
                 <a class="sidebar-conta-link" th:href="@{/login}" sec:authorize="isAnonymous()"><svg th:replace="~{fragments/icones :: icone('sair')}"></svg><span th:text="${txt['geral.menuEntrar']}">Login</span></a>
             </div>

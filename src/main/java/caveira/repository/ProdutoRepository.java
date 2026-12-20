@@ -77,6 +77,11 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 			@Param("g1") Genero g1, @Param("g2") Genero g2, @Param("todasCategorias") boolean todasCategorias,
 			Pageable pageable);
 
+	/** Material (coluna tipo) e marca dos filamentos à venda, para o menu "Filamentos" (PLA → FusionX, Elegoo...). */
+	@Query("select distinct p.tipo, p.marca from Produto p where p.categoria = caveira.model.Categoria.FILAMENTO"
+			+ " and p.status = true and p.marca is not null and p.tipo is not null order by p.tipo, p.marca")
+	List<Object[]> materiaisEMarcasDeFilamento();
+
 	/** Nomes dos produtos ativos (base da correção de digitação da busca). */
 	/** Novidades da home: ativos fora do Outlet, do cadastro mais recente para o mais antigo (sem data vai para o fim). */
 	@Query("""

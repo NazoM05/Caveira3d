@@ -163,6 +163,10 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   3MF, STEP ou ZIP, até 10 MB, guardado no banco como bytea); o admin vê em `/admin/orcamentos`, baixa o arquivo (sempre como
   download) e marca como respondido. Limite de 5 envios por hora por IP e campo invisível contra robôs. Link no menu, no
   rodapé e atalho no painel. Teste: `OrcamentoTests`.
+- **Marca** (`Produto.marca`, cadastro do produto): filamentos FusionX, Elegoo e Bambu Lab; impressoras Creality e Bambu Lab.
+  O menu lateral "Filamentos" lista material (coluna `tipo`) → marcas à venda (`AparenciaAdvice.filamentosMenu`) e abre a
+  vitrine com `categoria=FILAMENTO` e a busca "PLA FusionX"; por isso o nome do filamento segue
+  "Filamento <material> <marca> ...". Ideia tirada da Caverna 3D.
 - Código do pedido começa com `CV-`; referências no Asaas com `CAV3D-`.
 - Tamanhos: "Único", P, M e G (escala da impressão). Gênero não aparece (coluna fica UNISSEX).
 

@@ -23,7 +23,7 @@ ALTER TABLE cartao_salvo DROP CONSTRAINT IF EXISTS cartao_salvo_asaas_token_key;
 
 -- =====================================================================
 -- Carga inicial do catálogo Caveira 3D: 8 estátuas, bustos e miniaturas de personagens originais (exemplos), cada um
--- em 3 cores (Cinza e Branco em PLA; Dourado em PLA Silk, R$ 5,00 a mais), 6 impressoras e 8 carretéis de filamento.
+-- em 3 cores (Cinza e Branco em PLA; Dourado em PLA Silk, R$ 5,00 a mais), 6 impressoras e 13 carretéis de filamento (FusionX, Elegoo e Bambu Lab).
 -- Preços de exemplo: a loja confere e ajusta no painel.
 -- INSERT ... WHERE NOT EXISTS: só cria o produto que ainda não existe (o nome é único). Produto que já está
 -- no banco NÃO é alterado: preço, status, cor etc. editados pelo admin sobrevivem a reinícios. H2 e PostgreSQL.
@@ -62,14 +62,19 @@ SELECT v.* FROM (VALUES
     ('Impressora 3D Bambu Lab A1 Mini', 'Único', 2499.90, 'Nova', 'impressora-bambu-a1-mini.png', TRUE, NULL, 'IMPRESSORA', 'UNISSEX', 'IMPRESSORAS', FALSE, NULL, 'Versão compacta da A1, ideal para quem está começando. Área de impressão 180 x 180 x 180 mm. Nova, com garantia.'),
     ('Impressora 3D Creality Ender 3 V2 (Seminova)', 'Único', 899.90, 'Seminova', 'impressora-ender-3-v2-seminova.png', TRUE, NULL, 'IMPRESSORA', 'UNISSEX', 'IMPRESSORAS', TRUE, 10, 'Seminova revisada na oficina da Caveira 3D: bico, correias e mesa conferidos. Área de impressão 220 x 220 x 250 mm.'),
     ('Impressora 3D Creality K1 (Seminova)', 'Único', 2299.90, 'Seminova', 'impressora-creality-k1-seminova.png', TRUE, NULL, 'IMPRESSORA', 'UNISSEX', 'IMPRESSORAS', FALSE, NULL, 'Seminova revisada na oficina da Caveira 3D, com teste de impressão antes da entrega. Área de impressão 220 x 220 x 250 mm.'),
-    ('Filamento PLA 1,75 mm 1 kg Preto', 'Único', 99.90, 'PLA', 'filamento-pla-preto.png', TRUE, 'Preto', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA 1,75 mm. Fácil de imprimir, ideal para peças decorativas e protótipos.'),
-    ('Filamento PLA 1,75 mm 1 kg Branco', 'Único', 99.90, 'PLA', 'filamento-pla-branco.png', TRUE, 'Branco', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA 1,75 mm. Fácil de imprimir, ideal para peças decorativas e protótipos.'),
-    ('Filamento PLA 1,75 mm 1 kg Vermelho', 'Único', 99.90, 'PLA', 'filamento-pla-vermelho.png', TRUE, 'Vermelho', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA 1,75 mm. Fácil de imprimir, ideal para peças decorativas e protótipos.'),
-    ('Filamento PLA 1,75 mm 1 kg Azul', 'Único', 99.90, 'PLA', 'filamento-pla-azul.png', TRUE, 'Azul', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA 1,75 mm. Fácil de imprimir, ideal para peças decorativas e protótipos.'),
-    ('Filamento PETG 1,75 mm 1 kg Preto', 'Único', 109.90, 'PETG', 'filamento-petg-preto.png', TRUE, 'Preto', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PETG 1,75 mm. Mais resistente a impacto e calor que o PLA.'),
-    ('Filamento PETG 1,75 mm 1 kg Branco', 'Único', 109.90, 'PETG', 'filamento-petg-branco.png', TRUE, 'Branco', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PETG 1,75 mm. Mais resistente a impacto e calor que o PLA.'),
-    ('Filamento PETG 1,75 mm 1 kg Azul', 'Único', 109.90, 'PETG', 'filamento-petg-azul.png', TRUE, 'Azul', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PETG 1,75 mm. Mais resistente a impacto e calor que o PLA.'),
-    ('Filamento PLA Silk 1,75 mm 1 kg Dourado', 'Único', 129.90, 'PLA Silk', 'filamento-silk-dourado.png', TRUE, 'Dourado', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA Silk 1,75 mm, com acabamento acetinado brilhante.')
+    ('Filamento PLA FusionX 1,75 mm 1 kg Preto', 'Único', 99.90, 'PLA', 'filamento-pla-preto.png', TRUE, 'Preto', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA 1,75 mm FusionX. Fácil de imprimir, ideal para peças decorativas e protótipos.'),
+    ('Filamento PLA FusionX 1,75 mm 1 kg Branco', 'Único', 99.90, 'PLA', 'filamento-pla-branco.png', TRUE, 'Branco', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA 1,75 mm FusionX. Fácil de imprimir, ideal para peças decorativas e protótipos.'),
+    ('Filamento PLA FusionX 1,75 mm 1 kg Vermelho', 'Único', 99.90, 'PLA', 'filamento-pla-vermelho.png', TRUE, 'Vermelho', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA 1,75 mm FusionX. Fácil de imprimir, ideal para peças decorativas e protótipos.'),
+    ('Filamento PLA FusionX 1,75 mm 1 kg Azul', 'Único', 99.90, 'PLA', 'filamento-pla-azul.png', TRUE, 'Azul', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA 1,75 mm FusionX. Fácil de imprimir, ideal para peças decorativas e protótipos.'),
+    ('Filamento PLA Elegoo Matte 1,75 mm 1 kg Preto', 'Único', 109.90, 'PLA', 'filamento-pla-matte-preto.png', TRUE, 'Preto', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA Matte 1,75 mm Elegoo, com acabamento fosco que disfarça as camadas.'),
+    ('Filamento PLA Elegoo Matte 1,75 mm 1 kg Branco', 'Único', 109.90, 'PLA', 'filamento-pla-matte-branco.png', TRUE, 'Branco', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA Matte 1,75 mm Elegoo, com acabamento fosco que disfarça as camadas.'),
+    ('Filamento PLA Elegoo Matte 1,75 mm 1 kg Cinza', 'Único', 109.90, 'PLA', 'filamento-pla-matte-cinza.png', TRUE, 'Cinza', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA Matte 1,75 mm Elegoo, com acabamento fosco que disfarça as camadas.'),
+    ('Filamento PLA Bambu Lab Basic 1,75 mm 1 kg Preto', 'Único', 149.90, 'PLA', 'filamento-pla-bambu-preto.png', TRUE, 'Preto', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA Basic 1,75 mm Bambu Lab, com carretel reutilizável compatível com AMS.'),
+    ('Filamento PLA Bambu Lab Basic 1,75 mm 1 kg Branco', 'Único', 149.90, 'PLA', 'filamento-pla-bambu-branco.png', TRUE, 'Branco', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA Basic 1,75 mm Bambu Lab, com carretel reutilizável compatível com AMS.'),
+    ('Filamento PETG FusionX 1,75 mm 1 kg Preto', 'Único', 109.90, 'PETG', 'filamento-petg-preto.png', TRUE, 'Preto', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PETG 1,75 mm FusionX. Mais resistente a impacto e calor que o PLA.'),
+    ('Filamento PETG FusionX 1,75 mm 1 kg Branco', 'Único', 109.90, 'PETG', 'filamento-petg-branco.png', TRUE, 'Branco', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PETG 1,75 mm FusionX. Mais resistente a impacto e calor que o PLA.'),
+    ('Filamento PETG FusionX 1,75 mm 1 kg Azul', 'Único', 109.90, 'PETG', 'filamento-petg-azul.png', TRUE, 'Azul', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PETG 1,75 mm FusionX. Mais resistente a impacto e calor que o PLA.'),
+    ('Filamento PLA Silk FusionX 1,75 mm 1 kg Dourado', 'Único', 129.90, 'PLA Silk', 'filamento-silk-dourado.png', TRUE, 'Dourado', 'FILAMENTO', 'UNISSEX', 'FILAMENTOS', FALSE, NULL, 'Carretel de 1 kg de PLA Silk 1,75 mm FusionX, com acabamento acetinado brilhante.')
 ) AS v(nome, tamanho, preco, tipo, imagem_frente, status, cor, categoria, genero, colecao, outlet, desconto_outlet, descricao)
 WHERE NOT EXISTS (SELECT 1 FROM produto p WHERE p.nome = v.nome);
 
@@ -129,6 +134,18 @@ UPDATE produto SET peso_gramas = 180, tempo_impressao_min = 600, altura_camada_m
  WHERE nome LIKE 'Busto %' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
 UPDATE produto SET peso_gramas = 15, tempo_impressao_min = 150, altura_camada_mm = 0.08, preenchimento_pct = 20, dimensoes = '3,2 x 3,2 x 5 cm'
  WHERE nome LIKE 'Miniatura %' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
+
+-- Marca dos produtos de revenda (uma vez, marcador 'marcas-v1'): organiza o menu "Filamentos" por material e marca
+UPDATE produto SET marca = CASE
+        WHEN nome LIKE '% FusionX %' THEN 'FusionX'
+        WHEN nome LIKE '% Elegoo %' THEN 'Elegoo'
+        WHEN nome LIKE '% Bambu Lab %' THEN 'Bambu Lab'
+        WHEN nome LIKE '% Creality %' THEN 'Creality'
+        WHEN nome LIKE 'Estátua %' OR nome LIKE 'Busto %' OR nome LIKE 'Miniatura %' THEN 'Caveira 3D'
+    END
+ WHERE marca IS NULL AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'marcas-v1');
+INSERT INTO seed_controle (chave)
+SELECT 'marcas-v1' WHERE NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'marcas-v1');
 
 INSERT INTO filamento (material, cor, marca, peso_carretel_gramas, restante_gramas, minimo_gramas, atualizado_em)
 SELECT v.* FROM (VALUES

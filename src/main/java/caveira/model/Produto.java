@@ -98,6 +98,10 @@ public class Produto {
 	@Column(length = 1000)
 	private String descricao;
 
+	// Fabricante (ex.: FusionX, Elegoo): aparece na página do produto e organiza o menu de filamentos
+	@Column(length = 40)
+	private String marca;
+
 	// Materiais oferecidos, separados por vírgula (ex.: "PLA,PETG"). Vazio = só PLA.
 	@Column(length = 60)
 	private String materiais;
