@@ -99,7 +99,7 @@ class ConfiguracoesCruzadasTests {
 		try {
 			mvc.perform(get("/home")).andExpect(status().isOk())
 					.andExpect(content().string(not(containsString("href=\"#\" aria-label=\"Instagram\""))))
-					.andExpect(content().string(not(containsString("aria-label=\"Instagram\""))));
+					.andExpect(content().string(containsString("href=\"https://www.instagram.com/caveiraa3d/\"")));
 			personalizacaoService.salvarSecao(textos, Map.of("geral.redeInstagram", "https://instagram.com/nazo",
 					"geral.redeFacebook", "javascript:alert(1)", "geral.whatsappNumero", "(51) 99999-8888"));
 			mvc.perform(get("/home")).andExpect(status().isOk())

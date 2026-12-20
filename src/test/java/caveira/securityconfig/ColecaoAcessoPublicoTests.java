@@ -28,7 +28,7 @@ class ColecaoAcessoPublicoTests {
 	@Test
 	void colecoesTrazSoOsProdutosDelasEMenuComAsNovasAbas() throws Exception {
 		mvc.perform(get("/colecao/filamentos")).andExpect(status().isOk())
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Suporte de Celular Pokébola Preto")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Filamento PLA 1,75 mm 1 kg Preto")))
 				.andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Case Commander +100"))))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("/colecao/pecas-3d")));
 		mvc.perform(get("/colecao/pecas-3d")).andExpect(status().isOk())

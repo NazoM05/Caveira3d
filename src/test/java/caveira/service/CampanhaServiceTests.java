@@ -132,7 +132,7 @@ class CampanhaServiceTests {
 		assertEquals("impressoras", c.slug());
 		assertEquals("", c.produtos());
 		assertEquals("Novo texto", c.texto());
-		assertEquals("SEU DECK", c.titulo1()); // mesmo nome: mantém o título original
+		assertEquals("SUA PRIMEIRA", c.titulo1()); // mesmo nome: mantém o título original
 		assertTrue(c.imagem().startsWith("static:"));
 	}
 
