@@ -38,9 +38,9 @@ async function contexto(browser) {
 
   const [c1, p] = await contexto(browser);
   for (const [nome, url] of [
-    ['home', '/'], ['peca-impressa', '/detalhes/1'], ['impressora', '/detalhes/36'], ['filamento', '/detalhes/42'],
+    ['home', '/'], ['peca-impressa', '/detalhes/1'], ['impressora', '/detalhes/25'], ['filamento', '/detalhes/31'],
     ['colecao-impressoras', '/colecao/impressoras'], ['colecao-filamentos', '/colecao/filamentos'],
-    ['colecao-pecas-3d', '/colecao/pecas-3d'], ['outlet', '/outlet'], ['busca', '/pesquisa?p=filamento'],
+    ['colecao-pecas-3d', '/colecao/pecas-3d'], ['outlet', '/outlet'], ['busca', '/pesquisa?p=dragao'],
     ['sobre', '/sobre'], ['trocas-e-devolucoes', '/trocas-e-devolucoes'], ['frete-e-entrega', '/frete-e-entrega'],
     ['termos', '/termos-e-condicoes'], ['privacidade', '/politica-de-privacidade'], ['login', '/login'],
     ['criar-conta', '/criar-conta'], ['esqueci-senha', '/esqueci-senha'], ['pagina-nao-encontrada', '/pagina-que-nao-existe'],
@@ -61,7 +61,7 @@ async function contexto(browser) {
     await login(pa, 'admin', '1234');
     for (const [nome, url] of [
       ['admin-painel', '/admin/dashboard'], ['admin-produtos', '/admin/produto/listar'], ['admin-produto-novo', '/admin/produto/cadastrar'],
-      ['admin-produto-editar', '/admin/produto/editar/1'], ['admin-produto-visualizar', '/admin/produto/visualizar/36'],
+      ['admin-produto-editar', '/admin/produto/editar/1'], ['admin-produto-visualizar', '/admin/produto/visualizar/25'],
       ['admin-pedidos', '/admin/pedidos'], ['admin-separacao', '/admin/separacao'], ['admin-filamentos', '/admin/filamentos'],
       ['admin-acoes', '/admin/acoes'], ['admin-comercial', '/admin/comercial'], ['admin-cashback', '/admin/cashback'],
       ['admin-avaliacoes', '/admin/avaliacoes'], ['admin-historico', '/admin/historico'], ['admin-pix', '/admin/pix'],
