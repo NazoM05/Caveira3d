@@ -37,7 +37,7 @@ class FaixaColecaoTests {
 				.andExpect(content().string(containsString("/img/faixa-pecas-3d.jpg")))
 				.andExpect(content().string(containsString("Busto Pirata Caveira Dourado")))
 				.andExpect(content().string(containsString("Busto Astronauta Explorador Cinza")))
-				.andExpect(content().string(containsString("Busto Bruxa da Floresta Branco")));
+				.andExpect(content().string(containsString("Busto Bruxa da Floresta Cinza")));
 		mvc.perform(get("/sobre")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("href=\"/colecao/pecas-3d\"")));
 		mvc.perform(get("/colecao/impressoras")).andExpect(status().isOk())

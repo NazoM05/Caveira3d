@@ -48,6 +48,9 @@ public class AdminDashboardController {
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private caveira.service.FilamentoService filamentoService;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private caveira.service.OrcamentoService orcamentoService;
+
     /** Tamanhos com até esta quantidade entram no alerta de estoque baixo. */
     static final int LIMITE_ESTOQUE_BAIXO = 2;
 
@@ -91,6 +94,7 @@ public class AdminDashboardController {
         model.addAttribute("estornosPendentes",
                 pedidoRepository.findAllByEstornoStatusIsNotNullAndEstornoStatusNotOrderByCriadoEmDescIdDesc("CONFIRMADO"));
         model.addAttribute("avaliacoesPendentes", avaliacaoService == null ? 0L : avaliacaoService.totalPendentes());
+        model.addAttribute("orcamentosNovos", orcamentoService == null ? 0L : orcamentoService.totalNovos());
         model.addAttribute("filamentosAcabando", filamentoService == null ? 0L : filamentoService.totalAcabando());
         // Alerta de estoque: tamanhos esgotados ou quase (produtos ativos)
         var baixo = produtoService.estoqueBaixo(LIMITE_ESTOQUE_BAIXO);

@@ -159,6 +159,10 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   **Preços e produtos de exemplo**: a loja troca pelos reais no painel. As imagens são ilustrações geradas por script; trocar por fotos.
 - Coleções fixas: Impressoras 3D (`/colecao/impressoras`), Feirão de Filamentos (`/colecao/filamentos`) e Peças 3D
   (`/colecao/pecas-3d`); a home e o Outlet mostram tudo.
+- **Orçamento** (`/orcamento`, `OrcamentoController`, `Orcamento`): o cliente envia a ideia e/ou um arquivo 3D (STL, OBJ,
+  3MF, STEP ou ZIP, até 10 MB, guardado no banco como bytea); o admin vê em `/admin/orcamentos`, baixa o arquivo (sempre como
+  download) e marca como respondido. Limite de 5 envios por hora por IP e campo invisível contra robôs. Link no menu, no
+  rodapé e atalho no painel. Teste: `OrcamentoTests`.
 - Código do pedido começa com `CV-`; referências no Asaas com `CAV3D-`.
 - Tamanhos: "Único", P, M e G (escala da impressão). Gênero não aparece (coluna fica UNISSEX).
 

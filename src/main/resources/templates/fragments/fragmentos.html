@@ -78,6 +78,7 @@
                     <a class="sidebar-conta-link" th:href="@{${c.link()}}"><svg th:replace="~{fragments/icones :: icone('campanhas')}"></svg><span th:text="${c.nome()}">Coleção</span></a>
                 </th:block>
                 <a class="sidebar-conta-link" th:href="@{/outlet}"><svg th:replace="~{fragments/icones :: icone('outlet')}"></svg><span th:text="${txt['geral.menuOutlet']}">Outlet</span></a>
+                <a class="sidebar-conta-link" th:href="@{/orcamento}"><svg th:replace="~{fragments/icones :: icone('filamento')}"></svg><span>Orçamento</span></a>
                 <a class="sidebar-conta-link" th:href="@{/login}" sec:authorize="isAnonymous()"><svg th:replace="~{fragments/icones :: icone('sair')}"></svg><span th:text="${txt['geral.menuEntrar']}">Login</span></a>
             </div>
 
@@ -772,6 +773,7 @@
                     <a th:href="@{/termos-e-condicoes}" th:text="${txt['geral.rodapeTermos']}">Termos e Condições</a>
 
                     <h4 th:text="${txt['geral.rodapeAtendimento']}">Atendimento</h4>
+                    <a th:href="@{/orcamento}">Peça um orçamento</a>
                     <a th:if="${whatsappLink != null and !#strings.isEmpty(txt['geral.rodapeWhatsapp'])}" th:href="${whatsappLink}" target="_blank" rel="noopener" th:text="${txt['geral.rodapeWhatsapp']}">WhatsApp (SAC)</a>
                     <span class="rodape-texto" th:if="${whatsappLink == null and !#strings.isEmpty(txt['geral.rodapeWhatsapp'])}" th:text="${txt['geral.rodapeWhatsapp']}">WhatsApp (SAC)</span>
                     <a th:unless="${#strings.isEmpty(txt['geral.rodapeEmail'])}" th:href="'mailto:' + ${txt['geral.rodapeEmail']}"

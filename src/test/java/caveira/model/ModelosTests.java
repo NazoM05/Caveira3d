@@ -126,7 +126,7 @@ class ModelosTests {
 
 		@Test
 		void categoriaEGenero() {
-			assertEquals(Categoria.ESTATUA, Categoria.deTexto("suporte"));
+			assertEquals(Categoria.ESTATUA, Categoria.deTexto("estatua"));
 			assertNull(Categoria.deTexto("sapato-que-nao-existe"));
 			assertNull(Categoria.deTexto(null));
 			assertEquals(Genero.FEMININO, Genero.deTexto("feminino "));

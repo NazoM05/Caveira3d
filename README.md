@@ -13,6 +13,7 @@ com as mesmas funções e a marca, o contato e o catálogo da Caveira 3D.
 ### Para o cliente
 - Vitrine com busca (com correção de digitação), filtro por categoria, ordenação, Outlet com preço riscado e coleções
   temáticas: **Impressoras 3D**, **Feirão de Filamentos** e **Peças 3D**.
+- Página **Orçamento**: o cliente envia o arquivo 3D ou descreve a ideia, e a loja responde pelo painel.
 - Página do produto com estoque, avaliações, "Combina com" e "Avise-me quando chegar"; nas estátuas, bustos e miniaturas, as
   **cores de filamento**, a escolha de **material** (PLA, PETG, PLA Silk) e a **ficha técnica**.
 - Favoritos, carrinho (salvo na conta) e checkout com vários endereços salvos.
