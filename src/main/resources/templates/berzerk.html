@@ -89,7 +89,7 @@
         <nav th:replace="~{fragments/fragmentos :: paginacao}"></nav>
     </main>
 
-    <!-- Venha nos visitar: loja física, só na 1ª página da home sem filtros (endereço de Configurações › Textos) -->
+    <!-- Seção da loja física: só na 1ª página da home sem filtros (endereço de Configurações › Textos) -->
     <section class="visita" aria-labelledby="visitaTitulo"
              th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.rodapeEndereco'])}"
              th:with="endereco=${#strings.contains(txt['geral.rodapeEndereco'], ' | CEP ')} ? ${#strings.substringBefore(txt['geral.rodapeEndereco'], ' | CEP ')} : ${txt['geral.rodapeEndereco']}">
