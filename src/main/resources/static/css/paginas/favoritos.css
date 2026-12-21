@@ -7,7 +7,7 @@
 
 
 /* Página de favoritos: estado vazio + link do coração no topo */
-a.el-cart-trigger { text-decoration: none; }
+
 .favoritos-vazio {
     display: flex;
     flex-direction: column;
@@ -26,6 +26,6 @@ a.el-cart-trigger { text-decoration: none; }
 
 /* ---------- Página de favoritos ---------- */
 /* Sem a busca no topo, o carrinho continua colado na direita, no mesmo ponto das outras telas */
-.el-top-actions-isolado { margin-left: auto; }
+
 /* O card inteiro leva aos detalhes do produto (o clique é tratado no jshome.js) */
 #listaFavoritos .produto-card { cursor: pointer; }

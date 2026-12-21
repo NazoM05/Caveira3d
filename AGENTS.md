@@ -354,6 +354,14 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   arquivo com declaração solta ou chave aberta. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI).
   Branch `feat/claude-css-compartilhado`.
 
+- 2026-12-21 — Claude: **auditoria da quebra do CSS por página.** Para cada página, as classes que ela usa (com os
+  fragmentos que inclui) foram cruzadas com os seletores do `site.css` antigo: 219 regras usadas por uma página mas
+  deixadas no arquivo de outra (formulários de endereço do checkout, alertas, aviso de completar perfil na home, itens
+  de pedido no admin, Pix, carteira, botões do topo...) voltaram para o fim do `base.css`, cada uma com o arquivo de
+  origem anotado. Prints de todas as telas em 390 px e 1440 px conferidos. Junto: rodapé só com a logo (sem o nome
+  repetido em texto grande). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch
+  `feat/claude-css-compartilhado-2`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

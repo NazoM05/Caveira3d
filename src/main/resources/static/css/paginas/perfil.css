@@ -73,14 +73,13 @@
 }
 
 /* Etiqueta "Padrão" legível no modo escuro (fundo claro --ink exige texto escuro) */
-:root[data-theme="dark"] .cartao-tag:not(.cartao-tag-alerta):not(.endereco-tag) { color: #101010; background: #ededed; }
+
 
 /* Modo escuro: cartões salvos, opções de cartão e botões da carteira tinham fundo branco fixo com texto claro */
-:root[data-theme="dark"] .cartao-opcao,
-:root[data-theme="dark"] .cartao-salvo { background: #1e1e1e; border-color: #383838; }
-:root[data-theme="dark"] .cartao-btn { background: #242424; border-color: #4a4a4a; color: var(--ink); }
-:root[data-theme="dark"] .cartao-btn:hover { border-color: #ededed; }
-:root[data-theme="dark"] .cartao-btn-perigo { color: #ff8a80; }
+
+
+
+
 
 /* Banners com o(s) personagem(ns) no centro da arte: texto compacto à esquerda, imagem centralizada em telas menores */
 /* ============ Incentivo ao perfil completo (elegibilidade a promoções e campanhas) ============ */
@@ -111,42 +110,20 @@
 .perfil-completude-lista a:hover { background: color-mix(in srgb, var(--cor-selo) 10%, transparent); }
 .perfil-completude-lista a:active { transform: scale(.96); }
 
-.aviso-perfil {
-    display: flex; align-items: center; gap: 14px; margin: 18px 0 6px; padding: 12px 14px 12px 12px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--bg, #fff);
-    box-shadow: 0 6px 22px rgba(0, 0, 0, .07); animation: mo-sobe .4s var(--mo-ease, ease) backwards;
-    transition: opacity .25s ease, transform .25s ease;
-}
-.aviso-perfil[hidden] { display: none; }
+
+
 .aviso-perfil.aviso-perfil-saindo { opacity: 0; transform: translateY(-6px); }
-.aviso-perfil-anel {
-    --pct: 0; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
-    background: conic-gradient(var(--vermelho-acao, #D32F2F) calc(var(--pct) * 1%), var(--line) 0);
-}
-.aviso-perfil-anel span {
-    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--bg, #fff); font: 700 12px/1 var(--font-body);
-}
-.aviso-perfil-texto { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.aviso-perfil-texto strong { font: 700 15px/1.25 var(--font-body); }
-.aviso-perfil-texto span { color: var(--muted); font: 500 13px/1.4 var(--font-body); }
-.aviso-perfil-btn {
-    flex: 0 0 auto; min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 8px;
-    background: var(--vermelho-acao, #D32F2F); color: #fff; text-decoration: none; font: 700 13px/1 var(--font-body);
-    transition: transform .15s ease, filter .2s ease;
-}
-.aviso-perfil-btn:hover { filter: brightness(1.08); }
-.aviso-perfil-btn:active { transform: scale(.96); }
-.aviso-perfil-fechar {
-    flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent;
-    color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer;
-}
-.aviso-perfil-fechar:hover { background: var(--line); color: var(--ink); }
-@media (max-width: 600px) {
-    .aviso-perfil { flex-wrap: wrap; position: relative; padding-right: 44px; }
-    .aviso-perfil-btn { flex: 1 1 100%; justify-content: center; }
-    .aviso-perfil-fechar { position: absolute; top: 6px; right: 6px; }
-}
+
+
+
+
+
+
+
+
+
+
+
 /* Área perigosa do perfil: contraste e foco visível também no tema escuro. */
 .conta-area-perigosa { border:1px solid color-mix(in srgb, #b42318 38%, var(--line)); }
 .conta-area-perigosa > p { color:var(--ink); line-height:1.65; }

@@ -8,52 +8,32 @@
 /* ==========================================================
    Admin: aba Pedidos (lista + acompanhamento)
    ========================================================== */
-.status-pedido {
-    display: inline-block;
-    margin-right: 6px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font: 800 10px var(--font-body);
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    border: 1px solid transparent;
-}
+
 .status-pedido-aguardando { background: #FFF3BF; color: #5C4400; border-color: #E0B000; }
-.status-pedido-pago { background: #DBEAFE; color: #1E3A8A; border-color: #93C5FD; }
-.status-pedido-separacao { background: #EDE9FE; color: #4C1D95; border-color: #C4B5FD; }
-.status-pedido-separado { background: #FFEDD5; color: #7C2D12; border-color: #FDBA74; }
-.status-pedido-enviado { background: var(--primary-color); color: var(--primary-contrast); }
+
+
+
+
 .status-pedido-entregue { background: #DCFCE7; color: #14532D; border-color: #86EFAC; }
 .status-pedido-cancelado { background: #fff; color: #b3202a; border-color: #b3202a; text-decoration: line-through; }
 
-.pedidos-codigo { color: var(--ink); font: 800 14px var(--font-body); letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
-.pedidos-codigo:hover { text-decoration: underline; }
-.pedidos-data { white-space: nowrap; color: var(--muted); font-size: 13px !important; }
-.pedidos-col-num { text-align: center !important; }
+
+
+
+
 .pedidos-tabela .listagem-col-nome { display: block; }
 
-.pedido-admin-rotulo { margin: 0 0 6px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+
 .pedido-admin-codigo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; letter-spacing: .02em; }
 .pedido-admin-totais { margin-top: 16px; }
-.pedido-admin .adm-topo { align-items: flex-start; }
 
-.pedido-admin-campos { display: flex; flex-direction: column; gap: 8px; }
-.pedido-admin-campos .adm-rotulo { margin-top: 6px; }
-.pedido-admin-campos .adm-campo {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    background: #fff;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    font: 500 14px var(--font-body);
-    resize: vertical;
-}
-.pedido-admin-campos .adm-campo:focus { outline: none; border-color: var(--ink); }
-.pedido-admin-campos .adm-campo:disabled { color: var(--muted); background: var(--soft); }
-.pedido-admin-campos .btn-comprar { margin-top: 10px; }
+
+
+
+
+
+
+
 
 .pedido-historico { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
 .pedido-historico li { position: relative; padding: 0 0 18px 22px; border-left: 2px solid var(--line); margin-left: 6px; }
@@ -64,12 +44,12 @@
 .pedido-historico-obs { margin: 6px 0 0; font: 500 14px/1.5 var(--font-body); color: var(--ink); white-space: pre-line; }
 
 /* Tela do cliente: código do pedido em destaque */
-.pedido-codigo-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 6px; padding: 12px 22px; border: 2px dashed var(--primary-color); border-radius: 6px; background: #fff; }
-.pedido-codigo-box small { font: 800 10px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.pedido-codigo { font: 800 22px var(--font-body); letter-spacing: .06em; color: var(--ink); }
+
+
+
 
 /* Painel do administrador: sem barra de anúncios (só a loja mostra) */
-.admin-ui .barra-anuncios { display: none; }
+
 
 /* =====================================================================
    Histórico de alterações dos pedidos (/admin/historico)
@@ -113,12 +93,12 @@
 }
 
 /* Pix (Asaas) na tela do pedido */
-.pedido-pix { margin-bottom: 24px; }
-.pix-conteudo { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-.pix-qr { width: 220px; height: 220px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 8px; }
-.pix-texto { flex: 1 1 260px; min-width: 0; }
-.pix-codigo { width: 100%; box-sizing: border-box; resize: none; margin: 8px 0 12px; padding: 10px; font: 500 12px/1.4 monospace; border: 1px solid var(--line); border-radius: 6px; background: #fafafa; }
-.pix-validade { margin-top: 12px; font: 500 12px var(--font-body); color: var(--muted); }
+
+
+
+
+
+
 /* Trocas e devoluções no pedido do admin: separa uma solicitação da outra */
 .adm-devolucao + .adm-devolucao { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--borda, #e5e5e5); }
 .adm-devolucao-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }

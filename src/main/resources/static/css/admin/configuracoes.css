@@ -34,7 +34,7 @@
    Personalização (Admin > Configurações): textos e cores por item e por página
    ========================================================== */
 /* A frase do painel do login/cadastro aceita quebra de linha digitada na tela de configurações */
-.login-titulo { white-space: pre-line; }
+
 
 .config-container { max-width: 1560px; margin: 0 auto; padding: 28px 20px 72px; }
 .config-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr) minmax(320px, 440px); gap: 24px; align-items: start; }
@@ -119,8 +119,8 @@
 .config-menu .config-busca { margin-bottom: 8px; }
 
 .config-filtro { display: flex; flex-direction: column; gap: 6px; }
-.config-contagem { align-self: flex-end; color: var(--muted); font: 600 11px var(--font-body); font-variant-numeric: tabular-nums; }
-.config-contagem.perto { color: #b42318; }
+
+
 .config-form .config-acoes, .cadastro-form .config-acoes { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .config-acoes .adm-btn { width: auto; }
 .config-status { flex: 1 1 100%; color: var(--muted); font: 600 13px var(--font-body); }
@@ -212,11 +212,11 @@
 .camp-guia-ex { display: grid; grid-template-columns: 40% 1fr; aspect-ratio: 3 / 1; margin: 6px 0; border: 1px dashed var(--primary-color); border-radius: 6px; font: 600 11px var(--font-body); text-align: center; }
 .camp-guia-ex span { display: grid; place-items: center; padding: 4px; }
 .camp-guia-ex span:first-child { border-right: 1px dashed var(--primary-color); background: rgba(128, 128, 128, .18); }
-.camp-valida { margin: 0; font: 600 13px/1.4 var(--font-body); color: var(--muted); }
+
 .camp-valida-ok { color: #15803d; }
-.camp-valida-aviso { color: #b45309; }
+
 :root[data-theme="dark"] .camp-valida-ok { color: #4ade80; }
-:root[data-theme="dark"] .camp-valida-aviso { color: #fbbf24; }
+
 .camp-prod-lista { max-height: 220px; overflow-y: auto; margin: 10px 0 6px; display: grid; grid-template-columns: 1fr; border: 1px solid var(--line); border-radius: 6px; }
 .camp-prod { display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-height: 40px; border-top: 1px solid var(--line); font: 500 13px var(--font-body); color: var(--ink); cursor: pointer; }
 .camp-prod:first-child { border-top: 0; }
@@ -252,10 +252,10 @@
 .cp-cab h4 { margin: 0; font: 400 26px/1 Anton, Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; border-bottom: 3px solid var(--cp-acento); align-self: flex-start; }
 .cp-cab small { font: 600 12px var(--font-body); opacity: .92; }
 .cp-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; }
-.cp-card { border: 1px solid var(--line); border-radius: 6px; padding: 6px; background: var(--soft); font: 600 11px/1.3 var(--font-body); color: var(--ink); min-width: 0; }
-.cp-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; margin-bottom: 4px; }
-.cp-card b { display: block; overflow-wrap: anywhere; }
-.cp-vazio { grid-column: 1 / -1; margin: 0; padding: 10px; text-align: center; color: var(--muted); font: 500 13px var(--font-body); }
+
+
+
+
 
 @media (max-width: 900px) {
     .camp-grade { grid-template-columns: 1fr; }
@@ -326,20 +326,13 @@
 .cup-tabela { width: 100%; border-collapse: collapse; font: 500 13px var(--font-body); }
 .cup-tabela th, .cup-tabela td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
 .cup-tabela th { font: 700 11px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.checkout-cupom { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); }
-.checkout-cupom-linha { display: flex; gap: 8px; }
-.checkout-cupom-linha input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; font: 600 14px var(--font-body); text-transform: uppercase; }
-.checkout-cupom-linha .adm-btn { min-height: 44px; }
-.checkout-cupom-ok { margin: 0; font: 600 13px var(--font-body); color: #15803d; }
-.checkout-cupom-erro { margin: 0; font: 600 13px var(--font-body); color: #b91c1c; }
-.adm-cupons-resumo { margin: 0 0 12px; font: 500 14px var(--font-body); color: var(--muted); }
-.adm-cupons-resumo b { color: var(--ink); }
+
+
+
+
+
+
+
+
 /* Tabela de cupons no dashboard: no celular continua tabela, com rolagem lateral (a de pedidos vira cartões) */
-@media (max-width: 700px) {
-    body.admin-dashboard-page .adm-tabela-larga .adm-table-wrap { overflow-x: auto; }
-    body.admin-dashboard-page .adm-tabela-larga table { display: table; white-space: nowrap; }
-    body.admin-dashboard-page .adm-tabela-larga thead { display: table-header-group; }
-    body.admin-dashboard-page .adm-tabela-larga tbody { display: table-row-group; }
-    body.admin-dashboard-page .adm-tabela-larga tr { display: table-row; }
-    body.admin-dashboard-page .adm-tabela-larga td { display: table-cell; padding: 8px; border-bottom: 1px solid #e9ebef; font-size: 13px; }
-}
+
