@@ -366,8 +366,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   deixadas no arquivo de outra (formulários de endereço do checkout, alertas, aviso de completar perfil na home, itens
   de pedido no admin, Pix, carteira, botões do topo...) voltaram para o fim do `base.css`, cada uma com o arquivo de
   origem anotado. Prints de todas as telas em 390 px e 1440 px conferidos. Junto: rodapé só com a logo (sem o nome
-  repetido em texto grande). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch
+  repetido em texto grande). Status: 🟢 CONCLUÍDO E VALIDADO (CI verde; prints 390/1440 px conferidos; PR #27). Branch
   `feat/claude-css-compartilhado-2`.
+
+- 2026-12-21 — Claude: Admin › Filamentos no celular: campo de ajuste e botões quebram linha em vez de se espremer;
+  cadastro de carretel com campos no estilo do painel (`admin/filamentos.css`). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE (aguardando CI). Branch `feat/claude-filamentos-celular`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
