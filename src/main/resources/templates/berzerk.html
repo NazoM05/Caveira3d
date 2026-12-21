@@ -103,7 +103,7 @@
             <h2 class="visita-titulo" id="visitaTitulo">Venha nos visitar</h2>
             <p class="visita-endereco" th:text="${#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco}">Rua Bota Fogo, 761 - Loja 12, Gravataí/RS</p>
             <p class="visita-horario" th:if="${#strings.contains(endereco, ' · ')}" th:text="${#strings.capitalize(#strings.substringAfter(endereco, ' · '))}">Das 10h às 19h</p>
-            <p class="visita-sub">Veja as impressoras funcionando, escolha seu filamento e traga a sua impressora para manutenção.</p>
+            <p class="visita-sub">Estamos no <strong>Willi Garden Mall</strong>. Venha conhecer a oficina 3D, os produtos e as máquinas que tornam possível imprimir as suas ideias.</p>
             <div class="visita-acoes">
                 <a class="visita-btn" target="_blank" rel="noopener"
                    th:href="${'https://www.google.com/maps/search/?api=1&query=' + #uris.escapeQueryParam(#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco)}">Como chegar</a>

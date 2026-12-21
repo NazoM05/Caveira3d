@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Conheça a Caveira 3D, de Gravataí/RS: impressoras 3D novas e seminovas, filamentos, peças impressas e manutenção.">
+    <meta name="description" content="Conheça a Caveira 3D, a maior do Rio Grande do Sul no segmento de impressão 3D: impressoras, filamentos, peças e oficina no Willi Garden Mall, em Gravataí.">
 
     <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
     <th:block th:replace="~{fragments/css :: css}"></th:block>
@@ -40,10 +40,10 @@
                 <div class="inst-hero-copy">
                     <p class="institucional-kicker" th:unless="${#strings.isEmpty(txt['pg.sobre.kicker'])}" th:text="${txt['pg.sobre.kicker']}">Caveira 3D</p>
                     <h1 class="adm-titulo" th:text="${txt['pg.sobre.h1']}">Sobre nós</h1>
-                    <p class="institucional-lead" th:text="${txt['pg.sobre.lead']}">Somos uma loja de peças impressas em 3D: acessórios para card games, itens geek e utilidades para a casa e o escritório, feitos sob encomenda.</p>
+                    <p class="institucional-lead" th:text="${txt['pg.sobre.lead']}">Somos a maior loja de impressão 3D do Rio Grande do Sul: impressoras novas e seminovas, filamentos, peças impressas sob encomenda e manutenção, tudo em um só lugar.</p>
                     <div class="institucional-acoes"><a class="btn-comprar" th:href="@{/home}" th:text="${txt['pg.sobre.btn']}">Conhecer a coleção</a></div>
                 </div>
-                <aside class="inst-hero-aside"><span class="inst-aside-eyebrow">NOSSA ESSÊNCIA</span><strong>Tudo de impressão 3D num lugar só.</strong><p>Da impressora ao filamento, da peça pronta à manutenção: a gente imprime, testa e conserta.</p><span class="inst-aside-mark">CAVEIRA3D</span></aside>
+                <aside class="inst-hero-aside"><span class="inst-aside-eyebrow">NOSSA ESSÊNCIA</span><strong>A maior do estado no segmento.</strong><p>Da impressora ao filamento, da peça pronta à manutenção: a gente imprime, testa e conserta — no Willi Garden Mall, em Gravataí.</p><span class="inst-aside-mark">CAVEIRA3D</span></aside>
             </header>
 
             <section class="inst-section" aria-labelledby="sobre-proposta"><div class="inst-section-heading"><span class="inst-index">01 / A LOJA</span><h2 id="sobre-proposta">Impressoras, filamentos e peças prontas</h2><p>Um catálogo para quem está começando, para quem já imprime e para quem só quer a peça pronta.</p></div>
@@ -65,7 +65,7 @@
                     <a class="inst-feature-card" th:each="c, st : ${colecoesMenu}" th:href="@{${c.link()}}"><span class="inst-card-number" th:text="${#numbers.formatInteger(st.count, 2)}">01</span><h3 th:text="${c.nome()}">Coleção</h3><p th:text="${c.texto()}">Frase da coleção.</p></a>
                 </div>
             </section>
-            <section class="inst-section" aria-labelledby="sobre-projeto"><div class="inst-section-heading"><span class="inst-index">04 / A LOJA FÍSICA</span><h2 id="sobre-projeto">Venha conhecer a oficina</h2><p>Rua Bota Fogo, 761 - Loja 12, Gravataí/RS. Abrimos das 10h às 19h, sem fechar ao meio-dia. Siga <a href="https://www.instagram.com/caveiraa3d/" rel="noopener" target="_blank">@caveiraa3d</a> para ver as novidades. Veja também os <a th:href="@{/termos-e-condicoes}">Termos e Condições</a>.</p></div></section>
+            <section class="inst-section" aria-labelledby="sobre-projeto"><div class="inst-section-heading"><span class="inst-index">04 / A LOJA FÍSICA</span><h2 id="sobre-projeto">Venha conhecer a oficina</h2><p>Estamos no <strong>Willi Garden Mall</strong> — Rua Bota Fogo, 761 - Loja 12, Gravataí/RS. Abrimos das 10h às 19h, sem fechar ao meio-dia. Venha ver de perto as máquinas, os produtos e a oficina 3D que tornam possível imprimir as suas ideias. Siga <a href="https://www.instagram.com/caveiraa3d/" rel="noopener" target="_blank">@caveiraa3d</a> para ver as novidades. Veja também os <a th:href="@{/termos-e-condicoes}">Termos e Condições</a>.</p></div></section>
             <section class="inst-contact-panel"><div><span class="inst-index">05 / CONTE COM A GENTE</span><h2>Estamos aqui para ajudar.</h2><p>Dúvidas, sugestões ou elogios? Fale com a gente pelo WhatsApp ou passe na loja.</p></div><a href="#" th:href="${#strings.isEmpty(txt['geral.rodapeEmail'])} ? 'https://wa.me/' + ${txt['geral.whatsappNumero']} : |mailto:${txt['geral.rodapeEmail']}|" class="inst-contact-link">[[${#strings.isEmpty(txt['geral.rodapeEmail'])} ? ${txt['geral.rodapeWhatsapp']} : ${txt['geral.rodapeEmail']}]] <span>↗</span></a></section>
 
         </article>
