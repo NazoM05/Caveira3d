@@ -14,3 +14,23 @@
 .fil-ajuste input { width: 120px; }
 .fil-novo { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; align-items: end; margin-bottom: 40px; }
 .fil-novo label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+
+/* Campos do cadastro de carretel no mesmo estilo dos outros formulários do painel */
+.fil-novo input, .fil-novo select {
+    width: 100%; min-height: 42px; box-sizing: border-box; padding: 9px 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); font: 500 14px var(--font-body);
+}
+.fil-novo input:focus, .fil-novo select:focus { outline: 2px solid var(--primary-color); outline-offset: 1px; }
+.fil-novo .adm-btn { min-height: 42px; }
+.fil-ajuste input { min-height: 34px; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); }
+/* Celular: o campo de ajuste e os botões quebram linha em vez de se espremerem */
+@media (max-width: 640px) {
+    .fil-ajuste { flex-wrap: wrap; }
+    .fil-ajuste input { flex: 1 1 100%; width: auto; }
+    .fil-ajuste .adm-btn { flex: 1 1 0; }
+    .fil-novo { grid-template-columns: 1fr; }
+    /* cartão de cada carretel: material e marca em cima, estoque ao lado, ajuste e remover na largura toda */
+    .fil-tabela tbody tr { grid-template-columns: 1fr auto; grid-template-areas: none; row-gap: 10px; }
+    .fil-tabela td[data-rotulo="Entrada ou uso (g)"], .fil-tabela td[data-rotulo="Remover"] { grid-column: 1 / -1; }
+    .fil-tabela td[data-rotulo="Remover"] .adm-btn { width: 100%; }
+}
