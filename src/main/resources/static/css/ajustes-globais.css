@@ -1419,13 +1419,20 @@ input, select, textarea { min-width: 0; }
   --soft: #0D1428;
 }
 :root[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
-/* Paleta "Órbita" (teste): preto-azulado de espaço, superfícies azul-noite e brilho azul elétrico no horizonte */
-:root[data-theme="dark"] { --muted: #8FA0C4; --primary-soft: #C9D4F0; --primary-faint: #7F8FB5; }
+/* Paleta "Órbita" (teste): preto de espaço, ultramar #2B3FD6 e água #7FEAF0 no brilho do horizonte */
+:root[data-theme="dark"] { --muted: #8FA0C4; --primary-soft: #C9D4F0; --primary-faint: #7F8FB5; --orb-ultramar: #2B3FD6; --orb-agua: #7FEAF0; }
 :root[data-theme="dark"] body {
-  background: radial-gradient(120% 60% at 50% 0%, #0A1638 0%, #03050C 55%) fixed, #03050C;
+  background: radial-gradient(120% 55% at 50% 0%, #101C66 0%, #050817 45%, #02030A 75%) fixed, #02030A;
 }
-:root[data-theme="dark"] .hero, :root[data-theme="dark"] .faixa-colecao { box-shadow: 0 18px 60px -20px rgba(47, 128, 255, .45); }
-:root[data-theme="dark"] .rodape { background: linear-gradient(180deg, #050A1A 0%, #02040A 100%); }
+:root[data-theme="dark"] .hero, :root[data-theme="dark"] .faixa-colecao { box-shadow: 0 18px 60px -18px rgba(43, 63, 214, .6); }
+:root[data-theme="dark"] .rodape { background: linear-gradient(180deg, #060A22 0%, #02030A 100%); }
+:root[data-theme="dark"] .rodape::before { background: linear-gradient(90deg, var(--orb-agua), var(--orb-ultramar)); box-shadow: 0 0 14px rgba(127, 234, 240, .55); }
+:root[data-theme="dark"] .btn-vermelho-cheio, :root[data-theme="dark"] .orc-destaque-botao, :root[data-theme="dark"] .orc-enviar { background: var(--orb-ultramar); border-color: var(--orb-ultramar); color: #fff; }
+:root[data-theme="dark"] .btn-vermelho-cheio:hover, :root[data-theme="dark"] .orc-destaque-botao:hover { background: #3A50F0; }
+:root[data-theme="dark"] .btn-vermelho-borda { border-color: var(--orb-agua); color: var(--orb-agua); background: transparent; }
+:root[data-theme="dark"] .institucional-kicker, :root[data-theme="dark"] .orc-kicker,
+:root[data-theme="dark"] .orc-destaque-kicker, :root[data-theme="dark"] .visita-kicker { color: var(--orb-agua); }
+:root[data-theme="dark"] .orc-caixa { background: #0A1020; border-color: #1C2846; box-shadow: none; }
 :root[data-theme="dark"] :is(input, select, textarea) {
   background-color: #0D1428;
   color: #f2f2f2;
