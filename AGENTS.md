@@ -398,6 +398,15 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   página do produto). Só documentação, sem mudança visual. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando revisão/merge do PR). Branch `feat/muse-ux-ui-premium`.
 
+- 2026-12-21 — Muse (revisão do PR #34, pedido do responsável): os PRs das fotos reais (#34, #37 e #38) trocaram 43
+  ilustrações .png por .jpg de mesmo nome e apagou os .png, mas o `data.sql` só insere produto novo
+  (`INSERT ... WHERE NOT EXISTS`) — produto já existente no banco do Render continuaria apontando para o
+  .png removido. Ajuste em `data.sql`: UPDATE idempotente trocando `.png` por `.jpg` só onde o valor atual
+  é exatamente um dos 43 nomes removidos, nas 4 colunas de imagem do produto e em `item_pedido.imagem`;
+  foto trocada manualmente no painel para outro arquivo não é tocada. Como os PRs de fotos já tinham entrado na
+  master quando o ajuste foi preparado, ele vai em PR próprio para a master. Status: 🟡 IMPLEMENTADO —
+  VALIDAÇÃO PENDENTE (aguardando CI/revisão). Branch `feat/muse-ajuste-fotos-v2`.
+
 - 2026-12-21 — Claude (UX/UI premium, 1ª tela: home), seguindo `docs/UX-UI-PREMIUM.md`: auditoria da home e da página
   do produto (no PR), e na home: bloco de orçamento e "Venha nos visitar" dentro do mesmo contêiner da grade (bordas
   alinhadas com os produtos), raio 6px e respiro da escala (32/24px) nesses blocos; foto do card de produto em 1:1
@@ -437,20 +446,6 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 - 2026-12-21 — Claude: /orcamento no tema escuro — o cartão do formulário (`.orc-caixa`) era branco fixo e os
   rótulos/título claros sumiam (print do responsável no iPhone). Agora usa `var(--tile)` no escuro (`orcamento.css`).
-
-- 2026-12-21 — Claude (pedido do responsável): páginas de erro mais profissionais. Títulos e textos diretos, sem
-  piadas nem legenda sob o mascote (400, 401, 403, 404, 405, 413, 500). Mascotes novos do responsável (recortados do
-  fundo branco, mesmos nomes de arquivo, `v=5`): 404 lupa + caixa vazia, 500 consertando fios, 413 carregando caixas,
-  400 confuso, 403 fita "keep out", 405 braços cruzados. 401 mantém a caveira de boné. Imagem decorativa (`alt=""`). Testes de erro atualizados.
-
-- 2026-12-21 — Muse (revisão do PR #34, pedido do responsável): os PRs das fotos reais (#34, #37 e #38) trocaram 43
-  ilustrações .png por .jpg de mesmo nome e apagou os .png, mas o `data.sql` só insere produto novo
-  (`INSERT ... WHERE NOT EXISTS`) — produto já existente no banco do Render continuaria apontando para o
-  .png removido. Ajuste em `data.sql`: UPDATE idempotente trocando `.png` por `.jpg` só onde o valor atual
-  é exatamente um dos 43 nomes removidos, nas 4 colunas de imagem do produto e em `item_pedido.imagem`;
-  foto trocada manualmente no painel para outro arquivo não é tocada. Como os PRs de fotos já tinham entrado na
-  master quando o ajuste foi preparado, ele vai em PR próprio para a master. Status: 🟡 IMPLEMENTADO —
-  VALIDAÇÃO PENDENTE (aguardando CI/revisão). Branch `feat/muse-ajuste-fotos-v2`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
