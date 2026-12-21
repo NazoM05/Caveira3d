@@ -399,7 +399,7 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   PENDENTE (aguardando revisão/merge do PR). Branch `feat/muse-ux-ui-premium`.
 
 - 2026-12-21 — Claude: fotos reais (enviadas pelo responsável) no lugar das ilustrações de 5 produtos: Creality Ender 3
-  V3 SE, Creality K1C, Bambu Lab A1, Bambu Lab A1 Mini, Filamento PLA Bambu Lab Basic Preto e Estátua Cavaleiro Rúnico Cinza (`static/img/*.jpg`,
+  V3 SE, Creality K1C, Bambu Lab A1, Bambu Lab A1 Mini, Filamento PLA Bambu Lab Basic Preto Estátua Cavaleiro Rúnico Cinza, Estátua Dragão Ancestral Dourado, Busto Astronauta Explorador Cinza e Busto Pirata Caveira Branco (`static/img/*.jpg`,
   900×900, recorte quadrado; `data.sql` aponta para os .jpg). As seminovas (Ender 3 V2, K1) e os outros filamentos
   continuam com ilustração até chegarem fotos do modelo certo. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
   (aguardando CI). Branch `feat/claude-fotos-produtos`.
