@@ -31,10 +31,9 @@
                     <p>Volte, recarregue a página e tente de novo.</p>
                 </th:block>
                 <th:block th:unless="${formularioExpirado}">
-                    <h1 class="adm-titulo acesso-negado-titulo">Pare aí!</h1>
-                    <p class="acesso-negado-destaque">Essa área é só da equipe da Caveira 3D.</p>
-                    <p>Esta área é só para quem tem o crachá certo: o seu perfil não tem permissão para abrir esta página.</p>
-                    <p>Se você acha que deveria entrar, fale com o administrador da loja. O segurança libera na hora.</p>
+                    <h1 class="adm-titulo acesso-negado-titulo">Acesso restrito</h1>
+                    <p>Esta área é exclusiva da equipe da Caveira 3D, e o seu perfil não tem permissão para abri-la.</p>
+                    <p>Se você precisa desse acesso, fale com o administrador da loja.</p>
                 </th:block>
                 <div class="acesso-negado-acoes">
                     <a class="btn-comprar" th:href="@{/}">Voltar para a loja</a>
@@ -43,8 +42,7 @@
                 <p class="erro-ajuda" th:if="${whatsappLink != null}">Ainda com problema? <a th:href="${whatsappLink}" target="_blank" rel="noopener">Fale com o atendimento</a></p>
             </div>
             <figure class="acesso-negado-mascote">
-                <img th:src="@{/img/mascote-seguranca.png(v=4)}" alt="Mascote da Caveira 3D: a caveira de cristal azul com boné escrito 3D" width="620" height="900">
-                <figcaption th:text="${formularioExpirado} ? 'Tente de novo!' : 'Acesso só da equipe'">Acesso só da equipe</figcaption>
+                <img th:src="@{/img/mascote-seguranca.png(v=5)}" alt="" width="623" height="900">
             </figure>
         </article>
     </main>

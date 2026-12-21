@@ -26,10 +26,9 @@
         <article class="institucional-texto acesso-negado">
             <div class="acesso-negado-texto">
                 <p class="institucional-kicker">Erro 500</p>
-                <h1 class="adm-titulo acesso-negado-titulo perdido-titulo">Não sei o que tá acontecendo aqui...</h1>
-                <p class="acesso-negado-destaque">...mas eu vou descobrir.</p>
-                <p>Algo deu errado do nosso lado, e não por culpa sua. O segurança já está investigando com a lupa na mão.</p>
-                <p>Tente de novo daqui a alguns instantes. Se o problema continuar, fale com a gente pelos canais de atendimento.</p>
+                <h1 class="adm-titulo acesso-negado-titulo">Algo deu errado do nosso lado</h1>
+                <p>Não foi possível carregar esta página agora. O problema não foi causado por você.</p>
+                <p>Tente de novo em alguns instantes. Se continuar, fale com o atendimento.</p>
                 <div class="acesso-negado-acoes">
                     <a class="btn-comprar" href="">Tentar de novo</a>
                     <a class="btn-comprar btn-secundario" th:href="@{/}">Ir para a loja</a>
@@ -37,8 +36,7 @@
                 <p class="erro-ajuda" th:if="${whatsappLink != null}">Ainda com problema? <a th:href="${whatsappLink}" target="_blank" rel="noopener">Fale com o atendimento</a></p>
             </div>
             <figure class="acesso-negado-mascote">
-                <img th:src="@{/img/mascote-investigando.png(v=4)}" alt="Mascote da Caveira 3D: a caveira de cristal azul com boné escrito 3D" width="671" height="900">
-                <figcaption>Investigando...</figcaption>
+                <img th:src="@{/img/mascote-investigando.png(v=5)}" alt="" width="906" height="900">
             </figure>
         </article>
     </main>

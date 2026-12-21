@@ -26,10 +26,9 @@
         <article class="institucional-texto acesso-negado">
             <div class="acesso-negado-texto">
                 <p class="institucional-kicker">Erro 404</p>
-                <h1 class="adm-titulo acesso-negado-titulo perdido-titulo">Opa, parece que perdemos o rastro...</h1>
-                <p class="acesso-negado-destaque">Nem a caveira de boné achou esta página.</p>
+                <h1 class="adm-titulo acesso-negado-titulo">Página não encontrada</h1>
                 <p>O endereço pode ter sido digitado errado, ou a página mudou de lugar ou saiu do ar.</p>
-                <p>Volte para a loja e siga a trilha a partir de lá: as coleções e as novidades continuam no mesmo lugar.</p>
+                <p>Procure abaixo pelo nome da página ou do produto, ou volte para a loja.</p>
                 <p class="cadastro-alerta cadastro-alerta-erro erro-nao-encontrado" role="alert" th:if="${buscaNaoEncontrada != null}">
                     Não encontramos nenhuma página nem produto para “<strong th:text="${buscaNaoEncontrada}">termo</strong>”. Confira a digitação ou tente outra palavra.
                 </p>
@@ -68,8 +67,7 @@
                 <p class="erro-ajuda" th:if="${whatsappLink != null}">Ainda com problema? <a th:href="${whatsappLink}" target="_blank" rel="noopener">Fale com o atendimento</a></p>
             </div>
             <figure class="acesso-negado-mascote">
-                <img th:src="@{/img/mascote-perdido.png(v=4)}" alt="Mascote da Caveira 3D: a caveira de cristal azul com boné escrito 3D" width="515" height="900">
-                <figcaption>Para onde foi?</figcaption>
+                <img th:src="@{/img/mascote-perdido.png(v=5)}" alt="" width="845" height="900">
             </figure>
         </article>
     </main>
