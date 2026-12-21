@@ -29,9 +29,9 @@ class ErroServidorTests {
 				.requestAttr("jakarta.servlet.error.request_uri", "/qualquer")
 				.requestAttr("jakarta.servlet.error.exception", new IllegalStateException("falha de teste")))
 				.andExpect(status().isInternalServerError())
-				.andExpect(content().string(containsString("Não sei o que tá acontecendo aqui...")))
+				.andExpect(content().string(containsString("Algo deu errado do nosso lado")))
 				.andExpect(content().string(containsString("/img/mascote-investigando.png")))
-				.andExpect(content().string(containsString("mas eu vou descobrir")))
+				.andExpect(content().string(containsString("O problema não foi causado por você")))
 				.andExpect(content().string(not(containsString("Exception"))));
 	}
 }

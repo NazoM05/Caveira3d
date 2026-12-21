@@ -27,10 +27,9 @@
         <article class="institucional-texto acesso-negado">
             <div class="acesso-negado-texto">
                 <p class="institucional-kicker">Erro 401</p>
-                <h1 class="adm-titulo acesso-negado-titulo perdido-titulo">Crachá, por favor!</h1>
-                <p class="acesso-negado-destaque">Sem identificação, a catraca não gira.</p>
-                <p>Para entrar aqui você precisa estar logado. O segurança é gente boa, mas regra é regra: sem crachá, ninguém passa.</p>
-                <p>Faça login com a sua conta e a catraca libera na hora. Ainda não tem conta? É rapidinho criar uma.</p>
+                <h1 class="adm-titulo acesso-negado-titulo">Faça login para continuar</h1>
+                <p>Esta página é exclusiva para clientes com conta na Caveira 3D.</p>
+                <p>Entre com a sua conta ou crie uma nova.</p>
                 <div class="acesso-negado-acoes">
                     <a class="btn-comprar" th:href="@{/login}">Fazer login</a>
                     <a class="btn-comprar btn-secundario" th:href="@{/criar-conta}">Criar conta</a>
@@ -38,8 +37,7 @@
                 <p class="erro-ajuda" th:if="${whatsappLink != null}">Ainda com problema? <a th:href="${whatsappLink}" target="_blank" rel="noopener">Fale com o atendimento</a></p>
             </div>
             <figure class="acesso-negado-mascote">
-                <img th:src="@{/img/mascote-portaria.png(v=4)}" alt="Mascote da Caveira 3D: a caveira de cristal azul com boné escrito 3D" width="839" height="900">
-                <figcaption>Identifique-se!</figcaption>
+                <img th:src="@{/img/mascote-portaria.png(v=4)}" alt="" width="839" height="900">
             </figure>
         </article>
     </main>

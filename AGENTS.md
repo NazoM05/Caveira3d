@@ -438,6 +438,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 - 2026-12-21 — Claude: /orcamento no tema escuro — o cartão do formulário (`.orc-caixa`) era branco fixo e os
   rótulos/título claros sumiam (print do responsável no iPhone). Agora usa `var(--tile)` no escuro (`orcamento.css`).
 
+- 2026-12-21 — Claude (pedido do responsável): páginas de erro mais profissionais. Títulos e textos diretos, sem
+  piadas nem legenda sob o mascote (400, 401, 403, 404, 405, 413, 500). Mascotes novos do responsável (recortados do
+  fundo branco, mesmos nomes de arquivo, `v=5`): 404 lupa + caixa vazia, 500 consertando fios, 413 carregando caixas,
+  400 e 405 confuso. 401 e 403 mantêm a caveira de boné. Imagem decorativa (`alt=""`). Testes de erro atualizados.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

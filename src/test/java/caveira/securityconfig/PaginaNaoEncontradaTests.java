@@ -51,7 +51,7 @@ class PaginaNaoEncontradaTests {
 				.requestAttr("jakarta.servlet.error.status_code", 404)
 				.requestAttr("jakarta.servlet.error.request_uri", "/pagina-que-nao-existe"))
 				.andExpect(status().isNotFound())
-				.andExpect(content().string(containsString("Opa, parece que perdemos o rastro...")))
+				.andExpect(content().string(containsString("Página não encontrada")))
 				.andExpect(content().string(containsString("/img/mascote-perdido.png")))
 				.andExpect(content().string(containsString("Voltar para a loja")));
 	}
