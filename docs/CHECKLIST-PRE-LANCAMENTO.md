@@ -112,6 +112,16 @@
   Quem fornece: **cliente/loja** (fotos), Thiago confere.
 - [ ] **Prova social real** — o protótipo da seção "Trabalhos entregues" já aparece na home com imagens e textos explicitamente demonstrativos, editáveis em Admin > Configurações > Textos. Onde: `templates/berzerk.html`, `static/css/paginas/home.css` e chaves `geral.trabalhos*` em `CatalogoPersonalizacao.java`. Antes do lançamento, substituir as imagens ilustrativas por fotos de trabalhos efetivamente entregues e os textos por legendas verdadeiras; obter autorização de publicação dos clientes. Não apresentar exemplos como entregas reais nem inventar avaliações/depoimentos. Também confirmar que `geral.avaliacaoLink` aponta para o perfil oficial do Google. Quem fornece: **cliente/loja** (fotos e autorizações), via Thiago.
 
+- [ ] **Vídeo do ambiente em "Venha nos visitar" é de terceiro** — vídeo do
+  @whelixd (reel https://www.instagram.com/reel/DhBlbo1Sf9n/), editado pelo Muse,
+  com crédito na seção; o letreiro que aparece nele é "3D STORE", não o da Caveira 3D.
+  Onde: `static/img/ambiente-loja.mp4` e `ambiente-loja-poster.jpg`, `berzerk.html`
+  (`.visita-video`, `.visita-credito`).
+  Antes do lançamento: confirmar por escrito a autorização do @whelixd e
+  substituir por vídeo próprio da loja (tirando o crédito junto); sem vídeo
+  próprio, remover o vídeo e deixar só a foto da fachada.
+  Quem fornece: **cliente/loja** (vídeo), Thiago (autorização).
+
 ## 4. Condições comerciais de teste
 
 - [ ] **Desconto no Pix de 5% "só pra testar"** — decisão de teste do Thiago em

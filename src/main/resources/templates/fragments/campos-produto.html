@@ -122,6 +122,12 @@
         <label>Preenchimento (%) <input type="number" name="preenchimentoPct" min="0" max="100" step="1" th:value="${produto.preenchimentoPct}"></label>
         <label>Garantia / assistência <input type="text" name="garantia" maxlength="80" placeholder="12 meses de fábrica + assistência na loja" th:value="${produto.garantia}"></label>
     </div>
+
+    <label class="adm-rotulo adm-rotulo-espaco" for="especificacoes">Especificações técnicas (opcional)</label>
+    <p class="adm-ajuda">Para impressoras e filamentos. Uma por linha, no formato "Rótulo: valor" (até 20 linhas). Só preencha com dado do fabricante; vazio não aparece na página.</p>
+    <textarea id="especificacoes" name="especificacoes" rows="6" maxlength="1000"
+              placeholder="Área de impressão: 220 x 220 x 250 mm&#10;Velocidade máxima: 250 mm/s&#10;Temperatura do bico: até 260 °C"
+              th:text="${produto.especificacoes}"></textarea>
 </div>
 
 <!-- Tamanhos: flags clicáveis + estoque de cada tamanho marcado -->

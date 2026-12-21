@@ -210,7 +210,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   O menu lateral "Filamentos" lista material (coluna `tipo`) → marcas à venda (`AparenciaAdvice.filamentosMenu`) e abre a
   vitrine com `categoria=FILAMENTO` e a busca "PLA FusionX"; por isso o nome do filamento segue
   "Filamento <material> <marca> ...". Ideia tirada da Caverna 3D.
-- **Venha nos visitar** (home, `berzerk.html` seção `.visita`): foto da fachada (`img/fachada-caveira.*`), endereço e
+- **Venha nos visitar** (home, `berzerk.html` seção `.visita`): vídeo do ambiente (`img/ambiente-loja.mp4` + poster,
+  de @whelixd, provisório) por cima da foto da fachada (`img/fachada-caveira.*`, que fica de fallback), endereço e
   horário vindos de Configurações › Textos (`geral.rodapeEndereco`, o horário depois de " · "), botão "Como chegar"
   (Google Maps) e WhatsApp. Só na 1ª página da home sem filtros.
 - Código do pedido começa com `CV-`; referências no Asaas com `CAV3D-`.
@@ -564,6 +565,24 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   outro resolvendo os registros. Teste: `ModelosTests` (texto público por situação). Arquivos:
   `model/Produto.java`, `templates/detalhes.html`, `static/jshome.js`, `ModelosTests.java`. Status:
   🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/muse-estoque-exibido`.
+- 2026-12-21 — Claude (pedido do responsável, ao Claude; briefing da tarefa 3 da Fase 2, sugerida ao Grok, feita em
+  `feat/claude-specs-produto`): **especificações técnicas** de impressora e filamento. Campo opcional
+  `Produto.especificacoes` (até 1000 caracteres, uma por linha "Rótulo: valor"; aparado em
+  `ProdutoService.aparaEspecificacoes`: sem linhas vazias, até 20 linhas de 120 caracteres), textarea no cadastro e na
+  edição do produto (`campos-produto :: impressao3d`, logo abaixo da ficha) e seção aberta "Especificações técnicas" na
+  página do produto (`detalhes.html`, `.detalhes-specs`: rótulo/valor em duas colunas, uma no celular; linha sem ":"
+  ocupa a largura). Sem cadastro, a página não muda. Nenhuma especificação foi preenchida (dados reais são da loja).
+  Migração `V20__produto_especificacoes.sql` (`add column if not exists`). Teste: `EspecificacoesProdutoTests`.
+- 2026-12-21 — Claude (pedido do responsável; vídeo editado pelo Muse): **vídeo do ambiente em "Venha nos visitar"**.
+  `static/img/ambiente-loja.mp4` (576×832, 15 s, sem áudio, só trechos do ambiente, sem legendas, degradê nas
+  laterais) e `ambiente-loja-poster.jpg`, sobre a foto da fachada: mudo, em loop, `playsinline`, `preload="none"`,
+  inteiro (`object-fit: contain`) no fundo escuro. O `jshome.js` só dá play com a seção visível e sem movimento
+  reduzido (sistema ou Preferências › Reduzir animações); se o vídeo não carregar, ele sai e a fachada aparece.
+  Crédito discreto "Vídeo: @whelixd" com link ao reel. **Provisório**: confirmar a autorização do @whelixd e trocar
+  por vídeo próprio da loja antes do lançamento (`docs/CHECKLIST-PRE-LANCAMENTO.md`). CSS em `paginas/home.css`,
+  `v=` do CSS `20261221-video-visita`, `jshome.js(v=16)` na home. Sobrepõe `berzerk.html`, `home.css`, `css.html` e os
+  docs com o PR #60 (prova social): mergear o #60 primeiro e depois atualizar esta branch com a master. Status:
+  🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/claude-video-ambiente-visita`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
@@ -587,6 +606,12 @@ status, quais testes foram executados e quais limitações permanecem. Se não h
 deve dizer explicitamente que a etapa está implementada, mas ainda não concluída.
 
 
+
+
+2026-12-21 — Estrutura de condição de seminovo/outlet: campos opcionais inicialmente vazios em Configurações, blocos condicionais na página de detalhes e estilo discreto. Nenhum texto comercial, revisão ou garantia é presumido. Classificação usa `Produto.tipo == Seminova` e `Produto.outlet`; preço/desconto/cadastro não alterados. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE; testes e CI não executados. Branch `feat/chatgpt-condicao-seminovo`.
+
+
+2026-12-21 — Protótipo comercial: os textos padrão de seminovo/outlet são exemplos fictícios para apresentação visual ao cliente. Revisões, condição e prazo são ilustrativos e devem ser substituídos por informações reais antes de publicar. Não interpretar como registro de inspeção ou política vigente.
 
 
 - 2026-12-21 — Protótipo da seção de trabalhos entregues: inclusão na home de três cards com imagens já existentes de peças impressas, textos editáveis em Admin > Configurações > Textos e aviso explícito de conteúdo demonstrativo. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI e revisão visual pendentes). Branch `feat/chatgpt-prova-social-prototipo`. Antes do lançamento, substituir imagens/textos por trabalhos reais e obter autorização de publicação dos clientes; ver `docs/CHECKLIST-PRE-LANCAMENTO.md`.
