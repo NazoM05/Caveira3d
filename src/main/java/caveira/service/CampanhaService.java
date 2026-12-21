@@ -76,18 +76,18 @@ public class CampanhaService {
 		return List.of(
 				new Campanha("a0000001", "impressoras", "Impressoras 3D", "SUA PRIMEIRA", "IMPRESSORA 3D.",
 						"NOVAS E SEMINOVAS", TEXTO_IMPRESSORAS, "VER IMPRESSORAS",
-						"#2F80FF", "static:banner-impressoras.jpg?v=1",
-						"Impressoras 3D de mesa à venda na Caveira 3D", "",
+						"#2F80FF", "static:banner-impressoras.jpg?v=2",
+						"Atendente da Caveira 3D mostra uma impressora 3D a um cliente na loja", "",
 						null, null, true, true, true),
 				new Campanha("a0000002", "filamentos", "Feirão de Filamentos", "FILAMENTO", "NÃO PODE FALTAR.",
 						"FEIRÃO DE FILAMENTOS", "PLA, PETG e PLA Silk em várias cores, para a sua impressora.", "VER FILAMENTOS",
-						"#22D3EE", "static:banner-filamentos.jpg?v=1",
-						"Carretéis de filamento PLA, PETG e PLA Silk em várias cores", "",
+						"#22D3EE", "static:banner-filamentos.jpg?v=2",
+						"Estoque de carretéis de filamento em várias cores nas prateleiras da Caveira 3D", "",
 						null, null, true, true, true),
 				new Campanha("a0000003", "pecas-3d", "Peças 3D", "IMPRESSO NA", "CAVEIRA 3D.",
 						"ESTÁTUAS E MINIATURAS", "Estátuas, bustos e miniaturas de personagens, prontos para pintar.", "VER PEÇAS",
-						"#7C9CFF", "static:banner-pecas-3d.jpg?v=1",
-						"Estátuas impressas em 3D: cavaleiro, dragão e busto de caveira pirata", "",
+						"#7C9CFF", "static:banner-pecas-3d.jpg?v=2",
+						"Miniatura de fliperama impressa em 3D na prateleira, ao lado de estátuas e vasos", "",
 						null, null, true, true, true));
 	}
 
