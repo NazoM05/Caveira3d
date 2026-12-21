@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Controller;
@@ -42,6 +43,12 @@ public class AdminController {
 	@ModelAttribute("categorias")
 	public Categoria[] categorias() {
 		return Categoria.values();
+	}
+
+	// Marcas já usadas: o cadastro mostra como opções e aceita uma nova
+	@ModelAttribute("marcas")
+	public List<String> marcas() {
+		return produtoService.marcas();
 	}
 
 	@ModelAttribute("generos")
@@ -89,8 +96,13 @@ public class AdminController {
 			@RequestParam(value = "arquivoImagemFrente", required = false) MultipartFile arquivoImagemFrente,
 			@RequestParam(value = "arquivoImagemCostas", required = false) MultipartFile arquivoImagemCostas,
 			@RequestParam(value = "arquivoImagemModelo", required = false) MultipartFile arquivoImagemModelo,
-			@RequestParam(value = "arquivoImagemGuiaTamanhos", required = false) MultipartFile arquivoImagemGuiaTamanhos) {
+			@RequestParam(value = "arquivoImagemGuiaTamanhos", required = false) MultipartFile arquivoImagemGuiaTamanhos,
+			@RequestParam(value = "marcaNova", required = false) String marcaNova) {
 		try {
+			// Marca nova digitada vale mais que a marca existente marcada
+			if (marcaNova != null && !marcaNova.isBlank()) {
+				produto.setMarca(marcaNova);
+			}
 			// Arquivo novo substitui a imagem; sem arquivo, vale o nome que veio no campo oculto
 			// (edição mantém a imagem atual; campo oculto vazio vira "sem imagem").
 			produto.setImagemFrente(resolverImagem(arquivoImagemFrente, produto.getImagemFrente()));

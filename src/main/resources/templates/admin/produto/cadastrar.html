@@ -69,10 +69,7 @@
                     <input type="text" id="tipo" name="tipo" placeholder="Ex.: PLA, PETG, Nova">
                 </div>
 
-                <div class="cadastro-campo adm-c3">
-                    <label for="marca">Marca</label>
-                    <input type="text" id="marca" name="marca" maxlength="40" placeholder="Ex.: FusionX">
-                </div>
+                <div th:replace="~{fragments/campos-produto :: marca(${produto})}"></div>
 
                 <div th:replace="~{fragments/campos-produto :: categoria(${produto})}"></div>
                 <div th:replace="~{fragments/campos-produto :: genero(${produto})}"></div>

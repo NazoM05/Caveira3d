@@ -63,6 +63,24 @@
               th:text="${produto.descricao}"></textarea>
 </div>
 
+<!-- Marca: escolhe uma das marcas já cadastradas ou digita uma nova (a nova vale mais que a marcada) -->
+<div th:fragment="marca(produto)" class="cadastro-campo adm-c6">
+    <span class="adm-rotulo" id="rotuloMarca">Marca</span>
+    <div class="adm-chips" role="radiogroup" aria-labelledby="rotuloMarca">
+        <label class="adm-chip">
+            <input type="radio" name="marca" value="" th:checked="${#strings.isEmpty(produto.marca)}">
+            <span>Sem marca</span>
+        </label>
+        <label class="adm-chip" th:each="m : ${marcas}">
+            <input type="radio" name="marca" th:value="${m}" th:checked="${m == produto.marca}">
+            <span th:text="${m}">FusionX</span>
+        </label>
+    </div>
+    <label class="adm-marca-nova" for="marcaNova">Ou adicione uma nova marca
+        <input type="text" id="marcaNova" name="marcaNova" maxlength="40" placeholder="Ex.: Creality" autocomplete="off">
+    </label>
+</div>
+
 <!-- Impressão 3D: materiais oferecidos (o 1º marcado é o padrão, já incluso no preço) e ficha técnica -->
 <div th:fragment="impressao3d(produto)" class="cadastro-campo adm-c6">
     <span class="adm-rotulo" id="rotuloMateriais">Materiais oferecidos</span>

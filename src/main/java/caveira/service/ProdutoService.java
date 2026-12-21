@@ -251,6 +251,26 @@ public class ProdutoService {
 		return lista;
 	}
 
+	/** Marcas já cadastradas (ordem alfabética), para escolher no cadastro do produto. */
+	public List<String> marcas() {
+		return produtoRepository.marcas();
+	}
+
+	/**
+	 * Marca escolhida ou digitada no cadastro: sem espaços sobrando, até 40 letras, e com a grafia da marca que já
+	 * existe quando só muda maiúscula/minúscula ("fusionx" vira "FusionX"). Vazia = sem marca.
+	 */
+	String normalizarMarca(String marca) {
+		if (marca == null) return null;
+		String m = marca.trim().replaceAll("\\s+", " ");
+		if (m.isEmpty()) return null;
+		if (m.length() > 40) m = m.substring(0, 40).trim();
+		for (String existente : produtoRepository.marcas()) {
+			if (existente.equalsIgnoreCase(m)) return existente;
+		}
+		return m;
+	}
+
 	/** Ficha técnica e materiais vindos do formulário: valores fora da faixa são recusados; materiais viram a lista limpa. */
 	static void validarFicha(Produto form) {
 		if (fora(form.getPesoGramas(), 0, 20000) || fora(form.getTempoImpressaoMin(), 0, 10000) || fora(form.getPreenchimentoPct(), 0, 100)
@@ -292,6 +312,7 @@ public class ProdutoService {
 			form.setDescontoOutlet(null);
 		}
 		validarFicha(form);
+		form.setMarca(normalizarMarca(form.getMarca()));
 		Map<String, Integer> estoque = estoqueDosTamanhosMarcados(form);
 		if (form.getId() == null) {
 			form.setEstoque(estoque);
@@ -308,8 +329,7 @@ public class ProdutoService {
 		atual.setPreco(form.getPreco());
 		atual.setCor(form.getCor());
 		atual.setTipo(form.getTipo());
-		atual.setMarca(form.getMarca() == null || form.getMarca().isBlank() ? null
-				: form.getMarca().trim().substring(0, Math.min(form.getMarca().trim().length(), 40)));
+		atual.setMarca(form.getMarca());
 		atual.setCategoria(form.getCategoria());
 		atual.setGenero(form.getGenero());
 		atual.setTamanho(form.getTamanho());

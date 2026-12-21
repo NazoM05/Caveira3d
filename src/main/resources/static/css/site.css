@@ -7465,3 +7465,6 @@ html[data-sem-favoritos] a[href$="/favoritos"] { display: none !important; }
 .sidebar-filamento-marca:hover, .sidebar-filamento-marca:focus-visible { background: var(--ink); color: #fff; }
 .detalhes-marca { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
 .detalhes-marca strong { color: var(--ink); }
+/* Cadastro do produto: marcas existentes (chips) + campo de marca nova */
+.adm-marca-nova { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 600; }
+.adm-marca-nova input { max-width: 320px; }

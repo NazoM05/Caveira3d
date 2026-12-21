@@ -163,6 +163,9 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   3MF, STEP ou ZIP, até 10 MB, guardado no banco como bytea); o admin vê em `/admin/orcamentos`, baixa o arquivo (sempre como
   download) e marca como respondido. Limite de 5 envios por hora por IP e campo invisível contra robôs. Link no menu, no
   rodapé e atalho no painel. Teste: `OrcamentoTests`.
+- **Marca** (`Produto.marca`): no cadastro e na edição o admin marca uma das marcas já usadas (`ProdutoRepository.marcas`,
+  chips `campos-produto :: marca`) ou digita uma nova no campo "marcaNova", que vale mais; a grafia da existente é
+  mantida ("fusionx" → "FusionX", `ProdutoService.normalizarMarca`). Teste: `MarcaProdutoTests`.
 - **Marca** (`Produto.marca`, cadastro do produto): filamentos FusionX, Elegoo e Bambu Lab; impressoras Creality e Bambu Lab.
   O menu lateral "Filamentos" lista material (coluna `tipo`) → marcas à venda (`AparenciaAdvice.filamentosMenu`) e abre a
   vitrine com `categoria=FILAMENTO` e a busca "PLA FusionX"; por isso o nome do filamento segue

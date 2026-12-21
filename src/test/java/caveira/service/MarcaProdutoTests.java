@@ -1,0 +1,45 @@
+package caveira.service;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
+
+/** Marca do produto: o cadastro oferece as marcas existentes e aceita uma nova, sem duplicar por maiúscula/minúscula. */
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:marcas")
+@AutoConfigureMockMvc
+class MarcaProdutoTests {
+
+	@Autowired
+	ProdutoService produtoService;
+	@Autowired
+	MockMvc mvc;
+
+	@Test
+	void marcaDigitadaUsaAGrafiaDaExistenteOuViraNova() {
+		assertTrue(produtoService.marcas().containsAll(java.util.List.of("FusionX", "Elegoo", "Bambu Lab", "Creality")));
+		assertEquals("FusionX", produtoService.normalizarMarca("  fusionx "));
+		assertEquals("Bambu Lab", produtoService.normalizarMarca("bambu   lab"));
+		assertEquals("Voolt3D", produtoService.normalizarMarca(" Voolt3D"));
+		assertNull(produtoService.normalizarMarca("   "));
+	}
+
+	@Test
+	void cadastroMostraAsMarcasExistentesEOCampoDeMarcaNova() throws Exception {
+		mvc.perform(get("/admin/produto/cadastrar").with(user("admin").roles("ADMIN"))).andExpect(status().isOk())
+				.andExpect(content().string(containsString("name=\"marca\" value=\"FusionX\"")))
+				.andExpect(content().string(containsString("name=\"marcaNova\"")));
+		mvc.perform(get("/admin/produto/editar/25").with(user("admin").roles("ADMIN"))).andExpect(status().isOk())
+				.andExpect(content().string(containsString("value=\"Creality\" checked=\"checked\"")));
+	}
+}
