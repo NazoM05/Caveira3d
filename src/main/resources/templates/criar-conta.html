@@ -21,7 +21,7 @@
         <!-- Painel escuro com a marca (mesmo do login) -->
         <section class="login-marca">
             <img class="login-marca-fundo" th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca-hd.png}" alt="" aria-hidden="true">
-            <a class="login-logo" th:href="@{/}" th:text="${txt['geral.nomeCurto']}">Caveira 3D</a>
+            <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png}" th:alt="${txt['geral.nomeCurto']}"></a>
             <h1 class="login-titulo" th:text="${txt['pg.criarConta.painel']}">Crie<br>sua conta</h1>
         </section>
 

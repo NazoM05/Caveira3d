@@ -1020,7 +1020,8 @@ th.listagem-col-acoes { text-align: right; }
 /* ---------- Login ---------- */
 .login { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
 .login-marca { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px 24px 32px; background: var(--primary-color); color: var(--primary-contrast); }
-.login-logo { color: var(--primary-contrast); font: 800 16px var(--font-body); letter-spacing: .35em; text-transform: uppercase; text-decoration: none; }
+.login-logo { align-self: flex-start; display: block; }
+.login-logo img { display: block; height: 36px; width: auto; max-width: 100%; }
 .login-titulo { margin: 0; font: 400 clamp(44px, 12vw, 88px)/1 var(--font-display); letter-spacing: .01em; text-transform: uppercase; }
 .login-area { display: grid; place-items: center; padding: 32px 20px 48px; }
 .login-form { width: 100%; max-width: 400px; display: flex; flex-direction: column; }
@@ -1187,7 +1188,7 @@ th.listagem-col-acoes { text-align: right; }
    Logo EL (barra do topo, sidebar e login)
    ========================================================== */
 .barra-logo { flex: 0 0 auto; display: inline-flex; align-items: center; }
-.barra-logo img { display: block; height: 48px; width: auto; max-width: 200px; object-fit: contain; }
+.barra-logo img { display: block; height: 58px; width: auto; max-width: 240px; object-fit: contain; }
 
 .sidebar-logo { display: block; padding: 0 28px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--primary-line); }
 .sidebar-logo img { display: block; height: 64px; width: auto; max-width: 100%; object-fit: contain; filter: var(--logo-filtro); }
@@ -1362,7 +1363,7 @@ th.listagem-col-acoes { text-align: right; }
 }
 @media (max-width: 640px) {
     .vis-dados { grid-template-columns: 1fr; }
-    .barra-logo img { height: 38px; }
+    .barra-logo img { height: 44px; }
 }
 
 /* ==========================================================
