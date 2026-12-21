@@ -424,6 +424,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   responsável; branco e dourado gerados pelo `recolor`) e das impressoras seminovas Ender 3 V2 e K1. `data.sql` aponta
   para os .jpg; os .png antigos foram removidos. Status: 🟡 aguardando CI. Branch `feat/claude-fotos-samurai-impressoras`.
 
+- 2026-12-21 — Claude: fotos reais dos filamentos (900×900 JPG). Bambu PLA Basic Branco com a foto do responsável;
+  FusionX PLA/PETG preto, branco e azul com as fotos enviadas (carretel sem marca); PLA vermelho e PLA Silk dourado
+  gerados trocando só a cor do fio azul (mistura em BGR para não manchar as bordas). Agora nenhum produto usa
+  ilustração. Status: 🟡 aguardando CI. Branch `feat/claude-fotos-filamentos`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
