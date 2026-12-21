@@ -514,6 +514,18 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `paginas/detalhes.css`, `ajustes-globais.css` (regras do escuro fora do bloco gerado), `fragments/css.html` (v=).
   Branch `feat/claude-ux-premium-produto`.
 
+- 2026-12-21 — Muse: selo de desconto vermelho também nos cards, decisão do Thiago (ele curtiu a
+  porcentagem de desconto em vermelho; só os botões viraram azul no PR #49). O selo dos cards
+  (`.badge-desconto`, fragmento compartilhado por home, catálogo, busca e outlet) estava azul-marinho
+  sólido; passou a usar `--vermelho-desconto` (#D32F2F, branco por cima = contraste 4,98:1, AA), o mesmo
+  vermelho da página do produto. Token movido do CSS da página de detalhes para o `base.css`
+  (regra compartilhada na base, lição #24/#27) e `.outlet-desconto` em `ajustes-globais.css` alinhado ao
+  token (era #c62828). Nenhum botão voltou a ser vermelho; selos que não são de desconto não mudaram.
+  `v=` do CSS aumentado para `20261221-selo-desconto`. Arquivos: `base.css`, `paginas/detalhes.css`,
+  `ajustes-globais.css`, `templates/fragments/css.html`, `docs/QUADRO-DE-TAREFAS.md`. Status: 🟡
+  IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch
+  `feat/muse-selo-desconto-vermelho-v3`.
+
 - 2026-12-21 — Claude (pedido do responsável: "mesma estética anterior só com a cor alterada"): no tema escuro o
   "Comprar agora" perdeu o contorno claro (`--primary-soft`) e ficou todo na cor da marca, como era o vermelho; o
   "Adicionar ao carrinho" usa um azul clareado (`--azul-acao-escuro`, só na página do produto) no lugar do cinza,
@@ -529,6 +541,29 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   documentação, nenhum conteúdo do site alterado. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando
   revisão/merge do Thiago). Branch `feat/muse-checklist-pre-lancamento`.
 
+- 2026-12-21 — Muse (reatribuição de tarefas, decisão do Thiago): o Grok ficou sem tokens, então o Thiago
+  dividiu as tarefas dele na Fase 2: a 3 (especificações técnicas abertas) vai para o Claude
+  (`feat/claude-specs-produto`) e a 5 (estoque real exibido) para o ChatGPT (`feat/chatgpt-estoque-exibido`);
+  prompts prontos atualizados no `docs/QUADRO-DE-TAREFAS.md`. Sequência sugerida: Claude termina a 6 (Pix 5%)
+  e pega a 3; ChatGPT termina a 4 (seminovo/outlet), faz a prova social genérica de protótipo e pega a 5;
+  specs, estoque e seminovo mexem na página do produto, então só uma dessas por vez nessa tela. Só
+  documentação. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão/merge do Thiago).
+  Branch `feat/muse-reatribui-grok-claude`.
+
+- 2026-12-21 — Muse (Fase 2, tarefa 5, assumida a pedido do Thiago no lugar do ChatGPT):
+  **estoque real exibido na página do produto**. O rótulo junto da quantidade deixou de ser o genérico
+  "Estoque disponível": com estoque baixo cadastrado mostra "Últimas X unidades — pronta entrega"
+  (singular com 1), com estoque normal "Pronta entrega", sempre do tamanho selecionado
+  (`Produto.EstoqueTamanho.getTextoPublico`, `data-estoque-texto` nos botões de tamanho e atualização
+  em `jshome.js` ao trocar). Sem estoque cadastrado ou esgotado, a página fica igual à atual (texto
+  editável de sempre e avise-me mantido). Retirada na loja não entrou: depende de confirmação do Thiago.
+  Nenhuma baixa de estoque, carrinho ou checkout alterado; sem CSS novo (reusa `.detalhes-estoque`).
+  Como o estoque atual é fictício de protótipo, o item correspondente do
+  `docs/CHECKLIST-PRE-LANCAMENTO.md` ganhou o alerta de que a quantidade agora é promessa visível.
+  Sobrepõe `detalhes.html`/`AGENTS.md`/quadro com o PR #51 (seminovo/outlet): mergear um e depois o
+  outro resolvendo os registros. Teste: `ModelosTests` (texto público por situação). Arquivos:
+  `model/Produto.java`, `templates/detalhes.html`, `static/jshome.js`, `ModelosTests.java`. Status:
+  🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/muse-estoque-exibido`.
 - 2026-12-21 — Claude (pedido do responsável, ao Claude; briefing da tarefa 3 da Fase 2, sugerida ao Grok, feita em
   `feat/claude-specs-produto`): **especificações técnicas** de impressora e filamento. Campo opcional
   `Produto.especificacoes` (até 1000 caracteres, uma por linha "Rótulo: valor"; aparado em

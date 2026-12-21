@@ -33,7 +33,8 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Ajuste das fotos reais no banco existente (UPDATE .png→.jpg no data.sql) | Muse | `feat/muse-ajuste-fotos-v2` · PR #44 | 🟢 na master; fotos confirmadas no ar | — |
 | Regressão dos metadados SEO/Open Graph da home | ChatGPT | `feat/chatgpt-seo-meta-regression-tests` · PR #26 | 🟢 na master (CI verde) | — |
 | Briefing da Fase 2 (restante) | Muse | `feat/muse-briefing-fase2` | 🟡 aguardando revisão/merge | Thiago revisar, mergear e repassar os prompts abaixo |
-| Botões de ação azuis (desconto continua vermelho) | Muse | `feat/muse-botoes-azuis` | 🟡 implementado, validação pendente | Thiago revisar prints/CI e mergear; decisão dele em 2026-12-21 |
+| Botões de ação azuis (desconto continua vermelho) | Muse | `feat/muse-botoes-azuis` | 🟢 na master (PR #49) | — |
+| Selo de desconto vermelho também nos cards (outlet/home/catálogo/busca) | Muse | `feat/muse-selo-desconto-vermelho-v3` | 🟡 implementado, validação pendente | Thiago revisar CI e mergear; decisão dele em 2026-12-21 |
 | **Pré-lançamento: tirar todo conteúdo genérico/de protótipo** | Thiago + cliente (dados reais) | `feat/muse-checklist-pre-lancamento` | 🔴 **bloqueante antes de subir o site final** | Cumprir [CHECKLIST-PRE-LANCAMENTO.md](CHECKLIST-PRE-LANCAMENTO.md) item a item; site atual é protótipo/apresentação, conteúdo de exemplo (ex.: seminovo/outlet do PR #51) só pode ficar até lá |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
@@ -68,9 +69,9 @@ especificações básicas.
 | --- | --- | --- | --- | --- |
 | 1 | Frete por CEP na página do produto — 🟢 PR #47 | Claude | `feat/claude-frete-cep-produto` | — |
 | 2 | UX/UI premium da página do produto — 🟢 PR #50 | Claude | `feat/claude-ux-premium-produto` | depois da 1 (mesma tela) |
-| 3 | Especificações técnicas de impressora/filamento abertas — 🟡 em PR (feita pelo Claude a pedido do Thiago) | Claude | `feat/claude-specs-produto` | dados das specs no cadastro (Thiago) |
+| 3 | Especificações técnicas de impressora/filamento abertas — 🟢 PR #59 | Claude (reatribuída do Grok em 2026-12-21: Grok sem tokens) | `feat/claude-specs-produto` | dados das specs no cadastro (Thiago) |
 | 4 | Condição de seminovo/outlet explicada na página | ChatGPT | `feat/chatgpt-condicao-seminovo` | texto de garantia de seminovo (Thiago) |
-| 5 | Estoque real exibido ("últimas X", pronta entrega/retirada) | Grok | `feat/grok-estoque-exibido` | estoque real cadastrado (Thiago) |
+| 5 | Estoque real exibido ("últimas X", pronta entrega) — 🟡 em PR | Muse (assumiu a pedido do Thiago em 2026-12-21; era do ChatGPT, reatribuída do Grok sem tokens) | `feat/muse-estoque-exibido` | estoque real cadastrado (Thiago); retirada na loja só com confirmação dele |
 | 6 | Preço no Pix com desconto de 5% (página, cards e checkout iguais) | Claude | `feat/claude-preco-pix` | decisão registrada em 2026-12-21: 5% configurável no admin, em caráter de teste |
 | 7 | Prova social: fotos de trabalhos entregues | ChatGPT | `feat/chatgpt-prova-social` | 🔴 fotos e autorização dos clientes (Thiago) |
 
@@ -80,8 +81,25 @@ base/comum, lição dos PRs #24/#27); sem `<style>`, sem `style=`, sem `@import`
 aumentar o `v=` em `fragments/css.html` ao mexer em CSS; não inventar preço,
 desconto, garantia, estoque ou avaliação — sem dado cadastrado, o bloco some;
 atualizar `AGENTS.md` e este quadro no mesmo PR; relatório no template da
-coordenação. Merge é do Thiago (exceção vigente do Claude registrada na
-coordenação), na ordem da tabela quando duas tarefas mexem na mesma tela.
+coordenação.
+
+**Reatribuição 2026-12-21:** o Grok ficou sem tokens e o Thiago dividiu as
+tarefas dele: a 3 (especificações) vai para o Claude e a 5 (estoque) para o
+ChatGPT. Sequência sugerida: o Claude termina a 6 (Pix 5%, já em andamento)
+e depois pega a 3; o ChatGPT termina a 4 (seminovo/outlet), faz a prova
+social genérica de protótipo e depois pega a 5. Como specs (3), estoque (5)
+e seminovo (4) mexem na página do produto (`detalhes.html`/`detalhes.css`),
+só uma dessas tarefas por vez nessa tela: a próxima só começa depois do
+merge da anterior, para não conflitar. A ordem da rodada (tabela) não muda.
+
+**Atualização 2026-12-21:** a pedido do Thiago, o Muse assumiu a tarefa 5
+(estoque exibido, `feat/muse-estoque-exibido`) no lugar do ChatGPT. Ela sobrepõe
+`detalhes.html`, `AGENTS.md` e este quadro com o PR #51 (seminovo/outlet, em
+aberto): mergear um, depois o outro resolvendo os registros — sem conflito de
+conteúdo esperado no bloco de estoque.
+
+Merge é do Thiago (exceção vigente do Claude registrada na coordenação), na
+ordem da tabela quando duas tarefas mexem na mesma tela.
 
 ### Prompt pronto — tarefa 1 (Claude): frete por CEP na página do produto
 
@@ -180,7 +198,7 @@ tarefa é apresentação, não funcionalidade nova.
 Use o template de relatório do docs/COORDENACAO-IAS.md.
 ```
 
-### Prompt pronto — tarefa 3 (Grok): especificações técnicas abertas
+### Prompt pronto — tarefa 3 (Claude): especificações técnicas abertas
 
 ```markdown
 # Tarefa: especificações técnicas de impressora e filamento na página do produto
@@ -199,7 +217,7 @@ o campo e a exibição, não inventa especificação.
 
 ## Antes de começar
 - Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
-- Branch: feat/grok-specs-produto, a partir da master atual.
+- Branch: feat/claude-specs-produto, a partir da master atual.
 
 ## Arquivos prováveis
 - src/main/java/caveira/model/Produto.java e migração Flyway nova (seguir o
@@ -271,7 +289,7 @@ padronizado de condição nem garantia de seminovo publicada.
 Use o template de relatório do docs/COORDENACAO-IAS.md.
 ```
 
-### Prompt pronto — tarefa 5 (Grok): estoque real exibido
+### Prompt pronto — tarefa 5 (ChatGPT): estoque real exibido
 
 ```markdown
 # Tarefa: exibir estoque real e pronta entrega na página do produto
@@ -289,7 +307,7 @@ baixa aparece apenas no title do seletor de tamanho.
 
 ## Antes de começar
 - Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
-- Branch: feat/grok-estoque-exibido, a partir da master atual.
+- Branch: feat/chatgpt-estoque-exibido, a partir da master atual.
 
 ## Arquivos prováveis
 - src/main/resources/templates/detalhes.html e static/css/paginas/detalhes.css
