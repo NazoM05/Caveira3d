@@ -571,17 +571,6 @@ img { max-width: 100%; }
 .rodape-topo { max-width: 1440px; margin: 0 auto; display: grid; gap: 36px; }
 .rodape-logo { display: block; height: 40px; width: auto; max-width: 100%; margin-bottom: 20px; }
 .rodape-nome-grande { margin: 0 0 6px; color: var(--primary-contrast); font: 400 clamp(38px, 6vw, 64px)/1 var(--font-display); letter-spacing: .01em; text-transform: uppercase; }
-/* Convite para avaliar no Google, abaixo das redes */
-.rodape-avaliacao { margin-top: 24px; max-width: 340px; }
-.rodape-avaliacao p { margin: 0 0 12px; color: var(--primary-soft); font: 500 13px/1.5 var(--font-body); }
-.rodape-avaliacao-btn {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; box-sizing: border-box;
-    border: 1px solid var(--primary-line-forte); border-radius: 999px; color: var(--primary-contrast);
-    font: 700 13px var(--font-body); text-decoration: none; transition: background .15s ease, border-color .15s ease;
-}
-.rodape-avaliacao-btn svg { width: 16px; height: 16px; fill: currentColor; }
-.rodape-avaliacao-btn:hover { background: var(--primary-hover); }
-.rodape-avaliacao-btn:focus-visible { outline: 2px solid var(--primary-contrast); outline-offset: 2px; }
 .rodape-slogan { margin: 0 0 22px; max-width: 340px; color: var(--primary-soft); font: 600 14px/1.5 var(--font-body); }
 .rodape-redes { display: flex; gap: 10px; }
 .rodape-redes a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--primary-line-forte); border-radius: 50%; color: var(--primary-contrast); transition: background .15s, color .15s, border-color .15s; }

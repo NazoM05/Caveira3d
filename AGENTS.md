@@ -429,6 +429,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   gerados trocando só a cor do fio azul (mistura em BGR para não manchar as bordas). Agora nenhum produto usa
   ilustração. Status: 🟡 aguardando CI. Branch `feat/claude-fotos-filamentos`.
 
+- 2026-12-21 — Claude (pedido do responsável: "final do site bagunçado"): home termina só com a seção "Venha nos
+  visitar". Saiu o bloco de orçamento da home (`.orc-destaque`, chaves `pg.inicio.orc*`; o orçamento continua no menu e
+  nas peças impressas). O convite "Avalie-nos no Google" saiu do rodapé e virou o link secundário da seção da loja
+  física (no lugar de "Falar no WhatsApp", que já tem o botão flutuante), com a frase curta logo abaixo.
+  Testes: `OrcamentoTests`, `ColecaoAcessoPublicoTests`. Branch `feat/claude-home-final-enxuto`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
