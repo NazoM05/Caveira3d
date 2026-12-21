@@ -413,6 +413,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   PLA Bambu Branco e os filamentos FusionX. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch
   `feat/claude-fotos-produtos`.
 
+- 2026-12-21 — Claude (pedido do responsável): convite "Avalie-nos no Google" no rodapé de todas as páginas da loja
+  (coluna da marca, abaixo das redes): texto "Sua avaliação é muito importante para o nosso crescimento..." e botão
+  pílula de 44px que abre o formulário de avaliação do Google da loja (place id da ficha "CAVEIRA 3D", R. Botafogo 761).
+  Link, texto e botão editáveis em Configurações › Textos (`geral.avaliacaoLink/avaliacaoTexto/avaliacaoBotao`; link
+  vazio esconde). CSS em `base.css`. Nenhuma nota ou avaliação do Google é mostrada no site. Teste:
+  `ColecaoAcessoPublicoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-avalie-google`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

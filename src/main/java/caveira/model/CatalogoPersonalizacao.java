@@ -134,7 +134,11 @@ public final class CatalogoPersonalizacao {
 						opc("geral.redeInstagram", "Instagram", "https://www.instagram.com/caveiraa3d/"),
 						opc("geral.redeFacebook", "Facebook", ""),
 						opc("geral.redeTiktok", "TikTok", ""),
-						opc("geral.redeYoutube", "YouTube", "")));
+						opc("geral.redeYoutube", "YouTube", "")),
+				grupo("Avaliação no Google (rodapé; link em branco esconde o convite)",
+						opc("geral.avaliacaoLink", "Link para avaliar no Google (https://)", "https://search.google.com/local/writereview?placeid=ChIJ3ZP7LfNzGZUR40eL9uylGTk"),
+						opc("geral.avaliacaoTexto", "Convite", "Sua avaliação é muito importante para o nosso crescimento e ajuda mais gente a conhecer a loja."),
+						t("geral.avaliacaoBotao", "Botão", "Avalie-nos no Google")));
 
 		CORES = List.of(
 				// Variáveis do tema: mudam tudo o que usa aquela cor
