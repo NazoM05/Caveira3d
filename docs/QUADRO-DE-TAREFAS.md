@@ -405,53 +405,11 @@ R$ 94,91.
 Use o template de relatório do docs/COORDENACAO-IAS.md.
 ```
 
-### Prompt pronto — tarefa 7 (ChatGPT): prova social — 🔴 depende de fotos/autorização
+### Tarefa 7 — prova social em protótipo (ChatGPT)
 
-Só repassar quando o Thiago tiver fotos de trabalhos entregues com autorização
-dos clientes para publicar.
+- Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (branch `feat/chatgpt-prova-social-prototipo`).
+- A home recebe três cards demonstrativos com imagens de peças já presentes no catálogo.
+- Título, introdução, títulos e descrições dos cards são editáveis em Admin > Configurações > Textos.
+- Os cards e o aviso deixam explícito que imagens/textos são exemplos e não representam clientes, pedidos ou entregas reais.
+- Antes do lançamento, substituir as imagens e textos por trabalhos reais e obter autorização dos clientes. Não publicar rostos, nomes ou depoimentos sem autorização.
 
-```markdown
-# Tarefa: seção de trabalhos entregues (prova social real)
-
-## Objetivo
-Exibir fotos reais de trabalhos entregues, com legenda curta e verdadeira
-(o que é, para quem foi em termos genéricos), na home ou página institucional —
-sem avaliação, nota ou depoimento inventados.
-
-## Contexto
-Fase 2. A loja já tem avaliações de compra na página do produto e convite de
-avaliação no Google; falta a prova visual do trabalho. As fotos e a autorização
-são do Thiago: sem elas, a tarefa não começa.
-
-## Antes de começar
-- Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
-- Branch: feat/chatgpt-prova-social, a partir da master atual.
-
-## Arquivos prováveis
-- template da home/institucional e o CSS da página correspondente
-- imagens em static/img/ (otimizadas, com alt descritivo)
-- testes em src/test/java/caveira/
-
-## Regras
-- Só foto autorizada; sem nome/rosto de cliente sem autorização explícita.
-- Seção contida, foto mandando, sem carrossel pesado (guia premium).
-
-## Critérios de aceite
-- [ ] Fotos reais autorizadas exibidas com legenda verdadeira e alt
-- [ ] 390px e 1440px sem rolagem horizontal, claro e escuro
-- [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
-- [ ] Testes pertinentes passando, com resultado registrado no PR
-
-## O que NÃO fazer
-- Não usar foto de banco de imagem nem depoimento inventado.
-
-## Relatório de retorno
-Use o template de relatório do docs/COORDENACAO-IAS.md.
-```
-
-
-## Nova tarefa — ChatGPT
-
-| Tarefa | Responsável | Branch / PR | Status | Próximo passo |
-| --- | --- | --- | --- | --- |
-| Evoluir guia de filamentos com comparação técnica, textos editáveis e links para produtos ativos do catálogo | ChatGPT | `feat/chatgpt-guia-filamentos` · PR #62 | 🟡 implementado, validação pendente | Conferir CI, revisão visual em 390px/1440px e revisar faixas técnicas antes do merge pelo Thiago |
