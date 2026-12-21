@@ -398,6 +398,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   página do produto). Só documentação, sem mudança visual. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando revisão/merge do PR). Branch `feat/muse-ux-ui-premium`.
 
+- 2026-12-21 — Claude (UX/UI premium, 1ª tela: home), seguindo `docs/UX-UI-PREMIUM.md`: auditoria da home e da página
+  do produto (no PR), e na home: bloco de orçamento e "Venha nos visitar" dentro do mesmo contêiner da grade (bordas
+  alinhadas com os produtos), raio 6px e respiro da escala (32/24px) nesses blocos; foto do card de produto em 1:1
+  (sumiu a faixa vazia em cima e embaixo da foto); coração com área de toque de 44px sem aumentar o desenho; setas das
+  Novidades 44px; coluna da marca do rodapé alinhada ao topo das outras colunas. Prints do CI agora também no tema
+  escuro (prefixo `esc-`). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-ux-premium-home`.
 - 2026-12-21 — Claude: fotos reais (enviadas pelo responsável) no lugar das ilustrações: impressoras Creality Ender 3
   V3 SE, Creality K1C, Bambu Lab A1 e A1 Mini; filamentos PLA Bambu Lab Basic Preto e PLA Elegoo Matte Preto; peças
   Cavaleiro Rúnico, Dragão Ancestral, Busto Pirata Caveira, Busto Astronauta Explorador, Golem de Pedra, Bruxa da

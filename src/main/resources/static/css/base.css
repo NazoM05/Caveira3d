@@ -94,6 +94,8 @@ a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3
     -webkit-tap-highlight-color: transparent;
     transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
 }
+/* área de toque de 44px sem aumentar o desenho do botão (38px) */
+.btn-favorito::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
 .btn-favorito:hover { transform: scale(1.1); background: #fff; box-shadow: 0 3px 12px rgba(0, 0, 0, .22); }
 .btn-favorito:active { transform: scale(.94); }
 .btn-favorito:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -620,7 +622,7 @@ img { max-width: 100%; }
     .login-area { padding: 48px; }
     .rodape { padding: 64px 32px 32px; }
     .rodape-topo { grid-template-columns: 300px 1fr; gap: 0; }
-    .rodape-marca { align-self: center; padding-right: 32px; border-right: 1px solid var(--primary-line); }
+    .rodape-marca { align-self: start; padding-right: 32px; border-right: 1px solid var(--primary-line); }
     .rodape-colunas { grid-template-columns: 324px 1fr; padding-left: 64px; }
 }
 
