@@ -135,7 +135,7 @@ public final class CatalogoPersonalizacao {
 						opc("geral.redeFacebook", "Facebook", ""),
 						opc("geral.redeTiktok", "TikTok", ""),
 						opc("geral.redeYoutube", "YouTube", "")),
-				grupo("Avaliação no Google (rodapé; link em branco esconde o convite)",
+				grupo("Avaliação no Google (seção da loja física na home; link em branco esconde)",
 						opc("geral.avaliacaoLink", "Link para avaliar no Google (https://)", "https://search.google.com/local/writereview?placeid=ChIJ3ZP7LfNzGZUR40eL9uylGTk"),
 						opc("geral.avaliacaoTexto", "Convite", "Sua avaliação é muito importante para o nosso crescimento e ajuda mais gente a conhecer a loja."),
 						t("geral.avaliacaoBotao", "Botão", "Avalie-nos no Google")));
@@ -214,11 +214,7 @@ public final class CatalogoPersonalizacao {
 		PAGINAS = List.of(
 				pagina("inicio", "Início (vitrine)", "Página inicial com o catálogo de produtos.", "/home",
 						grupo("Página", opc("pg.inicio.titulo", "Nome da página (aba do navegador; vazio = só o nome da loja)", ""),
-								t("pg.inicio.tituloSecao", "Título da lista de produtos", "Produtos")),
-						grupo("Destaque do orçamento (deixe o título em branco para esconder)",
-								opc("pg.inicio.orcTitulo", "Título", "Tem uma ideia? A gente imprime."),
-								opc("pg.inicio.orcTexto", "Texto", "Mande o arquivo 3D ou só descreva o que você quer: peça, personagem, reposição. A gente responde com preço e prazo."),
-								t("pg.inicio.orcBotao", "Botão", "Pedir orçamento"))),
+								t("pg.inicio.tituloSecao", "Título da lista de produtos", "Produtos"))),
 				pagina("detalhes", "Detalhes do produto", "Página de cada produto (a aba mostra o nome do produto).", "/detalhes/1",
 						grupo("Topo", t("pg.detalhes.voltar", "Link voltar", "Voltar"),
 								opc("pg.detalhes.pagamento", "Condição de pagamento", "ou em até {parcelas}x sem juros"),

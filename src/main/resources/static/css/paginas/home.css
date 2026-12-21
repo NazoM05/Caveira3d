@@ -401,6 +401,7 @@
 .visita-titulo { margin: 0; font-family: 'Anton', sans-serif; font-size: clamp(34px, 4vw, 52px); line-height: 1; text-transform: uppercase; }
 .visita-endereco { margin: 6px 0 0; font-size: 18px; font-weight: 700; }
 .visita-sub { margin: 0; color: rgba(255,255,255,.78); }
+.visita-avaliacao { margin: 0; color: rgba(255,255,255,.78); font-size: 13px; }
 .visita-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 10px; }
 .visita-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border-radius: 999px; background: #2f80ff; color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
 .visita-btn:hover { background: #4a92ff; }
@@ -415,16 +416,7 @@
 .visita-slogan { margin: 0; color: #fff; font: 700 clamp(17px, 2vw, 21px)/1.35 var(--font-body); }
 
 /* Destaque do orçamento (home, antes de "Venha nos visitar") */
-.orc-destaque { margin: 0; padding: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
-.orc-destaque-texto { max-width: 720px; }
-.orc-destaque-kicker { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.orc-destaque-titulo { margin: 0; color: var(--ink); font-family: 'Anton', sans-serif; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; text-transform: uppercase; }
-.orc-destaque-lead { margin: 10px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
-.orc-destaque-botao { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--primary-color); color: var(--primary-contrast); font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
-.orc-destaque-botao:hover, .orc-destaque-botao:focus-visible { background: var(--primary-hover); }
 @media (max-width: 760px) {
-  .orc-destaque { padding: 24px; flex-direction: column; align-items: flex-start; }
-  .orc-destaque-botao { width: 100%; justify-content: center; }
 }
 
 /* Orçamento e loja física: dentro do mesmo contêiner da grade (bordas alinhadas); sem o respiro de topo do catálogo */

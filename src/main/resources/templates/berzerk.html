@@ -91,17 +91,6 @@
 
     <!-- Orçamento e loja física na mesma largura da grade de produtos (mesmo contêiner) -->
     <div class="container-produtos home-secoes">
-        <!-- Destaque do orçamento: mesma regra da seção da loja física (1ª página da home, sem filtros) -->
-        <section class="orc-destaque" aria-labelledby="orcDestaqueTitulo"
-                 th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['pg.inicio.orcTitulo'])}">
-            <div class="orc-destaque-texto">
-                <p class="orc-destaque-kicker">Impressão sob medida</p>
-                <h2 class="orc-destaque-titulo" id="orcDestaqueTitulo" th:text="${txt['pg.inicio.orcTitulo']}">Tem uma ideia? A gente imprime.</h2>
-                <p class="orc-destaque-lead" th:unless="${#strings.isEmpty(txt['pg.inicio.orcTexto'])}" th:text="${txt['pg.inicio.orcTexto']}">Mande o arquivo 3D ou só descreva o que você quer.</p>
-            </div>
-            <a class="orc-destaque-botao" th:href="@{/orcamento}" th:text="${txt['pg.inicio.orcBotao']}">Pedir orçamento</a>
-        </section>
-
         <!-- Seção da loja física: só na 1ª página da home sem filtros (endereço de Configurações › Textos) -->
         <section class="visita" aria-labelledby="visitaTitulo"
                  th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.rodapeEndereco'])}"
@@ -121,8 +110,11 @@
                 <div class="visita-acoes">
                     <a class="visita-btn" target="_blank" rel="noopener"
                        th:href="${'https://www.google.com/maps/search/?api=1&query=' + #uris.escapeQueryParam(#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco)}">Como chegar</a>
-                    <a class="visita-link" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+                    <a class="visita-link" th:if="${#strings.startsWith(txt['geral.avaliacaoLink'], 'https://')}" th:href="${txt['geral.avaliacaoLink']}"
+                       target="_blank" rel="noopener" th:text="${txt['geral.avaliacaoBotao']}">Avalie-nos no Google</a>
                 </div>
+                <p class="visita-avaliacao" th:if="${#strings.startsWith(txt['geral.avaliacaoLink'], 'https://') and !#strings.isEmpty(txt['geral.avaliacaoTexto'])}"
+                   th:text="${txt['geral.avaliacaoTexto']}">Sua avaliação é muito importante para o nosso crescimento.</p>
             </div>
         </section>
     </div>

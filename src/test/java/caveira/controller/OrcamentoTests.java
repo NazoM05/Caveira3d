@@ -88,10 +88,9 @@ class OrcamentoTests {
 	}
 
 	@Test
-	void orcamentoEmDestaqueNaHomeENaPecaImpressaMasNaoNaImpressora() throws Exception {
+	void orcamentoNaPecaImpressaMasNaoNaHomeNemNaImpressora() throws Exception {
 		mvc.perform(get("/home")).andExpect(status().isOk())
-				.andExpect(content().string(containsString("orc-destaque")))
-				.andExpect(content().string(containsString("Tem uma ideia? A gente imprime.")));
+				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("orc-destaque"))));
 		mvc.perform(get("/detalhes/1")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("detalhes-orcamento")));
 		mvc.perform(get("/detalhes/25")).andExpect(status().isOk())
