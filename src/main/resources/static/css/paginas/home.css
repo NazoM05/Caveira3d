@@ -358,7 +358,7 @@
 .novidades-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .novidades-cab .secao-titulo { margin: 0; }
 .novidades-setas { display: flex; gap: 8px; }
-.novidades-seta { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line, #d4d4d4); border-radius: 50%; background: transparent; color: inherit; font-size: 26px; line-height: 1; cursor: pointer; transition: background .2s ease, opacity .2s ease; }
+.novidades-seta { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line, #d4d4d4); border-radius: 50%; background: transparent; color: inherit; font-size: 26px; line-height: 1; cursor: pointer; transition: background .2s ease, opacity .2s ease; }
 .novidades-seta:hover:not(:disabled), .novidades-seta:focus-visible { background: rgba(0, 0, 0, .06); }
 .novidades-seta:disabled { opacity: .35; cursor: default; }
 .novidades-trilho { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 10px) / 2.15); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 4px; }
@@ -393,10 +393,10 @@
 }
 
 /* Venha nos visitar (home): foto da fachada + endereço da loja física */
-.visita { max-width: 1180px; margin: 24px auto 56px; padding: 0 20px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; align-items: stretch; }
-.visita-foto { display: block; border-radius: 18px 0 0 18px; overflow: hidden; background: var(--ink); }
+.visita { margin: 24px 0 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; align-items: stretch; }
+.visita-foto { display: block; border-radius: 6px 0 0 6px; overflow: hidden; background: var(--ink); }
 .visita-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.visita-texto { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 36px; border-radius: 0 18px 18px 0; background: var(--primary-color); color: #fff; }
+.visita-texto { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 32px; border-radius: 0 6px 6px 0; background: var(--primary-color); color: #fff; }
 .visita-kicker { margin: 0; color: #8fbaff; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .visita-titulo { margin: 0; font-family: 'Anton', sans-serif; font-size: clamp(34px, 4vw, 52px); line-height: 1; text-transform: uppercase; }
 .visita-endereco { margin: 6px 0 0; font-size: 18px; font-weight: 700; }
@@ -408,14 +408,14 @@
 .visita-btn:focus-visible, .visita-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 820px) {
   .visita { grid-template-columns: 1fr; }
-  .visita-foto { border-radius: 18px 18px 0 0; aspect-ratio: 4 / 3; }
-  .visita-texto { border-radius: 0 0 18px 18px; padding: 26px; }
+  .visita-foto { border-radius: 6px 6px 0 0; aspect-ratio: 4 / 3; }
+  .visita-texto { border-radius: 0 0 6px 6px; padding: 24px; }
 }
 .visita-horario { margin: 0; color: #8fbaff; font-weight: 600; }
 .visita-slogan { margin: 0; color: #fff; font: 700 clamp(17px, 2vw, 21px)/1.35 var(--font-body); }
 
 /* Destaque do orçamento (home, antes de "Venha nos visitar") */
-.orc-destaque { max-width: 1140px; margin: 40px auto 0; padding: 28px 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--soft); }
+.orc-destaque { margin: 0; padding: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
 .orc-destaque-texto { max-width: 720px; }
 .orc-destaque-kicker { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .orc-destaque-titulo { margin: 0; color: var(--ink); font-family: 'Anton', sans-serif; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; text-transform: uppercase; }
@@ -423,6 +423,9 @@
 .orc-destaque-botao { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--primary-color); color: var(--primary-contrast); font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
 .orc-destaque-botao:hover, .orc-destaque-botao:focus-visible { background: var(--primary-hover); }
 @media (max-width: 760px) {
-  .orc-destaque { margin: 28px 16px 0; padding: 22px; flex-direction: column; align-items: flex-start; }
+  .orc-destaque { padding: 24px; flex-direction: column; align-items: flex-start; }
   .orc-destaque-botao { width: 100%; justify-content: center; }
 }
+
+/* Orçamento e loja física: dentro do mesmo contêiner da grade (bordas alinhadas); sem o respiro de topo do catálogo */
+.home-secoes { padding-top: 0; }

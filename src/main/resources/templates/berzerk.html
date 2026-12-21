@@ -89,40 +89,43 @@
         <nav th:replace="~{fragments/fragmentos :: paginacao}"></nav>
     </main>
 
-    <!-- Destaque do orçamento: mesma regra da seção da loja física (1ª página da home, sem filtros) -->
-    <section class="orc-destaque" aria-labelledby="orcDestaqueTitulo"
-             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['pg.inicio.orcTitulo'])}">
-        <div class="orc-destaque-texto">
-            <p class="orc-destaque-kicker">Impressão sob medida</p>
-            <h2 class="orc-destaque-titulo" id="orcDestaqueTitulo" th:text="${txt['pg.inicio.orcTitulo']}">Tem uma ideia? A gente imprime.</h2>
-            <p class="orc-destaque-lead" th:unless="${#strings.isEmpty(txt['pg.inicio.orcTexto'])}" th:text="${txt['pg.inicio.orcTexto']}">Mande o arquivo 3D ou só descreva o que você quer.</p>
-        </div>
-        <a class="orc-destaque-botao" th:href="@{/orcamento}" th:text="${txt['pg.inicio.orcBotao']}">Pedir orçamento</a>
-    </section>
-
-    <!-- Seção da loja física: só na 1ª página da home sem filtros (endereço de Configurações › Textos) -->
-    <section class="visita" aria-labelledby="visitaTitulo"
-             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.rodapeEndereco'])}"
-             th:with="endereco=${#strings.contains(txt['geral.rodapeEndereco'], ' | CEP ')} ? ${#strings.substringBefore(txt['geral.rodapeEndereco'], ' | CEP ')} : ${txt['geral.rodapeEndereco']}">
-        <picture class="visita-foto">
-            <source type="image/webp" th:srcset="@{/img/fachada-caveira.webp(v=1)}">
-            <img th:src="@{/img/fachada-caveira.jpg(v=1)}" width="1200" height="900" loading="lazy"
-                 alt="Letreiro da loja Caveira 3D, com a caveira de boné azul, na fachada em Gravataí">
-        </picture>
-        <div class="visita-texto">
-            <p class="visita-kicker">Loja física</p>
-            <h2 class="visita-titulo" id="visitaTitulo">Venha nos visitar</h2>
-            <p class="visita-slogan" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
-            <p class="visita-endereco" th:text="${#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco}">Rua Bota Fogo, 761 - Loja 12, Gravataí/RS</p>
-            <p class="visita-horario" th:if="${#strings.contains(endereco, ' · ')}" th:text="${#strings.capitalize(#strings.substringAfter(endereco, ' · '))}">Das 10h às 19h</p>
-            <p class="visita-sub">Estamos no <strong>Willi Garden Mall</strong>. Venha conhecer a oficina 3D, os produtos e as máquinas que tornam possível imprimir as suas ideias.</p>
-            <div class="visita-acoes">
-                <a class="visita-btn" target="_blank" rel="noopener"
-                   th:href="${'https://www.google.com/maps/search/?api=1&query=' + #uris.escapeQueryParam(#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco)}">Como chegar</a>
-                <a class="visita-link" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <!-- Orçamento e loja física na mesma largura da grade de produtos (mesmo contêiner) -->
+    <div class="container-produtos home-secoes">
+        <!-- Destaque do orçamento: mesma regra da seção da loja física (1ª página da home, sem filtros) -->
+        <section class="orc-destaque" aria-labelledby="orcDestaqueTitulo"
+                 th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['pg.inicio.orcTitulo'])}">
+            <div class="orc-destaque-texto">
+                <p class="orc-destaque-kicker">Impressão sob medida</p>
+                <h2 class="orc-destaque-titulo" id="orcDestaqueTitulo" th:text="${txt['pg.inicio.orcTitulo']}">Tem uma ideia? A gente imprime.</h2>
+                <p class="orc-destaque-lead" th:unless="${#strings.isEmpty(txt['pg.inicio.orcTexto'])}" th:text="${txt['pg.inicio.orcTexto']}">Mande o arquivo 3D ou só descreva o que você quer.</p>
             </div>
-        </div>
-    </section>
+            <a class="orc-destaque-botao" th:href="@{/orcamento}" th:text="${txt['pg.inicio.orcBotao']}">Pedir orçamento</a>
+        </section>
+
+        <!-- Seção da loja física: só na 1ª página da home sem filtros (endereço de Configurações › Textos) -->
+        <section class="visita" aria-labelledby="visitaTitulo"
+                 th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.rodapeEndereco'])}"
+                 th:with="endereco=${#strings.contains(txt['geral.rodapeEndereco'], ' | CEP ')} ? ${#strings.substringBefore(txt['geral.rodapeEndereco'], ' | CEP ')} : ${txt['geral.rodapeEndereco']}">
+            <picture class="visita-foto">
+                <source type="image/webp" th:srcset="@{/img/fachada-caveira.webp(v=1)}">
+                <img th:src="@{/img/fachada-caveira.jpg(v=1)}" width="1200" height="900" loading="lazy"
+                     alt="Letreiro da loja Caveira 3D, com a caveira de boné azul, na fachada em Gravataí">
+            </picture>
+            <div class="visita-texto">
+                <p class="visita-kicker">Loja física</p>
+                <h2 class="visita-titulo" id="visitaTitulo">Venha nos visitar</h2>
+                <p class="visita-slogan" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
+                <p class="visita-endereco" th:text="${#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco}">Rua Bota Fogo, 761 - Loja 12, Gravataí/RS</p>
+                <p class="visita-horario" th:if="${#strings.contains(endereco, ' · ')}" th:text="${#strings.capitalize(#strings.substringAfter(endereco, ' · '))}">Das 10h às 19h</p>
+                <p class="visita-sub">Estamos no <strong>Willi Garden Mall</strong>. Venha conhecer a oficina 3D, os produtos e as máquinas que tornam possível imprimir as suas ideias.</p>
+                <div class="visita-acoes">
+                    <a class="visita-btn" target="_blank" rel="noopener"
+                       th:href="${'https://www.google.com/maps/search/?api=1&query=' + #uris.escapeQueryParam(#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco)}">Como chegar</a>
+                    <a class="visita-link" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <!-- Rodapé (textos, links e dados da empresa são genéricos: troque pelos seus) -->
     <footer th:replace="~{fragments/fragmentos :: rodape}"></footer>
