@@ -35,6 +35,13 @@ class MarcaProdutoTests {
 	}
 
 	@Test
+	void marcasDaPaginaInstitucionalCorrespondemAProdutosAtivos() {
+		var marcasAtivas = produtoService.categoriasPorMarcaAtivas();
+		assertTrue(marcasAtivas.get("Creality").contains("IMPRESSORA"));
+		assertTrue(marcasAtivas.get("FusionX").contains("FILAMENTO"));
+	}
+
+	@Test
 	void menuDaLojaTemImpressorasPorMarca() throws Exception {
 		mvc.perform(get("/home")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("categoria=IMPRESSORA&amp;busca=Creality")))
