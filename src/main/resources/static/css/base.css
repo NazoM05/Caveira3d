@@ -1046,7 +1046,7 @@ a.paginacao-seta:hover { border-color: var(--ink); background: transparent; }
 .el-cart-remove {
     background: transparent;
     border: none;
-    color: #dc2626;
+    color: var(--muted);
     font-size: 0.78rem;
     cursor: pointer;
     padding: 0;
@@ -1903,7 +1903,7 @@ a.el-cart-trigger { text-decoration: none; }
 /* de paginas/perfil.css */
 .aviso-perfil-anel {
     --pct: 0; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
-    background: conic-gradient(var(--vermelho-acao, #D32F2F) calc(var(--pct) * 1%), var(--line) 0);
+    background: conic-gradient(var(--primary-color) calc(var(--pct) * 1%), var(--line) 0);
 }
 /* de paginas/perfil.css */
 .aviso-perfil-anel span {
@@ -1919,7 +1919,7 @@ a.el-cart-trigger { text-decoration: none; }
 /* de paginas/perfil.css */
 .aviso-perfil-btn {
     flex: 0 0 auto; min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 8px;
-    background: var(--vermelho-acao, #D32F2F); color: #fff; text-decoration: none; font: 700 13px/1 var(--font-body);
+    background: var(--primary-color); color: var(--primary-contrast); text-decoration: none; font: 700 13px/1 var(--font-body);
     transition: transform .15s ease, filter .2s ease;
 }
 /* de paginas/perfil.css */
