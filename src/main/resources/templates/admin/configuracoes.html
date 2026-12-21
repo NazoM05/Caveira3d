@@ -118,7 +118,7 @@
                             <div>
                                 <div class="tema-logo-caixa tema-logo-escura">
                                     <img id="logoPreviaEscura" alt="Logo sobre a cor principal"
-                                         th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca.png}">
+                                         th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca.png(v=4)}">
                                 </div>
                                 <p class="tema-logo-legenda">Menu lateral e login</p>
                             </div>
