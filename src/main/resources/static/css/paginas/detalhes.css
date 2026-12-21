@@ -426,7 +426,8 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 .detalhes-frete { display: grid; gap: 8px; margin: 24px 0 0; padding: 16px; border: 1px solid var(--line); border-radius: 6px; }
 .detalhes-frete-rotulo { color: var(--ink); font-size: 14px; font-weight: 700; }
 .detalhes-frete-linha { display: flex; gap: 8px; }
-.detalhes-frete-cep { flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: 500 15px var(--font-body); }
+.detalhes-frete > * { min-width: 0; }
+.detalhes-frete-cep { flex: 1; width: auto; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: 500 15px var(--font-body); }
 .detalhes-frete-btn { min-width: 112px; height: 44px; padding: 0 16px; border: 1px solid var(--primary-color); border-radius: 999px; background: transparent; color: var(--ink); font: 700 13px var(--font-body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 .detalhes-frete-btn:hover:not(:disabled) { background: var(--soft); }
 .detalhes-frete-btn:disabled { opacity: .6; cursor: progress; }
@@ -440,3 +441,4 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 .detalhes-frete-motivo { margin: 0; color: var(--ink); font-size: 13px; font-weight: 600; }
 .detalhes-frete-nota { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 :root[data-theme="dark"] .detalhes-frete-status.erro { color: #ff8a8a; }
+:root[data-theme="dark"] .detalhes-frete-btn { border-color: var(--ink); }
