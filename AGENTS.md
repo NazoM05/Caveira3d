@@ -243,6 +243,9 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 ## 3. Registro de execução
 
+- 2026-12-21 — Guia de filamentos evoluído na branch `feat/chatgpt-guia-filamentos`: comparação de PLA, PETG e PLA Silk (somente materiais presentes no catálogo), temperaturas típicas com ressalva de fabricante, facilidade, resistência, recomendações e links dinâmicos para filamentos ativos; CSS exclusivo da página, textos principais editáveis em Admin > Configurações e versão de cache atualizada. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI/testes e revisão visual pendentes). Arquivos: `ProdutoService.java`, `InstitucionalController.java`, `CatalogoPersonalizacao.java`, `templates/institucional/guia-de-filamentos.html`, `static/css/paginas/guia-filamentos.css`, `templates/fragments/css.html`.
+
+
 - 2026-12-15 — Portabilidade do ELS para o Caveira3D (pedido do responsável). Ver seção 2.
   Evidência: CI do GitHub Actions na branch `feat/funcoes-els` (ver `ci-resultados`).
 - 2026-12-20 — Repositório novo da Caveira 3D a partir do DogSpringing (marca, contato, catálogo de impressoras e

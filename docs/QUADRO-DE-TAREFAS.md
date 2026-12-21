@@ -448,3 +448,10 @@ são do Thiago: sem elas, a tarefa não começa.
 ## Relatório de retorno
 Use o template de relatório do docs/COORDENACAO-IAS.md.
 ```
+
+
+## Nova tarefa — ChatGPT
+
+| Tarefa | Responsável | Branch / PR | Status | Próximo passo |
+| --- | --- | --- | --- | --- |
+| Evoluir guia de filamentos com comparação técnica, textos editáveis e links para produtos ativos do catálogo | ChatGPT | `feat/chatgpt-guia-filamentos` · PR #62 | 🟡 implementado, validação pendente | Conferir CI, revisão visual em 390px/1440px e revisar faixas técnicas antes do merge pelo Thiago |

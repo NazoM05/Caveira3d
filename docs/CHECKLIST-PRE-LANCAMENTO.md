@@ -199,3 +199,9 @@
   funcionando.
 - [ ] Registrar o lançamento no `AGENTS.md` e fechar a tarefa bloqueante no
   `docs/QUADRO-DE-TAREFAS.md`.
+
+
+## 5. Guia de filamentos — conteúdo técnico
+
+- [ ] **Conferir faixas de temperatura e recomendações com os fabricantes dos rolos efetivamente vendidos** — o guia usa faixas típicas de referência para PLA, PETG e PLA Silk e informa que a embalagem/ficha técnica prevalece. Onde: `/guia-de-filamentos` e Admin > Configurações (`pg.guiaFilamentos.*`). Confirmar marca/formulação de cada item antes do lançamento. Quem fornece: **loja/cliente**, via Thiago.
+- [ ] **Revisar a lista de materiais do guia após alterações no catálogo** — os links são montados dinamicamente a partir dos filamentos ativos fora do Outlet; materiais não cadastrados não devem ser anunciados como disponíveis. Quem confere: **Thiago/loja**.
