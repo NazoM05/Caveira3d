@@ -276,6 +276,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   PENDENTE (aguardando CI e revisão do PR). Branch `feat/fase1-correcoes-rapidas-v2`, empilhada sobre
   `feat/coordenacao-ias`.
 
+- 2026-12-21 — Claude: no celular, o espaço abaixo do rodapé ficava preto (fundo do body vazando para a tela
+  inteira); `html` agora usa a cor do rodapé e o `body` ocupa ao menos a altura da tela. Arquivo:
+  `ajustes-globais.css`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR).
+  Branch `feat/claude-rodape-mobile`, empilhada sobre `feat/coordenacao-ias`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

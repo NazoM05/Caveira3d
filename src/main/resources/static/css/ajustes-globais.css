@@ -15,6 +15,9 @@
 /* Base fluida: evita larguras rígidas e rolagem horizontal acidental. */
 *, *::before, *::after { box-sizing: border-box; }
 html { width: 100%; max-width: 100%; overflow-x: clip; }
+/* Abaixo do rodapé (página curta, barra do Safari, puxar a tela) aparece o fundo do html: mesma cor do rodapé, nunca preto */
+html { background: var(--primary-color); }
+body { min-height: 100vh; }
 body { width: 100%; max-width: 100%; margin: 0; overflow-x: clip; }
 img, video, iframe, svg { max-width: 100%; }
 input, select, textarea, button { max-width: 100%; }
