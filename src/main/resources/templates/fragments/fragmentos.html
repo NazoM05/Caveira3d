@@ -812,6 +812,7 @@
                     <h4 th:text="${txt['geral.rodapeColecoes']}">Coleções</h4>
                     <a th:each="c : ${colecoesMenu}" th:href="@{${c.link()}}" th:text="${c.nome()}">Coleção</a>
                     <a th:href="@{/outlet}" th:text="${txt['geral.rodapeOutlet']}">Outlet</a>
+                    <a th:href="@{/kit-filamentos}">Kit de filamentos</a>
                     <a th:href="@{/guia-de-filamentos}">Guia de filamentos</a>
                 </div>
             </div>

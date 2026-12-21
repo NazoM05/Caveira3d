@@ -443,6 +443,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   fundo branco, mesmos nomes de arquivo, `v=5`): 404 lupa + caixa vazia, 500 consertando fios, 413 carregando caixas,
   400 confuso, 403 fita "keep out", 405 braços cruzados. 401 mantém a caveira de boné. Imagem decorativa (`alt=""`). Testes de erro atualizados.
 
+- 2026-12-21 — Claude (pedido do responsável): **kit de filamentos** com desconto por quantidade. Página pública
+  `/kit-filamentos` (`KitFilamentoController`, `kit-filamentos.html`, `paginas/kit-filamentos.css`,
+  `js/kit-filamentos.js`): lista os filamentos ativos fora do Outlet, com − / + por cor (cores iguais ou misturadas),
+  prévia do desconto e "Adicionar kit ao carrinho" (vai para o carrinho comum). O desconto é do SERVIDOR:
+  `PedidoService` soma os carretéis (1 kg cada) de filamento fora do Outlet no carrinho e aplica a faixa
+  (`KitFilamento`) no preço de cada carretel; o cheio aparece riscado e a linha conta como promoção (cupom não
+  acumula). Faixas editáveis em Configurações › Textos (`geral.kitFilamentoFaixas`, padrão `5:5;10:10` = 5 kg 5%,
+  10 kg 10%; vazio desliga; % limitado a 1–30). Links: rodapé (Coleções) e página de cada filamento. Teste:
+  `KitFilamentoTests`. Branch `feat/claude-kit-filamentos`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

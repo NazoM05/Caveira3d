@@ -76,6 +76,27 @@ public class PedidoService {
 	private final FreteService freteService;
 	@Autowired(required = false) private CarteiraService carteiraService;
 	@Autowired(required = false) private org.springframework.context.ApplicationEventPublisher eventos;
+	@Autowired(required = false) private PersonalizacaoService personalizacao;
+
+	/** Faixas do kit de filamentos em uso (vazio = sem desconto por quantidade). */
+	public List<KitFilamento.Faixa> faixasKit() {
+		return personalizacao == null ? List.of() : KitFilamento.ler(personalizacao.texto("geral.kitFilamentoFaixas"));
+	}
+
+	/** Filamento que entra no kit: ativo e fora do Outlet (promoções não acumulam). */
+	static boolean entraNoKit(Produto p) {
+		return p != null && p.isStatus() && p.getCategoria() == Categoria.FILAMENTO && !p.isOutlet();
+	}
+
+	/** % do kit para o carrinho: soma os carretéis (1 kg cada) de filamento que entram no kit. */
+	private int descontoKit(List<ItemCarrinho> itens, java.util.function.Function<Long, Produto> produto) {
+		List<KitFilamento.Faixa> faixas = faixasKit();
+		if (faixas.isEmpty()) return 0;
+		// shortcut: conta a quantidade pedida mesmo que falte estoque; o pedido com erro de estoque não fecha mesmo
+		int kg = itens.stream().filter(i -> entraNoKit(produto.apply(i.produtoId())))
+				.mapToInt(i -> Math.min(i.quantidade(), MAX_QUANTIDADE_POR_ITEM)).sum();
+		return KitFilamento.desconto(faixas, kg);
+	}
 
 	public PedidoService(ProdutoRepository produtoRepository, PedidoRepository pedidoRepository,
 			UsuarioRepository usuarioRepository, FreteService freteService) {
@@ -151,9 +172,10 @@ public class PedidoService {
 		DadosEntrega entrega = dados == null ? new DadosEntrega() : dados;
 		Map<Long, Optional<Produto>> cache = new HashMap<>();
 		List<ResumoCheckout.Linha> linhas = new ArrayList<>();
+		carrinho.forEach(item -> cache.computeIfAbsent(item.produtoId(), produtoRepository::findById));
+		int kit = descontoKit(carrinho, id -> cache.get(id).orElse(null));
 		for (ItemCarrinho item : carrinho) {
-			Produto produto = cache.computeIfAbsent(item.produtoId(), produtoRepository::findById).orElse(null);
-			linhas.add(conferir(item, produto, 0));
+			linhas.add(conferir(item, cache.get(item.produtoId()).orElse(null), 0, kit));
 		}
 		Map<Long, Produto> produtos = new HashMap<>();
 		cache.forEach((id, p) -> p.ifPresent(produto -> produtos.put(id, produto)));
@@ -205,11 +227,12 @@ public class PedidoService {
 		// Confere tudo antes de mexer no estoque. "reservado" soma o que já foi pedido do mesmo tamanho
 		Map<String, Integer> reservado = new HashMap<>();
 		List<ResumoCheckout.Linha> linhas = new ArrayList<>();
+		int kit = descontoKit(itens, produtos::get);
 		for (ItemCarrinho item : itens) {
 			Produto produto = produtos.get(item.produtoId());
 			String chave = item.produtoId() + "|"
 					+ (produto == null ? "" : String.valueOf(produto.resolverTamanho(item.tamanho())));
-			ResumoCheckout.Linha linha = conferir(item, produto, reservado.getOrDefault(chave, 0));
+			ResumoCheckout.Linha linha = conferir(item, produto, reservado.getOrDefault(chave, 0), kit);
 			if (linha.getErro() != null) {
 				mensagens.add(linha.getNome() + " (" + linha.getTamanho() + "): " + linha.getErro());
 			} else {
@@ -313,13 +336,17 @@ public class PedidoService {
 	 * Confere uma linha do carrinho com o produto do banco. "jaReservado" = unidades do mesmo
 	 * produto+tamanho que outra linha do mesmo pedido já está levando.
 	 */
-	private ResumoCheckout.Linha conferir(ItemCarrinho item, Produto produto, int jaReservado) {
+	private ResumoCheckout.Linha conferir(ItemCarrinho item, Produto produto, int jaReservado, int pctKit) {
 		if (produto == null) {
 			return new ResumoCheckout.Linha(item.produtoId(), "Produto removido", null, item.tamanho(),
 					item.quantidade(), BigDecimal.ZERO, 0, "Este produto não existe mais na loja.");
 		}
 		BigDecimal preco = precoDe(produto);
 		BigDecimal cheio = precoCheioDe(produto);
+		if (pctKit > 0 && entraNoKit(produto)) {
+			// o preço cheio fica riscado no resumo e o cupom não acumula (linha conta como promoção)
+			preco = cheio.multiply(BigDecimal.valueOf(100L - pctKit)).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+		}
 		if (!produto.isStatus()) {
 			return new ResumoCheckout.Linha(produto.getId(), produto.getNome(), produto.getImagemFrente(),
 					item.tamanho(), item.quantidade(), preco, 0, "Este produto não está mais à venda.").comPrecoOriginal(cheio);

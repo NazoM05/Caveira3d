@@ -254,6 +254,11 @@
                     <a th:href="@{/orcamento}" th:text="${txt['pg.detalhes.orcamento']}">Quer em outra cor, outro tamanho ou um personagem seu? Peça um orçamento.</a>
                 </p>
 
+                <!-- Filamento: convite para o kit com desconto por quantidade (faixas em Configurações › Textos) -->
+                <p class="detalhes-orcamento" th:if="${produto.categoria != null and produto.categoria.name() == 'FILAMENTO' and !produto.outlet and !#strings.isEmpty(txt['geral.kitFilamentoFaixas'])}">
+                    <a th:href="@{/kit-filamentos}">Vai levar vários? Monte um kit com cores iguais ou diferentes e ganhe desconto.</a>
+                </p>
+
                 <!-- Garantia/assistência do produto: só quando cadastrada (nada inventado) -->
                 <p class="detalhes-garantia" th:if="${!#strings.isEmpty(produto.garantia)}">
                     <strong>Garantia:</strong> <span th:text="${produto.garantia}">12 meses de fábrica</span>
