@@ -31,6 +31,30 @@ Premium não é mais efeito, mais cor ou mais animação. É o contrário:
 Regra de bolso: se uma mudança visual não melhora hierarquia, respiro,
 alinhamento, consistência ou confiança, ela não é premium — é ruído.
 
+## Direção Versão G em mescla com o site atual (estrutura, não só cor)
+
+Reclamação do Thiago em 2026-12-21: "a aparência do site não ficou
+semelhante ao design que você propôs". O PR #66 trocou os tokens da
+paleta, mas a prévia aprovada é uma **estrutura**, e é ela que manda:
+
+1. **Hero tipográfico gigante** — título display em escala fluida
+   (clamp mobile→desktop, até ~132px), caixa alta, linha curta, ponto
+   final em degradê azul→ciano, subtítulo pequeno e um CTA azul vivo.
+2. **Faixa horizontal em degradê com microtexto** logo abaixo do hero
+   (cidade, categorias, contato), texto branco só sobre o azul vivo.
+3. **Títulos de seção enormes** terminados em ponto de acento em degradê.
+4. **Cards foto + texto pequeno**, alinhados à esquerda, cantos retos,
+   preço no azul vivo; desconto continua vermelho.
+5. **Citação grande com barra vertical de acento** — sem depoimento
+   inventado: usar slogan/manifesto confirmado até haver prova real.
+6. **Seção final inteira colorida** (azul/degradê) com chamada gigante
+   e contato (WhatsApp/orçamento), antes do rodapé.
+7. **Respiro e contenção**: muito branco (60%), azul vivo (30%),
+   ciano só como acento grande/decorativo (10%), nunca texto pequeno.
+
+Quem mexer no visual compara com a prévia antes de abrir PR: trocar só
+cor/token não é implementar a Versão G.
+
 ## Base atual do projeto (não invente tokens)
 
 Estes são os tokens e componentes que **existem hoje** no código. Use-os; não

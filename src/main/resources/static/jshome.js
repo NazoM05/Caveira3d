@@ -445,6 +445,10 @@ function iniciarNovidades(raiz) {
         if (!trilho) return;
         function atualizar() {
             const max = trilho.scrollWidth - trilho.clientWidth - 2;
+            // Degradê nas extremidades: esquerda só depois de começar a explorar,
+            // direita some ao chegar no fim (pedido do Thiago).
+            secao.classList.toggle('tem-mais-esquerda', trilho.scrollLeft > 8);
+            secao.classList.toggle('tem-mais-direita', trilho.scrollLeft < max - 8);
             setas.forEach(function (b) {
                 const passo = Number(b.getAttribute('data-novidades-passo'));
                 b.disabled = passo < 0 ? trilho.scrollLeft <= 2 : trilho.scrollLeft >= max;

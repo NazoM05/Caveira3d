@@ -21,6 +21,9 @@ import caveira.model.Produto;
 public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 
 	long countByStatusTrue();
+
+	/** Todos os ativos, para os carrosséis por categoria da home. */
+	List<Produto> findByStatusTrueOrderByIdAsc();
 	Optional<Produto> findByNome(String nome);
 
 	/** Variações de cor de uma peça: produtos ativos cujo nome começa com o nome-base (ex.: "Case Commander +100 "). */

@@ -1797,10 +1797,12 @@ a.el-cart-trigger { text-decoration: none; }
     padding: 24px 12px 64px;
 }
 /* de paginas/home.css */
+/* Versão G fiel: título de seção grande em todo o site (catálogo, produto e
+   demais telas herdam a tipografia da prévia sem mudar de layout). */
 .secao-titulo {
-    margin: 0 0 20px;
-    font: 400 clamp(32px, 7vw, 52px)/1 var(--font-display);
-    letter-spacing: .01em;
+    margin: 0 0 24px;
+    font: 400 clamp(36px, 5.6vw, 68px)/.98 var(--font-display);
+    letter-spacing: -.01em;
     text-transform: uppercase;
 }
 /* de paginas/home.css */

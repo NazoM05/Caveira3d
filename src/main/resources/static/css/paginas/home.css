@@ -540,3 +540,213 @@
 .visita-btn { background: var(--primary-color); }
 .visita-btn:hover { background: var(--primary-hover); }
 .visita-video { background: #050B1D; }
+
+/* =====================================================================
+   Versão G FIEL à prévia aprovada (reclamação do Thiago, 2026-12-21:
+   "a aparência do site não ficou semelhante ao design que você propôs").
+   O PR #66 trocou tokens; aqui entra a ESTRUTURA da prévia: hero de
+   tipografia gigante, faixa de microtexto, títulos enormes com ponto em
+   degradê, cards foto+texto pequeno alinhados à esquerda, citação com
+   barra de acento e seção final colorida com chamada gigante.
+   ===================================================================== */
+
+/* Faixa horizontal em degradê com microtexto (assinatura da referência).
+   Texto branco pequeno só sobre o azul vivo (5,15:1 AA); o ciano fica na
+   ponta decorativa, sem texto por cima dele. */
+.faixa-micro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 28px;
+    padding: 12px clamp(20px, 4vw, 64px);
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-color) 72%, var(--acento-ciano) 100%);
+    color: var(--primary-contrast);
+    font: 800 11px/1.5 var(--font-body);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+.faixa-micro span:last-child { margin-left: auto; text-shadow: 0 1px 6px rgba(5, 11, 29, .45); }
+
+/* Títulos de seção enormes, como na prévia ("The projects.") */
+.pg-inicio .secao-titulo {
+    margin-bottom: 28px;
+    font-size: clamp(38px, 5.6vw, 72px);
+    line-height: .95;
+}
+.pg-inicio .novidades { margin-bottom: 64px; }
+.pg-inicio .produtos-grid { gap: 44px 20px; }
+
+/* Cards no espírito da prévia: foto mandando, texto pequeno alinhado à
+   esquerda, preço no azul vivo; desconto continua vermelho. */
+.pg-inicio .produto-card { text-align: left; }
+.pg-inicio .produto-media, .pg-inicio .produto-card > img { border-radius: 4px; }
+.pg-inicio .produto-card h3 { margin-top: 16px; font-size: 15px; font-weight: 700; }
+.pg-inicio .produto-card .preco { color: var(--primary-color); font-size: 19px; font-weight: 800; }
+.pg-inicio .produto-card .parcelamento,
+.pg-inicio .produto-card .preco-pix { font-size: 12.5px; }
+
+/* Banner de campanha vira bloco editorial quadrado, sem competir com o hero */
+.pg-inicio .hero { border-radius: 4px; margin-top: 36px; }
+.pg-inicio .faixa-confianca { margin-top: 28px; }
+.pg-inicio .faixa-confianca li { border-radius: 4px; }
+
+/* Visita e trabalhos: cantos retos e títulos na mesma escala da prévia */
+.pg-inicio .visita { border-radius: 4px; margin-top: 72px; }
+.pg-inicio .visita-titulo { font-size: clamp(40px, 5.4vw, 72px); line-height: .95; }
+.pg-inicio .visita-titulo::after {
+    content: ".";
+    background: var(--acento-gradiente);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.pg-inicio .trabalhos { margin-top: 72px; }
+.pg-inicio .trabalho-card { border-radius: 4px; }
+.pg-inicio .trabalho-conteudo h3 { font-size: 17px; }
+@media (max-width: 820px) {
+    .pg-inicio .visita-titulo { font-size: clamp(30px, 8.5vw, 40px); }
+    .pg-inicio .visita { margin-top: 48px; }
+    .pg-inicio .trabalhos { margin-top: 48px; }
+}
+
+/* Citação grande com barra vertical de acento (sem depoimento inventado) */
+.manifesto { padding-top: 24px; padding-bottom: 24px; }
+.manifesto-citacao {
+    margin: 0;
+    max-width: 980px;
+    border-left: 6px solid var(--acento-ciano);
+    padding-left: clamp(20px, 3vw, 40px);
+}
+.manifesto-citacao p {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(30px, 4.6vw, 58px);
+    line-height: 1.08;
+    text-transform: uppercase;
+}
+.manifesto-citacao footer {
+    margin-top: 18px;
+    color: var(--muted);
+    font: 800 11px/1.4 var(--font-body);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+/* Seção final inteira colorida com chamada gigante + contato (prévia:
+   bloco limão com "One project at a time. Yours next?") */
+.chamada-final {
+    margin-top: 72px;
+    background: linear-gradient(120deg, var(--primary-escura) 0%, var(--primary-color) 58%, var(--primary-color) 100%);
+    color: var(--primary-contrast);
+}
+.chamada-final-interno {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(56px, 8vw, 120px) clamp(20px, 4vw, 64px);
+}
+.chamada-final-kicker {
+    margin: 0 0 20px;
+    font: 800 12px/1.4 var(--font-body);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+.chamada-final-titulo {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(44px, 7.2vw, 96px);
+    line-height: .94;
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+}
+.chamada-final-sub {
+    max-width: 48ch;
+    margin: 24px 0 0;
+    font: 500 clamp(15px, 1.6vw, 19px)/1.55 var(--font-body);
+}
+.chamada-final-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 38px; }
+.chamada-final-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 30px;
+    border-radius: 4px;
+    background: var(--primary-contrast);
+    color: var(--primary-color);
+    font: 800 13px/1 var(--font-body);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform .2s ease;
+}
+.chamada-final-btn:hover { transform: translateY(-2px); }
+.chamada-final-btn:focus-visible, .chamada-final-link:focus-visible { outline: 3px solid var(--primary-contrast); outline-offset: 3px; }
+.chamada-final-link {
+    color: var(--primary-contrast);
+    font: 800 13px/1 var(--font-body);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-underline-offset: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .chamada-final-btn { transition: none; }
+    .chamada-final-btn:hover { transform: none; }
+}
+
+/* Tema escuro coerente: hero/manifesto herdam --ink/--muted escuros;
+   cards de confiança e trabalhos voltam à superfície escura. */
+:root[data-theme="dark"] .pg-inicio .faixa-confianca li,
+:root[data-theme="dark"] .pg-inicio .trabalho-card { background: var(--soft); }
+:root[data-theme="dark"] .hero-g-link { color: var(--ink); }
+
+/* Mescla: hero atual de campanhas ganha escala da prévia sem trocar de estrutura */
+.pg-inicio .hero__title { font-size: clamp(2.8rem, 6.4vw, 5.8rem); line-height: .92; }
+@media (max-width: 760px) { .pg-inicio .hero__title { font-size: clamp(1.8rem, 9vw, 2.5rem); } }
+
+/* Carrosséis por categoria: mesmo trilho de Novidades, respiro de seção da mescla */
+.categoria-carrossel { margin-bottom: 56px; }
+.categoria-carrossel .novidades-trilho { scroll-padding-left: 2px; }
+@media (max-width: 760px) { .categoria-carrossel { margin-bottom: 40px; } }
+
+/* Extremidades do carrossel: degradê/blur leve sobre o produto parcial,
+   indicando que há mais para rolar. Aparece conforme a exploração (JS marca
+   .tem-mais-esquerda/.tem-mais-direita), nunca bloqueia clique/deslize. */
+.novidades { position: relative; }
+.novidades::before,
+.novidades::after {
+    content: "";
+    position: absolute;
+    top: clamp(76px, 9vw, 118px);
+    bottom: 0;
+    width: clamp(36px, 6vw, 72px);
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+.novidades::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent 100%);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+}
+.novidades::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent 100%);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+            mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+}
+.novidades.tem-mais-esquerda::before { opacity: 1; }
+.novidades.tem-mais-direita::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .novidades::before, .novidades::after { transition: none; }
+    .novidades-trilho { scroll-behavior: auto; }
+}
+:root[data-acess-animacoes] .novidades::before,
+:root[data-acess-animacoes] .novidades::after { transition: none; }

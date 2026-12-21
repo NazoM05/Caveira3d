@@ -638,6 +638,18 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   390px/1440px claro/escuro pendentes de revisão do Thiago). Branch `feat/muse-visual-versao-g`.
   Ordem de merge: #64 e #65 primeiro (layout da visita e rua), depois este resolvendo registros/`v=`.
 
+- 2026-12-21 — Muse (reclamação do Thiago: "a aparência do site não ficou semelhante ao design
+  que você propôs"): **visual Versão G em mescla com o site atual**. O PR #66 trocou tokens; este PR traz a
+  estrutura da prévia na home: hero atual de campanhas com tipografia maior, faixa de microtexto
+  em degradê, títulos de seção enormes, cards foto+texto pequeno alinhados à esquerda, citação do
+  slogan com barra de acento (sem depoimento inventado) e seção final colorida com chamada gigante
+  + WhatsApp/orçamento. Vídeo à esquerda na visita, desconto vermelho e tema escuro mantidos;
+  catálogo/produto/checkout herdam tokens/tipografia. Arquivos: `templates/berzerk.html`,
+  `css/paginas/home.css`, `css/base.css` (título de seção), `fragments/css.html`
+  (`v=20261221-visual-versao-g-fiel`), `docs/UX-UI-PREMIUM.md`, `docs/QUADRO-DE-TAREFAS.md`.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI e prints 390px/1440px claro/escuro).
+  Branch `feat/muse-visual-versao-g-fiel`, sem PR aberto concorrente na abertura.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
