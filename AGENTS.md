@@ -612,3 +612,6 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
 
 
 2026-12-21 — Protótipo comercial: os textos padrão de seminovo/outlet são exemplos fictícios para apresentação visual ao cliente. Revisões, condição e prazo são ilustrativos e devem ser substituídos por informações reais antes de publicar. Não interpretar como registro de inspeção ou política vigente.
+
+
+- 2026-12-21 — Protótipo da seção de trabalhos entregues: inclusão na home de três cards com imagens já existentes de peças impressas, textos editáveis em Admin > Configurações > Textos e aviso explícito de conteúdo demonstrativo. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI e revisão visual pendentes). Branch `feat/chatgpt-prova-social-prototipo`. Antes do lançamento, substituir imagens/textos por trabalhos reais e obter autorização de publicação dos clientes; ver `docs/CHECKLIST-PRE-LANCAMENTO.md`.
