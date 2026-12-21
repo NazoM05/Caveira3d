@@ -1,0 +1,191 @@
+# Checklist de pré-lançamento — Caveira 3D
+
+> **Tarefa bloqueante antes de subir o site final** (pedido do Thiago em 2026-12-21).
+>
+> O site atual é **protótipo/apresentação para o cliente**, não é o site final em
+> operação. Conteúdo genérico/de exemplo pode entrar por enquanto (ex.: textos de
+> seminovo/outlet do PR #51). **Antes de lançar de verdade, tudo o que está nesta
+> lista precisa ser tirado ou substituído por dado real** — nada daqui pode ir
+> para o site final como se fosse verdade.
+>
+> Como usar: cada item diz onde o conteúdo mora hoje, o que substituir e quem
+> fornece o dado real. Marcar `[x]` só com o dado real no ar e conferido.
+> Ao concluir tudo, remover o aviso de "fase de testes" e registrar no
+> `AGENTS.md` e no `docs/QUADRO-DE-TAREFAS.md`.
+
+## 1. Textos genéricos/de exemplo exibidos ao visitante
+
+- [ ] **Condição de seminovo/outlet (PR #51, ChatGPT)** — textos padrão fictícios
+  de condição, checklist de revisão e "garantia de 90 dias" de exemplo.
+  Onde: campos `pg.detalhes.seminovo*` e `pg.detalhes.outlet*` em
+  Admin > Configurações > Detalhes do produto (padrões em
+  `CatalogoPersonalizacao.java` quando o PR entrar).
+  Substituir por: condição real, revisões que a oficina realmente faz e prazo/
+  cobertura reais de garantia de seminovo e de outlet.
+  Quem fornece: **cliente/loja** (política real), via Thiago.
+- [ ] **Descrições das seminovas no catálogo** — "Seminova revisada na oficina:
+  bico, correias e mesa conferidos" / "com teste de impressão antes da entrega".
+  Onde: `src/main/resources/data.sql` (Ender 3 V2 Seminova, Creality K1 Seminova)
+  e cadastro no painel.
+  Substituir por: estado e revisão reais de cada unidade à venda; remover
+  seminova que não existir em estoque.
+  Quem fornece: **cliente/loja**.
+- [ ] **"Nova, com garantia" nas impressoras** — descrição genérica sem prazo nem
+  cobertura. Onde: `data.sql` (descrições) e campo garantia do cadastro
+  (exibido só quando preenchido).
+  Substituir por: garantia real de cada modelo (prazo, quem cobre, assistência).
+  Quem fornece: **cliente/loja**.
+- [ ] **Avisos da barra superior** — "Troca facilitada em até 30 dias", frete
+  grátis e parcelamento anunciados. Onde: padrões `geral.anuncio1..4` em
+  `CatalogoPersonalizacao.java`.
+  Substituir por: condições que a loja realmente vai cumprir (conferir com
+  Termos e página de trocas).
+  Quem fornece: **Thiago/cliente** (decisão comercial).
+- [ ] **Slogan "O maior Showroom de impressoras 3D do Rio Grande do Sul"** —
+  onde: padrão `geral.slogan` em `CatalogoPersonalizacao.java`.
+  Confirmar se o cliente sustenta a afirmação ou trocar por texto comprovável.
+  Quem fornece: **cliente**.
+
+## 2. Termos, privacidade e páginas institucionais
+
+- [ ] **Termos e Condições em "fase de testes"** — "nenhuma cobrança real é
+  feita, nenhuma peça é enviada e a nota fiscal é simulada. Use dados e cartões
+  de teste." Onde: `templates/institucional/termos-e-condicoes.html`.
+  Substituir por: termos reais de venda (pagamento, envio, nota fiscal, prazos)
+  e atualizar a data da versão.
+  Quem fornece: **Thiago/cliente** (revisão jurídica recomendada).
+- [ ] **Privacidade: "a nota fiscal desta loja é simulada"** e menção a Render/
+  Placehold.co como terceiros. Onde:
+  `templates/institucional/politica-de-privacidade.html`.
+  Substituir por: situação fiscal real e provedores reais do lançamento.
+  Quem fornece: **Thiago**.
+- [ ] **Rodapé sem CNPJ/razão social** — linha padrão "© 2026 Caveira 3D ·
+  Gravataí/RS". Onde: padrão `geral.rodapeCopyright` em
+  `CatalogoPersonalizacao.java`.
+  Substituir por: razão social e CNPJ reais (exigência de e-commerce).
+  Quem fornece: **cliente**.
+- [ ] **E-mail de contato vazio** — padrão `geral.rodapeEmail` em branco; site
+  cai para o WhatsApp. Onde: `CatalogoPersonalizacao.java`.
+  Substituir por: e-mail oficial da loja (também usado como canal LGPD).
+  Quem fornece: **cliente**.
+- [ ] **Endereço, horário e WhatsApp a reconfirmar** — Rua Bota Fogo, 761 -
+  Loja 12, Gravataí/RS, 10h às 19h sem fechar ao meio-dia; WhatsApp
+  (51) 99913-3678 (apenas mensagens); Instagram @caveiraa3d; "Willi Garden
+  Mall" na página Sobre. Onde: padrões `geral.rodapeEndereco`,
+  `geral.rodapeWhatsapp`, `geral.whatsappNumero`, `geral.redeInstagram` em
+  `CatalogoPersonalizacao.java` e texto fixo em `templates/institucional/`
+  (sobre, privacidade).
+  Confirmar grafia do endereço (Bota Fogo × Botafogo), CEP, horário (inclusive
+  fim de semana) e número antes de publicar.
+  Quem fornece: **cliente**, via Thiago.
+
+## 3. Catálogo: preços, estoque e fotos de vitrine
+
+- [ ] **Preços de exemplo do catálogo inteiro** — o próprio `data.sql` avisa:
+  "Preços de exemplo: a loja confere e ajusta no painel" (peças, impressoras,
+  filamentos, outlet com 10–15% OFF). Onde: carga inicial em
+  `src/main/resources/data.sql` e cadastro no painel/banco.
+  Substituir por: preços reais de venda de cada item; remover produto que a
+  loja não vende.
+  Quem fornece: **cliente/loja**.
+- [ ] **Estoque fictício gerado por fórmula** — quantidades calculadas do id do
+  produto (2 a 25; outlet 1 a 5), aplicadas uma vez por banco. Onde:
+  `data.sql`, bloco `estoque-dog-v1` (`produto_estoque`).
+  Substituir por: estoque real contado, por tamanho; zerar o que não existe.
+  Quem fornece: **cliente/loja**.
+- [ ] **Ficha técnica genérica das peças** — peso, tempo, camada, preenchimento
+  e dimensões iguais para toda estátua/busto/miniatura. Onde: `data.sql`,
+  bloco `impressao3d-v1`.
+  Substituir por: medidas reais de cada peça (ou esconder a ficha).
+  Quem fornece: **cliente/loja**.
+- [ ] **Carretéis de filamento de exemplo** — estoque interno inicial com
+  gramas restantes inventadas. Onde: `data.sql`, tabela `filamento`.
+  Substituir por: carretéis reais da oficina.
+  Quem fornece: **cliente/loja**.
+- [ ] **Fotos: conferir se são do produto real** — as fotos atuais entraram como
+  "reais" (PRs #34/#37/#38), mas variantes de cor foram geradas por troca de cor
+  e o aviso dos Termos diz "fotos e cores são ilustrativas". Onde:
+  `static/img/` e cadastro (`imagem_frente` etc.).
+  Substituir por: foto real de cada produto/cor vendido, principalmente
+  seminovas (foto da unidade). Produto sem foto cai em imagem "Sem foto" do
+  placehold.co no admin — nenhum item à venda pode ficar sem foto.
+  Quem fornece: **cliente/loja** (fotos), Thiago confere.
+- [ ] **Prova social real** — avaliações são de compra com moderação (ok), mas
+  fotos de trabalhos entregues ainda não existem (tarefa 7 da Fase 2, bloqueada)
+  e o convite "Avalie-nos no Google" aponta para o perfil atual. Onde: padrão
+  `geral.avaliacaoLink` em `CatalogoPersonalizacao.java`.
+  Substituir por: fotos reais com autorização dos clientes; confirmar que o
+  link do Google é o perfil oficial da loja.
+  Quem fornece: **cliente** (fotos/autorizações e perfil).
+
+## 4. Condições comerciais de teste
+
+- [ ] **Desconto no Pix de 5% "só pra testar"** — decisão de teste do Thiago em
+  2026-12-21, configurável no admin (tarefa 6 da Fase 2). Onde: configuração do
+  admin quando implementado.
+  Confirmar o percentual final (ou desligar) antes de anunciar.
+  Quem fornece: **Thiago/cliente** (decisão comercial).
+- [ ] **Regras de frete de vitrine** — frete grátis a partir de R$ 99 no Sul /
+  R$ 250 nas demais regiões e fixo de R$ 19,90 abaixo disso. Onde: padrões em
+  `RegrasFrete.java`, editáveis em Configurações > Frete e entrega.
+  Confirmar valores reais e se a cotação (Melhor Envio) estará ativa com conta
+  real da loja.
+  Quem fornece: **Thiago/cliente**.
+- [ ] **Parcelamento anunciado** — "Parcele em até {parcelas}x sem juros".
+  Onde: padrão `geral.anuncio3` e configuração de parcelas.
+  Confirmar número real de parcelas e quem absorve os juros.
+  Quem fornece: **Thiago/cliente**.
+- [ ] **Kit de filamentos e cashback/carteira** — descontos por quantidade
+  (PR #43) e cashback existem como recursos de vitrine. Onde: Configurações.
+  Confirmar percentuais/faixas reais ou desligar o que a loja não for operar.
+  Quem fornece: **Thiago/cliente**.
+
+## 5. Pagamento, nota fiscal e operação (ambiente de testes)
+
+- [ ] **Asaas em sandbox** — padrão `asaas.base-url` aponta para
+  `api-sandbox.asaas.com` ("Sandbox para demonstração acadêmica"). Onde:
+  `src/main/resources/application.properties` e variáveis de ambiente.
+  Substituir por: conta Asaas real da loja, URL de produção, chaves e webhook
+  reais; testar Pix, cartão e boleto de verdade com valor mínimo.
+  Quem fornece: **cliente** (conta), Thiago configura.
+- [ ] **Nota fiscal simulada/homologação** — padrões `fiscal.enabled=false`,
+  `fiscal.ambiente=homologacao`, CNPJ emitente vazio e emissor simulado com
+  DANFE fictícia sem valor fiscal. Onde: `application.properties`,
+  `FiscalProperties.java`, `EmissorSimulado.java`.
+  Substituir por: CNPJ/UF reais, provedor fiscal contratado, ambiente de
+  produção e NCM/tributação conferidos com o contador.
+  Quem fornece: **cliente + contador**, Thiago configura.
+- [ ] **E-mail transacional** — remetente SMTP (`app.mail.from`) depende de
+  variáveis de ambiente. Confirmar provedor e domínio remetente reais para
+  pedido, recuperação de senha e Avise-me não caírem em spam.
+  Quem fornece: **Thiago/cliente**.
+- [ ] **Contas e dados de teste no banco** — pedidos, usuários e avaliações de
+  teste criados durante o protótipo; senha de teste antiga já é desativada pelo
+  `data.sql`. Onde: banco de produção (Render/PostgreSQL).
+  Limpar/arquivar tudo antes de abrir para clientes reais e trocar a senha do
+  admin inicial (`ADMIN_INICIAL_EMAIL`/`ADMIN_INICIAL_SENHA`).
+  Quem fornece: **Thiago**.
+
+## 6. Domínio e hospedagem
+
+- [ ] **Domínio próprio** — hoje o site vive em `caveira3d.onrender.com`
+  (subdomínio do Render, plano gratuito com hibernação). Onde: Render/DNS e
+  links divulgados (Instagram, Google).
+  Registrar domínio da loja, apontar DNS/HTTPS e atualizar bio do Instagram e
+  perfil do Google para o endereço final.
+  Quem fornece: **Thiago/cliente** (compra do domínio).
+- [ ] **Banco e plano do Render** — sem `DB_URL` o perfil render cai em H2 em
+  memória "só para demonstração" e perde tudo a cada reinício. Onde:
+  `application-render.properties`.
+  Garantir PostgreSQL persistente, backup e plano sem hibernação antes de
+  vender.
+  Quem fornece: **Thiago**.
+
+## Fechamento
+
+- [ ] Todos os itens acima marcados com dado real conferido no site no ar.
+- [ ] Remover o aviso "Loja em fase de testes" dos Termos e a nota de nota
+  fiscal simulada da Privacidade **somente depois** de pagamento e fiscal reais
+  funcionando.
+- [ ] Registrar o lançamento no `AGENTS.md` e fechar a tarefa bloqueante no
+  `docs/QUADRO-DE-TAREFAS.md`.
