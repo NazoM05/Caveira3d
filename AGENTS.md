@@ -485,6 +485,17 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `js/frete-produto.js`, `paginas/detalhes.css`. Teste: `FreteEstimativaTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando CI). Branch `feat/claude-frete-cep-produto`.
 
+- 2026-12-21 — Claude (UX/UI premium, 2ª tela: página do produto, tarefa 2 da Fase 2), seguindo
+  `docs/UX-UI-PREMIUM.md`: botões de compra, miniatura ativa e ícones das vantagens na cor principal do painel (o
+  vermelho `--vermelho-acao` era uma 2ª cor de destaque; no escuro a ação principal inverte para claro sobre escuro);
+  % OFF do Outlet segue vermelho semântico; foto principal 1:1 em fundo branco (sem faixa vazia nem borda grossa na cor
+  do produto) e fixa ao rolar no desktop (sumiu o vão sob a foto); raios 6px no bloco de compra, ficha, garantia e
+  miniaturas; seletor de quantidade com 44px; títulos "Ficha técnica" e "O que você precisa saber..." em Montserrat
+  700 16px (caixa-alta longa em Anton); textos das vantagens nos tokens `--ink`/`--muted` (12px); trilha do celular sem
+  repetir o nome do produto e alinhada. Nada de preço, desconto, garantia ou avaliação mudou. Arquivos:
+  `paginas/detalhes.css`, `ajustes-globais.css` (regras do escuro fora do bloco gerado), `fragments/css.html` (v=).
+  Branch `feat/claude-ux-premium-produto`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

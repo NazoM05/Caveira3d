@@ -64,8 +64,8 @@ especificações básicas.
 
 | # | Tarefa | IA sugerida | Branch | Depende de |
 | --- | --- | --- | --- | --- |
-| 1 | Frete por CEP na página do produto — 🟡 implementado, aguardando CI/revisão | Claude | `feat/claude-frete-cep-produto` | — |
-| 2 | UX/UI premium da página do produto | Claude | `feat/claude-ux-premium-produto` | depois da 1 (mesma tela) |
+| 1 | Frete por CEP na página do produto — 🟢 PR #47 | Claude | `feat/claude-frete-cep-produto` | — |
+| 2 | UX/UI premium da página do produto — 🟡 em PR | Claude | `feat/claude-ux-premium-produto` | depois da 1 (mesma tela) |
 | 3 | Especificações técnicas de impressora/filamento abertas | Grok | `feat/grok-specs-produto` | dados das specs no cadastro (Thiago) |
 | 4 | Condição de seminovo/outlet explicada na página | ChatGPT | `feat/chatgpt-condicao-seminovo` | texto de garantia de seminovo (Thiago) |
 | 5 | Estoque real exibido ("últimas X", pronta entrega/retirada) | Grok | `feat/grok-estoque-exibido` | estoque real cadastrado (Thiago) |

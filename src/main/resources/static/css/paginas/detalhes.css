@@ -448,6 +448,8 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 /* UX premium (2026-12-21): títulos de seção em Montserrat (caixa-alta longa em Anton pesava), foto fixa ao rolar no
    desktop (a coluna da foto terminava cedo e sobrava um vão) e trilha sem repetir o nome do produto no celular */
 .pg-detalhes .detalhes-subtitulo { margin: 32px 0 12px; font: 700 16px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; }
+.pg-detalhes .detalhes-mais > .detalhes-subtitulo { margin: 0; }
+.pg-detalhes .detalhes-voltar { align-items: center; }
 @media (min-width: 1001px) {
     .pg-detalhes .detalhes-galeria { position: sticky; top: 96px; }
 }
