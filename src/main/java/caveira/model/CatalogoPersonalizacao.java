@@ -225,6 +225,9 @@ public final class CatalogoPersonalizacao {
 				cor("rodapeIcones", "Rodapé", "Ícones das redes sociais", ".rodape-redes a", "color", "border-color"));
 
 		PAGINAS = List.of(
+				pagina("guiaFilamentos", "Guia de filamentos", "Guia de materiais, comparação e recomendações.", "/guia-de-filamentos",
+						grupo("Apresentação", t("pg.guiaFilamentos.titulo", "Título principal", "Qual filamento usar?"), longo("pg.guiaFilamentos.lead", "Texto de introdução", "Compare os materiais, entenda as diferenças e escolha o filamento adequado ao seu projeto.")),
+						grupo("Descrição dos materiais", longo("pg.guiaFilamentos.pla", "PLA — descrição", "Fácil de imprimir e ótimo para decoração, miniaturas, protótipos visuais e objetos de uso interno."), longo("pg.guiaFilamentos.petg", "PETG — descrição", "Mais resistente a impacto e umidade que o PLA. Boa escolha para suportes, organizadores e peças funcionais."), longo("pg.guiaFilamentos.silk", "PLA Silk — descrição", "PLA com acabamento acetinado e brilho intenso, indicado para peças decorativas e modelos de apresentação."))),
 				pagina("inicio", "Início (vitrine)", "Página inicial com o catálogo de produtos.", "/home",
 						grupo("Página", opc("pg.inicio.titulo", "Nome da página (aba do navegador; vazio = só o nome da loja)", ""),
 								t("pg.inicio.tituloSecao", "Título da lista de produtos", "Produtos"))),

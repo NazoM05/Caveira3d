@@ -88,6 +88,7 @@ public class InstitucionalController {
 	public String guiaFilamentos(Model model) {
 		model.addAttribute("paginaInstitucional", "guia");
 		model.addAttribute("materiais", caveira.model.Material.values());
+		model.addAttribute("filamentos", produtoService.filamentosAtivos());
 		return "institucional/guia-de-filamentos";
 	}
 

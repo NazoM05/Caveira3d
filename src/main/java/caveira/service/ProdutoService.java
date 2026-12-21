@@ -36,6 +36,11 @@ public class ProdutoService {
     public List<Produto> listarTodos() {
         return produtoRepository.findAll();
     }
+
+    /** Filamentos ativos à venda, fora do Outlet, para o guia de materiais. */
+    public List<Produto> filamentosAtivos() {
+        return produtoRepository.findByStatusTrueAndCategoriaAndOutletFalseOrderByNomeAsc(Categoria.FILAMENTO);
+    }
     
     public Produto buscarPorId(Long id) throws Exception {
         return produtoRepository.findById(id)

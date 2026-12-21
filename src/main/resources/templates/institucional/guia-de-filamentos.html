@@ -1,83 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Guia de filamentos da Caveira 3D: diferenças entre PLA, PETG e PLA Silk, temperaturas típicas, para que serve cada um e como guardar.">
-
-    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
-    <th:block th:replace="~{fragments/css :: css('paginas/institucional', null)}"></th:block>
-
-    <title th:replace="~{fragments/fragmentos :: titulo('Guia de filamentos')}">Guia de filamentos - Caveira 3D</title>
-    <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
-    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
-    <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
-</head>
-
-<body class="institucional-pagina pg-guia-filamentos">
-    <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
-
-    <div class="barrabranca">
-        <button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button>
-        <a th:replace="~{fragments/fragmentos :: logo}"></a>
-        <button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button>
-    </div>
-
-    <main class="institucional">
-        <nav class="institucional-menu" aria-label="Páginas institucionais">
-            <a th:href="@{/sobre}" th:classappend="${paginaInstitucional == 'sobre'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'sobre'} ? 'page'" th:text="${txt['geral.rodapeSobre']}">Sobre nós</a>
-            <a th:href="@{/frete-e-entrega}" th:classappend="${paginaInstitucional == 'frete'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'frete'} ? 'page'" th:text="${txt['geral.rodapeFrete']}">Frete e Entrega</a>
-            <a th:href="@{/trocas-e-devolucoes}" th:classappend="${paginaInstitucional == 'trocas'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'trocas'} ? 'page'" th:text="${txt['geral.rodapeTrocas']}">Trocas e Devoluções</a>
-            <a th:href="@{/politica-de-privacidade}" th:classappend="${paginaInstitucional == 'privacidade'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'privacidade'} ? 'page'" th:text="${txt['geral.rodapePrivacidade']}">Política de Privacidade</a>
-            <a th:href="@{/guia-de-filamentos}" th:classappend="${paginaInstitucional == 'guia'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'guia'} ? 'page'">Guia de filamentos</a>
-            <a th:href="@{/termos-e-condicoes}" th:classappend="${paginaInstitucional == 'termos'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'termos'} ? 'page'" th:text="${txt['geral.rodapeTermos']}">Termos e Condições</a>
-        </nav>
-        <article class="institucional-texto">
-            <header class="inst-page-head"><p class="institucional-kicker">Guia</p><h1 class="adm-titulo">Qual filamento usar?</h1><p class="institucional-lead">PLA, PETG e PLA Silk lado a lado: o que cada um faz bem, onde ele não é a melhor escolha e como guardar o rolo para ele durar.</p></header>
-
-            <section class="inst-section"><div class="inst-section-heading"><span class="inst-index">01 / OS MATERIAIS</span><h2>Para que serve cada um</h2><p>Os três são vendidos na loja e usados nas nossas peças impressas.</p></div>
-                <div class="inst-policy-grid">
-                    <div class="inst-policy-card" th:each="m : ${materiais}"><span class="inst-policy-tag" th:text="${m.rotulo}">PLA</span><h3 th:text="${m.rotulo}">PLA</h3><p th:text="${m.descricao}">Descrição.</p></div>
-                </div>
-            </section>
-
-            <section class="inst-section"><div class="inst-section-heading"><span class="inst-index">02 / COMPARATIVO</span><h2>Lado a lado</h2><p>Faixas típicas de mercado. A etiqueta do fabricante do seu rolo sempre vale mais que esta tabela.</p></div>
-                <div class="guia-tabela-rolagem">
-                    <table class="guia-tabela">
-                        <thead><tr><th scope="col"></th><th scope="col">PLA</th><th scope="col">PETG</th><th scope="col">PLA Silk</th></tr></thead>
-                        <tbody>
-                            <tr><th scope="row">Facilidade de imprimir</th><td>Muito fácil</td><td>Média (pede ajuste de retração)</td><td>Fácil</td></tr>
-                            <tr><th scope="row">Bico (típico)</th><td>190 a 220 °C</td><td>220 a 250 °C</td><td>200 a 230 °C</td></tr>
-                            <tr><th scope="row">Mesa (típico)</th><td>Sem aquecer a 60 °C</td><td>70 a 85 °C</td><td>50 a 60 °C</td></tr>
-                            <tr><th scope="row">Aguenta calor</th><td>Baixo (amolece perto de 55 °C)</td><td>Médio (perto de 75 °C)</td><td>Baixo, como o PLA</td></tr>
-                            <tr><th scope="row">Resistência a impacto</th><td>Baixa, é mais quebradiço</td><td>Boa, flexiona antes de quebrar</td><td>Baixa</td></tr>
-                            <tr><th scope="row">Acabamento</th><td>Fosco ou levemente brilhante</td><td>Brilhante</td><td>Brilho acetinado, metálico</td></tr>
-                            <tr><th scope="row">Bom para</th><td>Miniaturas, decoração, protótipos</td><td>Suportes, peças funcionais, uso externo leve</td><td>Estátuas, presentes, peças de vitrine</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section class="inst-section"><div class="inst-section-heading"><span class="inst-index">03 / CUIDADOS</span><h2>Como guardar o filamento</h2><p>Filamento puxa umidade do ar; úmido, ele estala no bico e a peça sai com fiapos e bolhas.</p></div>
-                <div class="inst-check-grid">
-                    <div><span class="inst-check-symbol">✓</span><h3>Saco fechado com sílica</h3><p>Depois de usar, guarde o rolo em saco com fecho e um sachê de sílica gel. Vale ainda mais para o PETG.</p></div>
-                    <div><span class="inst-check-symbol">✓</span><h3>Prenda a ponta</h3><p>Passe a ponta do fio no furinho da lateral do carretel. Fio solto embola e trava a impressão no meio.</p></div>
-                    <div><span class="inst-check-symbol">✓</span><h3>Secar quando estalar</h3><p>Estalos e fiapos são sinal de umidade: secar o rolo (secador de filamento ou forno bem baixo, conforme o fabricante) resolve.</p></div>
-                </div>
-            </section>
-
-            <div class="inst-bottom-note"><strong>Ainda em dúvida?</strong><span>Conte o que você quer imprimir que a gente indica o material, ou peça a peça pronta.</span><a th:href="@{/colecao/filamentos}">Ver filamentos ↗</a><a th:href="@{/orcamento}">Pedir orçamento ↗</a></div>
-        </article>
-    </main>
-
-    <footer th:replace="~{fragments/fragmentos :: rodape}"></footer>
-
-    <div th:replace="~{fragments/fragmentos :: sidebar}"></div>
-    <th:block th:replace="~{fragments/fragmentos :: carrinho-drawer}"></th:block>
-    <div class="overlay" id="overlay"></div>
-
-    <script th:src="@{/jshome.js(v=15)}"></script>
-    <script th:src="@{/institucional.js(v=6)}"></script>
-</body>
-</html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Guia de filamentos da Caveira 3D: compare PLA, PETG e PLA Silk, conheça usos, facilidade, temperaturas típicas e produtos do catálogo.">
+<th:block th:replace="~{fragments/css :: css('paginas/guia-filamentos', 'paginas/institucional')}"></th:block>
+<title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.guiaFilamentos.titulo']})}">Qual filamento usar? - Caveira 3D</title>
+<link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}"><link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}"><link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}"></head><body class="institucional-pagina pg-guia-filamentos">
+<div th:replace="~{fragments/fragmentos :: anuncios}"></div><div class="barrabranca"><button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button><a th:replace="~{fragments/fragmentos :: logo}"></a><button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button></div>
+<main class="institucional"><nav class="institucional-menu" aria-label="Páginas institucionais">
+<a th:href="@{/sobre}" th:text="${txt['geral.rodapeSobre']}">Sobre nós</a><a th:href="@{/frete-e-entrega}" th:text="${txt['geral.rodapeFrete']}">Frete e Entrega</a><a th:href="@{/trocas-e-devolucoes}" th:text="${txt['geral.rodapeTrocas']}">Trocas e Devoluções</a><a th:href="@{/politica-de-privacidade}" th:text="${txt['geral.rodapePrivacidade']}">Política de Privacidade</a><a th:href="@{/guia-de-filamentos}" class="atual" aria-current="page">Guia de filamentos</a><a th:href="@{/termos-e-condicoes}" th:text="${txt['geral.rodapeTermos']}">Termos e Condições</a></nav>
+<article class="institucional-texto guia-filamentos"><header class="guia-hero"><p class="institucional-kicker">GUIA DE COMPRA · IMPRESSÃO 3D</p><h1 class="adm-titulo" th:text="${txt['pg.guiaFilamentos.titulo']}">Qual filamento usar?</h1><p class="institucional-lead" th:text="${txt['pg.guiaFilamentos.lead']}">Compare os materiais e escolha o mais adequado ao seu projeto.</p><a class="guia-hero-link" th:href="@{/colecao/filamentos}">Explorar filamentos da loja →</a></header>
+<section class="guia-section"><div class="guia-section-heading"><span class="inst-index">01 / MATERIAIS DO CATÁLOGO</span><h2>Conheça as opções</h2><p>Estes são os materiais encontrados nos filamentos cadastrados na loja.</p></div><div class="guia-material-grid">
+<article class="guia-material-card"><span class="guia-material-tag">MAIS FÁCIL PARA COMEÇAR</span><h3>PLA</h3><p th:text="${txt['pg.guiaFilamentos.pla']}">Fácil de imprimir e ótimo para decoração e protótipos.</p><dl><div><dt>Facilidade</dt><dd>Muito fácil</dd></div><div><dt>Bico</dt><dd>190–220 °C</dd></div><div><dt>Mesa</dt><dd>0–60 °C</dd></div><div><dt>Resistência</dt><dd>Rígido; menor resistência a impacto e calor</dd></div></dl><p class="guia-recomendacao"><strong>Use para:</strong> miniaturas, decoração, protótipos visuais e peças internas.</p><div class="guia-produtos"><strong>Produtos do catálogo</strong><a th:each="p : ${filamentos}" th:if="${p.tipo == 'PLA'}" th:href="@{'/detalhes/' + ${p.id}}" th:text="${p.nome}">Filamento PLA</a></div></article>
+<article class="guia-material-card"><span class="guia-material-tag">PEÇAS FUNCIONAIS</span><h3>PETG</h3><p th:text="${txt['pg.guiaFilamentos.petg']}">Mais resistente a impacto e umidade que o PLA.</p><dl><div><dt>Facilidade</dt><dd>Média; pode exigir ajuste de retração</dd></div><div><dt>Bico</dt><dd>220–250 °C</dd></div><div><dt>Mesa</dt><dd>70–85 °C</dd></div><div><dt>Resistência</dt><dd>Boa resistência a impacto e umidade; calor moderado</dd></div></dl><p class="guia-recomendacao"><strong>Use para:</strong> suportes, organizadores e peças de uso cotidiano.</p><div class="guia-produtos"><strong>Produtos do catálogo</strong><a th:each="p : ${filamentos}" th:if="${p.tipo == 'PETG'}" th:href="@{'/detalhes/' + ${p.id}}" th:text="${p.nome}">Filamento PETG</a></div></article>
+<article class="guia-material-card"><span class="guia-material-tag">ACABAMENTO BRILHANTE</span><h3>PLA Silk</h3><p th:text="${txt['pg.guiaFilamentos.silk']}">PLA com brilho acetinado para peças de apresentação.</p><dl><div><dt>Facilidade</dt><dd>Fácil; pode pedir ajustes de velocidade</dd></div><div><dt>Bico</dt><dd>200–230 °C</dd></div><div><dt>Mesa</dt><dd>50–60 °C</dd></div><div><dt>Resistência</dt><dd>Semelhante ao PLA; prioriza acabamento</dd></div></dl><p class="guia-recomendacao"><strong>Use para:</strong> estátuas, presentes e peças decorativas com brilho.</p><div class="guia-produtos"><strong>Produtos do catálogo</strong><a th:each="p : ${filamentos}" th:if="${p.tipo == 'PLA Silk'}" th:href="@{'/detalhes/' + ${p.id}}" th:text="${p.nome}">Filamento PLA Silk</a></div></article></div><p class="guia-nota">Temperaturas são faixas iniciais de referência, não configuração universal. Consulte a embalagem e a ficha técnica da marca e ajuste conforme impressora, bico e velocidade.</p></section>
+<section class="guia-section"><div class="guia-section-heading"><span class="inst-index">02 / COMPARATIVO RÁPIDO</span><h2>Qual combina com seu projeto?</h2></div><div class="guia-tabela-rolagem" tabindex="0" aria-label="Tabela comparativa dos filamentos"><table class="guia-tabela"><thead><tr><th>Critério</th><th>PLA</th><th>PETG</th><th>PLA Silk</th></tr></thead><tbody><tr><th>Impressão</th><td>Muito fácil</td><td>Média</td><td>Fácil</td></tr><tr><th>Bico</th><td>190–220 °C</td><td>220–250 °C</td><td>200–230 °C</td></tr><tr><th>Mesa</th><td>0–60 °C</td><td>70–85 °C</td><td>50–60 °C</td></tr><tr><th>Calor</th><td>Baixa tolerância</td><td>Moderada</td><td>Baixa tolerância</td></tr><tr><th>Impacto</th><td>Mais rígido e quebradiço</td><td>Boa resistência</td><td>Menor prioridade</td></tr><tr><th>Destaque</th><td>Facilidade e detalhe</td><td>Durabilidade funcional</td><td>Brilho e aparência</td></tr></tbody></table></div></section>
+<section class="guia-section"><div class="guia-section-heading"><span class="inst-index">03 / CONSERVAÇÃO</span><h2>Cuide do seu filamento</h2></div><div class="guia-care-grid"><div><h3>Proteja da umidade</h3><p>Guarde o carretel em embalagem fechada com sílica gel, especialmente após abrir.</p></div><div><h3>Prenda a ponta</h3><p>Use os encaixes laterais do carretel para evitar que o fio se solte e embarace.</p></div><div><h3>Observe os sinais</h3><p>Estalos, bolhas e excesso de fiapos podem indicar umidade. Siga as instruções do fabricante para secagem.</p></div></div></section>
+<aside class="guia-cta"><div><strong>Quer ajuda para escolher?</strong><p>Conte o que pretende imprimir e nossa equipe pode orientar a escolha.</p></div><a th:href="@{/orcamento}">Pedir orientação →</a></aside></article></main>
+<footer th:replace="~{fragments/fragmentos :: rodape}"></footer><div th:replace="~{fragments/fragmentos :: sidebar}"></div><th:block th:replace="~{fragments/fragmentos :: carrinho-drawer}"></th:block><div class="overlay" id="overlay"></div><script th:src="@{/jshome.js(v=15)}"></script><script th:src="@{/institucional.js(v=6)}"></script></body></html>
