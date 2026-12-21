@@ -526,6 +526,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch
   `feat/muse-selo-desconto-vermelho`.
 
+- 2026-12-21 — Claude (pedido do responsável: "mesma estética anterior só com a cor alterada"): no tema escuro o
+  "Comprar agora" perdeu o contorno claro (`--primary-soft`) e ficou todo na cor da marca, como era o vermelho; o
+  "Adicionar ao carrinho" usa um azul clareado (`--azul-acao-escuro`, só na página do produto) no lugar do cinza,
+  como o vermelho clareava. Arquivo: `ajustes-globais.css`. Branch `feat/claude-botoes-azuis-borda`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

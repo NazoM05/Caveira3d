@@ -1590,14 +1590,14 @@ input, select, textarea { min-width: 0; }
 
 /* Etiqueta de envio é papel: continua branca com texto preto, igual ao que será impresso */
 
-/* Azul de ação usado como texto/contorno precisa clarear para ter contraste sobre fundo escuro:
-   --primary-soft é o derivado claro do azul da marca. O selo de desconto continua vermelho. */
+/* Mesma estética dos antigos botões vermelhos, só trocando a cor: o cheio fica todo na cor da marca (sem contorno claro)
+   e o de contorno usa um azul clareado (como o vermelho clareava no escuro), em vez do cinza do --primary-soft. */
+:root[data-theme="dark"] .pg-detalhes { --azul-acao-escuro: color-mix(in srgb, var(--primary-color) 15%, #7aa6ff); }
 :root[data-theme="dark"] .pg-detalhes .btn-azul-borda {
-  color: var(--primary-soft) !important;
-  border-color: var(--primary-soft) !important;
+  color: var(--azul-acao-escuro) !important;
+  border-color: var(--azul-acao-escuro) !important;
 }
 :root[data-theme="dark"] .pg-detalhes .btn-azul-borda:hover:not(:disabled) { color: var(--primary-contrast) !important; }
-:root[data-theme="dark"] .pg-detalhes .btn-azul-cheio { border-color: var(--primary-soft) !important; }
 :root[data-theme="dark"] .pg-detalhes .vantagem-item svg { color: var(--primary-soft); }
 :root[data-theme="dark"] .pg-detalhes .detalhes-mini.ativa { border-color: var(--primary-soft); }
 :root[data-theme="dark"] .perfil-completude { --cor-selo: var(--primary-soft); }
