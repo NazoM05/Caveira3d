@@ -1406,18 +1406,19 @@ input, select, textarea { min-width: 0; }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101010;
-  --tile: #242424;
-  --ink: #f2f2f2;
+  /* Versão G escura: marinho profundo + azul vivo/ciano (muted #AEC1FF = 11,07:1 sobre o fundo) */
+  --bg: #050B1D;
+  --tile: #0E1B3D;
+  --ink: #F2F6FF;
   --primary-contrast: #fff;
-  --primary-soft: #d0d0d0;
-  --primary-faint: #a0a0a0;
-  --primary-line: #383838;
-  --primary-line-forte: #4a4a4a;
-  --primary-hover: #292929;
-  --muted: #b5b5b5;
-  --line: #383838;
-  --soft: #202020;
+  --primary-soft: #AEC1FF;
+  --primary-faint: #8FA8E8;
+  --primary-line: #24365E;
+  --primary-line-forte: #33508C;
+  --primary-hover: #1B3AA0;
+  --muted: #AEC1FF;
+  --line: #24365E;
+  --soft: #0B1730;
 }
 :root[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
 :root[data-theme="dark"] :is(input, select, textarea) {
@@ -1534,10 +1535,10 @@ input, select, textarea { min-width: 0; }
 /* Revisão global do modo noturno: superfícies e ícones em todas as telas. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101010;
-  --tile: #242424;
-  --ink: #f2f2f2;
-  --muted: #b8b8b8;
+  --bg: #050B1D;
+  --tile: #0E1B3D;
+  --ink: #F2F6FF;
+  --muted: #AEC1FF;
 }
 :root[data-theme="dark"] body { background-color: var(--bg); color: var(--ink); }
 :root[data-theme="dark"] :is(.el-cart-drawer, .checkout-box, .cadastro-form-box,
@@ -2230,3 +2231,27 @@ details > summary:focus-visible { outline: 2px solid var(--ink); outline-offset:
     }
     .btn-comprar:active, .visita-btn:active, .orc-enviar:active { transform: translateY(0); box-shadow: none; }
 }
+
+/* =====================================================================
+   Visual Versão G — tema escuro coerente (2026-12-21)
+   Sobrescreve superfícies neutras do bloco gerado sem editá-lo à mão.
+   ===================================================================== */
+:root[data-theme="dark"] .barrabranca { background: rgba(5, 11, 29, .92); }
+:root[data-theme="dark"] .sidebar { background: #03081A; border-color: #24365E; }
+:root[data-theme="dark"] :is(.el-cart-drawer, .checkout-box, .cadastro-form-box,
+  .vis-card, .modal-content, .modal-dialog, .card, .painel, .painel-conteudo) {
+  background-color: #0B1730;
+  color: #F2F6FF;
+  border-color: #24365E;
+}
+:root[data-theme="dark"] .el-cart-drawer { background: #08142E; color: #F2F6FF; border-color: #24365E; }
+:root[data-theme="dark"] :is(input, select, textarea) {
+  background-color: #0E1B3D;
+  color: #F2F6FF;
+  border-color: #33508C;
+}
+:root[data-theme="dark"] .btn-secundario { background: #0E1B3D; color: var(--ink); }
+:root[data-theme="dark"] .faixa-confianca li,
+:root[data-theme="dark"] .trabalho-card { background: #0B1730; }
+:root[data-theme="dark"] .rodape { background: #03081A; }
+:root[data-theme="dark"] ::selection { background: var(--primary-color); color: #fff; }

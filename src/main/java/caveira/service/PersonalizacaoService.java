@@ -171,7 +171,8 @@ public class PersonalizacaoService {
 						+ ";--primary-faint:color-mix(in srgb,var(--primary-contrast) 42%,var(--primary-color))"
 						+ ";--primary-line:color-mix(in srgb,var(--primary-contrast) 12%,var(--primary-color))"
 						+ ";--primary-line-forte:color-mix(in srgb,var(--primary-contrast) 17%,var(--primary-color))"
-						+ ";--primary-hover:color-mix(in srgb,var(--primary-contrast) 10%,var(--primary-color));}";
+						+ ";--primary-escura:color-mix(in srgb,var(--primary-color) 42%,#050B1D)"
+						+ ";--primary-hover:color-mix(in srgb,var(--primary-color) 86%,#050B1D);}";
 			}
 			return escopo + "{" + item.variavel() + ":" + cor + ";}";
 		}

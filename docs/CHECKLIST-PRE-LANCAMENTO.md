@@ -144,6 +144,13 @@
   Confirmar percentuais/faixas reais ou desligar o que a loja não for operar.
   Quem fornece: **Thiago/cliente**.
 
+- [ ] **Cor principal do painel na Versão G** — o visual novo (branco + azul vivo
+  `#2B5CFF` + acento ciano, decisão do Thiago em 2026-12-21) migra sozinho quem
+  estava no padrão antigo `#0B1A3A`, mas cor personalizada salva no painel não é
+  tocada. Onde: Admin > Configurações > Cor principal e logo, e cores por página.
+  Confirmar que nenhuma cor antiga ficou salva por cima do visual novo.
+  Quem confere: **Thiago**.
+
 ## 5. Pagamento, nota fiscal e operação (ambiente de testes)
 
 - [ ] **Asaas em sandbox** — padrão `asaas.base-url` aponta para

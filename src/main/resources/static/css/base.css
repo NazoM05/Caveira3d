@@ -50,7 +50,7 @@ a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3
 /* Título também é link, com feedback leve no hover */
 .produto-card h3 a { color: inherit; text-decoration: none; cursor: pointer; transition: color .2s ease; }
 .produto-card h3 a:hover,
-.produto-card h3 a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.produto-card h3 a:focus-visible { color: var(--primary-color); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Selo de desconto dos cards (home, catálogo, busca, outlet): mesmo vermelho
    da página do produto. Branco sobre #D32F2F = contraste 4,98:1 (AA). */
@@ -72,7 +72,7 @@ a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3
 
 .parcelamento { margin: 4px 0 0; font: 500 13px var(--font-body); color: var(--muted); }
 .preco-pix { margin: 4px 0 0; font: 500 13px var(--font-body); color: var(--muted); }
-.preco-pix strong { color: var(--ink); font-weight: 700; }
+.preco-pix strong { color: var(--primary-color); font-weight: 700; }
 
 /* Botão de favorito (coração): flutua no canto superior direito da foto, nos cards e nos detalhes */
 .produto-media-box { position: relative; }
@@ -102,7 +102,7 @@ a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3
 .btn-favorito::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
 .btn-favorito:hover { transform: scale(1.1); background: #fff; box-shadow: 0 3px 12px rgba(0, 0, 0, .22); }
 .btn-favorito:active { transform: scale(.94); }
-.btn-favorito:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btn-favorito:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
 .btn-favorito svg {
     width: 20px;
     height: 20px;
@@ -129,26 +129,35 @@ a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3
    ========================================================== */
 
 :root {
-    /* Paleta Caveira 3D: azul-marinho + azul elétrico (mesma do letreiro e da caveira) */
-    --bg: #F4F7FC;
-    --tile: #E3EAF6;
-    --ink: #0A1124;
+    /* Paleta Versão G (decisão do Thiago, 2026-12-21): startup de produto claro,
+       regra 60/30/10 — fundo branco/claríssimo, azul vivo e acento ciano contido. */
+    --bg: #FFFFFF;
+    --tile: #E8EFFF;
+    --ink: #07142E;
     /* Cor principal (alterável em Admin > Configurações; o <style> do tema sobrescreve estes dois + o filtro) */
-    --primary-color: #0B1A3A;
+    --primary-color: #2B5CFF;
     --primary-contrast: #FFFFFF;
     --logo-filtro: none;
+    /* Acento ciano da Versão G: só decorativo/grande (ponto de título, faixa, barra),
+       nunca texto pequeno sobre claro — contraste 2,29:1 sobre branco. */
+    --acento-ciano: #22B8F0;
+    --acento-gradiente: linear-gradient(90deg, var(--primary-color) 0%, var(--acento-ciano) 100%);
+    /* Superfícies grandes (menu, rodapé, visita): derivado escuro da primária, para o
+       texto secundário continuar AA — sobre o azul vivo puro ele cairia para ~2,9:1. */
+    --primary-escura: color-mix(in srgb, var(--primary-color) 42%, #050B1D);
     /* Tons derivados, para textos/linhas sobre a cor principal ficarem legíveis em qualquer cor */
     --primary-soft: color-mix(in srgb, var(--primary-contrast) 62%, var(--primary-color));
     --primary-faint: color-mix(in srgb, var(--primary-contrast) 42%, var(--primary-color));
     --primary-line: color-mix(in srgb, var(--primary-contrast) 12%, var(--primary-color));
     --primary-line-forte: color-mix(in srgb, var(--primary-contrast) 17%, var(--primary-color));
-    --primary-hover: color-mix(in srgb, var(--primary-contrast) 10%, var(--primary-color));
+    /* Hover escurece (não clareia): branco sobre o azul vivo já está em 5,15:1 e não pode cair */
+    --primary-hover: color-mix(in srgb, var(--primary-color) 86%, #050B1D);
     /* Vermelho só do selo/porcentagem de desconto (decisão do Thiago, 2026-12-21);
        botões de ação usam o azul da marca. Token na base: vale para cards e detalhes. */
     --vermelho-desconto: #D32F2F;
-    --muted: #5D6B86;
-    --line: #D4DDEC;
-    --soft: #EAF0FA;
+    --muted: #52637F;
+    --line: #D7E1F5;
+    --soft: #EEF3FF;
     --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
     --font-body: 'Montserrat', Arial, sans-serif;
 }
@@ -171,7 +180,7 @@ img { max-width: 100%; }
     position: relative;
     width: 100%;
     height: 40px;
-    background: var(--primary-color);
+    background: linear-gradient(90deg, var(--primary-escura) 0%, var(--primary-color) 100%);
     color: var(--primary-contrast);
     overflow: hidden;
 }
@@ -208,6 +217,16 @@ img { max-width: 100%; }
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
+}
+.barrabranca::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--acento-gradiente);
+    pointer-events: none;
 }
 
 /* Botão da sidebar: três pontinhos */
@@ -288,7 +307,7 @@ img { max-width: 100%; }
     max-width: 85vw;
     height: 100vh;
     padding-top: 80px;
-    background: var(--primary-color);
+    background: var(--primary-escura);
     z-index: 999;
     transition: left .3s ease;
     overflow-y: auto;
@@ -574,7 +593,8 @@ img { max-width: 100%; }
 .btn-secundario { background: #fff; color: var(--ink); }
 .btn-secundario:hover { background: var(--primary-color); color: var(--primary-contrast); }
 /* ---------- Rodapé ---------- */
-.rodape { padding: 48px 20px 28px; background: var(--primary-color); color: var(--primary-soft); font-family: var(--font-body); }
+.rodape { position: relative; padding: 48px 20px 28px; background: var(--primary-escura); color: var(--primary-soft); font-family: var(--font-body); }
+.rodape::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--acento-gradiente); }
 .rodape-topo { max-width: 1440px; margin: 0 auto; display: grid; gap: 36px; }
 .rodape-logo { display: block; height: 40px; width: auto; max-width: 100%; margin-bottom: 20px; }
 .rodape-nome-grande { margin: 0 0 6px; color: var(--primary-contrast); font: 400 clamp(38px, 6vw, 64px)/1 var(--font-display); letter-spacing: .01em; text-transform: uppercase; }

@@ -38,19 +38,35 @@ crie variáveis novas sem necessidade real e registro no PR.
 
 ### Cores (`static/css/base.css`, `:root`)
 
+Paleta vigente desde 2026-12-21, por decisão do Thiago: **Versão G**
+("startup de produto claro", regra 60/30/10 da referência de paletas SaaS
+com azul que ele enviou) — fundo branco/claríssimo 60%, azul vivo 30% e
+acento ciano com degradê azul→ciano 10%, só em destaque decorativo. Ele
+comparou sete prévias (preto+limão, clara invertida, azul-marinho no claro
+e as três paletas SaaS) e escolheu a G: "versão G, implemente no projeto".
+
 | Variável | Valor | Uso |
 | --- | --- | --- |
-| `--bg` | `#F4F7FC` | fundo geral (azul bem claro) |
-| `--tile` | `#E3EAF6` | fundo de foto/card (`.produto-media`) |
-| `--ink` | `#0A1124` | texto principal (azul-marinho quase preto) |
-| `--primary-color` | `#0B1A3A` | cor principal da marca, **editável no painel** |
+| `--bg` | `#FFFFFF` | fundo geral (branco, os 60%) |
+| `--tile` | `#E8EFFF` | fundo de foto/card (`.produto-media`) |
+| `--ink` | `#07142E` | texto principal (marinho quase preto) |
+| `--primary-color` | `#2B5CFF` | azul vivo da marca (os 30%), **editável no painel**; branco sobre ele = 5,15:1 (AA) |
 | `--primary-contrast` | `#FFFFFF` | texto sobre a cor principal |
+| `--acento-ciano` | `#22B8F0` | acento (os 10%): ponto de título, faixa, barra — **nunca texto pequeno sobre claro** (2,29:1) |
+| `--acento-gradiente` | azul→ciano | fio/faixa decorativa e ponto dos títulos de seção |
+| `--primary-escura` | derivado via `color-mix` | superfícies grandes (menu, rodapé, visita): sobre o azul vivo puro o texto secundário cairia para ~2,9:1 |
 | `--primary-soft` / `--primary-faint` | derivados via `color-mix` | texto secundário sobre fundo escuro |
 | `--primary-line` / `--primary-line-forte` | derivados via `color-mix` | linhas/bordas sobre fundo escuro |
-| `--primary-hover` | derivado via `color-mix` | hover sobre fundo escuro |
-| `--muted` | `#5D6B86` | texto secundário sobre fundo claro |
-| `--line` | `#D4DDEC` | bordas e divisórias sobre fundo claro |
-| `--soft` | `#EAF0FA` | fundo suave de campo/painel |
+| `--primary-hover` | derivado via `color-mix` | hover **escurece** a primária (clarear derrubaria o contraste do branco) |
+| `--muted` | `#52637F` | texto secundário sobre fundo claro (6,09:1 sobre branco) |
+| `--line` | `#D7E1F5` | bordas e divisórias sobre fundo claro |
+| `--soft` | `#EEF3FF` | fundo suave de campo/painel |
+
+Tema escuro da Versão G: marinho profundo (`--bg #050B1D`, `--tile #0E1B3D`,
+`--soft #0B1730`, `--muted #AEC1FF` = 11,07:1 sobre o fundo), com o mesmo
+azul vivo e ciano de acento. Selo/porcentagem de desconto continua
+**vermelho** (`--vermelho-desconto #D32F2F`, decisão anterior do Thiago) e
+verde é só WhatsApp/sucesso.
 
 Regras:
 
@@ -58,10 +74,10 @@ Regras:
   `--primary-color`/`--primary-contrast` e os derivados `--primary-*`. Cor fixa
   nova só para estado semântico (erro, sucesso) e mesmo assim reaproveitando o
   que já existe (ex.: `#b3202a` erro, `#2f7a4b` sucesso em `.avise-me-*`).
-- A paleta é azul-marinho + azul elétrico sobre fundo azulado claro. Não
-  introduza uma segunda cor de destaque (verde, roxo, laranja) sem decisão do
-  Thiago. O verde do WhatsApp e o vermelho do coração (`.btn-favorito.ativo`)
-  são exceções semânticas, não paleta.
+- A paleta é a Versão G acima: branco + azul vivo + ciano de acento. Não
+  introduza outra cor de destaque (verde, roxo, laranja) sem decisão do
+  Thiago. O verde do WhatsApp, o vermelho do desconto/coração
+  (`.btn-favorito.ativo`) são exceções semânticas, não paleta.
 - Sobre fundo escuro, texto secundário é `--primary-soft`; `--primary-faint` é
   só para o menor nível (rodapé base). Se precisar de mais contraste, suba de
   nível, não invente um cinza novo.

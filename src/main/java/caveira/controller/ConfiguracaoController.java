@@ -121,7 +121,8 @@ public class ConfiguracaoController {
 
 		// nome -> hex (o primeiro é o padrão do projeto)
 		Map<String, String> cores = new LinkedHashMap<>();
-		cores.put("Azul-marinho Caveira 3D (padrão)", "#0B1A3A");
+		cores.put("Azul vivo Versão G (padrão)", "#2B5CFF");
+		cores.put("Azul-marinho Caveira 3D", "#0B1A3A");
 		cores.put("Azul elétrico", "#1F6FEB");
 		cores.put("Preto", "#0A0A0A");
 		cores.put("Vermelho", "#C8102E");

@@ -186,8 +186,9 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 - Pacote Java `caveira`, aplicação `Caveira3DApplication`, artefato `Caveira3D`.
 - Marca: caveira de cristal azul com boné "3D" (recortada da foto do letreiro da loja) em `static/brand/logo-caveira*.png`,
-  favicon, `og-image.png` e nas páginas de erro (`static/img/mascote-*.png`). Paleta azul-marinho + azul elétrico
-  (`css/base.css` `:root` e `Aparencia.COR_PADRAO`).
+  favicon, `og-image.png` e nas páginas de erro (`static/img/mascote-*.png`). Paleta Versão G desde
+  2026-12-21 (decisão do Thiago): branco + azul vivo `#2B5CFF` + acento ciano `#22B8F0` em degradê
+  (`css/base.css` `:root` e `Aparencia.COR_PADRAO`; ver `docs/UX-UI-PREMIUM.md`).
 - Contato padrão (Configurações › Textos): WhatsApp (51) 99913-3678 (apenas mensagens), Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
   Loja 12, Gravataí/RS, das 10h às 19h. Sem e-mail cadastrado: os links de contato das páginas institucionais caem no WhatsApp.
 - Categorias (`model/Categoria`): IMPRESSORA e FILAMENTO (revenda) + ESTATUA, BUSTO e MINIATURA (peças impressas). `Categoria.isImpressa()` decide quem tem escolha de material, ficha de impressão e baixa de
@@ -601,6 +602,26 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `v=` do CSS `20261221-video-visita`, `jshome.js(v=16)` na home. Sobrepõe `berzerk.html`, `home.css`, `css.html` e os
   docs com o PR #60 (prova social): mergear o #60 primeiro e depois atualizar esta branch com a master. Status:
   🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/claude-video-ambiente-visita`.
+
+- 2026-12-21 — Muse (decisão do Thiago: "versão G, implemente no projeto"): **visual Versão G**
+  ("startup de produto claro", regra 60/30/10) aplicado via tokens, sem redesenhar telas: fundo branco,
+  `--primary-color #2B5CFF` (também `Aparencia.COR_PADRAO` e preset do painel; padrão antigo salvo
+  `#0B1A3A` migra uma vez em `AparenciaService`, cor personalizada não é tocada), acento ciano
+  `#22B8F0`/degradê só decorativo (ponto dos títulos de seção da home, faixa sob a barra do topo, fio
+  da faixa de confiança/cards de trabalhos, topo do rodapé), `--primary-escura` derivada para menu,
+  rodapé e "Venha nos visitar" (texto secundário AA; sobre o azul vivo puro cairia para ~2,9:1),
+  hover da primária escurecendo, tema escuro em marinho profundo coerente. Desconto continua vermelho,
+  verde só WhatsApp/sucesso, botões de ação azuis. Home: hero com título maior e CTA azul vivo, faixa
+  de confiança e trabalhos nos tokens novos; layout da visita não foi tocado (convive com o PR #64) e
+  endereço não foi tocado (PR #65). Guia `docs/UX-UI-PREMIUM.md` atualizado com a paleta vigente.
+  Contrastes conferidos: branco/#2B5CFF 5,15:1, #2B5CFF/branco 5,15:1, `--muted`/branco 6,09:1, ciano
+  só decorativo (2,29:1 sobre branco, 5,41:1 sobre a superfície escura), escuro `--muted`/fundo 11,07:1.
+  Arquivos: `css/base.css`, `css/paginas/home.css`, `css/ajustes-globais.css`, `fragments/css.html`
+  (`v=20261221-visual-versao-g`), `model/Aparencia.java`, `service/AparenciaService.java`,
+  `service/PersonalizacaoService.java`, `controller/ConfiguracaoController.java`, `AparenciaTests`.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (sem Java no ambiente do Muse; CI e prints
+  390px/1440px claro/escuro pendentes de revisão do Thiago). Branch `feat/muse-visual-versao-g`.
+  Ordem de merge: #64 e #65 primeiro (layout da visita e rua), depois este resolvendo registros/`v=`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
