@@ -529,6 +529,15 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   documentação, nenhum conteúdo do site alterado. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando
   revisão/merge do Thiago). Branch `feat/muse-checklist-pre-lancamento`.
 
+- 2026-12-21 — Muse (reatribuição de tarefas, decisão do Thiago): o Grok ficou sem tokens, então o Thiago
+  dividiu as tarefas dele na Fase 2: a 3 (especificações técnicas abertas) vai para o Claude
+  (`feat/claude-specs-produto`) e a 5 (estoque real exibido) para o ChatGPT (`feat/chatgpt-estoque-exibido`);
+  prompts prontos atualizados no `docs/QUADRO-DE-TAREFAS.md`. Sequência sugerida: Claude termina a 6 (Pix 5%)
+  e pega a 3; ChatGPT termina a 4 (seminovo/outlet), faz a prova social genérica de protótipo e pega a 5;
+  specs, estoque e seminovo mexem na página do produto, então só uma dessas por vez nessa tela. Só
+  documentação. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão/merge do Thiago).
+  Branch `feat/muse-reatribui-grok-claude`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
