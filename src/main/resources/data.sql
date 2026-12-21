@@ -32,7 +32,7 @@ ALTER TABLE cartao_salvo DROP CONSTRAINT IF EXISTS cartao_salvo_asaas_token_key;
 -- =====================================================================
 INSERT INTO produto (nome, tamanho, preco, tipo, imagem_frente, status, cor, categoria, genero, colecao, outlet, desconto_outlet, descricao)
 SELECT v.* FROM (VALUES
-    ('Estátua Cavaleiro Rúnico Cinza', 'P,M,G', 129.90, 'PLA', 'cavaleiro-runico-cinza.png', TRUE, 'Cinza', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Cavaleiro de armadura com runas gravadas no escudo e espada apoiada no chão. Base redonda texturizada. Em PLA cinza, ótimo para pintar.'),
+    ('Estátua Cavaleiro Rúnico Cinza', 'P,M,G', 129.90, 'PLA', 'cavaleiro-runico-cinza.jpg', TRUE, 'Cinza', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Cavaleiro de armadura com runas gravadas no escudo e espada apoiada no chão. Base redonda texturizada. Em PLA cinza, ótimo para pintar.'),
     ('Estátua Cavaleiro Rúnico Branco', 'P,M,G', 129.90, 'PLA', 'cavaleiro-runico-branco.png', TRUE, 'Branco', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Cavaleiro de armadura com runas gravadas no escudo e espada apoiada no chão. Base redonda texturizada.'),
     ('Estátua Cavaleiro Rúnico Dourado', 'P,M,G', 134.90, 'PLA Silk', 'cavaleiro-runico-dourado.png', TRUE, 'Dourado', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Cavaleiro de armadura com runas gravadas no escudo e espada apoiada no chão. Base redonda texturizada. Em PLA Silk dourado, com brilho acetinado.'),
     ('Estátua Dragão Ancestral Cinza', 'P,M,G', 149.90, 'PLA', 'dragao-ancestral-cinza.png', TRUE, 'Cinza', 'ESTATUA', 'UNISSEX', 'PECAS', FALSE, NULL, 'Dragão de asas abertas sobre uma rocha, com escamas detalhadas e cauda enrolada na base. Em PLA cinza, ótimo para pintar.'),
