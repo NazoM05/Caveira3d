@@ -29,6 +29,8 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | Claude (orçamento em destaque) | `feat/claude-orcamento-destaque` · PR #20 | 🟢 destaque do orçamento (na master); 🟡 guia de filamentos (`feat/claude-guia-filamentos`) | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
 | Fase 5: infra e polimento (domínio próprio, velocidade, SEO, teste mobile) | Claude (robots/sitemap) | `feat/claude-seo-basico` · PR #21 | 🟢 robots + sitemap (na master); ⬜ domínio, velocidade | Sugestão: **Muse** — envolve deploy/Render e conferência geral; domínio depende de decisão/compra do Thiago |
 
+| Regressão dos metadados SEO/Open Graph da home | ChatGPT | `feat/chatgpt-seo-meta-regression-tests` | 🟡 implementado, validação pendente | Aguardar CI e revisar resultado do teste `SeoMetadataTests` |
+
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 
 ## Briefing pronto para o Claude (Fase 2, recorte inicial)
