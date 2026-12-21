@@ -42,7 +42,7 @@ async function contexto(browser) {
     ['colecao-impressoras', '/colecao/impressoras'], ['colecao-filamentos', '/colecao/filamentos'],
     ['colecao-pecas-3d', '/colecao/pecas-3d'], ['outlet', '/outlet'], ['busca', '/pesquisa?p=dragao'],
     ['sobre', '/sobre'], ['trocas-e-devolucoes', '/trocas-e-devolucoes'], ['frete-e-entrega', '/frete-e-entrega'],
-    ['orcamento', '/orcamento'], ['termos', '/termos-e-condicoes'], ['privacidade', '/politica-de-privacidade'], ['login', '/login'],
+    ['orcamento', '/orcamento'], ['guia-filamentos', '/guia-de-filamentos'], ['termos', '/termos-e-condicoes'], ['privacidade', '/politica-de-privacidade'], ['login', '/login'],
     ['criar-conta', '/criar-conta'], ['esqueci-senha', '/esqueci-senha'], ['pagina-nao-encontrada', '/pagina-que-nao-existe'],
   ]) await shot(p, nome, url);
   try {
