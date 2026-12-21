@@ -464,6 +464,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 - 2026-12-21 — ChatGPT (Fase 5, polimento SEO): criado teste de regressão `SeoMetadataTests` para garantir que a home pública continue expondo description, Open Graph (site_name, type, title, description e image) e Twitter Card. Não altera templates, controllers ou o trabalho de outras IAs. Arquivo: `src/test/java/caveira/controller/SeoMetadataTests.java`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI; execução local não realizada neste ambiente). Branch `feat/chatgpt-seo-meta-regression-tests`.
 
+- 2026-12-21 — Muse: briefing da Fase 2 (restante) no `docs/QUADRO-DE-TAREFAS.md`, a pedido do Thiago.
+  Mapeado o já entregue (fotos reais PRs #34/#37/#38 + ajuste #44, garantia/informações abertas #14, ficha da
+  peça impressa, avaliações, outlet e estoque básico) e o que falta, em 7 tarefas uma por PR com prompt pronto:
+  frete por CEP no produto (Claude), UX premium da página do produto (Claude), especificações de
+  impressora/filamento (Grok), condição de seminovo/outlet (ChatGPT), estoque real exibido (Grok), preço no Pix
+  (Claude, 🔴 depende do percentual do Thiago) e prova social (ChatGPT, 🔴 depende de fotos/autorização).
+  Briefings antigos da Fase 2 e da auditoria UX foram substituídos sem duplicar; linhas desatualizadas do quadro
+  corrigidas. Só documentação. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão/merge do Thiago).
+  Branch `feat/muse-briefing-fase2`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

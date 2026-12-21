@@ -23,122 +23,384 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Detalhes do vídeo (navbar, scrollbar, animações, footer…) | Muse | `feat/detalhes-video` · PR #17 | 🟢 na master (CI verde, merge pelo Claude) | — |
 | Recorte do texto da logo (miolo das letras, serrilhado, letra preta no tema claro) | Claude | `feat/claude-logo-texto-recorte` · PR #11 | 🟢 na master (PR #13) | Merge depois da pilha atual (base `feat/coordenacao-ias`) |
 | Fundo preto abaixo do rodapé no celular | Claude | `feat/claude-rodape-mobile` · PR #12 | 🟢 na master (PR #13) | Merge depois da pilha atual |
-| Fase 2: fotos reais e página do produto completa (Pix, frete por CEP, especificações) | Claude (recorte inicial) | `feat/claude-produto-pix-garantia` · PR #14 | 🟢 garantia + informações abertas (na master); 🔴 Pix sem desconto definido | Sugestão: **Claude** — tarefa delimitada, mexe em template/serviço/testes; briefing pronto abaixo |
+| Fase 2: confiança e página de produto (restante) | ver seção "Fase 2 — o que resta" abaixo | — | 🟡 parcial: fotos reais, garantia, informações abertas, ficha da peça impressa e avaliações na master; faltam frete por CEP, specs de impressora/filamento, condição de seminovo, estoque exibido e Pix | Briefings prontos abaixo, um por tarefa |
 | Orçamento: arquivo acima de 10 MB volta com aviso | Claude | `feat/claude-orcamento-arquivo-grande` · PR #15 | 🟢 na master | — |
-| UX/UI premium — auditoria + home | Claude | `feat/claude-ux-premium-home` | 🟡 aguardando CI/revisão | Próximo PR: página do produto |
+| UX/UI premium — auditoria + home | Claude | `feat/claude-ux-premium-home` · PR #35 | 🟢 na master | Próximo PR: página do produto (tarefa 2 da Fase 2 abaixo) |
 | Fase 3: navegação e catálogo (filtros, ordenação, header consistente) | não atribuída | — | ⬜ | Sugestão: **Grok** — já mexeu no topo/logo, conhece a barra; ou ChatGPT para a parte de filtros |
 | Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | Claude (orçamento em destaque) | `feat/claude-orcamento-destaque` · PR #20 | 🟢 destaque do orçamento (na master); 🟡 guia de filamentos (`feat/claude-guia-filamentos`) | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
 | Fase 5: infra e polimento (domínio próprio, velocidade, SEO, teste mobile) | Claude (robots/sitemap) | `feat/claude-seo-basico` · PR #21 | 🟢 robots + sitemap (na master); ⬜ domínio, velocidade | Sugestão: **Muse** — envolve deploy/Render e conferência geral; domínio depende de decisão/compra do Thiago |
-| UX/UI premium: guia + auditoria da home e da página do produto | Claude (guia do Muse) | guia: `feat/muse-ux-ui-premium` · auditoria: branch a criar | 🟡 guia em PR; auditoria ⬜ | Thiago colar o prompt do PR do guia no Claude; briefing pronto abaixo |
-| Ajuste das fotos reais no banco existente (UPDATE .png→.jpg no data.sql) | Muse | `feat/muse-ajuste-fotos-v2` | 🟡 aguardando CI/revisão | Mergear para as fotos do PR #34 não quebrarem nos produtos já cadastrados no Render |
-
-| Regressão dos metadados SEO/Open Graph da home | ChatGPT | `feat/chatgpt-seo-meta-regression-tests` | 🟡 implementado, validação pendente | Aguardar CI e revisar resultado do teste `SeoMetadataTests` |
+| UX/UI premium: guia + auditoria da home e da página do produto | Claude (guia do Muse) | guia: PR #33 · home: PR #35 | 🟢 guia e home na master; ⬜ página do produto | Briefing da página do produto na tarefa 2 da Fase 2 abaixo |
+| Ajuste das fotos reais no banco existente (UPDATE .png→.jpg no data.sql) | Muse | `feat/muse-ajuste-fotos-v2` · PR #44 | 🟢 na master; fotos confirmadas no ar | — |
+| Regressão dos metadados SEO/Open Graph da home | ChatGPT | `feat/chatgpt-seo-meta-regression-tests` · PR #26 | 🟢 na master (CI verde) | — |
+| Briefing da Fase 2 (restante) | Muse | `feat/muse-briefing-fase2` | 🟡 aguardando revisão/merge | Thiago revisar, mergear e repassar os prompts abaixo |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 
-## Briefing pronto para o Claude (Fase 2, recorte inicial)
+## Fase 2 — o que resta (briefing de 2026-12-21, Muse)
 
-Copiar e colar para o Claude quando o Thiago decidir. Recorte pequeno de propósito:
-preço no Pix e valor das parcelas já existem parcialmente; o foco aqui é a página do
-produto decidir a compra sem chamar no WhatsApp.
+Critério de pronto da fase (plano de melhorias): o cliente decide a compra de uma
+impressora sem chamar no WhatsApp para perguntar preço no Pix, frete, garantia ou
+especificações básicas.
+
+### Já entregue (não refazer)
+
+- **Fotos reais** de todos os produtos (PRs #34, #37, #38) + ajuste no banco
+  existente (PR #44, fotos confirmadas no ar). A galeria da página do produto já
+  suporta frente/costas/modelo/guia de tamanhos; foto de outro ângulo é cadastro,
+  não código.
+- **Cards** com foto mandando (`.produto-media` 4/5) e auditoria UX premium da
+  home (PR #35).
+- **Garantia/assistência** por produto: campo no cadastro, exibido só quando
+  preenchido (PR #14). Preencher o cadastro de cada impressora depende de dado
+  do Thiago — não é tarefa de código.
+- **Informações abertas** ("O que você precisa saber" vem aberto, PR #14) e
+  **ficha técnica da peça impressa** (medidas, peso, tempo, camada, preenchimento).
+- **Avaliações** de quem comprou e recebeu, com moderação, na página do produto;
+  convite "Avalie-nos no Google" na seção da loja física (PR #36).
+- **Outlet** com preço antigo, desconto e % OFF exibidos; **estoque** com
+  disponibilidade, "últimas unidades" no seletor e avise-me quando esgota.
+
+### Tarefas restantes, em ordem sugerida (uma por PR)
+
+| # | Tarefa | IA sugerida | Branch | Depende de |
+| --- | --- | --- | --- | --- |
+| 1 | Frete por CEP na página do produto | Claude | `feat/claude-frete-cep-produto` | — |
+| 2 | UX/UI premium da página do produto | Claude | `feat/claude-ux-premium-produto` | depois da 1 (mesma tela) |
+| 3 | Especificações técnicas de impressora/filamento abertas | Grok | `feat/grok-specs-produto` | dados das specs no cadastro (Thiago) |
+| 4 | Condição de seminovo/outlet explicada na página | ChatGPT | `feat/chatgpt-condicao-seminovo` | texto de garantia de seminovo (Thiago) |
+| 5 | Estoque real exibido ("últimas X", pronta entrega/retirada) | Grok | `feat/grok-estoque-exibido` | estoque real cadastrado (Thiago) |
+| 6 | Preço no Pix com desconto (página, cards e checkout iguais) | Claude | `feat/claude-preco-pix` | 🔴 decisão do Thiago: % de desconto no Pix |
+| 7 | Prova social: fotos de trabalhos entregues | ChatGPT | `feat/chatgpt-prova-social` | 🔴 fotos e autorização dos clientes (Thiago) |
+
+Regras comuns a todas: ler `AGENTS.md`, `docs/COORDENACAO-IAS.md` e, em mudança
+visual, `docs/UX-UI-PREMIUM.md`; CSS por página (regra compartilhada no
+base/comum, lição dos PRs #24/#27); sem `<style>`, sem `style=`, sem `@import`;
+aumentar o `v=` em `fragments/css.html` ao mexer em CSS; não inventar preço,
+desconto, garantia, estoque ou avaliação — sem dado cadastrado, o bloco some;
+atualizar `AGENTS.md` e este quadro no mesmo PR; relatório no template da
+coordenação. Merge é do Thiago (exceção vigente do Claude registrada na
+coordenação), na ordem da tabela quando duas tarefas mexem na mesma tela.
+
+### Prompt pronto — tarefa 1 (Claude): frete por CEP na página do produto
 
 ```markdown
-# Tarefa: página do produto — preço no Pix, garantia e especificações abertas
+# Tarefa: cálculo de frete por CEP na página do produto
 
 ## Objetivo
-Na página do produto (detalhes.html), mostrar o preço no Pix com desconto (se o
-desconto estiver configurado), a garantia/assistência quando cadastrada e as
-especificações técnicas já abertas, sem precisar expandir seção recolhida.
+Na página do produto (detalhes.html), o visitante digita o CEP e vê as opções de
+entrega e o valor do frete daquele produto (quantidade selecionada), sem precisar
+logar nem ir ao checkout. Estimativa honesta: o valor que vale é o recalculado ao
+confirmar o pedido, e isso fica escrito na tela.
 
 ## Contexto
-Loja Caveira 3D (Spring Boot + Thymeleaf). O CSS agora é quebrado por página:
-estilo novo da página do produto vai em static/css/paginas/detalhes.css.
-PRs empilhados em andamento (logo do Grok, CSS por página, coordenação, Fase 1):
-sua branch nasce de master depois que eles mergearem, ou empilhada sobre a última
-branch da pilha se ainda não tiverem mergeado — confirme com o Thiago antes.
+Fase 2 do plano de melhorias (confiança). Já existe cotação no checkout:
+FreteController GET /frete/cotar (CEP, UF, itens do carrinho) via PedidoService,
+com regras de frete grátis e Melhor Envio. A página do produto hoje só mostra a
+faixa genérica de vantagens ("Frete grátis / Regiões selecionadas").
 
 ## Antes de começar
-- Leia o AGENTS.md inteiro e o docs/COORDENACAO-IAS.md.
-- Branch: feat/claude-produto-pix-garantia. Não faça merge de nada.
+- Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
+- Branch: feat/claude-frete-cep-produto, a partir da master atual.
 
 ## Arquivos prováveis
-- src/main/resources/templates/detalhes.html
-- src/main/resources/static/css/paginas/detalhes.css
-- src/main/java/caveira/model/Produto.java (só leitura, salvo necessidade real)
-- testes em src/test/java/caveira/ (criar/ampliar o que cobrir a exibição)
+- src/main/resources/templates/detalhes.html e static/css/paginas/detalhes.css
+- src/main/java/caveira/controller/FreteController.java (endpoint público de
+  estimativa para 1 produto, reaproveitando PedidoService — sem duplicar regra)
+- configuração de segurança (liberar só esse endpoint de estimativa, se preciso)
+- testes em src/test/java/caveira/
 
 ## Regras
-- Sem <style>, sem style=, sem @import; aumentar o v= em fragments/css.html se mexer em CSS.
-- Não inventar desconto, garantia ou especificação: só mostrar o que estiver
-  cadastrado/configurado; sem dado, o bloco some.
-- Fotos reais dos produtos estão fora deste recorte (dependem da loja).
+- Reaproveitar a regra de frete existente; nenhum valor de frete hardcoded novo.
+- CEP inválido/incompleto mostra erro humano e preserva o que foi digitado.
+- Sem login, sem gravar nada, sem expor dado de outro cliente.
+- Visual pelo guia premium: um campo + botão, toque ≥ 44px, foco visível,
+  resultado sem pular o layout, 390px e 1440px, claro e escuro.
 
 ## Critérios de aceite
-- [ ] Preço no Pix visível na página do produto quando houver desconto configurado
-- [ ] Garantia/assistência visível quando cadastrada, ausente quando não
-- [ ] Especificações técnicas abertas por padrão
+- [ ] CEP válido mostra opções/prazos/valores iguais aos do checkout para o mesmo item
+- [ ] Frete grátis aparece quando a regra atual concede, com o motivo
+- [ ] CEP inválido não quebra a página nem some com o produto
 - [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
 - [ ] Testes pertinentes passando, com resultado registrado no PR
 
 ## O que NÃO fazer
-- Não mexer em checkout, carrinho, cálculo de frete ou nas branches de outras IAs.
-- Não alterar preços/descontos padrão da loja.
+- Não mexer no cálculo/regras de frete, checkout ou carrinho além do necessário.
+- Não prometer prazo que a cotação não devolve.
 
 ## Relatório de retorno
 Use o template de relatório do docs/COORDENACAO-IAS.md.
 ```
 
-## Briefing pronto para o Claude (UX/UI premium — auditoria inicial)
-
-Copiar e colar para o Claude depois que o PR do guia (`feat/muse-ux-ui-premium`)
-entrar na `master`. Primeira aplicação do `docs/UX-UI-PREMIUM.md`: auditar antes
-de redesenhar, uma tela por PR.
+### Prompt pronto — tarefa 2 (Claude): UX/UI premium da página do produto
 
 ```markdown
-# Tarefa: auditoria UX/UI premium da home e da página do produto
+# Tarefa: auditoria UX/UI premium da página do produto
 
 ## Objetivo
-Auditar a home (berzerk.html) e a página do produto (detalhes.html) contra o
-docs/UX-UI-PREMIUM.md e entregar a primeira tela corrigida em PR, com prints
-antes/depois em 390px e 1440px, claro e escuro.
+Auditar detalhes.html contra docs/UX-UI-PREMIUM.md e entregar a tela corrigida
+em um PR, com prints antes/depois em 390px e 1440px, claro e escuro. É a segunda
+tela da auditoria iniciada na home (PR #35).
 
 ## Contexto
-Loja Caveira 3D (Spring Boot + Thymeleaf). O Thiago pediu um "modelo premium":
-hierarquia, respiro, alinhamento, consistência e contenção — não mais efeitos.
-O guia docs/UX-UI-PREMIUM.md traz os tokens e componentes atuais e o checklist
-de revisão. A lição dos PRs #24/#27 vale aqui: regra compartilhada mora no
-base/comum, nunca só no CSS da página.
+Modelo premium do Thiago: hierarquia, respiro, alinhamento, consistência e
+contenção. A página já tem foto real, preço/parcelas, garantia quando cadastrada,
+ficha da peça impressa, avaliações e (tarefa 1 da Fase 2) frete por CEP — esta
+tarefa é apresentação, não funcionalidade nova.
 
 ## Antes de começar
-- Leia o AGENTS.md inteiro, o docs/COORDENACAO-IAS.md e o docs/UX-UI-PREMIUM.md.
-- Branch: feat/claude-ux-premium-home, a partir da master atual.
-- Não toque em branches/PRs de outras IAs. Merge segue a regra de coordenação vigente.
+- Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
+- Branch: feat/claude-ux-premium-produto, a partir da master atual (depois do
+  merge da tarefa 1, ou empilhada nela combinando antes).
 
 ## Arquivos prováveis
-- src/main/resources/templates/berzerk.html e static/css/paginas/home.css (home)
-- src/main/resources/templates/detalhes.html e static/css/paginas/detalhes.css (produto)
-- static/css/base.css (só componente compartilhado: cards, botões, barra, rodapé)
-- static/css/ajustes-globais.css (só responsivo/tema/motion que precisa vencer a página)
+- src/main/resources/templates/detalhes.html e static/css/paginas/detalhes.css
+- static/css/base.css só para componente compartilhado
 
 ## Regras
-- Auditoria primeiro: liste no PR o que fere o guia em cada tela, com print do antes.
-- Uma tela por PR: comece pela home; a página do produto é o PR seguinte.
-- Só tokens e componentes existentes; token novo precisa de justificativa no PR.
-- Sem <style>, sem style=, sem @import; aumentar o v= em fragments/css.html se mexer em CSS.
-- Alvos de toque ≥ 44px, foco visível, contraste AA, prefers-reduced-motion respeitado.
-- Não inventar preço, desconto, garantia, avaliação ou foto.
+- Auditoria primeiro: listar no PR o que fere o guia, com print do antes.
+- Só tokens/componentes existentes; token novo exige justificativa no PR.
+- Toque ≥ 44px (conferir .btn-favorito), foco visível, contraste AA,
+  prefers-reduced-motion, sem rolagem horizontal.
+- Checklist de revisão do guia colado no PR, item a item.
 
 ## Critérios de aceite
-- [ ] Auditoria das duas telas registrada no PR (o que fere o guia, por tela)
-- [ ] Home corrigida conforme o checklist do docs/UX-UI-PREMIUM.md, colado no PR
-- [ ] Prints antes/depois 390px e 1440px, claro e escuro, sem rolagem horizontal
+- [ ] Auditoria registrada e tela corrigida conforme o checklist do guia
+- [ ] Prints antes/depois 390px e 1440px, claro e escuro
+- [ ] Nada de preço, desconto, garantia ou avaliação inventados
 - [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
-- [ ] CssPorPaginaTests e testes pertinentes passando, com resultado registrado
+- [ ] CssPorPaginaTests e testes pertinentes passando
 
 ## O que NÃO fazer
-- Não redesenhar o site inteiro, trocar paleta/fonte ou mexer em checkout/preços.
-- Não mover regra compartilhada para o CSS de uma página.
-- Não adicionar selo, pop-up ou animação que compita com produto e preço.
+- Não redesenhar o site, trocar paleta/fonte nem mexer em checkout/preços.
+- Não mover regra compartilhada para o CSS da página (lição #24/#27).
+
+## Relatório de retorno
+Use o template de relatório do docs/COORDENACAO-IAS.md.
+```
+
+### Prompt pronto — tarefa 3 (Grok): especificações técnicas abertas
+
+```markdown
+# Tarefa: especificações técnicas de impressora e filamento na página do produto
+
+## Objetivo
+Impressora e filamento mostram especificações técnicas estruturadas e abertas na
+página do produto (ex.: área de impressão, velocidade, temperatura, diâmetro,
+peso), como a peça impressa já mostra a ficha técnica. Só aparece o que estiver
+cadastrado; sem cadastro, nada muda na página.
+
+## Contexto
+Fase 2. Hoje a ficha técnica (detalhes.html, .detalhes-ficha) cobre só a peça
+impressa; especificação de impressora vive em texto livre na descrição do
+cadastro (data.sql). Os dados reais das specs são do Thiago/loja: a tarefa cria
+o campo e a exibição, não inventa especificação.
+
+## Antes de começar
+- Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
+- Branch: feat/grok-specs-produto, a partir da master atual.
+
+## Arquivos prováveis
+- src/main/java/caveira/model/Produto.java e migração Flyway nova (seguir o
+  padrão das migrações existentes; conferir a última versão antes de numerar)
+- cadastro no admin (templates/admin e controller/serviço do produto)
+- src/main/resources/templates/detalhes.html e static/css/paginas/detalhes.css
+- testes em src/test/java/caveira/
+
+## Regras
+- Campo opcional e aparado, no padrão do campo garantia (PR #14).
+- Exibição aberta, sem acordeão fechado; lista definição/valor legível no celular.
+- Não preencher spec de nenhum produto sem fonte confirmada pelo Thiago.
+
+## Critérios de aceite
+- [ ] Admin cadastra/edita as especificações; página exibe só as preenchidas
+- [ ] Produto sem specs continua igual ao atual
+- [ ] Migração idempotente no padrão do projeto, testada
+- [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
+- [ ] Testes pertinentes passando, com resultado registrado no PR
+
+## O que NÃO fazer
+- Não inventar especificação, não mexer em preço/estoque/checkout.
+
+## Relatório de retorno
+Use o template de relatório do docs/COORDENACAO-IAS.md.
+```
+
+### Prompt pronto — tarefa 4 (ChatGPT): condição de seminovo/outlet
+
+```markdown
+# Tarefa: explicar a condição de seminovo e outlet na página do produto
+
+## Objetivo
+Produto seminovo ou de outlet mostra um bloco claro de condição na página:
+o que significa, o que foi revisado e qual garantia vale — só com texto que o
+Thiago confirmar. Sem confirmação, entregue a estrutura com o texto marcado
+como pendente no PR, sem publicar promessa inventada.
+
+## Contexto
+Fase 2 (confiança). Hoje seminova é só o nome/descrição do cadastro ("Seminova
+revisada na oficina...") e outlet é preço antigo + % OFF. Não há bloco
+padronizado de condição nem garantia de seminovo publicada.
+
+## Antes de começar
+- Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
+- Branch: feat/chatgpt-condicao-seminovo, a partir da master atual.
+- Pergunte ao Thiago (via relatório/PR) o texto de garantia de seminovo antes
+  de fechar; não invente prazo nem cobertura.
+
+## Arquivos prováveis
+- src/main/resources/templates/detalhes.html e static/css/paginas/detalhes.css
+- campo/texto editável no padrão das configurações de texto existentes, se couber
+- testes em src/test/java/caveira/
+
+## Regras
+- Bloco só aparece em produto seminovo/outlet; produto novo não muda.
+- Linguagem direta, sem selo chamativo competindo com preço e foto (guia premium).
+
+## Critérios de aceite
+- [ ] Seminovo/outlet exibe condição e garantia confirmadas pelo Thiago
+- [ ] Produto novo sem bloco; nenhum texto de garantia inventado
+- [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
+- [ ] Testes pertinentes passando, com resultado registrado no PR
+
+## O que NÃO fazer
+- Não alterar preço/desconto de outlet nem cadastro de produtos.
+
+## Relatório de retorno
+Use o template de relatório do docs/COORDENACAO-IAS.md.
+```
+
+### Prompt pronto — tarefa 5 (Grok): estoque real exibido
+
+```markdown
+# Tarefa: exibir estoque real e pronta entrega na página do produto
+
+## Objetivo
+Quando houver estoque cadastrado, a página do produto mostra a situação real:
+"últimas X unidades" no estoque baixo e pronta entrega/retirada na loja quando
+for verdade. Sem estoque cadastrado, mantém o comportamento atual — nunca
+inventar quantidade nem prazo.
+
+## Contexto
+Fase 2. Produto já tem estoque por tamanho, situação OK/BAIXO/ESGOTADO e
+avise-me; hoje a página mostra só "Estoque disponível" genérico e a quantidade
+baixa aparece apenas no title do seletor de tamanho.
+
+## Antes de começar
+- Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
+- Branch: feat/grok-estoque-exibido, a partir da master atual.
+
+## Arquivos prováveis
+- src/main/resources/templates/detalhes.html e static/css/paginas/detalhes.css
+- src/main/java/caveira/model/Produto.java (só leitura, salvo necessidade real)
+- testes em src/test/java/caveira/
+
+## Regras
+- Quantidade exibida é a do cadastro, do tamanho selecionado; trocou o tamanho,
+  atualiza o texto.
+- Retirada na loja só se o Thiago confirmar que vale para o produto/categoria.
+- Sem urgência falsa: nada de contador ou "só hoje" (guia premium).
+
+## Critérios de aceite
+- [ ] Estoque baixo mostra a quantidade real; esgotado mantém avise-me
+- [ ] Sem estoque cadastrado, página igual à atual
+- [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
+- [ ] Testes pertinentes passando, com resultado registrado no PR
+
+## O que NÃO fazer
+- Não mexer na baixa de estoque, carrinho ou checkout.
+
+## Relatório de retorno
+Use o template de relatório do docs/COORDENACAO-IAS.md.
+```
+
+### Prompt pronto — tarefa 6 (Claude): preço no Pix — 🔴 depende de decisão do Thiago
+
+Só repassar depois que o Thiago definir o percentual de desconto no Pix
+(hoje a loja não tem desconto no Pix em lugar nenhum, nem no checkout — PR #14).
+
+```markdown
+# Tarefa: preço no Pix com desconto, igual na página, nos cards e no checkout
+
+## Objetivo
+Com o percentual definido pelo Thiago, mostrar o preço no Pix na página do
+produto e nos cards, e o checkout cobrar exatamente esse valor no Pix.
+Percentual editável no painel, no padrão das outras configurações da loja;
+0% desliga tudo e a loja volta ao comportamento atual.
+
+## Contexto
+Fase 2, item bloqueado desde o PR #14: mostrar preço de Pix sem o checkout
+cobrar o mesmo valor seria propaganda enganosa. A decisão do percentual é do
+Thiago e entra no briefing antes de começar: <PERCENTUAL DEFINIDO PELO THIAGO>.
+
+## Antes de começar
+- Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
+- Branch: feat/claude-preco-pix, a partir da master atual.
+
+## Arquivos prováveis
+- serviço de preço/pedido (cálculo no servidor, nunca só no navegador)
+- templates/detalhes.html, cards (fragments) e checkout
+- configuração no painel (padrão das configurações existentes)
+- testes em src/test/java/caveira/
+
+## Regras
+- Um único cálculo no servidor alimenta página, card, carrinho e cobrança.
+- Interação com outlet, kit de filamentos e cupom definida e testada
+  (acumula ou não acumula — registrar a decisão no PR).
+- Arredondamento consistente; parcela continua sobre o preço de cartão.
+
+## Critérios de aceite
+- [ ] Preço no Pix igual na página, no card e no valor cobrado
+- [ ] 0% desliga sem resíduo visual nem de cálculo
+- [ ] Outlet/kit/cupom com comportamento testado
+- [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
+- [ ] Testes pertinentes passando, com resultado registrado no PR
+
+## O que NÃO fazer
+- Não definir percentual por conta própria nem anunciar desconto não cobrado.
+
+## Relatório de retorno
+Use o template de relatório do docs/COORDENACAO-IAS.md.
+```
+
+### Prompt pronto — tarefa 7 (ChatGPT): prova social — 🔴 depende de fotos/autorização
+
+Só repassar quando o Thiago tiver fotos de trabalhos entregues com autorização
+dos clientes para publicar.
+
+```markdown
+# Tarefa: seção de trabalhos entregues (prova social real)
+
+## Objetivo
+Exibir fotos reais de trabalhos entregues, com legenda curta e verdadeira
+(o que é, para quem foi em termos genéricos), na home ou página institucional —
+sem avaliação, nota ou depoimento inventados.
+
+## Contexto
+Fase 2. A loja já tem avaliações de compra na página do produto e convite de
+avaliação no Google; falta a prova visual do trabalho. As fotos e a autorização
+são do Thiago: sem elas, a tarefa não começa.
+
+## Antes de começar
+- Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
+- Branch: feat/chatgpt-prova-social, a partir da master atual.
+
+## Arquivos prováveis
+- template da home/institucional e o CSS da página correspondente
+- imagens em static/img/ (otimizadas, com alt descritivo)
+- testes em src/test/java/caveira/
+
+## Regras
+- Só foto autorizada; sem nome/rosto de cliente sem autorização explícita.
+- Seção contida, foto mandando, sem carrossel pesado (guia premium).
+
+## Critérios de aceite
+- [ ] Fotos reais autorizadas exibidas com legenda verdadeira e alt
+- [ ] 390px e 1440px sem rolagem horizontal, claro e escuro
+- [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
+- [ ] Testes pertinentes passando, com resultado registrado no PR
+
+## O que NÃO fazer
+- Não usar foto de banco de imagem nem depoimento inventado.
 
 ## Relatório de retorno
 Use o template de relatório do docs/COORDENACAO-IAS.md.
