@@ -29,4 +29,8 @@
     .fil-ajuste input { flex: 1 1 100%; width: auto; }
     .fil-ajuste .adm-btn { flex: 1 1 0; }
     .fil-novo { grid-template-columns: 1fr; }
+    /* cartão de cada carretel: material e marca em cima, estoque ao lado, ajuste e remover na largura toda */
+    .fil-tabela tbody tr { grid-template-columns: 1fr auto; grid-template-areas: none; row-gap: 10px; }
+    .fil-tabela td[data-rotulo="Entrada ou uso (g)"], .fil-tabela td[data-rotulo="Remover"] { grid-column: 1 / -1; }
+    .fil-tabela td[data-rotulo="Remover"] .adm-btn { width: 100%; }
 }
