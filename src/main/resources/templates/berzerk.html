@@ -119,7 +119,7 @@
             <div class="visita-acoes">
                 <a class="visita-btn" target="_blank" rel="noopener"
                    th:href="${'https://www.google.com/maps/search/?api=1&query=' + #uris.escapeQueryParam(#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco)}">Como chegar</a>
-                <a class="visita-link" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Falar no WhatsApp (apenas mensagens)</a>
+                <a class="visita-link" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Falar no WhatsApp</a>
             </div>
         </div>
     </section>
