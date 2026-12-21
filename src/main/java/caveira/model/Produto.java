@@ -115,6 +115,10 @@ public class Produto {
 	@Column(length = 60)
 	private String dimensoes;
 
+	// Garantia/assistência cadastrada pela loja (ex.: "12 meses de fábrica"); vazio = não aparece na página.
+	@Column(length = 80)
+	private String garantia;
+
 	// Estoque por tamanho (ex.: P=10, M=3). Só guarda tamanhos que o admin informou a quantidade.
 	@ElementCollection(fetch = FetchType.EAGER)
 	@CollectionTable(name = "produto_estoque", joinColumns = @JoinColumn(name = "produto_id"))

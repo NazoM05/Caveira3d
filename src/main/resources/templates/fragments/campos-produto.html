@@ -120,6 +120,7 @@
         <label>Tempo de impressão (min) <input type="number" name="tempoImpressaoMin" min="0" max="10000" step="1" th:value="${produto.tempoImpressaoMin}"></label>
         <label>Altura de camada (mm) <input type="number" name="alturaCamadaMm" min="0.04" max="1" step="0.01" th:value="${produto.alturaCamadaMm}"></label>
         <label>Preenchimento (%) <input type="number" name="preenchimentoPct" min="0" max="100" step="1" th:value="${produto.preenchimentoPct}"></label>
+        <label>Garantia / assistência <input type="text" name="garantia" maxlength="80" placeholder="12 meses de fábrica + assistência na loja" th:value="${produto.garantia}"></label>
     </div>
 </div>
 

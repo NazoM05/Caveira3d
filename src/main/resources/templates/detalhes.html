@@ -249,6 +249,11 @@
                     </div>
                 </div>
 
+                <!-- Garantia/assistência do produto: só quando cadastrada (nada inventado) -->
+                <p class="detalhes-garantia" th:if="${!#strings.isEmpty(produto.garantia)}">
+                    <strong>Garantia:</strong> <span th:text="${produto.garantia}">12 meses de fábrica</span>
+                </p>
+
                 <!-- Ficha técnica da impressão: só os campos preenchidos no cadastro -->
                 <section class="detalhes-ficha" th:if="${produto.temFichaTecnica}" aria-labelledby="fichaTitulo">
                     <h2 class="detalhes-subtitulo" id="fichaTitulo">Ficha técnica</h2>
@@ -261,8 +266,8 @@
                     </dl>
                 </section>
 
-                <!-- Informações extras ficam recolhidas (menos escolhas ao mesmo tempo); um toque abre -->
-                <details class="detalhes-mais">
+                <!-- Informações do produto já abertas: decidir a compra sem precisar expandir nada -->
+                <details class="detalhes-mais" open>
                     <summary class="detalhes-subtitulo" th:text="${txt['pg.detalhes.subtitulo']}">O que você precisa saber sobre este produto</summary>
                     <ul class="detalhes-lista">
                         <li th:each="n : ${ {1, 2, 3} }" th:unless="${#strings.isEmpty(txt['pg.detalhes.item' + n])}"
