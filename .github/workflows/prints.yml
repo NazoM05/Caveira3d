@@ -47,6 +47,8 @@ jobs:
           npx playwright install --with-deps chromium > /dev/null
           node prints.js
           PRINTS_CELULAR=1 node prints.js
+          PRINTS_TEMA=dark node prints.js
+          PRINTS_TEMA=dark PRINTS_CELULAR=1 node prints.js
           mv prints ../../prints
       - uses: actions/upload-artifact@v4
         if: always()
