@@ -320,8 +320,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `admin/usuarios.css`, que não carregam nas outras páginas. Movidas para o fim do `base.css`; teste novo em
   `CssPorPaginaTests` impede regra da sidebar fora do `base.css`/`ajustes-globais.css`. Junto: no tema escuro a barra
   voltava a mostrar a caveira + texto (regra antiga com `logo-caveira-branca.png` vencia pela especificidade) —
-  removida, fica só o texto nos dois temas. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI).
+  removida, fica só o texto nos dois temas. Status: 🟢 CONCLUÍDO E VALIDADO (CI verde, 558 testes; PR #18; prints de
+  celular claro/escuro com o menu aberto conferidos).
   Branch `feat/claude-logo-escuro-so-texto`.
+
+- 2026-12-21 — Claude (Fase 4, parte "orçamento em destaque"): bloco "Tem uma ideia? A gente imprime." na 1ª página
+  da home (antes de "Venha nos visitar", mesma condição) e chamada "Peça um orçamento" na página das peças impressas
+  (não aparece em impressora nem filamento). Textos editáveis em Configurações (`pg.inicio.orcTitulo/orcTexto/orcBotao`,
+  `pg.detalhes.orcamento`; título/chamada em branco escondem). CSS em `paginas/home.css` e `paginas/detalhes.css`.
+  Teste: `OrcamentoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-orcamento-destaque`.
+  Conteúdo de apoio (guias, comparativos) da Fase 4 continua sem dono.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 

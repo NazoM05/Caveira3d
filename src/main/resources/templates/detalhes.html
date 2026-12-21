@@ -249,6 +249,11 @@
                     </div>
                 </div>
 
+                <!-- Peça impressa: convite para orçamento sob medida (texto em Configurações › Detalhes do produto) -->
+                <p class="detalhes-orcamento" th:if="${produto.impressa and !#strings.isEmpty(txt['pg.detalhes.orcamento'])}">
+                    <a th:href="@{/orcamento}" th:text="${txt['pg.detalhes.orcamento']}">Quer em outra cor, outro tamanho ou um personagem seu? Peça um orçamento.</a>
+                </p>
+
                 <!-- Garantia/assistência do produto: só quando cadastrada (nada inventado) -->
                 <p class="detalhes-garantia" th:if="${!#strings.isEmpty(produto.garantia)}">
                     <strong>Garantia:</strong> <span th:text="${produto.garantia}">12 meses de fábrica</span>
