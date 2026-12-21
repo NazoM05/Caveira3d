@@ -48,7 +48,7 @@ async function contexto(browser) {
     ['colecao-impressoras', '/colecao/impressoras'], ['colecao-filamentos', '/colecao/filamentos'],
     ['colecao-pecas-3d', '/colecao/pecas-3d'], ['outlet', '/outlet'], ['busca', '/pesquisa?p=dragao'],
     ['sobre', '/sobre'], ['trocas-e-devolucoes', '/trocas-e-devolucoes'], ['frete-e-entrega', '/frete-e-entrega'],
-    ['orcamento', '/orcamento'], ['guia-filamentos', '/guia-de-filamentos'], ['termos', '/termos-e-condicoes'], ['privacidade', '/politica-de-privacidade'], ['login', '/login'],
+    ['orcamento', '/orcamento'], ['kit-filamentos', '/kit-filamentos'], ['guia-filamentos', '/guia-de-filamentos'], ['termos', '/termos-e-condicoes'], ['privacidade', '/politica-de-privacidade'], ['login', '/login'],
     ['criar-conta', '/criar-conta'], ['esqueci-senha', '/esqueci-senha'], ['pagina-nao-encontrada', '/pagina-que-nao-existe'],
   ]) await shot(p, nome, url);
   try {
@@ -72,6 +72,7 @@ async function contexto(browser) {
       ['admin-acoes', '/admin/acoes'], ['admin-comercial', '/admin/comercial'], ['admin-cashback', '/admin/cashback'],
       ['admin-avaliacoes', '/admin/avaliacoes'], ['admin-historico', '/admin/historico'], ['admin-pix', '/admin/pix'],
       ['admin-usuarios', '/admin/usuarios'], ['admin-configuracoes', '/admin/configuracoes'],
+      ...['400', '401', '403', '405', '413', '500'].map((c) => ['erro-' + c, '/admin/previa-erro/' + c]),
     ]) await shot(pa, nome, url);
   } catch (e) { erros.push('admin: ' + e.message); }
   await c2.close();
