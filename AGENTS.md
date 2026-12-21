@@ -435,6 +435,9 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   física (no lugar de "Falar no WhatsApp", que já tem o botão flutuante), com a frase curta logo abaixo.
   Testes: `OrcamentoTests`, `ColecaoAcessoPublicoTests`. Branch `feat/claude-home-final-enxuto`.
 
+- 2026-12-21 — Claude: /orcamento no tema escuro — o cartão do formulário (`.orc-caixa`) era branco fixo e os
+  rótulos/título claros sumiam (print do responsável no iPhone). Agora usa `var(--tile)` no escuro (`orcamento.css`).
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
