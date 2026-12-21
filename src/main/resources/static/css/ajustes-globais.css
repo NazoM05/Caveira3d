@@ -2124,3 +2124,62 @@ html[data-sem-favoritos] a[href$="/favoritos"] { display: none !important; }
         max-width: 180px;
     }
 }
+
+/* =====================================================================
+   Detalhes que tiram a cara de amador (vídeo do @davidosite, 2026-12-21):
+   navbar que recolhe ao rolar, scrollbar da página na paleta, scroll suave,
+   logo com feedback, acordeões animados e hover com acabamento.
+   Tudo respeitando prefers-reduced-motion e toque no celular.
+   ===================================================================== */
+
+/* Scrollbar da página: fina e discreta, na paleta (navegadores sem suporte ignoram) */
+html { scrollbar-width: thin; scrollbar-color: var(--primary-faint) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--primary-faint); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary-soft); }
+
+/* Scroll suave só para quem não pediu reduzir movimento; âncora não fica atrás da barra */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+html { scroll-padding-top: 84px; }
+
+/* Navbar recolhe ao rolar para baixo e volta ao rolar para cima (motion.js alterna
+   .barra-recolhida no <html>; não recolhe no admin, com menu/carrinho aberto ou busca focada) */
+.barrabranca { transition: transform .32s ease; will-change: transform; }
+html.barra-recolhida .barrabranca { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+    .barrabranca { transition: none; }
+}
+
+/* Logo clicável (volta para a home): feedback sutil de hover e foco visível */
+.barra-logo { display: inline-flex; border-radius: 8px; transition: opacity .15s ease, transform .15s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .barra-logo:hover { opacity: .85; transform: translateY(-1px); }
+}
+.barra-logo:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Acordeões (<details>) abrindo sem sensação seca, onde o navegador suporta animar */
+@media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity .28s ease, transform .28s ease, content-visibility .28s allow-discrete;
+    }
+    details[open]::details-content { opacity: 1; transform: none; }
+}
+details > summary { cursor: pointer; }
+details > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Hover dinâmico nos botões principais: leve elevação e sombra, só com mouse */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn-comprar, .btn-secundario, .visita-btn, .orc-enviar {
+        transition: background .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .btn-comprar:hover, .visita-btn:hover, .orc-enviar:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(10, 17, 36, .18);
+    }
+    .btn-comprar:active, .visita-btn:active, .orc-enviar:active { transform: translateY(0); box-shadow: none; }
+}
