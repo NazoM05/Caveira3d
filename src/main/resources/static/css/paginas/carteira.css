@@ -26,7 +26,7 @@
 .historico-tabela th { color:var(--muted); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
 .historico-tabela td:last-child,.historico-tabela th:last-child { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .tipo-mov { display:inline-block; padding:5px 9px; border:1px solid var(--line); border-radius:3px; color:var(--ink); font-size:10px; font-weight:800; letter-spacing:.04em; }
-.carteira-vazia { padding:26px 16px; text-align:center; color:var(--muted); background:var(--soft); border:1px dashed var(--line); font:500 13px/1.6 var(--font-body); }
+
 @media(max-width:700px) { .carteira-topo { align-items:flex-start; } .carteira-saldo { border-radius:5px; } }
 @media(max-width:480px) { .historico-card { padding:14px; } .historico-tabela th,.historico-tabela td { padding:11px 9px; } }
 /* Carteira: ícone de cartões em leque no título "Meus cartões" (segue a cor do texto, nos dois temas) */

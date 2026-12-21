@@ -7,18 +7,9 @@
    ===================================================================== */
 
 /* ---------- Home: grid de produtos ---------- */
-.container-produtos {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 24px 12px 64px;
-}
 
-.secao-titulo {
-    margin: 0 0 20px;
-    font: 400 clamp(32px, 7vw, 52px)/1 var(--font-display);
-    letter-spacing: .01em;
-    text-transform: uppercase;
-}
+
+
 
 /* Cards de produto e grade: no base.css (usados também em detalhes e favoritos) */
 /* =====================================================================
@@ -253,34 +244,15 @@
   gap: 8px;
   transform: translateX(-50%);
 }
-.hero__dot {
-  position: relative;
-  width: 28px;
-  height: 4px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, .3);
-  cursor: pointer;
-  transition: width .4s ease;
-}
+
 /* área de toque maior que a barrinha */
-.hero__dot::before { content: ""; position: absolute; inset: -12px -4px; }
-.hero__dot.is-active { width: 56px; }
-.hero__dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  border-radius: inherit;
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.hero__dot.is-active::after { animation: hero-progress var(--hero-delay) linear forwards; }
+
+
+
+
 .hero.is-paused .hero__dot.is-active::after { animation-play-state: paused; }
 @keyframes hero-progress { to { transform: scaleX(1); } }
-.hero__dot:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
 
 .hero__brand {
   position: absolute;
@@ -334,12 +306,12 @@
   .hero__content > *,
   .hero__accent::after { transition: none !important; transform: none !important; }
   .hero__content > * { opacity: 1; }
-  .hero__dot.is-active::after { animation: none; transform: scaleX(1); }
+  
 }
 :root[data-acess-animacoes] .hero__img,
 :root[data-acess-animacoes] .hero__content > *,
 :root[data-acess-animacoes] .hero__accent::after { transition: none !important; transform: none !important; }
-:root[data-acess-animacoes] .hero__dot.is-active::after { animation: none; transform: scaleX(1); }
+
 /* ==========================================================
    Banner da home (carrossel) — identidade neutra da loja
    As fotos já trazem as cores; o banner só escurece o lado do texto (igual nos dois temas, pois o texto
@@ -419,7 +391,7 @@
     .faixa-confianca li { padding: 10px; font-size: 12px; gap: 8px; }
     .faixa-confianca svg { width: 18px; height: 18px; }
 }
-.el-cart-aviso-conta { margin: 8px 0 0; font: 500 12px/1.4 var(--font-body); color: var(--muted); text-align: center; }
+
 /* Venha nos visitar (home): foto da fachada + endereço da loja física */
 .visita { max-width: 1180px; margin: 24px auto 56px; padding: 0 20px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; align-items: stretch; }
 .visita-foto { display: block; border-radius: 18px 0 0 18px; overflow: hidden; background: var(--ink); }

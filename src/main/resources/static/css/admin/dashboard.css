@@ -321,15 +321,8 @@
 }
 
 /* Complemento do tema escuro para componentes administrativos em todas as páginas. */
-:root[data-theme="dark"] :where(.admin-dashboard-page) .admin-ui :is(.adm-panel,.adm-card,.adm-box,.adm-form-box,
-  .adm-table-wrap,.adm-filter,.adm-toolbar,.adm-modal,.adm-content){
-  background-color: #191919;
-  color: #ededed;
-  border-color: #383838;
-}
-:root[data-theme="dark"] :where(.admin-dashboard-page) .admin-ui :is(.adm-panel,.adm-card,.adm-box,.adm-form-box,
-  .adm-table-wrap,.adm-filter,.adm-toolbar,.adm-modal,.adm-content)
-  :is(h1,h2,h3,h4,p,label,small,span,td,th){ color: inherit; }
+
+
 :root[data-theme="dark"] :where(.admin-dashboard-page) .admin-ui :is(svg,i,.adm-icon,.adm-short-icon){ color: #ededed; }
 
 /* ==== MODO NOTURNO GERADO (tools/gerar-tema-noturno.py) — NÃO EDITE À MÃO: BEGIN ==== */

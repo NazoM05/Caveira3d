@@ -774,7 +774,6 @@
 
             <div class="rodape-marca">
                 <img class="rodape-logo" th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}">
-                <p class="rodape-nome-grande" th:text="${txt['geral.nomeCurto']}">Caveira 3D</p>
                 <p class="rodape-slogan" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
                 <div class="rodape-redes" th:unless="${#maps.isEmpty(redes)}">
                     <a th:if="${redes.containsKey('Facebook')}" th:href="${redes['Facebook']}" target="_blank" rel="noopener" aria-label="Facebook">

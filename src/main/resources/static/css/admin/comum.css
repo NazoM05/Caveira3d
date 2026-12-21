@@ -7,44 +7,24 @@
    ===================================================================== */
 
 /* ---------- Admin: estrutura, títulos e botões ---------- */
-.listagem-container,
-.cadastro-container { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
 
-.adm-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.adm-titulo { margin: 0; font: 400 clamp(32px, 6vw, 48px)/1 var(--font-display); text-transform: uppercase; }
-.adm-sub { margin: 6px 0 0; font: 500 13px var(--font-body); color: var(--muted); }
 
-.adm-voltar {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 14px;
-    color: var(--ink);
-    font: 800 11px var(--font-body);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    text-decoration: none;
-}
-.adm-voltar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.adm-voltar:hover { text-decoration: underline; }
 
-.adm-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: auto;
-    min-height: 44px;
-    margin: 0;
-    padding: 0 22px;
-}
-.adm-btn-sec { background: #fff; color: var(--ink); border: 1px solid var(--primary-color); border-radius: 4px; font: 800 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
-.adm-btn-sec:hover { background: var(--primary-color); color: var(--primary-contrast); }
+
+
+
+
+
+
+
+
+
+
 .adm-btn-pq { min-height: 36px; padding: 0 14px; font-size: 11px; }
 
-.cadastro-alerta { margin-bottom: 16px; padding: 12px 16px; border-radius: 4px; font: 600 13px var(--font-body); }
-.cadastro-alerta-ok { background: var(--soft); border: 1px solid var(--line); color: var(--ink); }
-.cadastro-alerta-erro { background: var(--primary-color); color: var(--primary-contrast); }
+
+
+
 
 /* ---------- Admin: listagem (filtros + tabela) ---------- */
 
@@ -96,38 +76,24 @@ th.listagem-col-acoes { text-align: right; }
 .adm-sem-resultado { margin: 16px 4px 0; font: 500 13px var(--font-body); color: var(--muted); }
 
 /* ---------- Admin: formulários (cadastrar / editar) ---------- */
-.cadastro-form-box { margin-bottom: 40px; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
-.cadastro-form-box h2,
-.cadastro-titulo h2 { margin: 0 0 22px; font: 400 28px/1 var(--font-display); text-transform: uppercase; }
-.cadastro-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.cadastro-titulo h2 { margin: 0; }
-.cadastro-contador { font: 600 13px var(--font-body); color: var(--muted); }
 
-.cadastro-form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 24px; }
-.cadastro-campo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.adm-c2 { grid-column: span 2; }
-.adm-c3 { grid-column: span 3; }
-.adm-c4 { grid-column: span 4; }
-.adm-c6 { grid-column: 1 / -1; }
 
-.cadastro-campo > label,
-.adm-rotulo { font: 600 13px var(--font-body); color: var(--ink); }
-.adm-ajuda { margin: 0; font: 500 12px var(--font-body); color: var(--muted); }
 
-.cadastro-campo input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
-.cadastro-campo select {
-    width: 100%;
-    min-height: 46px;
-    padding: 10px 14px;
-    background: var(--soft);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    font: 500 15px var(--font-body);
-    transition: border-color .15s, background .15s;
-}
-.cadastro-campo input:focus,
-.cadastro-campo select:focus { outline: none; border-color: var(--ink); background: #fff; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .adm-prefixo { position: relative; }
 .adm-prefixo > span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 600; pointer-events: none; }
@@ -159,26 +125,8 @@ th.listagem-col-acoes { text-align: right; }
 .adm-chip input:checked + span::before { content: "\2713"; font-size: .9em; }
 .adm-chip input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-.cadastro-campo input[type="file"] {
-    padding: 12px;
-    background: var(--soft);
-    border: 1px dashed #B5B5B5;
-    border-radius: 4px;
-    font: 500 14px var(--font-body);
-    cursor: pointer;
-}
-.cadastro-campo input[type="file"]::file-selector-button {
-    margin-right: 12px;
-    padding: 9px 16px;
-    background: var(--primary-color);
-    color: var(--primary-contrast);
-    border: 1px solid var(--primary-color);
-    border-radius: 4px;
-    font: 800 11px var(--font-body);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    cursor: pointer;
-}
+
+
 
 /* Upload de imagens: Frente e Costas lado a lado */
 .upload-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -194,15 +142,7 @@ th.listagem-col-acoes { text-align: right; }
 /* Guia de tamanhos é uma tabela/medidas: mostrar inteira, sem cortar */
 .upload-card:has(input[name="arquivoImagemGuiaTamanhos"]) .upload-previa img { object-fit: contain; background: #fff; }
 
-.adm-acoes {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 12px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-}
+
 
 .cadastro-acoes-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: auto; padding: 12px 0 0; }
 .cadastro-acoes-card form { margin: 0; }
@@ -332,7 +272,7 @@ body.admin-dashboard-page .adm-shell { display: block; }
     body.admin-dashboard-page .adm-sidebar { transition: none; }
 }
 /* Ícones de traço do painel (fragments/icones.html) */
-.adm-ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
 .admin-dashboard-page .adm-nav > a .adm-ico { color: #858585; transition: color .15s ease; }
 .admin-dashboard-page .adm-nav > a:hover .adm-ico { color: #fff; }
 .admin-dashboard-page .adm-nav > a.active .adm-ico { color: #e0303f; }
