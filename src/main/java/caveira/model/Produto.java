@@ -409,8 +409,6 @@ public class Produto {
 		return h == 0 ? m + " min" : m == 0 ? h + " h" : h + " h " + m + " min";
 	}
 
-	/** Há algum dado de ficha técnica para mostrar. */
-	@Transient
 	/** Uma linha das especificações; rótulo vazio quando a linha não tem "Rótulo: valor". */
 	public record Especificacao(String rotulo, String valor) {}
 
@@ -429,6 +427,8 @@ public class Produto {
 		return lista;
 	}
 
+	/** Há algum dado de ficha técnica para mostrar. */
+	@Transient
 	public boolean isTemFichaTecnica() {
 		return pesoGramas != null || tempoImpressaoMin != null || alturaCamadaMm != null || preenchimentoPct != null
 				|| (dimensoes != null && !dimensoes.isBlank());
