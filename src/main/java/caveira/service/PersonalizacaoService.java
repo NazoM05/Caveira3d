@@ -87,10 +87,13 @@ public class PersonalizacaoService {
 		// Se ele tiver sido salvo no painel com o valor antigo, troca pelo correto;
 		// qualquer outro valor personalizado continua valendo.
 		lidos.replace("geral.whatsappNumero", "555199133678", "5551999133678");
-		lidos.replace("geral.rodapeWhatsapp", "WhatsApp (51) 9913-3678",
-				"WhatsApp (51) 99913-3678 · apenas mensagens");
+		lidos.replace("geral.rodapeWhatsapp", "WhatsApp (51) 9913-3678", "WhatsApp (51) 99913-3678");
 		lidos.replace("pg.detalhes.item3", "Dúvida antes de comprar? Chame no WhatsApp (51) 9913-3678.",
-				"Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678 (apenas mensagens).");
+				"Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678.");
+		// "apenas mensagens" saiu do site (pedido do responsável): tira também de textos que já foram salvos com ele
+		lidos.replace("geral.rodapeWhatsapp", "WhatsApp (51) 99913-3678 · apenas mensagens", "WhatsApp (51) 99913-3678");
+		lidos.replace("pg.detalhes.item3", "Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678 (apenas mensagens).",
+				"Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678.");
 		aplicar(lidos);
 	}
 

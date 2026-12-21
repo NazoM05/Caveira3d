@@ -2130,8 +2130,15 @@ html[data-acess-animacoes] .rodape::after { display: none; }
 .whats-flutuante:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .whats-flutuante svg { width: 27px; height: 27px; fill: currentColor; }
 @media print { .whats-flutuante { display: none; } }
-/* "Voltar ao topo" das páginas institucionais fica em cima do WhatsApp flutuante, não no mesmo lugar */
-body:has(.whats-flutuante) .inst-top-button { right: 21px; bottom: calc(16px + 54px + 12px + env(safe-area-inset-bottom, 0px)); }
+/* Botões flutuantes da direita numa pilha só, sem nunca se sobrepor (de baixo para cima):
+   WhatsApp (54 px) → "voltar ao topo" das páginas institucionais (44 px) → aba Preferências.
+   As posições saem das mesmas variáveis, então mudar o tamanho de um empurra os de cima. */
+:root { --flut-base: calc(16px + env(safe-area-inset-bottom, 0px)); --flut-whats: 54px; --flut-topo: 44px; --flut-gap: 12px; }
+body:has(.whats-flutuante) .inst-top-button { right: 21px; bottom: calc(var(--flut-base) + var(--flut-whats) + var(--flut-gap)); }
+body:has(.whats-flutuante) .pref-gaveta { bottom: calc(var(--flut-base) + var(--flut-whats) + var(--flut-gap) + 8px); }
+body:has(.whats-flutuante):has(.inst-top-button) .pref-gaveta { bottom: calc(var(--flut-base) + var(--flut-whats) + var(--flut-topo) + 2 * var(--flut-gap) + 8px); }
+body:not(:has(.whats-flutuante)) .inst-top-button { bottom: var(--flut-base); }
+body:not(:has(.whats-flutuante)):has(.inst-top-button) .pref-gaveta { bottom: calc(var(--flut-base) + var(--flut-topo) + var(--flut-gap) + 8px); }
 
 /* Wordmark na barra do topo (sem caveira) — fica no fim para vencer o tema noturno gerado.
    Veio do antigo <style> de fragments/css.html, já com os valores do PR #7 (Grok):

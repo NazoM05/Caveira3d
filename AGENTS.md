@@ -378,6 +378,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   e 2000×450 (`static/img/banner-*.jpg/.webp`, `faixa-*.jpg/.webp`, `?v=2`) e textos alternativos novos.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-banners-fotos`.
 
+- 2026-12-21 — Claude (pedido do responsável): botões flutuantes da direita numa pilha única (WhatsApp → voltar ao
+  topo → aba Preferências), com posições calculadas das mesmas variáveis CSS para não se sobreporem em nenhuma página;
+  ícone do botão flutuante trocado de telefone para o símbolo do WhatsApp; "apenas mensagens" removido de todos os
+  textos (padrões e textos já salvos no painel, em `PersonalizacaoService`). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE (aguardando CI). Branch `feat/claude-flutuantes-whats`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

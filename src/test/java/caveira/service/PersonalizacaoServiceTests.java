@@ -140,7 +140,7 @@ class PersonalizacaoServiceTests {
 	void whatsappPadraoCorrigidoESlogan() {
 		PersonalizacaoService s = novo();
 		assertEquals("5551999133678", s.texto("geral.whatsappNumero"));
-		assertEquals("WhatsApp (51) 99913-3678 · apenas mensagens", s.texto("geral.rodapeWhatsapp"));
+		assertEquals("WhatsApp (51) 99913-3678", s.texto("geral.rodapeWhatsapp"));
 		assertEquals("O maior Showroom de impressoras 3D do Rio Grande do Sul", s.texto("geral.slogan"));
 	}
 
@@ -150,6 +150,6 @@ class PersonalizacaoServiceTests {
 				"geral.whatsappNumero=555199133678\ngeral.rodapeWhatsapp=WhatsApp (51) 9913-3678\n");
 		PersonalizacaoService s = novo();
 		assertEquals("5551999133678", s.texto("geral.whatsappNumero"));
-		assertEquals("WhatsApp (51) 99913-3678 · apenas mensagens", s.texto("geral.rodapeWhatsapp"));
+		assertEquals("WhatsApp (51) 99913-3678", s.texto("geral.rodapeWhatsapp"));
 	}
 }
