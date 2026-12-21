@@ -42,10 +42,10 @@ class MarcaProdutoTests {
 	}
 
 	@Test
-	void menuDaLojaTemImpressorasPorMarca() throws Exception {
+	void filtroDaVitrineTemAsMarcasDeImpressora() throws Exception {
 		mvc.perform(get("/home")).andExpect(status().isOk())
-				.andExpect(content().string(containsString("categoria=IMPRESSORA&amp;busca=Creality")))
-				.andExpect(content().string(containsString("categoria=IMPRESSORA&amp;busca=Bambu%20Lab")));
+				.andExpect(content().string(containsString("name=\"marca\" value=\"Creality\"")))
+				.andExpect(content().string(containsString("name=\"marca\" value=\"Bambu Lab\"")));
 	}
 
 	@Test

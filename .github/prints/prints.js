@@ -9,7 +9,7 @@ const erros = [];
 let n = 0;
 
 async function shot(page, nome, url) {
-  const arq = `${String(++n).padStart(2, '0')}-${nome}`;
+  const arq = `${String(++n).padStart(2, '0')}-${CELULAR ? 'cel-' : ''}${nome}`;
   try {
     if (url) await page.goto(BASE + url, { waitUntil: 'networkidle', timeout: 30000 });
     await page.waitForTimeout(800);
@@ -26,8 +26,12 @@ async function login(page, user, senha) {
   await Promise.all([page.waitForNavigation(), page.locator('form:has(#username)').evaluate(f => f.requestSubmit())]);
 }
 
+// PRINTS_CELULAR=1: as mesmas telas em 390 px (iPhone), para conferir a responsividade
+const CELULAR = process.env.PRINTS_CELULAR === '1';
 async function contexto(browser) {
-  const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'pt-BR' });
+  const c = await browser.newContext(CELULAR
+    ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'pt-BR' }
+    : { viewport: { width: 1440, height: 900 }, locale: 'pt-BR' });
   const p = await c.newPage();
   p.on('pageerror', e => erros.push(p.url() + ' ' + e.message));
   return [c, p];
@@ -93,6 +97,6 @@ async function contexto(browser) {
   }
 
   await browser.close();
-  fs.writeFileSync(`${OUT}/erros.txt`, erros.join('\n') + '\n');
+  fs.writeFileSync(`${OUT}/erros${CELULAR ? '-celular' : ''}.txt`, erros.join('\n') + '\n');
   console.log('erros JS:', erros.length);
 })();

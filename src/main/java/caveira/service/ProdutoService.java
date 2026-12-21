@@ -84,6 +84,12 @@ public class ProdutoService {
 	/** Igual ao anterior, com várias categorias ao mesmo tempo (lista vazia = todas). */
 	public Page<Produto> filtrarCategorias(String termo, List<Categoria> categorias, Genero genero, Ordenacao ordenacao, int pagina,
 			boolean outlet, String colecao) {
+		return filtrarCategorias(termo, categorias, genero, ordenacao, pagina, outlet, colecao, null);
+	}
+
+	/** Igual ao anterior, só com a marca escolhida no filtro (nula = todas). */
+	public Page<Produto> filtrarCategorias(String termo, List<Categoria> categorias, Genero genero, Ordenacao ordenacao, int pagina,
+			boolean outlet, String colecao, String marca) {
 		Ordenacao ordem = ordenacao == null ? Ordenacao.PADRAO : ordenacao;
 		String termoLimpo = (termo == null || termo.isBlank()) ? null : termo.trim();
 		Genero g1 = genero;
@@ -92,10 +98,10 @@ public class ProdutoService {
 		List<Categoria> lista = todas ? CATEGORIA_QUALQUER : categorias;
 		int indice = Math.max(pagina, 0);
 		Page<Produto> resultado = produtoRepository.filtrar(termoLimpo, lista, g1, g2,
-				outlet, colecao, todas, PageRequest.of(indice, PRODUTOS_POR_PAGINA, ordem.getSort()));
+				outlet, colecao, todas, marca, PageRequest.of(indice, PRODUTOS_POR_PAGINA, ordem.getSort()));
 		if (resultado.getTotalPages() > 0 && indice >= resultado.getTotalPages()) {
 			resultado = produtoRepository.filtrar(termoLimpo, lista, g1, g2,
-					outlet, colecao, todas, PageRequest.of(resultado.getTotalPages() - 1, PRODUTOS_POR_PAGINA, ordem.getSort()));
+					outlet, colecao, todas, marca, PageRequest.of(resultado.getTotalPages() - 1, PRODUTOS_POR_PAGINA, ordem.getSort()));
 		}
 		return resultado;
 	}
@@ -117,19 +123,25 @@ public class ProdutoService {
 
 	/** Igual ao anterior, com várias categorias (lista vazia = todas). */
 	public ResultadoBusca buscarCategorias(String termo, List<Categoria> categorias, Genero genero, Ordenacao ordenacao, int pagina) {
+		return buscarCategorias(termo, categorias, genero, ordenacao, pagina, null);
+	}
+
+	/** Igual ao anterior, só com a marca escolhida no filtro (nula = todas). */
+	public ResultadoBusca buscarCategorias(String termo, List<Categoria> categorias, Genero genero, Ordenacao ordenacao, int pagina,
+			String marca) {
 		Ordenacao ordem = ordenacao == null ? Ordenacao.PADRAO : ordenacao;
 		Genero g2 = genero == null ? null : Genero.UNISSEX;
 		boolean todas = categorias == null || categorias.isEmpty();
 		List<Categoria> lista = todas ? CATEGORIA_QUALQUER : categorias;
 		int indice = Math.max(pagina, 0);
 		String limpo = termo.trim();
-		Page<Produto> resultado = produtoRepository.buscarEmTudo(limpo, lista, genero, g2, todas,
+		Page<Produto> resultado = produtoRepository.buscarEmTudo(limpo, lista, genero, g2, todas, marca,
 				PageRequest.of(indice, PRODUTOS_POR_PAGINA, ordem.getSort()));
 		String corrigido = null;
 		if (resultado.getTotalElements() == 0) {
 			corrigido = BuscaTolerante.corrigir(limpo, produtoRepository.nomesAtivos());
 			if (corrigido != null) {
-				resultado = produtoRepository.buscarEmTudo(corrigido, lista, genero, g2, todas,
+				resultado = produtoRepository.buscarEmTudo(corrigido, lista, genero, g2, todas, marca,
 						PageRequest.of(0, PRODUTOS_POR_PAGINA, ordem.getSort()));
 				if (resultado.getTotalElements() == 0) {
 					corrigido = null;
@@ -137,7 +149,7 @@ public class ProdutoService {
 			}
 		}
 		if (resultado.getTotalPages() > 0 && indice >= resultado.getTotalPages()) {
-			resultado = produtoRepository.buscarEmTudo(corrigido != null ? corrigido : limpo, lista, genero, g2, todas,
+			resultado = produtoRepository.buscarEmTudo(corrigido != null ? corrigido : limpo, lista, genero, g2, todas, marca,
 					PageRequest.of(resultado.getTotalPages() - 1, PRODUTOS_POR_PAGINA, ordem.getSort()));
 		}
 		return new ResultadoBusca(resultado, corrigido);
