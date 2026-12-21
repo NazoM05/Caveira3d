@@ -398,11 +398,14 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   página do produto). Só documentação, sem mudança visual. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando revisão/merge do PR). Branch `feat/muse-ux-ui-premium`.
 
-- 2026-12-21 — Claude: fotos reais (enviadas pelo responsável) no lugar das ilustrações de 5 produtos: Creality Ender 3
-  V3 SE, Creality K1C, Bambu Lab A1, Bambu Lab A1 Mini, Filamento PLA Bambu Lab Basic Preto Estátua Cavaleiro Rúnico Cinza, Estátua Dragão Ancestral Dourado, Busto Astronauta Explorador Cinza e Busto Pirata Caveira Branco (`static/img/*.jpg`,
-  900×900, recorte quadrado; `data.sql` aponta para os .jpg). As seminovas (Ender 3 V2, K1) e os outros filamentos
-  continuam com ilustração até chegarem fotos do modelo certo. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
-  (aguardando CI). Branch `feat/claude-fotos-produtos`.
+- 2026-12-21 — Claude: fotos reais (enviadas pelo responsável) no lugar das ilustrações: impressoras Creality Ender 3
+  V3 SE, Creality K1C, Bambu Lab A1 e A1 Mini; filamentos PLA Bambu Lab Basic Preto e PLA Elegoo Matte Preto; peças
+  Cavaleiro Rúnico, Dragão Ancestral, Busto Pirata Caveira, Busto Astronauta Explorador, Golem de Pedra, Bruxa da
+  Floresta e Robô Sucata. As outras cores de cada peça (Cinza/Branco/Dourado) e o PLA Elegoo Matte Branco/Cinza foram
+  geradas da foto enviada, trocando só a cor da peça/do fio (pedido do responsável, script fora do repo), 900×900 JPG
+  em `static/img/`, `data.sql` apontando para os .jpg. Continuam ilustração: seminovas (Ender 3 V2, K1), Samurai Raposa,
+  PLA Bambu Branco e os filamentos FusionX. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch
+  `feat/claude-fotos-produtos`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
