@@ -210,7 +210,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   O menu lateral "Filamentos" lista material (coluna `tipo`) → marcas à venda (`AparenciaAdvice.filamentosMenu`) e abre a
   vitrine com `categoria=FILAMENTO` e a busca "PLA FusionX"; por isso o nome do filamento segue
   "Filamento <material> <marca> ...". Ideia tirada da Caverna 3D.
-- **Venha nos visitar** (home, `berzerk.html` seção `.visita`): foto da fachada (`img/fachada-caveira.*`), endereço e
+- **Venha nos visitar** (home, `berzerk.html` seção `.visita`): vídeo do ambiente (`img/ambiente-loja.mp4` + poster,
+  de @whelixd, provisório) por cima da foto da fachada (`img/fachada-caveira.*`, que fica de fallback), endereço e
   horário vindos de Configurações › Textos (`geral.rodapeEndereco`, o horário depois de " · "), botão "Como chegar"
   (Google Maps) e WhatsApp. Só na 1ª página da home sem filtros.
 - Código do pedido começa com `CV-`; referências no Asaas com `CAV3D-`.
@@ -587,6 +588,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   página do produto (`detalhes.html`, `.detalhes-specs`: rótulo/valor em duas colunas, uma no celular; linha sem ":"
   ocupa a largura). Sem cadastro, a página não muda. Nenhuma especificação foi preenchida (dados reais são da loja).
   Migração `V20__produto_especificacoes.sql` (`add column if not exists`). Teste: `EspecificacoesProdutoTests`.
+- 2026-12-21 — Claude (pedido do responsável; vídeo editado pelo Muse): **vídeo do ambiente em "Venha nos visitar"**.
+  `static/img/ambiente-loja.mp4` (576×832, 15 s, sem áudio, só trechos do ambiente, sem legendas, degradê nas
+  laterais) e `ambiente-loja-poster.jpg`, sobre a foto da fachada: mudo, em loop, `playsinline`, `preload="none"`,
+  inteiro (`object-fit: contain`) no fundo escuro. O `jshome.js` só dá play com a seção visível e sem movimento
+  reduzido (sistema ou Preferências › Reduzir animações); se o vídeo não carregar, ele sai e a fachada aparece.
+  Crédito discreto "Vídeo: @whelixd" com link ao reel. **Provisório**: confirmar a autorização do @whelixd e trocar
+  por vídeo próprio da loja antes do lançamento (`docs/CHECKLIST-PRE-LANCAMENTO.md`). CSS em `paginas/home.css`,
+  `v=` do CSS `20261221-video-visita`, `jshome.js(v=16)` na home. Sobrepõe `berzerk.html`, `home.css`, `css.html` e os
+  docs com o PR #60 (prova social): mergear o #60 primeiro e depois atualizar esta branch com a master. Status:
+  🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/claude-video-ambiente-visita`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
