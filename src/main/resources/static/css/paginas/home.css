@@ -427,3 +427,21 @@
 
 /* Orçamento e loja física: dentro do mesmo contêiner da grade (bordas alinhadas); sem o respiro de topo do catálogo */
 .home-secoes { padding-top: 0; }
+
+
+/* Trabalhos entregues — portfólio demonstrativo da home */
+.trabalhos { margin: 0 auto 48px; padding-top: 8px; }
+.trabalhos-cabecalho { max-width: 720px; margin: 0 0 24px; }
+.trabalhos-kicker { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.trabalhos-cabecalho .secao-titulo { margin: 0 0 10px; }
+.trabalhos-intro { max-width: 66ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.trabalhos-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.trabalho-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--tile); }
+.trabalho-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.trabalho-conteudo { padding: 16px; }
+.trabalho-conteudo h3 { margin: 0 0 8px; color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.35; }
+.trabalho-conteudo p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.trabalhos-aviso { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 760px) { .trabalhos { margin-bottom: 36px; } .trabalhos-grade { grid-template-columns: 1fr; gap: 16px; } .trabalho-card { display: grid; grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); align-items: stretch; } .trabalho-card img { height: 100%; min-height: 132px; aspect-ratio: auto; } .trabalho-conteudo { align-self: center; padding: 12px; } }
+@media (min-width: 761px) and (max-width: 1050px) { .trabalhos-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:root[data-theme="dark"] .trabalho-card { background: var(--soft); }
