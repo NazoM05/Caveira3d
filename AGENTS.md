@@ -172,6 +172,9 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   O menu lateral "Filamentos" lista material (coluna `tipo`) → marcas à venda (`AparenciaAdvice.filamentosMenu`) e abre a
   vitrine com `categoria=FILAMENTO` e a busca "PLA FusionX"; por isso o nome do filamento segue
   "Filamento <material> <marca> ...". Ideia tirada da Caverna 3D.
+- **Venha nos visitar** (home, `berzerk.html` seção `.visita`): foto da fachada (`img/fachada-caveira.*`), endereço e
+  horário vindos de Configurações › Textos (`geral.rodapeEndereco`, o horário depois de " · "), botão "Como chegar"
+  (Google Maps) e WhatsApp. Só na 1ª página da home sem filtros.
 - Código do pedido começa com `CV-`; referências no Asaas com `CAV3D-`.
 - Tamanhos: "Único", P, M e G (escala da impressão). Gênero não aparece (coluna fica UNISSEX).
 
