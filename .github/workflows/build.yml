@@ -36,6 +36,8 @@ jobs:
       - name: Compilar e empacotar
         run: |
           sed -i 's/\r$//' mvnw && chmod +x mvnw
+          # baixar o Maven às vezes falha no repositório central: tenta de novo antes de desistir
+          for i in 1 2 3 4; do ./mvnw -B -q -v > /dev/null && break; echo "Maven não baixou, tentando de novo ($i)"; sleep 15; done
           set -o pipefail
           ./mvnw -B -q -DskipTests package 2>&1 | tee build.log
 
