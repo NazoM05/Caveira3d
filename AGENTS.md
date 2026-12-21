@@ -681,3 +681,5 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
 
 
 - 2026-12-21 — Protótipo da seção de trabalhos entregues: inclusão na home de três cards com imagens já existentes de peças impressas, textos editáveis em Admin > Configurações > Textos e aviso explícito de conteúdo demonstrativo. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI e revisão visual pendentes). Branch `feat/chatgpt-prova-social-prototipo`. Antes do lançamento, substituir imagens/textos por trabalhos reais e obter autorização de publicação dos clientes; ver `docs/CHECKLIST-PRE-LANCAMENTO.md`.
+
+- 2026-12-21: reexecução do CI do PR #67 a pedido do Thiago (um build verde e um vermelho no mesmo commit; registro sem mudança de comportamento).
