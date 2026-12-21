@@ -296,6 +296,10 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Testes: `ImpressaoRecursosTests` (garantia some sem cadastro, aparece com cadastro, informações abertas, campo
   aparado/limitado). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-produto-pix-garantia`.
 
+- 2026-12-21 — Claude: últimos textos de cachorro que vieram do DogSpringing trocados pela marca (página de acesso
+  negado e 404). A "Sessão da Matilha" (easter egg do Thiago) ficou como está. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE (aguardando CI). Branch `feat/claude-textos-sem-cachorro`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
