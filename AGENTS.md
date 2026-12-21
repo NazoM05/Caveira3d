@@ -474,6 +474,17 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   corrigidas. Só documentação. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão/merge do Thiago).
   Branch `feat/muse-briefing-fase2`.
 
+- 2026-12-21 — Claude (Fase 2, tarefa 1 do quadro): **frete por CEP na página do produto**. Campo CEP + "Calcular"
+  em `detalhes.html` (só com o produto disponível); o navegador descobre o estado pelo ViaCEP (como no checkout) e
+  chama `GET /frete/estimar` (público, só ele liberado no `SecurityConfig`; 30 consultas por IP a cada 10 min), que
+  monta o resumo de 1 item (tamanho, quantidade e material escolhidos) com o mesmo `PedidoService.montarResumo` do
+  checkout — nenhuma regra ou valor novo de frete. Mostra opções, prazo (só o que a cotação devolve) e valor; no grátis,
+  o motivo (mínimo da regra para o estado) e, fora dele, quanto falta. CEP inválido/não encontrado e produto
+  indisponível dão erro em texto e o CEP digitado fica no campo; nada é gravado nem exige login. Nota na tela: "o valor
+  que vale é o recalculado ao confirmar o pedido". Arquivos: `FreteController`, `SecurityConfig`, `detalhes.html`,
+  `js/frete-produto.js`, `paginas/detalhes.css`. Teste: `FreteEstimativaTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE (aguardando CI). Branch `feat/claude-frete-cep-produto`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
