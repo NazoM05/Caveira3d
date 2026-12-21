@@ -127,10 +127,23 @@ class CssPorPaginaTests {
 	@Test
 	void nenhumArquivoTemRegraCortadaAoMeio() throws IOException {
 		for (Path css : arquivos(CSS, ".css")) {
-			String t = ler(css).replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("\"(?:[^\"\\\\]|\\\\.)*\"", "\"\"");
+			String t = ler(css);
 			int nivel = 0;
+			char aspas = 0;
 			StringBuilder solto = new StringBuilder();
-			for (char c : t.toCharArray()) {
+			for (int i = 0; i < t.length(); i++) {
+				char c = t.charAt(i);
+				if (aspas != 0) { // dentro de string (data: URLs longas): só procura o fecho
+					if (c == '\\') i++;
+					else if (c == aspas) aspas = 0;
+					continue;
+				}
+				if (c == '/' && i + 1 < t.length() && t.charAt(i + 1) == '*') { // comentário
+					int fim = t.indexOf("*/", i + 2);
+					i = fim < 0 ? t.length() : fim + 1;
+					continue;
+				}
+				if (c == '"' || c == '\'') { aspas = c; continue; }
 				if (c == '{') { nivel++; solto.setLength(0); }
 				else if (c == '}') { nivel--; solto.setLength(0); assertTrue(nivel >= 0, css + ": '}' sobrando"); }
 				else if (c == ';' && nivel == 0) {
