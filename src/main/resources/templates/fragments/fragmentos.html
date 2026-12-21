@@ -567,7 +567,7 @@
     </th:block>
 
     <a class="barra-logo" th:fragment="logo" th:href="@{/}" th:aria-label="${txt['geral.nomeCurto']} + ' - página inicial'">
-        <img th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira.png}" th:alt="${txt['geral.nomeCurto']}">
+        <img th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira.png}" th:classappend="${site.logoPersonalizada} ? '' : 'logo-padrao'" th:alt="${txt['geral.nomeCurto']}">
     </a>
 
     <form class="search-form busca-loja" id="formBusca" th:fragment="busca-loja" th:action="${paginaColecao} ? @{${colecaoCaminho}} : (${paginaOutlet} ? @{/outlet} : @{/home})" method="get" data-servidor>
@@ -761,7 +761,7 @@
         <div class="rodape-topo">
 
             <div class="rodape-marca">
-                <span class="rodape-logo" th:text="${txt['geral.nomeCurto']}">Caveira 3D</span>
+                <img class="rodape-logo" th:src="@{/brand/caveira-texto.png}" th:alt="${txt['geral.nomeCurto']}">
                 <div class="rodape-redes" th:unless="${#maps.isEmpty(redes)}">
                     <a th:if="${redes.containsKey('Facebook')}" th:href="${redes['Facebook']}" target="_blank" rel="noopener" aria-label="Facebook">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>

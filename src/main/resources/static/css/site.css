@@ -1077,7 +1077,7 @@ th.listagem-col-acoes { text-align: right; }
 /* ---------- Rodapé ---------- */
 .rodape { padding: 48px 20px 28px; background: var(--primary-color); color: var(--primary-soft); font-family: var(--font-body); }
 .rodape-topo { max-width: 1440px; margin: 0 auto; display: grid; gap: 36px; }
-.rodape-logo { display: block; margin-bottom: 20px; color: var(--primary-contrast); font: 800 18px var(--font-body); letter-spacing: .35em; text-transform: uppercase; }
+.rodape-logo { display: block; height: 40px; width: auto; max-width: 100%; margin-bottom: 20px; }
 .rodape-redes { display: flex; gap: 10px; }
 .rodape-redes a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--primary-line-forte); border-radius: 50%; color: var(--primary-contrast); transition: background .15s, color .15s, border-color .15s; }
 .rodape-redes a:hover { background: var(--primary-contrast); color: var(--primary-color); border-color: var(--primary-contrast); }
@@ -1187,7 +1187,7 @@ th.listagem-col-acoes { text-align: right; }
    Logo EL (barra do topo, sidebar e login)
    ========================================================== */
 .barra-logo { flex: 0 0 auto; display: inline-flex; align-items: center; }
-.barra-logo img { display: block; height: 44px; width: auto; max-width: 160px; object-fit: contain; }
+.barra-logo img { display: block; height: 48px; width: auto; max-width: 200px; object-fit: contain; }
 
 .sidebar-logo { display: block; padding: 0 28px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--primary-line); }
 .sidebar-logo img { display: block; height: 64px; width: auto; max-width: 100%; object-fit: contain; filter: var(--logo-filtro); }
@@ -3770,7 +3770,7 @@ input, select, textarea { min-width: 0; }
     /* --- Rodapé: links em duas colunas e espaçamentos menores (cerca de 1/3 mais baixo) --- */
     .rodape { padding: 32px 16px 22px; }
     .rodape-topo { gap: 22px; }
-    .rodape-logo { margin-bottom: 14px; font-size: 16px; }
+    .rodape-logo { margin-bottom: 14px; height: 34px; }
     .rodape-colunas { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 0 14px; }
     .rodape-col h4 { margin-bottom: 8px; }
     .rodape-col h4:not(:first-child) { margin-top: 22px; }
@@ -5461,6 +5461,8 @@ input, select, textarea { min-width: 0; }
 
 /* Logo escuro da barra superior vira silhueta clara (mesma regra da logo enviada pelo admin) */
 :root[data-theme="dark"] .barra-logo img { filter: brightness(0) invert(1); }
+/* A logo padrão é colorida: no tema escuro troca pela versão de letras brancas em vez de virar silhueta */
+:root[data-theme="dark"] .barra-logo img.logo-padrao { filter: none; content: url("../brand/logo-caveira-branca.png"); }
 
 /* Etiqueta de envio é papel: continua branca com texto preto, igual ao que será impresso */
 
@@ -5821,6 +5823,7 @@ body.admin-dashboard-page .adm-shell { display: block; }
   text-decoration: none;
 }
 :where(.admin-dashboard-page) .adm-brand-logo{ display:block; width:48px; height:48px; object-fit:contain; margin:0 5px 0 0; }
+:where(.admin-dashboard-page) .adm-brand-texto{ display:block; height:22px; width:auto; margin-bottom:3px; }
 
 :where(.admin-dashboard-page) .adm-brand b{ display: block; color:#f4f4f4; font-size: 14px; letter-spacing: -.25px; }
 :where(.admin-dashboard-page) .adm-brand b span{ color: #a91524; }
