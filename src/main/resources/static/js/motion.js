@@ -254,7 +254,32 @@
         }).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
     }
 
+    // ---------- Navbar recolhe ao rolar para baixo e volta ao rolar para cima ----------
+    // Não recolhe no admin, perto do topo, com menu lateral/carrinho aberto ou busca focada,
+    // para nunca esconder busca/carrinho no meio de uma compra.
+    function iniciarBarraRecolhivel() {
+        if (painel() || !document.querySelector('.barrabranca')) return;
+        var raiz = document.documentElement, ultimo = window.scrollY, ticking = false;
+        function bloqueado() {
+            return document.querySelector('.sidebar.active, .el-cart-drawer.is-open')
+                || (document.activeElement && document.activeElement.closest
+                    && document.activeElement.closest('.barrabranca'));
+        }
+        function atualizar() {
+            ticking = false;
+            var y = window.scrollY;
+            if (y <= 80 || bloqueado()) raiz.classList.remove('barra-recolhida');
+            else if (y > ultimo + 8) raiz.classList.add('barra-recolhida');
+            else if (y < ultimo - 8) raiz.classList.remove('barra-recolhida');
+            ultimo = y;
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; window.requestAnimationFrame(atualizar); }
+        }, { passive: true });
+    }
+
     function iniciar() {
+        iniciarBarraRecolhivel();
         iniciarMenu();
         iniciarElasticos(document);
         iniciarZoom();

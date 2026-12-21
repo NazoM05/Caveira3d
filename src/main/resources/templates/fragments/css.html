@@ -21,15 +21,15 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap">
-        <link rel="stylesheet" th:href="@{/css/base.css(v=20261221-rodape2)}">
-        <link rel="stylesheet" th:if="${comum != null}" th:href="@{'/css/' + ${comum} + '.css'(v=20261221-rodape2)}">
-        <link rel="stylesheet" th:if="${pagina != null}" th:href="@{'/css/' + ${pagina} + '.css'(v=20261221-rodape2)}">
-        <link rel="stylesheet" th:href="@{/css/ajustes-globais.css(v=20261221-rodape2)}">
+        <link rel="stylesheet" th:href="@{/css/base.css(v=20261221-detalhes-video2)}">
+        <link rel="stylesheet" th:if="${comum != null}" th:href="@{'/css/' + ${comum} + '.css'(v=20261221-detalhes-video2)}">
+        <link rel="stylesheet" th:if="${pagina != null}" th:href="@{'/css/' + ${pagina} + '.css'(v=20261221-detalhes-video2)}">
+        <link rel="stylesheet" th:href="@{/css/ajustes-globais.css(v=20261221-detalhes-video2)}">
         <meta name="cav-recursos" th:content="${recursos.json()}">
         <script th:src="@{/reveal-scroll.js(v=20261213-paginas-legais)}" defer></script>
         <script th:src="@{/js/theme.js(v=7)}"></script>
         <script th:src="@{/js/acessibilidade.js(v=4)}" defer></script>
-        <script th:src="@{/js/motion.js(v=4)}" defer></script>
+        <script th:src="@{/js/motion.js(v=5)}" defer></script>
 
         <style th:utext="${site.cssTema}"></style>
         <style th:utext="${personalizacaoCss}"></style>
@@ -51,6 +51,8 @@
             <meta name="twitter:card" content="summary_large_image">
             <meta name="twitter:image" th:content="${baseOg + '/brand/og-image.png?v=1'}">
         </th:block>
+        <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
+        <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
         <link rel="apple-touch-icon" sizes="180x180" th:href="@{/brand/apple-touch-icon.png(v=2)}">
     </th:block>
 </head>

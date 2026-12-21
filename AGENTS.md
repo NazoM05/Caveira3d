@@ -286,6 +286,15 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   inteira); `html` agora usa a cor do rodapé e o `body` ocupa ao menos a altura da tela. Arquivo:
   `ajustes-globais.css`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR).
   Branch `feat/claude-rodape-mobile`, empilhada sobre `feat/coordenacao-ias`.
+- 2026-12-21 — Detalhes do vídeo do @davidosite ("10 detalhes que tiram a cara de amador do site"),
+  auditados um a um: já existiam logo clicável para a home, favicon, imagem Open Graph, animações de
+  interação (motion.js) e hover nos botões; foram implementados/melhorados navbar que recolhe ao rolar
+  para baixo e volta ao rolar para cima (sem recolher no admin, com menu/carrinho aberto ou busca
+  focada), scrollbar da página fina na paleta, scroll suave com `prefers-reduced-motion` respeitado,
+  favicon também nas páginas que não tinham link próprio (agora no fragmento `css.html`), acordeões
+  `<details>` animados onde o navegador suporta, hover com elevação só com mouse e footer com nome da
+  loja em tipografia grande + slogan. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e
+  revisão do PR). Branch `feat/detalhes-video`, empilhada sobre `feat/coordenacao-ias` (pilha do PR #13).
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
