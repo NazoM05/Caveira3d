@@ -273,6 +273,20 @@
                     <a th:href="@{/kit-filamentos}">Vai levar vários? Monte um kit com cores iguais ou diferentes e ganhe desconto.</a>
                 </p>
 
+                <!-- Textos só aparecem após aprovação comercial e cadastro nos campos opcionais. -->
+                <section class="detalhes-condicao" th:if="${produto.tipo != null and #strings.equalsIgnoreCase(produto.tipo, 'Seminova') and (!#strings.isEmpty(txt['pg.detalhes.seminovoCondicao']) or !#strings.isEmpty(txt['pg.detalhes.seminovoRevisao']) or !#strings.isEmpty(txt['pg.detalhes.seminovoGarantia']))}" aria-label="Condição do produto seminovo">
+                    <h2>Condição do seminovo</h2>
+                    <p th:if="${!#strings.isEmpty(txt['pg.detalhes.seminovoCondicao'])}" th:text="${txt['pg.detalhes.seminovoCondicao']}"></p>
+                    <p th:if="${!#strings.isEmpty(txt['pg.detalhes.seminovoRevisao'])}"><strong>Revisões:</strong> <span th:text="${txt['pg.detalhes.seminovoRevisao']}"></span></p>
+                    <p th:if="${!#strings.isEmpty(txt['pg.detalhes.seminovoGarantia'])}"><strong>Garantia:</strong> <span th:text="${txt['pg.detalhes.seminovoGarantia']}"></span></p>
+                </section>
+                <section class="detalhes-condicao" th:if="${produto.outlet and (produto.tipo == null or !#strings.equalsIgnoreCase(produto.tipo, 'Seminova')) and (!#strings.isEmpty(txt['pg.detalhes.outletCondicao']) or !#strings.isEmpty(txt['pg.detalhes.outletRevisao']) or !#strings.isEmpty(txt['pg.detalhes.outletGarantia']))}" aria-label="Condição do produto outlet">
+                    <h2>Condição do outlet</h2>
+                    <p th:if="${!#strings.isEmpty(txt['pg.detalhes.outletCondicao'])}" th:text="${txt['pg.detalhes.outletCondicao']}"></p>
+                    <p th:if="${!#strings.isEmpty(txt['pg.detalhes.outletRevisao'])}"><strong>Conferência:</strong> <span th:text="${txt['pg.detalhes.outletRevisao']}"></span></p>
+                    <p th:if="${!#strings.isEmpty(txt['pg.detalhes.outletGarantia'])}"><strong>Garantia:</strong> <span th:text="${txt['pg.detalhes.outletGarantia']}"></span></p>
+                </section>
+
                 <!-- Garantia/assistência do produto: só quando cadastrada (nada inventado) -->
                 <p class="detalhes-garantia" th:if="${!#strings.isEmpty(produto.garantia)}">
                     <strong>Garantia:</strong> <span th:text="${produto.garantia}">12 meses de fábrica</span>

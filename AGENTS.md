@@ -536,3 +536,6 @@ status, quais testes foram executados e quais limitações permanecem. Se não h
 deve dizer explicitamente que a etapa está implementada, mas ainda não concluída.
 
 
+
+
+2026-12-21 — Estrutura de condição de seminovo/outlet: campos opcionais inicialmente vazios em Configurações, blocos condicionais na página de detalhes e estilo discreto. Nenhum texto comercial, revisão ou garantia é presumido. Classificação usa `Produto.tipo == Seminova` e `Produto.outlet`; preço/desconto/cadastro não alterados. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE; testes e CI não executados. Branch `feat/chatgpt-condicao-seminovo`.
