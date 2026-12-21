@@ -84,6 +84,13 @@ public class InstitucionalController {
 		return "institucional/frete-e-entrega";
 	}
 
+	@GetMapping("/guia-de-filamentos")
+	public String guiaFilamentos(Model model) {
+		model.addAttribute("paginaInstitucional", "guia");
+		model.addAttribute("materiais", caveira.model.Material.values());
+		return "institucional/guia-de-filamentos";
+	}
+
 	@GetMapping("/trocas-e-devolucoes")
 	public String trocas(Model model) {
 		model.addAttribute("paginaInstitucional", "trocas");
