@@ -7,6 +7,73 @@
    -> ajustes-globais -> cores do painel. Ver AGENTS.md.
    ===================================================================== */
 
+/* Cards de produto (fragmento usado na home, coleções, busca, detalhes e favoritos) */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 10px;
+}
+
+.produto-card { display: flex; flex-direction: column; text-align: center; }
+
+.produto-media {
+    position: relative;
+    overflow: hidden;
+    background: var(--tile);
+    border-radius: 6px;
+}
+.produto-media img,
+.produto-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--tile);
+    transition: transform .5s ease;
+}
+.produto-card > img { border-radius: 6px; }
+.produto-card:hover .produto-media img,
+.produto-card:hover > img { transform: scale(1.04); }
+
+/* Vitrine: a imagem inteira é um link para os detalhes */
+a.produto-media { display: block; cursor: pointer; color: inherit; text-decoration: none; }
+a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.produto-media img { transition: transform .5s ease, opacity .45s ease; }
+
+/* Hover: a imagem da frente some suavemente e as costas aparecem (só se houver foto das costas) */
+.produto-media .img-costas { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }
+@media (hover: hover) {
+    .produto-card:hover .produto-media.tem-costas .img-costas,
+    .produto-card:focus-within .produto-media.tem-costas .img-costas { opacity: 1; }
+}
+
+/* Título também é link, com feedback leve no hover */
+.produto-card h3 a { color: inherit; text-decoration: none; cursor: pointer; transition: color .2s ease; }
+.produto-card h3 a:hover,
+.produto-card h3 a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+.badge-desconto {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--primary-color);
+    color: var(--primary-contrast);
+    padding: 6px 9px;
+    border-radius: 2px;
+    font: 800 11px var(--font-body);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.produto-card h3 { margin: 14px 0 4px; font: 500 14px/1.3 var(--font-body); }
+.produto-card .preco { margin: 0; }
+
+.parcelamento { margin: 4px 0 0; font: 500 13px var(--font-body); color: var(--muted); }
+
+/* Botão de favorito (coração): flutua no canto superior direito da foto, nos cards e nos detalhes */
+.produto-media-box { position: relative; }
+.btn-favorito {
+    position: absolute;
     top: 10px;
     right: 10px;
     z-index: 3;
