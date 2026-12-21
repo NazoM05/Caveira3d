@@ -242,7 +242,7 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 .pg-detalhes .detalhes-miniaturas { width: 68px; flex-shrink: 0; }
 .pg-detalhes .detalhes-mini {
     width: 100%;
-    border-radius: 8px;
+    border-radius: 6px;
     overflow: hidden;
     border: 2px solid transparent;
     transition: transform .15s, border-color .15s;
@@ -255,9 +255,10 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
     flex: 1;
     min-width: 0;
     max-height: none;
-    border-radius: 20px;
-    background: #f8f8f8;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+    aspect-ratio: 1 / 1;          /* fotos dos produtos são quadradas: sem faixa vazia em cima/embaixo */
+    border-radius: 6px;
+    border-bottom: 0;              /* a borda grossa na cor do produto pesava; a cor já aparece nas amostras */
+    background: #fff;              /* mesmo branco do fundo das fotos */
 }
 /* contain (e não cover): a guia de tamanhos e fotos de outras proporções aparecem inteiras */
 .pg-detalhes .detalhes-imagem img { object-fit: contain; }
@@ -312,9 +313,9 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 .pg-detalhes .detalhes-tamanhos button:disabled { background: var(--soft); color: var(--muted); border-color: var(--line); }
 
 /* Bloco de compra (substitui a antiga .detalhes-compra) */
-.pg-detalhes .detalhes-acoes-compra { background: #fafafa; border: 1px solid #ebebeb; border-radius: 16px; padding: 20px; margin: 20px 0 28px; }
+.pg-detalhes .detalhes-acoes-compra { background: #fafafa; border: 1px solid var(--line); border-radius: 6px; padding: 20px; margin: 20px 0 28px; }
 .pg-detalhes .detalhes-linha-qtd { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 14px; }
-.pg-detalhes .detalhes-linha-qtd select { padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; background: #fff; font-weight: 600; }
+.pg-detalhes .detalhes-linha-qtd select { min-height: 44px; padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; background: #fff; font-weight: 600; }
 .pg-detalhes .detalhes-linha-qtd .detalhes-estoque { margin: 0 !important; }
 .pg-detalhes .detalhes-vendedor { margin: 14px 0 0; }
 .pg-detalhes .detalhes-botoes { display: flex; flex-direction: column; gap: 10px; }
@@ -360,8 +361,8 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 }
 .pg-detalhes .vantagem-item { display: flex; align-items: center; gap: 12px; }
 .pg-detalhes .vantagem-item svg { color: var(--primary-color); flex-shrink: 0; }
-.pg-detalhes .vantagem-item strong { display: block; font-size: 13px; color: #111; }
-.pg-detalhes .vantagem-item span { font-size: 11px; color: #666; }
+.pg-detalhes .vantagem-item strong { display: block; font-size: 13px; color: var(--ink); }
+.pg-detalhes .vantagem-item span { font-size: 12px; color: var(--muted); }
 
 /* Tablet: as regras antigas de 1000px (grade 70px + 1fr) não valem mais; coluna única */
 @media (max-width: 1000px) {
@@ -408,10 +409,10 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 
 .detalhes-orcamento { margin: 14px 0 0; font-size: 14px; }
 .detalhes-orcamento a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.detalhes-garantia { margin: 16px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 14px; }
+.detalhes-garantia { margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--ink); font-size: 14px; }
 .detalhes-ficha { margin: 18px 0 6px; }
 .detalhes-ficha dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 10px 0 0; }
-.detalhes-ficha dl > div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+.detalhes-ficha dl > div { padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
 .detalhes-ficha dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .detalhes-ficha dd { margin: 2px 0 0; font-weight: 700; color: var(--ink); }
 :root[data-theme="dark"] .detalhes-material { background: transparent; }
@@ -443,3 +444,16 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 .detalhes-frete-nota { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 :root[data-theme="dark"] .detalhes-frete-status.erro { color: #ff8a8a; }
 :root[data-theme="dark"] .detalhes-frete-btn { border-color: var(--ink); }
+
+/* UX premium (2026-12-21): títulos de seção em Montserrat (caixa-alta longa em Anton pesava), foto fixa ao rolar no
+   desktop (a coluna da foto terminava cedo e sobrava um vão) e trilha sem repetir o nome do produto no celular */
+.pg-detalhes .detalhes-subtitulo { margin: 32px 0 12px; font: 700 16px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; }
+.pg-detalhes .detalhes-mais > .detalhes-subtitulo { margin: 0; }
+.pg-detalhes .detalhes-voltar { align-items: center; }
+@media (min-width: 1001px) {
+    .pg-detalhes .detalhes-galeria { position: sticky; top: 96px; }
+}
+@media (max-width: 640px) {
+    .pg-detalhes .detalhes-voltar > span:last-child,
+    .pg-detalhes .detalhes-voltar > span:nth-last-child(2) { display: none; }
+}

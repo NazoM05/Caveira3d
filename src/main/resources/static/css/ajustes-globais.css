@@ -1604,6 +1604,7 @@ input, select, textarea { min-width: 0; }
 :root[data-theme="dark"] .aviso-perfil-anel {
   background: conic-gradient(var(--primary-soft) calc(var(--pct) * 1%), var(--line) 0);
 }
+:root[data-theme="dark"] .pg-detalhes .detalhes-imagem { background: #fff; }
 :root[data-theme="dark"] .pg-detalhes .detalhes-faixa-preco .outlet-desconto { color: #ff9b9b; }
 
 /* Preenchimento automático do navegador (Chrome/Safari pintam o campo de branco/amarelo) */
