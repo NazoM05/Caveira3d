@@ -328,8 +328,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   da home (antes de "Venha nos visitar", mesma condição) e chamada "Peça um orçamento" na página das peças impressas
   (não aparece em impressora nem filamento). Textos editáveis em Configurações (`pg.inicio.orcTitulo/orcTexto/orcBotao`,
   `pg.detalhes.orcamento`; título/chamada em branco escondem). CSS em `paginas/home.css` e `paginas/detalhes.css`.
-  Teste: `OrcamentoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-orcamento-destaque`.
+  Teste: `OrcamentoTests`. Status: 🟢 CONCLUÍDO E VALIDADO (CI verde, 559 testes; PR #20). Branch `feat/claude-orcamento-destaque`.
   Conteúdo de apoio (guias, comparativos) da Fase 4 continua sem dono.
+
+- 2026-12-21 — Claude (Fase 5, parte SEO): `/robots.txt` (tira admin, checkout, carrinho, conta e busca; aponta o
+  sitemap) e `/sitemap.xml` (páginas públicas, coleções e todos os produtos ativos), em `SeoController`, liberados no
+  `SecurityConfig`. Endereço montado a partir da requisição. Teste: `SeoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE (aguardando CI). Branch `feat/claude-seo-basico`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
