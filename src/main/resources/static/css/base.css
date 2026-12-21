@@ -52,12 +52,14 @@ a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3
 .produto-card h3 a:hover,
 .produto-card h3 a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Selo de desconto dos cards (home, catálogo, busca, outlet): mesmo vermelho
+   da página do produto. Branco sobre #D32F2F = contraste 4,98:1 (AA). */
 .badge-desconto {
     position: absolute;
     top: 10px;
     left: 10px;
-    background: var(--primary-color);
-    color: var(--primary-contrast);
+    background: var(--vermelho-desconto);
+    color: #FFFFFF;
     padding: 6px 9px;
     border-radius: 2px;
     font: 800 11px var(--font-body);
@@ -139,6 +141,9 @@ a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3
     --primary-line: color-mix(in srgb, var(--primary-contrast) 12%, var(--primary-color));
     --primary-line-forte: color-mix(in srgb, var(--primary-contrast) 17%, var(--primary-color));
     --primary-hover: color-mix(in srgb, var(--primary-contrast) 10%, var(--primary-color));
+    /* Vermelho só do selo/porcentagem de desconto (decisão do Thiago, 2026-12-21);
+       botões de ação usam o azul da marca. Token na base: vale para cards e detalhes. */
+    --vermelho-desconto: #D32F2F;
     --muted: #5D6B86;
     --line: #D4DDEC;
     --soft: #EAF0FA;

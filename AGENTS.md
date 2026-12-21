@@ -514,6 +514,18 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `paginas/detalhes.css`, `ajustes-globais.css` (regras do escuro fora do bloco gerado), `fragments/css.html` (v=).
   Branch `feat/claude-ux-premium-produto`.
 
+- 2026-12-21 — Muse: selo de desconto vermelho também nos cards, decisão do Thiago (ele curtiu a
+  porcentagem de desconto em vermelho; só os botões viraram azul no PR #49). O selo dos cards
+  (`.badge-desconto`, fragmento compartilhado por home, catálogo, busca e outlet) estava azul-marinho
+  sólido; passou a usar `--vermelho-desconto` (#D32F2F, branco por cima = contraste 4,98:1, AA), o mesmo
+  vermelho da página do produto. Token movido do CSS da página de detalhes para o `base.css`
+  (regra compartilhada na base, lição #24/#27) e `.outlet-desconto` em `ajustes-globais.css` alinhado ao
+  token (era #c62828). Nenhum botão voltou a ser vermelho; selos que não são de desconto não mudaram.
+  `v=` do CSS aumentado para `20261221-selo-desconto`. Arquivos: `base.css`, `paginas/detalhes.css`,
+  `ajustes-globais.css`, `templates/fragments/css.html`, `docs/QUADRO-DE-TAREFAS.md`. Status: 🟡
+  IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch
+  `feat/muse-selo-desconto-vermelho-v2`.
+
 - 2026-12-21 — Claude (pedido do responsável: "mesma estética anterior só com a cor alterada"): no tema escuro o
   "Comprar agora" perdeu o contorno claro (`--primary-soft`) e ficou todo na cor da marca, como era o vermelho; o
   "Adicionar ao carrinho" usa um azul clareado (`--azul-acao-escuro`, só na página do produto) no lugar do cinza,

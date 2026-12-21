@@ -33,7 +33,8 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Ajuste das fotos reais no banco existente (UPDATE .png→.jpg no data.sql) | Muse | `feat/muse-ajuste-fotos-v2` · PR #44 | 🟢 na master; fotos confirmadas no ar | — |
 | Regressão dos metadados SEO/Open Graph da home | ChatGPT | `feat/chatgpt-seo-meta-regression-tests` · PR #26 | 🟢 na master (CI verde) | — |
 | Briefing da Fase 2 (restante) | Muse | `feat/muse-briefing-fase2` | 🟡 aguardando revisão/merge | Thiago revisar, mergear e repassar os prompts abaixo |
-| Botões de ação azuis (desconto continua vermelho) | Muse | `feat/muse-botoes-azuis` | 🟡 implementado, validação pendente | Thiago revisar prints/CI e mergear; decisão dele em 2026-12-21 |
+| Botões de ação azuis (desconto continua vermelho) | Muse | `feat/muse-botoes-azuis` | 🟢 na master (PR #49) | — |
+| Selo de desconto vermelho também nos cards (outlet/home/catálogo/busca) | Muse | `feat/muse-selo-desconto-vermelho-v2` | 🟡 implementado, validação pendente | Thiago revisar CI e mergear; decisão dele em 2026-12-21 |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 
