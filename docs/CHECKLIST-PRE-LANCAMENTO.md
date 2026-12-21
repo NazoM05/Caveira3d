@@ -110,13 +110,7 @@
   seminovas (foto da unidade). Produto sem foto cai em imagem "Sem foto" do
   placehold.co no admin — nenhum item à venda pode ficar sem foto.
   Quem fornece: **cliente/loja** (fotos), Thiago confere.
-- [ ] **Prova social real** — avaliações são de compra com moderação (ok), mas
-  fotos de trabalhos entregues ainda não existem (tarefa 7 da Fase 2, bloqueada)
-  e o convite "Avalie-nos no Google" aponta para o perfil atual. Onde: padrão
-  `geral.avaliacaoLink` em `CatalogoPersonalizacao.java`.
-  Substituir por: fotos reais com autorização dos clientes; confirmar que o
-  link do Google é o perfil oficial da loja.
-  Quem fornece: **cliente** (fotos/autorizações e perfil).
+- [ ] **Prova social real** — o protótipo da seção "Trabalhos entregues" já aparece na home com imagens e textos explicitamente demonstrativos, editáveis em Admin > Configurações > Textos. Onde: `templates/berzerk.html`, `static/css/paginas/home.css` e chaves `geral.trabalhos*` em `CatalogoPersonalizacao.java`. Antes do lançamento, substituir as imagens ilustrativas por fotos de trabalhos efetivamente entregues e os textos por legendas verdadeiras; obter autorização de publicação dos clientes. Não apresentar exemplos como entregas reais nem inventar avaliações/depoimentos. Também confirmar que `geral.avaliacaoLink` aponta para o perfil oficial do Google. Quem fornece: **cliente/loja** (fotos e autorizações), via Thiago.
 
 ## 4. Condições comerciais de teste
 

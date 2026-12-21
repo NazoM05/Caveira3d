@@ -119,6 +119,32 @@
         </section>
     </div>
 
+    <!-- Portfólio demonstrativo: substituir por trabalhos reais autorizados antes do lançamento. -->
+    <section class="trabalhos container-produtos"
+             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.trabalhosTitulo'])}"
+             aria-labelledby="trabalhosTitulo">
+        <header class="trabalhos-cabecalho">
+            <p class="trabalhos-kicker">Impressão 3D · possibilidades</p>
+            <h2 class="secao-titulo" id="trabalhosTitulo" th:text="${txt['geral.trabalhosTitulo']}">Trabalhos entregues</h2>
+            <p class="trabalhos-intro" th:if="${!#strings.isEmpty(txt['geral.trabalhosSubtitulo'])}" th:text="${txt['geral.trabalhosSubtitulo']}">Conheça exemplos ilustrativos de peças e aplicações que podem ser produzidas em impressão 3D.</p>
+        </header>
+        <div class="trabalhos-grade">
+            <article class="trabalho-card">
+                <img src="/img/golem-de-pedra-cinza.jpg" width="720" height="900" loading="lazy" alt="Peça demonstrativa de impressão 3D: figura de pedra em tom cinza">
+                <div class="trabalho-conteudo"><h3 th:text="${txt['geral.trabalhosItem1Titulo']}">Peça técnica — exemplo</h3><p th:text="${txt['geral.trabalhosItem1Texto']}">Uma demonstração de geometria e encaixes produzidos em impressão 3D.</p></div>
+            </article>
+            <article class="trabalho-card">
+                <img src="/img/dragao-ancestral-cinza.jpg" width="720" height="900" loading="lazy" alt="Peça decorativa demonstrativa impressa em 3D: dragão articulado">
+                <div class="trabalho-conteudo"><h3 th:text="${txt['geral.trabalhosItem2Titulo']}">Decoração — exemplo</h3><p th:text="${txt['geral.trabalhosItem2Texto']}">Uma peça decorativa demonstrativa, com formas e detalhes personalizados.</p></div>
+            </article>
+            <article class="trabalho-card">
+                <img src="/img/robo-sucata-cinza.jpg" width="720" height="900" loading="lazy" alt="Miniatura demonstrativa impressa em 3D: robô estilizado">
+                <div class="trabalho-conteudo"><h3 th:text="${txt['geral.trabalhosItem3Titulo']}">Miniatura — exemplo</h3><p th:text="${txt['geral.trabalhosItem3Texto']}">Uma miniatura ilustrativa para mostrar possibilidades de acabamento.</p></div>
+            </article>
+        </div>
+        <p class="trabalhos-aviso">Imagens e textos meramente demonstrativos. Não representam pedidos, clientes ou entregas reais.</p>
+    </section>
+
     <!-- Rodapé (textos, links e dados da empresa são genéricos: troque pelos seus) -->
     <footer th:replace="~{fragments/fragmentos :: rodape}"></footer>
 
