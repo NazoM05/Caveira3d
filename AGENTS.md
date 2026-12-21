@@ -493,6 +493,19 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão/merge do Thiago). Branch
   `feat/muse-pix-5-briefing`.
 
+- 2026-12-21 — Muse: botões de ação da loja pública em azul da marca, decisão do Thiago após simulação
+  (vermelho × âmbar × marinho): a porcentagem/selo de desconto continua vermelha, os botões não. Classes
+  `btn-vermelho-cheio`/`btn-vermelho-borda` renomeadas para `btn-azul-cheio`/`btn-azul-borda` (comprar, adicionar
+  ao carrinho, avise-me e enviar avaliação em `detalhes.html`), usando `--primary-color`/`--primary-hover`/
+  `--primary-soft` (tema escuro) e `--soft` no hover do contorno; token `--vermelho-acao` virou
+  `--vermelho-desconto`, restrito ao selo de desconto. Também saíram do vermelho: botão/anel do aviso de perfil
+  (`base.css`), selo de completude do perfil (`paginas/perfil.css`), "remover" do carrinho lateral, miniatura
+  ativa e ícones de vantagens da página do produto. Mantidos vermelhos de propósito: selo/porcentagem de
+  desconto (`.outlet-desconto`), erro de formulário, coração de favorito e ações de perigo. `v=` do CSS
+  aumentado para `20261221-botoes-azuis`. Arquivos: `paginas/detalhes.css`, `paginas/perfil.css`, `base.css`,
+  `ajustes-globais.css`, `templates/detalhes.html`, `templates/fragments/css.html`. Status: 🟡 IMPLEMENTADO —
+  VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/muse-botoes-azuis`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

@@ -84,7 +84,7 @@
 /* Banners com o(s) personagem(ns) no centro da arte: texto compacto à esquerda, imagem centralizada em telas menores */
 /* ============ Incentivo ao perfil completo (elegibilidade a promoções e campanhas) ============ */
 .perfil-completude {
-    --cor-selo: var(--vermelho-acao, #D32F2F);
+    --cor-selo: var(--primary-color);
     display: flex; align-items: center; gap: 14px; margin: 0 0 20px; padding: 12px 16px;
     border: 1px solid color-mix(in srgb, var(--cor-selo) 28%, transparent); border-radius: 14px;
     background: color-mix(in srgb, var(--cor-selo) 7%, transparent);
