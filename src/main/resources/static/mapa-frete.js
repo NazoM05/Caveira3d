@@ -31,7 +31,7 @@
     let fixado = null; // estado escolhido por clique/toque/Enter
     let exibido = null; // estado que está no cartão agora
 
-    // Reinicia a animação do cartão (classe .troca no site.css) quando o conteúdo muda de verdade
+    // Reinicia a animação do cartão (classe .troca em css/paginas/institucional.css) quando o conteúdo muda de verdade
     function animarCartao() {
         if (!cartao) return;
         cartao.classList.remove('troca');

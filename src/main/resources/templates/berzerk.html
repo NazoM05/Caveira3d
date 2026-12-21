@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
-    <th:block th:replace="~{fragments/css :: css}"></th:block>
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('paginas/home', null)}"></th:block>
 
     <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.inicio.titulo']})}">Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
@@ -101,13 +101,14 @@
         <div class="visita-texto">
             <p class="visita-kicker">Loja física</p>
             <h2 class="visita-titulo" id="visitaTitulo">Venha nos visitar</h2>
+            <p class="visita-slogan" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
             <p class="visita-endereco" th:text="${#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco}">Rua Bota Fogo, 761 - Loja 12, Gravataí/RS</p>
             <p class="visita-horario" th:if="${#strings.contains(endereco, ' · ')}" th:text="${#strings.capitalize(#strings.substringAfter(endereco, ' · '))}">Das 10h às 19h</p>
             <p class="visita-sub">Estamos no <strong>Willi Garden Mall</strong>. Venha conhecer a oficina 3D, os produtos e as máquinas que tornam possível imprimir as suas ideias.</p>
             <div class="visita-acoes">
                 <a class="visita-btn" target="_blank" rel="noopener"
                    th:href="${'https://www.google.com/maps/search/?api=1&query=' + #uris.escapeQueryParam(#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco)}">Como chegar</a>
-                <a class="visita-link" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+                <a class="visita-link" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Falar no WhatsApp (apenas mensagens)</a>
             </div>
         </div>
     </section>

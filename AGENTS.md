@@ -3,83 +3,117 @@
 Projeto: loja Spring Boot + Thymeleaf (Caveira 3D).
 Leia este arquivo **antes de qualquer alteração visual**.
 
-## Regra principal: CSS centralizado em UM único arquivo
+Trabalho dividido entre IAs (Muse, Claude, Grok, ChatGPT): papéis, fluxo, templates de
+briefing/relatório e ordem de merge em `docs/COORDENACAO-IAS.md`; tarefas e responsáveis em
+`docs/QUADRO-DE-TAREFAS.md`. Uma tarefa = uma branch `feat/<ia>-<slug>` = um PR; merge é do Thiago.
 
-Todo o CSS da aplicação fica em:
+## Regra principal: CSS quebrado por página (desde 2026-12-21)
 
-    src/main/resources/static/css/site.css
+O CSS **não** é mais centralizado num arquivo só. Cada página carrega, nesta ordem
+(a mesma cascata do antigo `site.css`, para não mudar o visual):
 
-E é carregado em **todas** as páginas por um único fragmento Thymeleaf:
+1. `static/css/base.css` — compartilhado por todas as páginas: variáveis (`:root`),
+   fontes, barra do topo, sidebar/menu, carrinho lateral, componentes de fragmentos
+   (cards de produto, filtros, paginação) e rodapé.
+2. Arquivo **comum do grupo**, quando houver: `static/css/admin/comum.css` (todas as
+   telas admin) ou `static/css/paginas/conta.css` (área do usuário: login, conta,
+   cartões salvos, endereços — também usado por checkout, carteira e meus pedidos).
+3. Arquivo **da página**: `static/css/paginas/<pagina>.css` (home, detalhes,
+   checkout, institucional, orcamento, perfil, meus-pedidos, favoritos, carteira,
+   erros, nota-simulada, sessao-matilha) ou `static/css/admin/<tela>.css`
+   (dashboard, configuracoes, pedidos, separacao, usuarios, produtos, comercial,
+   filamentos).
+4. `static/css/ajustes-globais.css` — o que precisa vencer as regras de página:
+   responsividade, utilitários, celular, tema noturno (blocos **gerados** entre
+   `MODO NOTURNO GERADO ... BEGIN/END`: não edite à mão), gaveta Preferências,
+   acessibilidade e motion.
+5. Os `<style th:utext>` de `fragments/css.html` (cores do painel), por último.
 
-    src/main/resources/templates/fragments/css.html  →  fragmento "css"
-
-### Toda página nova deve ter, dentro do `<head>`:
+Quem monta isso é o fragmento `templates/fragments/css.html`. Toda página chama,
+dentro do `<head>`, informando o arquivo dela e o comum do grupo (ou `null`):
 
 ```html
-<th:block th:replace="~{fragments/css :: css}"></th:block>
+<th:block th:replace="~{fragments/css :: css('paginas/home', null)}"></th:block>
+<th:block th:replace="~{fragments/css :: css('admin/dashboard', 'admin/comum')}"></th:block>
 ```
 
-Esse fragmento já inclui: fontes do Google (Anton + Montserrat), o `site.css`
+Esse fragmento já inclui: fontes do Google (Anton + Montserrat), os `.css` acima
 e as cores escolhidas em Admin > Configurações. Não adicione mais nada de CSS no `<head>`.
+
+## Onde colocar um estilo novo
+
+- Só aparece numa página → arquivo daquela página (`paginas/<pagina>.css` ou
+  `admin/<tela>.css`). Página nova ganha arquivo novo e a chamada acima no `<head>`.
+- Aparece em várias páginas do mesmo grupo → arquivo comum do grupo
+  (`admin/comum.css` ou `paginas/conta.css`).
+- É componente de fragmento ou aparece no site todo (barra, sidebar, rodapé,
+  cards, botões) → `base.css`.
+- Precisa sobrescrever regra de página em qualquer tela (responsivo, tema
+  noturno, acessibilidade, motion) → `ajustes-globais.css`, no fim da seção certa.
+- Na dúvida entre página e base: se o seletor só casa com classes daquela página,
+  é da página. Não duplique a mesma regra em dois arquivos de página; promova
+  para o comum/base.
 
 ## É proibido
 
-- Criar outro arquivo `.css` (ex.: `admin.css`, `pagina-x.css`, `novo.css`).
+- Criar `.css` fora de `static/css/`, `static/css/paginas/` e `static/css/admin/`,
+  ou voltar com um arquivo único tipo `site.css`.
 - Colocar blocos `<style>` em templates ou fragmentos.
 - Usar atributo `style="..."` no HTML ou em HTML montado por JavaScript
-  (template strings, `innerHTML`). Crie uma classe em `site.css`.
-- Adicionar `<link rel="stylesheet">` direto nas páginas.
-- Usar `@import` de outros arquivos CSS dentro do `site.css`.
+  (template strings, `innerHTML`). Crie uma classe no `.css` certo.
+- Adicionar `<link rel="stylesheet">` direto nas páginas (só pelo fragmento).
+- Usar `@import` dentro de qualquer `.css`.
 
 ## Como adicionar ou alterar estilos
 
-1. Abra `static/css/site.css` e localize a seção certa (índice no topo do arquivo).
-   Se for uma tela nova, crie uma seção nova no fim, antes de "Utilitários".
+1. Abra o `.css` da página/componente (índice de arquivos acima; cada arquivo tem
+   um cabeçalho dizendo o que mora nele) e localize a seção certa.
 2. Use prefixo da tela nas classes específicas (`sep-`, `adm-`, `detalhes-`,
    `checkout-`, `config-`, ...) para não colidir com outras páginas.
 3. Reaproveite as variáveis já existentes (`--primary-color`, `--primary-contrast`,
    `--ink`, `--muted`, `--font-body` ...). Não crie cores fixas para algo que o
    cliente pode personalizar no painel.
-4. Depois de alterar o `site.css`, **aumente o número de versão** em
-   `fragments/css.html` (`@{/css/site.css(v=N)}` → `v=N+1`) para os navegadores
+4. Depois de alterar qualquer `.css`, **aumente o número de versão** `v=` em
+   `fragments/css.html` (um só, vale para todos os arquivos) para os navegadores
    não usarem a versão antiga em cache.
 
 ## Únicas exceções permitidas (dinâmicas, geradas pelo servidor ou pelo usuário)
 
-- `fragments/css.html`: os dois `<style th:utext>` com as cores do tema
-  (`site.cssTema`) e as cores personalizadas (`personalizacaoCss`). Eles ficam
-  depois do `site.css` de propósito, para as escolhas do painel sobrescreverem o padrão.
+- `fragments/css.html`: os `<style th:utext>` com as cores do tema
+  (`site.cssTema`), as cores personalizadas (`personalizacaoCss`) e as campanhas
+  (`campanhasCss`). Eles ficam depois de todos os `.css` de propósito, para as
+  escolhas do painel sobrescreverem o padrão.
 - `th:style` que só define valor vindo do banco (ex.: `--cor-produto`, `--cor`,
-  cor de amostra do produto). Toda a regra visual continua no `site.css`; o
+  cor de amostra do produto). Toda a regra visual continua no `.css`; o
   atributo apenas entrega a variável.
 - JavaScript que muda estado em tempo de execução (`el.style.display`,
   animação de opacidade, escala da prévia) e a prévia ao vivo de cores em
   Admin > Configurações, que injeta o CSS digitado dentro do iframe de prévia.
 
-Se precisar de qualquer outra exceção, prefira sempre uma classe no `site.css`.
+Se precisar de qualquer outra exceção, prefira sempre uma classe no `.css` certo.
 
 ## Checklist antes de terminar uma tarefa
 
-- [ ] Nenhum `<style>` novo em `templates/` (fora de `fragments/css.html`).
+- [ ] Nenhum `<style>` novo em `templates/` (fora dos `th:utext` de `fragments/css.html`).
 - [ ] Nenhum `style="` novo em `templates/` ou em scripts.
-- [ ] Nenhum arquivo `.css` novo em `static/`.
-- [ ] Toda página nova chama `~{fragments/css :: css}` no `<head>`.
-- [ ] Versão `v=` do `site.css` aumentada em `fragments/css.html`, se o CSS mudou.
-- [ ] `CssCentralizadoTests` passando.
+- [ ] Nenhum `.css` novo fora de `static/css/{,paginas/,admin/}`.
+- [ ] Toda página nova chama `~{fragments/css :: css('paginas/<pagina>', <comum ou null>)}` no `<head>`.
+- [ ] Versão `v=` aumentada em `fragments/css.html`, se algum CSS mudou.
+- [ ] `CssPorPaginaTests` passando.
 
 Comandos de conferência rápidos:
 
 ```bash
 rg -n '<style' src/main/resources/templates | grep -v fragments/css.html
-rg -n '(^|[\s<`])style="' src/main/resources/templates src/main/resources/static --glob '!*.svg' --glob '!site.css'
-find src/main/resources/static -name '*.css' ! -name site.css
+rg -n '(^|[\s<`])style="' src/main/resources/templates src/main/resources/static --glob '!*.svg' --glob '!*.css'
+find src/main/resources/static -name '*.css' ! -path '*/css/*'
 ```
 
 Os três devem voltar vazios.
 
 Há também um teste automático que quebra o build se a regra for violada:
-`src/test/java/caveira/estilo/CssCentralizadoTests.java`
-(rode com `./mvnw test -Dtest=CssCentralizadoTests`). Não desative nem afrouxe esse teste.
+`src/test/java/caveira/estilo/CssPorPaginaTests.java`
+(rode com `./mvnw test -Dtest=CssPorPaginaTests`). Não desative nem afrouxe esse teste.
 
 
 ## Entrega
@@ -149,8 +183,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 - Pacote Java `caveira`, aplicação `Caveira3DApplication`, artefato `Caveira3D`.
 - Marca: caveira de cristal azul com boné "3D" (recortada da foto do letreiro da loja) em `static/brand/logo-caveira*.png`,
   favicon, `og-image.png` e nas páginas de erro (`static/img/mascote-*.png`). Paleta azul-marinho + azul elétrico
-  (`site.css` `:root` e `Aparencia.COR_PADRAO`).
-- Contato padrão (Configurações › Textos): WhatsApp (51) 9913-3678, Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
+  (`css/base.css` `:root` e `Aparencia.COR_PADRAO`).
+- Contato padrão (Configurações › Textos): WhatsApp (51) 99913-3678 (apenas mensagens), Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
   Loja 12, Gravataí/RS, das 10h às 19h. Sem e-mail cadastrado: os links de contato das páginas institucionais caem no WhatsApp.
 - Categorias (`model/Categoria`): IMPRESSORA e FILAMENTO (revenda) + ESTATUA, BUSTO e MINIATURA (peças impressas). `Categoria.isImpressa()` decide quem tem escolha de material, ficha de impressão e baixa de
   filamento; impressoras e filamentos não têm.
@@ -213,6 +247,45 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   do responsável. Teste novo: `ImpressaoRecursosTests`. Evidência: CI na branch `feat/recursos-3d`.
 
 - 2026-12-20 — Recomendações de filamentos e apresentação de marcas implementadas na branch `feat/recomendacoes-filamentos-marcas`; testes `MaterialTests` e `MarcaProdutoTests` ampliados. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR). Arquivos: `Material.java`, `detalhes.html`, `jshome.js`, `InstitucionalController.java`, `institucional/sobre.html`, `MaterialTests.java`, `MarcaProdutoTests.java`.
+
+- 2026-12-21 — CSS quebrado por página (pedido do responsável, substituindo a regra do CSS centralizado):
+  `site.css` (7.496 linhas) dividido em `css/base.css`, `css/ajustes-globais.css`, `css/paginas/*.css` e
+  `css/admin/*.css`, carregados nessa ordem pelo fragmento `fragments/css.html` com o arquivo da página
+  como parâmetro; regra nova registrada no topo deste arquivo e teste `CssCentralizadoTests` substituído
+  por `CssPorPaginaTests`. Refactor sem mudança visual intencional: nenhuma regra foi reescrita, só movida
+  de arquivo, e a cascata (mesmo seletor/propriedade) foi conferida página a página contra o arquivo antigo.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR). Branch `feat/css-por-pagina`.
+
+- 2026-12-21 — Sistema de coordenação das IAs (pedido do responsável): `docs/COORDENACAO-IAS.md`
+  (papéis de Thiago/Muse/Claude/Grok/ChatGPT, regras, fluxo, templates de briefing e de relatório,
+  checklist de revisão e o caso real PR #7 do Grok empilhado com o PR #8 do Muse),
+  `docs/QUADRO-DE-TAREFAS.md` (pilha atual, ordem de merge, fases seguintes com sugestão de IA e
+  briefing pronto para o Claude) e template de issue `.github/ISSUE_TEMPLATE/tarefa-ia.md`.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão do PR). Branch
+  `feat/coordenacao-ias`, empilhada sobre `feat/css-por-pagina`.
+
+- 2026-12-21 — Fase 1 do plano de melhorias (correções rápidas), já sobre o CSS por página: chips de marca
+  da sidebar sem estourar a gaveta, título da faixa de coleção legível de imediato, aba Preferências inteira
+  na borda, botão flutuante de WhatsApp nas páginas públicas, valor de cada parcela na página do produto,
+  "Cor" só quando cadastrada e seletor de tamanho só onde faz sentido (`Produto.isMostraSeletorTamanho`,
+  teste `ProdutoSeletorTamanhoTests`). Junto: WhatsApp corrigido para (51) 99913-3678 / 5551999133678
+  (padrão em `CatalogoPersonalizacao` e migração do valor antigo salvo no painel em
+  `PersonalizacaoService`), "apenas mensagens" no rodapé, no botão flutuante e no destaque do produto, e
+  slogan editável `geral.slogan` ("O maior Showroom de impressoras 3D do Rio Grande do Sul") na seção
+  "Venha nos visitar" da home e no destaque da página Sobre. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE (aguardando CI e revisão do PR). Branch `feat/fase1-correcoes-rapidas-v2`, empilhada sobre
+  `feat/coordenacao-ias`.
+
+- 2026-12-21 — Claude: recorte do texto da logo refeito (pedido do responsável): fundo liso tirado também do miolo
+  das letras (A, R, D), borda suavizada sem serrilhado e sem halo branco; o texto fica branco e azul nos dois
+  temas (sai `caveira-texto-escuro.png`, que deixava a letra preta no tema claro), com contorno sutil no fundo
+  claro. Arquivos: `static/brand/caveira-texto.png`, `logo-caveira*.png`, `og-image.png`, `ajustes-globais.css`,
+  `fragments/css.html` (v=), templates com `caveira-texto.png(v=4)`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
+  (aguardando CI e revisão do PR). Branch `feat/claude-logo-texto-recorte`, empilhada sobre `feat/coordenacao-ias`.
+- 2026-12-21 — Claude: no celular, o espaço abaixo do rodapé ficava preto (fundo do body vazando para a tela
+  inteira); `html` agora usa a cor do rodapé e o `body` ocupa ao menos a altura da tela. Arquivo:
+  `ajustes-globais.css`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR).
+  Branch `feat/claude-rodape-mobile`, empilhada sobre `feat/coordenacao-ias`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 

@@ -83,6 +83,14 @@ public class PersonalizacaoService {
 				// valor inválido: fica o padrão
 			}
 		}
+		// Correção do WhatsApp da loja (2026-12-21): o número padrão antigo faltava um 9.
+		// Se ele tiver sido salvo no painel com o valor antigo, troca pelo correto;
+		// qualquer outro valor personalizado continua valendo.
+		lidos.replace("geral.whatsappNumero", "555199133678", "5551999133678");
+		lidos.replace("geral.rodapeWhatsapp", "WhatsApp (51) 9913-3678",
+				"WhatsApp (51) 99913-3678 · apenas mensagens");
+		lidos.replace("pg.detalhes.item3", "Dúvida antes de comprar? Chame no WhatsApp (51) 9913-3678.",
+				"Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678 (apenas mensagens).");
 		aplicar(lidos);
 	}
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<th:block th:replace="~{fragments/css :: css}"></th:block>
+<th:block th:replace="~{fragments/css :: css('admin/dashboard', 'admin/comum')}"></th:block>
 <title>Painel administrativo | Caveira 3D</title>
 </head>
 <body class="admin-dashboard-page">
@@ -18,7 +18,7 @@
     <!-- Camada com rolagem: no celular termina acima da barra do Safari; o fundo preto do aside vai até o fim da tela -->
     <div class="adm-sidebar-rolagem">
     <a class="adm-brand" th:href="@{/admin/dashboard}">
-      <img class="adm-brand-logo" th:src="@{/brand/caveira-marca.png}" alt=""><span><img class="adm-brand-texto" th:src="@{/brand/caveira-texto.png}" alt="Caveira 3D"><small>Painel administrativo</small></span>
+      <img class="adm-brand-logo" th:src="@{/brand/caveira-marca.png}" alt=""><span><img class="adm-brand-texto" th:src="@{/brand/caveira-texto.png(v=4)}" alt="Caveira 3D"><small>Painel administrativo</small></span>
     </a>
     <nav class="adm-nav" aria-label="Navegação administrativa">
       <span class="adm-nav-label">PAINEL</span>

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
-    <th:block th:replace="~{fragments/css :: css}"></th:block>
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('admin/configuracoes', 'admin/comum')}"></th:block>
 
     <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.adminConfig.titulo']})}">Configurações - Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
@@ -118,7 +118,7 @@
                             <div>
                                 <div class="tema-logo-caixa tema-logo-escura">
                                     <img id="logoPreviaEscura" alt="Logo sobre a cor principal"
-                                         th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca.png}">
+                                         th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca.png(v=4)}">
                                 </div>
                                 <p class="tema-logo-legenda">Menu lateral e login</p>
                             </div>

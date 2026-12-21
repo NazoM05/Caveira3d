@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
-    <th:block th:replace="~{fragments/css :: css}"></th:block>
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('paginas/conta', null)}"></th:block>
 
     <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.login.titulo']})}">Entrar | Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
@@ -21,7 +21,7 @@
         <!-- Painel escuro com a marca -->
         <section class="login-marca">
             <img class="login-marca-fundo" th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca-hd.png}" alt="" aria-hidden="true">
-            <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png}" th:alt="${txt['geral.nomeCurto']}"></a>
+            <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}"></a>
             <h1 class="login-titulo" th:text="${txt['pg.login.painel']}">Acesse<br>sua conta</h1>
         </section>
 

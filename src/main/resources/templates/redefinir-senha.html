@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <th:block th:replace="~{fragments/css :: css}"></th:block>
+    <th:block th:replace="~{fragments/css :: css('paginas/conta', null)}"></th:block>
     <title>Redefinir senha | Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
@@ -12,7 +12,7 @@
     <main class="login">
         <section class="login-marca">
             <img class="login-marca-fundo" th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca-hd.png}" alt="" aria-hidden="true">
-            <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png}" th:alt="${txt['geral.nomeCurto']}"></a>
+            <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}"></a>
             <h1 class="login-titulo">Nova<br>senha</h1>
         </section>
         <section class="login-area">

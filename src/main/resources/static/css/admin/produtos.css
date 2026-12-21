@@ -1,0 +1,126 @@
+/* =====================================================================
+   admin/produtos.css — Caveira 3D
+   Admin > Produtos: cadastrar/editar/visualizar, ficha de impressao, marcas.
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+/* ==========================================================
+   Formulário de produto: descrição e estoque por tamanho
+   ========================================================== */
+.cadastro-campo textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 14px;
+    background: var(--soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 500 15px/1.5 var(--font-body);
+    resize: vertical;
+    transition: border-color .15s, background .15s;
+}
+.cadastro-campo textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
+
+.adm-estoque { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; margin-top: 6px; }
+.adm-estoque:not(:has(.adm-estoque-item:not(.oculto))) { display: none; }
+.adm-estoque-item { display: flex; flex-direction: column; gap: 6px; }
+.adm-estoque-item.oculto { display: none; }
+.adm-estoque-rotulo { font: 800 11px var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* ==========================================================
+   Tela "Visualizar produto" (admin)
+   ========================================================== */
+.vis-atalhos { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.vis-status {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font: 800 10px var(--font-body);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.vis-status-ativo { background: var(--primary-color); color: var(--primary-contrast); }
+.vis-status-inativo { background: #fff; color: var(--ink); border: 1px solid var(--primary-color); }
+
+.vis-grade { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 24px; margin-bottom: 36px; }
+.vis-foto { background: var(--tile); border-radius: 6px; overflow: hidden; align-self: start; }
+.vis-foto img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.vis-info { margin-bottom: 0; }
+
+.vis-dados { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin: 0; }
+.vis-dados > div { min-width: 0; }
+.vis-dados dt, .vis-datas dt {
+    margin-bottom: 6px;
+    font: 800 11px var(--font-body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.vis-dados dd, .vis-datas dd { margin: 0; font: 600 15px/1.5 var(--font-body); overflow-wrap: anywhere; }
+.vis-dados-largo { grid-column: 1 / -1; }
+.vis-preco { font: 700 26px var(--font-body) !important; }
+.vis-descricao { font-weight: 500 !important; white-space: pre-line; color: #333; }
+.vis-vazio { color: var(--muted); font-weight: 500; }
+
+.vis-cor { display: flex; align-items: center; gap: 8px; }
+.vis-cor-amostra { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--line); border: 1px solid rgba(0, 0, 0, .25); }
+
+.vis-tamanhos { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.vis-tamanhos span { min-width: 44px; padding: 8px 12px; text-align: center; background: var(--primary-color); color: var(--primary-contrast); border-radius: 4px; font: 800 12px var(--font-body); }
+
+.vis-secao { margin: 0 0 16px; font: 400 28px/1 var(--font-display); text-transform: uppercase; }
+.vis-bloco { margin-top: 36px; }
+
+.vis-metricas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.vis-card { padding: 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.vis-card p { margin: 0; }
+.vis-card-rotulo { font: 800 11px var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.vis-card-valor { margin-top: 10px !important; font: 400 clamp(28px, 4vw, 38px)/1 var(--font-display); letter-spacing: .01em; }
+.vis-card-nota { margin-top: 8px !important; font: 500 12px var(--font-body); color: var(--muted); }
+.vis-nota { margin: 14px 0 0; font: 500 12px/1.6 var(--font-body); color: var(--muted); }
+
+/* Estoque por tamanho: esgotado em destaque, poucas unidades em alerta */
+.vis-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font: 800 10px var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.vis-badge-ok { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+.vis-badge-baixo { background: #FFE066; color: #5C4400; border: 1px solid #E0B000; }
+.vis-badge-esgotado { background: var(--primary-color); color: var(--primary-contrast); }
+.vis-badge-nao_informado { background: #fff; color: var(--muted); border: 1px dashed #B5B5B5; }
+.vis-linha-esgotado td { background: #FAFAFA; }
+.vis-linha-esgotado td:first-child { box-shadow: inset 4px 0 0 var(--ink); }
+.vis-linha-baixo td { background: #FFFBE6; }
+.vis-linha-baixo td:first-child { box-shadow: inset 4px 0 0 #F5C400; }
+/* Aviso amarelo: só há tamanhos com poucas unidades (se algum estiver esgotado, vale o aviso escuro) */
+.cadastro-alerta-aviso { background: #FFF3BF; border: 1px solid #E0B000; color: #5C4400; }
+.admin-ui .cadastro-alerta-aviso { background: #FFF3BF; border: 1px solid #E0B000; color: #5C4400; }
+
+.vis-datas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 6px; }
+
+@media (min-width: 640px) {
+    .vis-metricas { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1000px) {
+    .vis-metricas { grid-template-columns: repeat(5, 1fr); }
+}
+@media (max-width: 760px) {
+    .vis-grade { grid-template-columns: 1fr; }
+    .vis-foto { max-width: 340px; }
+    .vis-atalhos { width: 100%; }
+    .vis-atalhos .adm-btn { flex: 1 1 140px; }
+}
+@media (max-width: 640px) {
+    .vis-dados { grid-template-columns: 1fr; }
+    .barra-logo img { height: 44px; }
+}
+/* Status da busca local no cadastro de produtos: texto legível nos temas claro e escuro. */
+.cadastro-filtro-status { margin: 12px 0; color: var(--ink); font: 500 14px/1.5 var(--font-body); }
+
+.adm-rotulo-espaco { display: block; margin-top: 18px; }
+.adm-ficha { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.adm-ficha label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+/* Cadastro do produto: marcas existentes (chips) + campo de marca nova */
+.adm-marca-nova { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 600; }
+.adm-marca-nova input { max-width: 320px; }
+.adm-marca-opcao[hidden] { display: none; }

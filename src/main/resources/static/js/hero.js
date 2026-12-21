@@ -2,7 +2,7 @@
 // Troca sozinho a cada DELAY ms; pausa com o mouse, com o foco no teclado, com a aba escondida
 // e quando o sistema ou o menu de acessibilidade pede menos animação.
 (function () {
-  var DELAY = 6500; // mesmo valor de --hero-delay no site.css
+  var DELAY = 6500; // mesmo valor de --hero-delay em css/paginas/home.css
 
   document.querySelectorAll('[data-hero]').forEach(function (hero) {
     var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero__slide'));

@@ -1,0 +1,39 @@
+/* =====================================================================
+   paginas/orcamento.css — Caveira 3D
+   Orcamento de impressao sob encomenda (/orcamento e /admin/orcamentos).
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+/* =====================================================================
+   Orçamento (/orcamento e /admin/orcamentos)
+   ===================================================================== */
+.orc { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: start; }
+.orc-kicker { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.orc-titulo { margin: 0; font-family: 'Anton', sans-serif; font-size: clamp(36px, 5vw, 58px); line-height: 1.02; color: var(--ink); text-transform: uppercase; }
+.orc-lead { margin: 14px 0 22px; font-size: 18px; color: var(--ink); }
+.orc-passos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.orc-passos li { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
+.orc-passos span { color: var(--muted); font-size: 14px; }
+.orc-caixa { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(10, 17, 36, .06); }
+.orc-subtitulo { margin: 0 0 14px; font-size: 20px; }
+.orc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.orc-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.orc-form input[type="text"], .orc-form textarea { padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-weight: 400; background: var(--bg); }
+.orc-form textarea { resize: vertical; }
+.orc-form input:focus-visible, .orc-form textarea:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
+.orc-campo-largo, .orc-acoes { grid-column: 1 / -1; }
+.orc-arquivo input[type="file"] { padding: 14px; border: 1.5px dashed var(--line); border-radius: 10px; background: var(--soft); font-weight: 400; }
+.orc-arquivo small { color: var(--muted); font-weight: 400; }
+.orc-mel { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.orc-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.orc-whats { color: var(--ink); font-weight: 600; }
+.orc-ok { padding: 18px; border-radius: 12px; background: #e8f6ee; color: #14532d; }
+.orc-ok h2 { margin: 0 0 6px; font-size: 18px; }
+.orc-ok p { margin: 0; }
+.orc-ideia { max-width: 420px; white-space: pre-line; }
+.orc-respondido { opacity: .6; }
+@media (max-width: 820px) { .orc { grid-template-columns: 1fr; } .orc-form { grid-template-columns: 1fr; } }
+.orc-enviar { min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--primary-color); color: var(--primary-contrast, #fff); font: 800 13px var(--font-body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.orc-enviar:hover { filter: brightness(1.15); }
+.orc-enviar:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
