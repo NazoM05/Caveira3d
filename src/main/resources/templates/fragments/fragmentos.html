@@ -78,21 +78,6 @@
                     <a class="sidebar-conta-link" th:href="@{${c.link()}}"><svg th:replace="~{fragments/icones :: icone('campanhas')}"></svg><span th:text="${c.nome()}">Coleção</span></a>
                 </th:block>
                 <a class="sidebar-conta-link" th:href="@{/outlet}"><svg th:replace="~{fragments/icones :: icone('outlet')}"></svg><span th:text="${txt['geral.menuOutlet']}">Outlet</span></a>
-                <!-- Impressoras por marca e filamentos por material e marca: só o que está à venda -->
-                <th:block th:unless="${#lists.isEmpty(impressorasMenu)}">
-                    <p class="sidebar-conta-titulo sidebar-filamentos-titulo">Impressoras</p>
-                    <div class="sidebar-filamentos">
-                        <a class="sidebar-conta-link sidebar-filamento-material" th:href="@{/home(categoria='IMPRESSORA')}"><svg th:replace="~{fragments/icones :: icone('loja')}"></svg><span>Todas as impressoras</span></a>
-                        <a class="sidebar-filamento-marca" th:each="m : ${impressorasMenu}" th:href="@{/home(categoria='IMPRESSORA',busca=${m})}" th:text="${m}">Creality</a>
-                    </div>
-                </th:block>
-                <th:block th:unless="${#maps.isEmpty(filamentosMenu)}">
-                    <p class="sidebar-conta-titulo sidebar-filamentos-titulo">Filamentos</p>
-                    <div class="sidebar-filamentos" th:each="g : ${filamentosMenu}">
-                        <a class="sidebar-conta-link sidebar-filamento-material" th:href="@{/home(categoria='FILAMENTO',busca=${g.key})}"><svg th:replace="~{fragments/icones :: icone('filamento')}"></svg><span th:text="${g.key}">PLA</span></a>
-                        <a class="sidebar-filamento-marca" th:each="m : ${g.value}" th:href="@{/home(categoria='FILAMENTO',busca=${g.key + ' ' + m})}" th:text="${m}">FusionX</a>
-                    </div>
-                </th:block>
                 <a class="sidebar-conta-link" th:href="@{/orcamento}"><svg th:replace="~{fragments/icones :: icone('filamento')}"></svg><span>Orçamento</span></a>
                 <a class="sidebar-conta-link" th:href="@{/login}" sec:authorize="isAnonymous()"><svg th:replace="~{fragments/icones :: icone('sair')}"></svg><span th:text="${txt['geral.menuEntrar']}">Login</span></a>
             </div>
@@ -608,11 +593,38 @@
                 </div>
             </details>
 
+            <!-- Marca: uma de cada vez (só as marcas à venda; com categoria marcada, só as dela) -->
+            <details class="filtro-drop" th:unless="${#lists.isEmpty(marcasFiltro)}" th:classappend="${marcaSelecionada != null} ? 'ativo'">
+                <summary>
+                    <span class="filtro-drop-nome">Marca</span>
+                    <small th:text="${marcaSelecionada != null} ? ${marcaSelecionada} : 'Todas'">Todas</small>
+                    <svg class="filtro-drop-seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <div class="filtro-menu" role="radiogroup" aria-label="Marca">
+                    <label class="filtro-op">
+                        <input type="radio" name="marca" value="" form="formBusca" id="filtroMarcaTodas" th:checked="${marcaSelecionada == null}">
+                        <span>Todas as marcas</span>
+                        <svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg>
+                    </label>
+                    <label class="filtro-op" th:each="m : ${marcasFiltro}">
+                        <input type="radio" name="marca" th:value="${m}" form="formBusca" th:checked="${#strings.equalsIgnoreCase(m, marcaSelecionada)}">
+                        <span th:text="${m}">Creality</span>
+                        <svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg>
+                    </label>
+                    <noscript><button type="submit" form="formBusca" class="filtro-aplicar">Aplicar</button></noscript>
+                </div>
+            </details>
+
             <!-- Filtros ativos: o × marca o "Todos" do grupo, que recarrega a lista sem aquele filtro -->
             <label class="filtro-tag" th:each="c : ${categoriasSelecionadas}" th:for="'filtroCat-' + ${c.name()}"
                    th:aria-label="'Remover filtro ' + ${c.rotulo}">
                 <th:block th:replace="~{:: icone-categoria(${c})}"></th:block>
                 <span th:text="${c.rotulo}">Calça</span><b aria-hidden="true">&times;</b>
+            </label>
+
+            <label class="filtro-tag" th:if="${marcaSelecionada != null}" for="filtroMarcaTodas"
+                   th:aria-label="'Remover filtro ' + ${marcaSelecionada}">
+                <span th:text="${marcaSelecionada}">Creality</span><b aria-hidden="true">&times;</b>
             </label>
 
             <span class="filtro-resultado" role="status"

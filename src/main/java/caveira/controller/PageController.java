@@ -76,7 +76,7 @@ public class PageController {
 		carregarCatalogo(model, "/home", busca, categoria, genero, ordem, pagina);
 		carregarAvisoPerfil(model, principal);
 		// Carrossel "Novidades": só na primeira página da home, sem busca nem filtro
-		boolean semFiltro = (busca == null || busca.isBlank()) && (categoria == null || categoria.isBlank())
+		boolean semFiltro = (busca == null || busca.isBlank()) && (categoria == null || categoria.isBlank()) && marcaDaRequisicao() == null
 				&& (genero == null || genero.isBlank()) && (ordem == null || ordem.isBlank());
 		if (semFiltro && numeroDaPagina(pagina) == 1) {
 			model.addAttribute("novidades", produtoService.novidades(QUANTIDADE_NOVIDADES));
@@ -206,15 +206,16 @@ public class PageController {
 		List<Categoria> categorias = Categoria.listaDeTexto(categoriaTexto);
 		Genero genero = Genero.deTexto(generoTexto);
 		Ordenacao ordem = Ordenacao.deTexto(ordemTexto);
+		String marca = marcaDaRequisicao();
 		Page<Produto> pagina;
 		String buscaCorrigida = null;
 		if (!termo.isEmpty() && colecao == null && !outlet) {
 			// Busca na vitrine principal: procura em tudo (coleções e Outlet) e corrige erro de digitação
-			var resultado = produtoService.buscarCategorias(termo, categorias, genero, ordem, numeroDaPagina(paginaTexto) - 1);
+			var resultado = produtoService.buscarCategorias(termo, categorias, genero, ordem, numeroDaPagina(paginaTexto) - 1, marca);
 			pagina = resultado.pagina();
 			buscaCorrigida = resultado.termoCorrigido();
 		} else {
-			pagina = produtoService.filtrarCategorias(termo, categorias, genero, ordem, numeroDaPagina(paginaTexto) - 1, outlet, colecao);
+			pagina = produtoService.filtrarCategorias(termo, categorias, genero, ordem, numeroDaPagina(paginaTexto) - 1, outlet, colecao, marca);
 		}
 		model.addAttribute("buscaCorrigida", buscaCorrigida);
 
@@ -223,6 +224,7 @@ public class PageController {
 		filtros.put("categoria", juntar(categorias));
 		filtros.put("genero", genero == null ? null : genero.name());
 		filtros.put("ordem", ordem == Ordenacao.PADRAO ? null : ordem.getParametro());
+		filtros.put("marca", marca);
 
 		model.addAttribute("listaProdutos", pagina.getContent());
 		model.addAttribute("paginacao", new Paginacao(pagina.getNumber() + 1, pagina.getTotalPages(),
@@ -232,7 +234,22 @@ public class PageController {
 		model.addAttribute("generoSelecionado", genero);
 		model.addAttribute("ordem", ordem);
 		model.addAttribute("filtrosAtivos", !termo.isEmpty() || !categorias.isEmpty() || genero != null
-				|| ordem != Ordenacao.PADRAO);
+				|| ordem != Ordenacao.PADRAO || marca != null);
+		model.addAttribute("marcaSelecionada", marca);
+		// Marcas do filtro: só as que têm produto ativo e, com categoria marcada, só as daquela categoria
+		Map<String, String> marcas = new LinkedHashMap<>();
+		produtoService.categoriasPorMarcaAtivas().forEach((nome, grupos) -> {
+			if (categorias.isEmpty() || categorias.stream().anyMatch(c -> grupos.contains(c.name()))) marcas.put(nome, grupos);
+		});
+		model.addAttribute("marcasFiltro", marcas.keySet());
+	}
+
+	/** Marca escolhida no filtro do catálogo (?marca=), lida da requisição para valer na home, coleções e Outlet. */
+	private static String marcaDaRequisicao() {
+		var atributos = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+		if (!(atributos instanceof org.springframework.web.context.request.ServletRequestAttributes sra)) return null;
+		String m = sra.getRequest().getParameter("marca");
+		return m == null || m.isBlank() ? null : m.trim().substring(0, Math.min(m.trim().length(), 40));
 	}
 
 	/** Categorias escolhidas no formato da URL ("ESTATUA,MINIATURA"); nenhuma = null (sem o parâmetro). */

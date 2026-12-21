@@ -353,6 +353,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   refeita inteira no `base.css`; cards e grade movidos para o `base.css`. Teste novo em `CssPorPaginaTests`: nenhum
   arquivo com declaração solta ou chave aberta. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI).
   Branch `feat/claude-css-compartilhado`.
+- 2026-12-21 — Claude (pedido do responsável): sidebar sem os grupos "Impressoras" e "Filamentos" com chips de
+  marca (muita informação). No lugar, filtro **Marca** na barra de filtros do catálogo (home, coleções e Outlet), ao
+  lado de Categoria: uma marca por vez, só marcas à venda e, com categoria marcada, só as daquela categoria; vira
+  etiqueta removível e entra na paginação (`?marca=`). Consulta pela coluna `produto.marca` (`ProdutoRepository.filtrar`
+  e `buscarEmTudo`). Teste: `ColecaoAcessoPublicoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI).
+  Branch `feat/claude-filtro-marca`. Junto: "voltar ao topo" das páginas institucionais em cima do WhatsApp
+  flutuante (os dois ocupavam o mesmo canto); prints do CI agora tiram todas as telas também em 390 px.
 
 - 2026-12-21 — Claude: **auditoria da quebra do CSS por página.** Para cada página, as classes que ela usa (com os
   fragmentos que inclui) foram cruzadas com os seletores do `site.css` antigo: 219 regras usadas por uma página mas
