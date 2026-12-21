@@ -30,6 +30,7 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | Claude (orçamento em destaque) | `feat/claude-orcamento-destaque` · PR #20 | 🟢 destaque do orçamento (na master); 🟡 guia de filamentos (`feat/claude-guia-filamentos`) | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
 | Fase 5: infra e polimento (domínio próprio, velocidade, SEO, teste mobile) | Claude (robots/sitemap) | `feat/claude-seo-basico` · PR #21 | 🟢 robots + sitemap (na master); ⬜ domínio, velocidade | Sugestão: **Muse** — envolve deploy/Render e conferência geral; domínio depende de decisão/compra do Thiago |
 | UX/UI premium: guia + auditoria da home e da página do produto | Claude (guia do Muse) | guia: `feat/muse-ux-ui-premium` · auditoria: branch a criar | 🟡 guia em PR; auditoria ⬜ | Thiago colar o prompt do PR do guia no Claude; briefing pronto abaixo |
+| Ajuste das fotos reais no banco existente (UPDATE .png→.jpg no data.sql) | Muse | `feat/muse-ajuste-fotos-data-sql` | 🟡 aguardando CI/revisão | Mergear para as fotos do PR #34 não quebrarem nos produtos já cadastrados no Render |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 

@@ -429,6 +429,15 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   gerados trocando só a cor do fio azul (mistura em BGR para não manchar as bordas). Agora nenhum produto usa
   ilustração. Status: 🟡 aguardando CI. Branch `feat/claude-fotos-filamentos`.
 
+- 2026-12-21 — Muse (revisão do PR #34, pedido do responsável): os PRs das fotos reais (#34, #37 e #38) trocaram 43
+  ilustrações .png por .jpg de mesmo nome e apagou os .png, mas o `data.sql` só insere produto novo
+  (`INSERT ... WHERE NOT EXISTS`) — produto já existente no banco do Render continuaria apontando para o
+  .png removido. Ajuste em `data.sql`: UPDATE idempotente trocando `.png` por `.jpg` só onde o valor atual
+  é exatamente um dos 43 nomes removidos, nas 4 colunas de imagem do produto e em `item_pedido.imagem`;
+  foto trocada manualmente no painel para outro arquivo não é tocada. Como os PRs de fotos já tinham entrado na
+  master quando o ajuste foi preparado, ele vai em PR próprio para a master. Status: 🟡 IMPLEMENTADO —
+  VALIDAÇÃO PENDENTE (aguardando CI/revisão). Branch `feat/muse-ajuste-fotos-data-sql`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
