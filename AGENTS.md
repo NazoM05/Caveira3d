@@ -315,6 +315,14 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   negado e 404). A "Sessão da Matilha" (easter egg do Thiago) ficou como está. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando CI). Branch `feat/claude-textos-sem-cachorro`.
 
+- 2026-12-21 — Claude: **sidebar quebrada** fora da área do usuário (ícones gigantes, texto quebrando): na quebra do
+  CSS por página as regras dos grupos "Geral"/"Área do usuário" da sidebar foram para `paginas/conta.css` e
+  `admin/usuarios.css`, que não carregam nas outras páginas. Movidas para o fim do `base.css`; teste novo em
+  `CssPorPaginaTests` impede regra da sidebar fora do `base.css`/`ajustes-globais.css`. Junto: no tema escuro a barra
+  voltava a mostrar a caveira + texto (regra antiga com `logo-caveira-branca.png` vencia pela especificidade) —
+  removida, fica só o texto nos dois temas. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI).
+  Branch `feat/claude-logo-escuro-so-texto`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

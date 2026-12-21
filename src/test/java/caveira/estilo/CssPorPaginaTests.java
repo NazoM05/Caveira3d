@@ -106,4 +106,20 @@ class CssPorPaginaTests {
 		assertTrue(base >= 0 && comum > base && pagina > comum && ajustes > pagina && painel > ajustes,
 				"Ordem obrigatória: base -> comum -> página -> ajustes-globais -> cores do painel");
 	}
+
+	/** A sidebar da loja aparece em todas as páginas: regra dela em arquivo de página só vale ali e quebra o resto. */
+	@Test
+	void regrasDaSidebarDaLojaFicamNoBaseOuNosAjustes() throws IOException {
+		Pattern seletorSidebar = Pattern.compile("(^|[\\s,>+~(])\\.sidebar[-\\s.:\\[{]", Pattern.MULTILINE);
+		for (Path css : arquivos(CSS, ".css")) {
+			String nome = CSS.relativize(css).toString().replace('\\', '/');
+			if (nome.equals("base.css") || nome.equals("ajustes-globais.css")) continue;
+			String semComentarios = ler(css).replaceAll("(?s)/\\*.*?\\*/", "");
+			Matcher m = Pattern.compile("([^{}]+)\\{").matcher(semComentarios);
+			while (m.find()) {
+				String seletor = m.group(1).replace(".admin-ui:has(.comercial-page) .sidebar", "");
+				assertTrue(!seletorSidebar.matcher(seletor).find(), nome + " tem regra da sidebar (mover para base.css): " + seletor.strip());
+			}
+		}
+	}
 }

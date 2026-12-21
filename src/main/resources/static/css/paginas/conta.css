@@ -119,14 +119,6 @@ body.zoom-aberto { overflow: hidden; }
    só ampliam o layout. Cores vêm das variáveis do tema.
    ===================================================================== */
 
-/* --- Sidebar: título e item ativo da área do usuário --- */
-.sidebar-conta-titulo { margin: 0 0 4px; padding: 0 28px; color: var(--primary-faint); font: 800 10px var(--font-body); letter-spacing: .22em; text-transform: uppercase; }
-/* --- Sidebar: grupo "Geral" (primeiro grupo do menu: sem linha de topo) --- */
-.sidebar-geral { margin-top: 0; padding-top: 0; border-top: 0; }
-.sidebar nav .sidebar-conta a.sidebar-conta-link.sidebar-conta-ativo { color: var(--primary-contrast); }
-@media (max-width: 640px) {
-    .sidebar-conta-titulo { padding-inline: 22px; font-size: 9px; }
-}
 /* Pagamento com cartão: campos digitados na própria loja (checkout e tela do pedido) */
 .cartao-detalhe { flex-wrap: wrap; }
 .cartao-corpo { min-width: 0; flex: 1; }
@@ -216,12 +208,7 @@ body.zoom-aberto { overflow: hidden; }
     .endereco-item .cartao-salvo-acoes .cartao-btn { width: 100%; }
     .endereco-padrao-campo { padding-bottom: 0; }
 }
-/* Ícones da navegação e dos cartões da área do usuário */
-.sidebar nav .sidebar-conta-link .adm-ico { flex:0 0 21px; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-
-.sidebar nav .sidebar-conta-link { display:flex; align-items:center; gap:14px; }
-
-.sidebar nav .sidebar-conta-link span { min-width:0; }
+/* Ícones dos cartões da área do usuário (os da sidebar estão no base.css) */
 .usuario-secao-titulo { display:flex; align-items:center; gap:11px; }
 .usuario-secao-icone { flex:none; width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .usuario-card-icone { display:grid; flex:0 0 44px; width:44px; height:44px; place-items:center; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--soft); }
