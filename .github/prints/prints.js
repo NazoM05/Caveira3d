@@ -1,4 +1,4 @@
-// Prints de todas as telas da Caveira 3D (computador). Roda no GitHub Actions (prints.yml) com a loja no ar em
+// Prints de todas as telas da Caveira 3D (computador) e algumas no celular, claro e escuro. Roda no GitHub Actions (prints.yml) com a loja no ar em
 // localhost:8080 (perfil ci: contas admin/user com senha 1234). Saída em prints/; erros de JavaScript em prints/erros.txt.
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -69,6 +69,26 @@ async function contexto(browser) {
     ]) await shot(pa, nome, url);
   } catch (e) { erros.push('admin: ' + e.message); }
   await c2.close();
+
+  // Celular (iPhone), claro e escuro: home, menu lateral aberto e fim da página (rodapé)
+  for (const tema of ['light', 'dark']) {
+    const cm = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+      locale: 'pt-BR', colorScheme: tema });
+    const pm = await cm.newPage();
+    pm.on('pageerror', e => erros.push(pm.url() + ' ' + e.message));
+    try {
+      await pm.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 30000 });
+      await pm.screenshot({ path: `${OUT}/${String(++n).padStart(2, '0')}-celular-${tema}-topo.png` });
+      await pm.click('#menuBtn');
+      await pm.waitForTimeout(600);
+      await pm.screenshot({ path: `${OUT}/${String(++n).padStart(2, '0')}-celular-${tema}-menu.png` });
+      await pm.goto(BASE + '/sobre', { waitUntil: 'networkidle', timeout: 30000 });
+      await pm.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await pm.waitForTimeout(600);
+      await pm.screenshot({ path: `${OUT}/${String(++n).padStart(2, '0')}-celular-${tema}-rodape.png` });
+    } catch (e) { erros.push('celular ' + tema + ': ' + e.message); }
+    await cm.close();
+  }
 
   await browser.close();
   fs.writeFileSync(`${OUT}/erros.txt`, erros.join('\n') + '\n');
