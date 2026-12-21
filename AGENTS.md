@@ -519,6 +519,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   "Adicionar ao carrinho" usa um azul clareado (`--azul-acao-escuro`, só na página do produto) no lugar do cinza,
   como o vermelho clareava. Arquivo: `ajustes-globais.css`. Branch `feat/claude-botoes-azuis-borda`.
 
+- 2026-12-21 — Muse (checklist de pré-lançamento, pedido do Thiago): o site atual é protótipo/apresentação
+  para o cliente, não o site final em operação; conteúdo genérico/de exemplo pode entrar por enquanto (ex.:
+  textos de seminovo/outlet do PR #51 do ChatGPT). Antes de subir o site final é obrigatório tirar/substituir
+  todas as informações genéricas por dados reais. Criado `docs/CHECKLIST-PRE-LANCAMENTO.md` com a varredura do
+  que foi encontrado (textos de exemplo, Termos em fase de testes, preços/estoque/ficha de vitrine no
+  `data.sql`, Pix de 5% de teste, Asaas sandbox, nota fiscal simulada, domínio Render etc.), cada item com
+  onde mora e quem fornece o dado real; tarefa bloqueante registrada no `docs/QUADRO-DE-TAREFAS.md`. Só
+  documentação, nenhum conteúdo do site alterado. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando
+  revisão/merge do Thiago). Branch `feat/muse-checklist-pre-lancamento`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

@@ -34,6 +34,7 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Regressão dos metadados SEO/Open Graph da home | ChatGPT | `feat/chatgpt-seo-meta-regression-tests` · PR #26 | 🟢 na master (CI verde) | — |
 | Briefing da Fase 2 (restante) | Muse | `feat/muse-briefing-fase2` | 🟡 aguardando revisão/merge | Thiago revisar, mergear e repassar os prompts abaixo |
 | Botões de ação azuis (desconto continua vermelho) | Muse | `feat/muse-botoes-azuis` | 🟡 implementado, validação pendente | Thiago revisar prints/CI e mergear; decisão dele em 2026-12-21 |
+| **Pré-lançamento: tirar todo conteúdo genérico/de protótipo** | Thiago + cliente (dados reais) | `feat/muse-checklist-pre-lancamento` | 🔴 **bloqueante antes de subir o site final** | Cumprir [CHECKLIST-PRE-LANCAMENTO.md](CHECKLIST-PRE-LANCAMENTO.md) item a item; site atual é protótipo/apresentação, conteúdo de exemplo (ex.: seminovo/outlet do PR #51) só pode ficar até lá |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 
