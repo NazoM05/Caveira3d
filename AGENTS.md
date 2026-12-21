@@ -281,10 +281,10 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   temas (sai `caveira-texto-escuro.png`, que deixava a letra preta no tema claro), com contorno sutil no fundo
   claro. Arquivos: `static/brand/caveira-texto.png`, `logo-caveira*.png`, `og-image.png`, `ajustes-globais.css`,
   `fragments/css.html` (v=), templates com `caveira-texto.png(v=4)`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
-  (aguardando CI e revisão do PR). Branch `feat/claude-logo-texto-recorte`, empilhada sobre `feat/coordenacao-ias`.
+  — 🟢 CONCLUÍDO E VALIDADO depois: CI verde e merge na master (PR #11/#13). Branch `feat/claude-logo-texto-recorte`, empilhada sobre `feat/coordenacao-ias`.
 - 2026-12-21 — Claude: no celular, o espaço abaixo do rodapé ficava preto (fundo do body vazando para a tela
   inteira); `html` agora usa a cor do rodapé e o `body` ocupa ao menos a altura da tela. Arquivo:
-  `ajustes-globais.css`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR).
+  `ajustes-globais.css`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE — 🟢 CONCLUÍDO E VALIDADO depois: CI verde e merge na master (PR #12/#13).
   Branch `feat/claude-rodape-mobile`, empilhada sobre `feat/coordenacao-ias`.
 
 - 2026-12-21 — Claude (Fase 2, recorte inicial do quadro): campo opcional **Garantia / assistência** no cadastro
@@ -294,7 +294,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   desconto no Pix em lugar nenhum (nem no checkout); mostrar um preço de Pix sem o checkout cobrar esse valor seria
   enganoso, e o briefing proíbe mexer no checkout — fica 🔴 bloqueado até decidirem o desconto e ele valer no checkout.
   Testes: `ImpressaoRecursosTests` (garantia some sem cadastro, aparece com cadastro, informações abertas, campo
-  aparado/limitado). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-produto-pix-garantia`.
+  aparado/limitado). Status: 🟢 CONCLUÍDO E VALIDADO para garantia e informações abertas (CI verde, 556 testes; merge PR #14);
+  Pix 🔴 BLOQUEADO. Branch `feat/claude-produto-pix-garantia`.
+
+- 2026-12-21 — Claude: arquivo acima de 10 MB no orçamento volta para o formulário com aviso (compactar em ZIP ou
+  mandar pelo WhatsApp) em vez da página de erro 413 (`ArquivoGrandeAdvice`; outros envios seguem para o 413), e o
+  formulário avisa antes de enviar quando o arquivo escolhido passa do limite (o texto digitado não se perde).
+  Teste: `OrcamentoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-orcamento-arquivo-grande`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 

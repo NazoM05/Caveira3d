@@ -7,13 +7,10 @@ pendente · 🟢 concluído e validado · 🔴 bloqueado · ♻️ reaberto.
 
 ## Pilha atual e ordem de merge
 
-Merge é sempre do Thiago, nesta ordem:
+Em 2026-12-21 a pilha inteira (#7, #8, Etapa C, Etapa B, #11 e #12) entrou na `master` pelo PR #13, com CI verde.
+O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de outras IAs (ver COORDENACAO-IAS.md).
 
-1. **PR #7** — Grok: logo/wordmark (`feat/logo-wordmark-espacamento` → `master`)
-2. **PR #8** — Muse: CSS por página (`feat/css-por-pagina`, base na branch do #7)
-3. **Etapa C** — Muse: coordenação das IAs (`feat/coordenacao-ias`, base na branch do #8)
-4. **Etapa B** — Muse: Fase 1 + WhatsApp + slogan (`feat/fase1-correcoes-rapidas-v2`, base na branch da C)
-5. **Etapa D** — Muse: detalhes do vídeo (`feat/detalhes-video`, base na branch da B)
+1. **Etapa D** — Muse: detalhes do vídeo (`feat/detalhes-video`) — agora nasce da `master`
 
 ## Tarefas
 
@@ -24,9 +21,10 @@ Merge é sempre do Thiago, nesta ordem:
 | Sistema de coordenação das IAs | Muse | `feat/coordenacao-ias` | 🟡 em andamento | Abrir PR empilhado sobre o #8 |
 | Fase 1: correções rápidas + WhatsApp corrigido + slogan | Muse | `feat/fase1-correcoes-rapidas-v2` | 🟡 em andamento | PR empilhado sobre a Etapa C |
 | Detalhes do vídeo (navbar, scrollbar, animações, footer…) | Muse | `feat/detalhes-video` | ⬜ na fila | Auditar os 9 itens e implementar o que faltar, PR sobre a Etapa B |
-| Recorte do texto da logo (miolo das letras, serrilhado, letra preta no tema claro) | Claude | `feat/claude-logo-texto-recorte` | 🟡 aguardando CI/revisão | Merge depois da pilha atual (base `feat/coordenacao-ias`) |
-| Fundo preto abaixo do rodapé no celular | Claude | `feat/claude-rodape-mobile` | 🟡 aguardando CI/revisão | Merge depois da pilha atual |
-| Fase 2: fotos reais e página do produto completa (Pix, frete por CEP, especificações) | Claude (recorte inicial) | `feat/claude-produto-pix-garantia` | 🟡 garantia + informações abertas; 🔴 Pix sem desconto definido | Sugestão: **Claude** — tarefa delimitada, mexe em template/serviço/testes; briefing pronto abaixo |
+| Recorte do texto da logo (miolo das letras, serrilhado, letra preta no tema claro) | Claude | `feat/claude-logo-texto-recorte` · PR #11 | 🟢 na master (PR #13) | Merge depois da pilha atual (base `feat/coordenacao-ias`) |
+| Fundo preto abaixo do rodapé no celular | Claude | `feat/claude-rodape-mobile` · PR #12 | 🟢 na master (PR #13) | Merge depois da pilha atual |
+| Fase 2: fotos reais e página do produto completa (Pix, frete por CEP, especificações) | Claude (recorte inicial) | `feat/claude-produto-pix-garantia` · PR #14 | 🟢 garantia + informações abertas (na master); 🔴 Pix sem desconto definido | Sugestão: **Claude** — tarefa delimitada, mexe em template/serviço/testes; briefing pronto abaixo |
+| Orçamento: arquivo acima de 10 MB volta com aviso | Claude | `feat/claude-orcamento-arquivo-grande` | 🟡 aguardando CI | Merge na master |
 | Fase 3: navegação e catálogo (filtros, ordenação, header consistente) | não atribuída | — | ⬜ | Sugestão: **Grok** — já mexeu no topo/logo, conhece a barra; ou ChatGPT para a parte de filtros |
 | Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | não atribuída | — | ⬜ | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
 | Fase 5: infra e polimento (domínio próprio, velocidade, SEO, teste mobile) | não atribuída | — | ⬜ | Sugestão: **Muse** — envolve deploy/Render e conferência geral; domínio depende de decisão/compra do Thiago |
