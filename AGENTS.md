@@ -358,7 +358,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   lado de Categoria: uma marca por vez, só marcas à venda e, com categoria marcada, só as daquela categoria; vira
   etiqueta removível e entra na paginação (`?marca=`). Consulta pela coluna `produto.marca` (`ProdutoRepository.filtrar`
   e `buscarEmTudo`). Teste: `ColecaoAcessoPublicoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI).
-  Branch `feat/claude-filtro-marca`.
+  Branch `feat/claude-filtro-marca`. Junto: "voltar ao topo" das páginas institucionais em cima do WhatsApp
+  flutuante (os dois ocupavam o mesmo canto); prints do CI agora tiram todas as telas também em 390 px.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
