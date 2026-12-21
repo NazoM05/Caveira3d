@@ -138,7 +138,9 @@ public final class CatalogoPersonalizacao {
 				grupo("Avaliação no Google (seção da loja física na home; link em branco esconde)",
 						opc("geral.avaliacaoLink", "Link para avaliar no Google (https://)", "https://search.google.com/local/writereview?placeid=ChIJ3ZP7LfNzGZUR40eL9uylGTk"),
 						opc("geral.avaliacaoTexto", "Convite", "Sua avaliação é muito importante para o nosso crescimento e ajuda mais gente a conhecer a loja."),
-						t("geral.avaliacaoBotao", "Botão", "Avalie-nos no Google")));
+						t("geral.avaliacaoBotao", "Botão", "Avalie-nos no Google")),
+				grupo("Kit de filamentos (desconto por quantidade; cada carretel = 1 kg)",
+						opc("geral.kitFilamentoFaixas", "Faixas no formato kg:% separadas por ; (ex.: 5:5;10:10). Vazio = sem desconto", "5:5;10:10")));
 
 		CORES = List.of(
 				// Variáveis do tema: mudam tudo o que usa aquela cor

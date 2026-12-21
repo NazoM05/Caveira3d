@@ -28,6 +28,9 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 
 	List<Produto> findAllByNomeContainingIgnoreCase(String termoPesquisa);
 
+	/** Filamentos à venda fora do Outlet (página "Monte seu kit"). */
+	List<Produto> findByStatusTrueAndCategoriaAndOutletFalseOrderByNomeAsc(Categoria categoria);
+
 	/**
 	 * Catálogo da loja com filtros combináveis: cada parâmetro nulo significa "sem esse filtro".
 	 * Só produtos ativos (status = true) aparecem na vitrine; inativos ficam só no admin.
