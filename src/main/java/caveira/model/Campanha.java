@@ -63,7 +63,7 @@ public record Campanha(String id, String slug, String nome, String titulo1, Stri
 	 */
 	public String imagemFaixaUrl() {
 		if (fixa && imagem.startsWith(PREFIXO_ESTATICA) && FAIXAS_FIXAS.containsKey(slug)) {
-			return "/img/faixa-" + slug + ".jpg?v=1";
+			return "/img/faixa-" + slug + ".jpg?v=2";
 		}
 		return imagemUrl();
 	}
@@ -76,9 +76,9 @@ public record Campanha(String id, String slug, String nome, String titulo1, Stri
 	}
 
 	private static final java.util.Map<String, String> FAIXAS_FIXAS = java.util.Map.of(
-			"impressoras", "Impressoras 3D de mesa lado a lado na vitrine da Caveira 3D",
-			"filamentos", "Carretéis de filamento em várias cores enfileirados",
-			"pecas-3d", "Estátuas, bustos e miniaturas de personagens impressos em 3D");
+			"impressoras", "Atendente da Caveira 3D mostra uma impressora 3D a um cliente na loja",
+			"filamentos", "Estoque de carretéis de filamento em várias cores nas prateleiras",
+			"pecas-3d", "Miniatura de fliperama impressa em 3D ao lado de estátuas e vasos");
 
 	public String link() {
 		return "/colecao/" + slug;

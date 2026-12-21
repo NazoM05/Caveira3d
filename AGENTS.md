@@ -373,6 +373,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   cadastro de carretel com campos no estilo do painel (`admin/filamentos.css`). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando CI). Branch `feat/claude-filamentos-celular`.
 
+- 2026-12-21 — Claude (pedido do responsável): banners do carrossel e faixas das coleções trocados pelas artes
+  enviadas (loja com atendente e impressora, estoque de filamentos, fliperama impresso em 3D), recortadas em 1776×592
+  e 2000×450 (`static/img/banner-*.jpg/.webp`, `faixa-*.jpg/.webp`, `?v=2`) e textos alternativos novos.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-banners-fotos`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
