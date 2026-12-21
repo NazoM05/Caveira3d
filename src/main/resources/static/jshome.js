@@ -225,8 +225,12 @@ if (searchForm && !buscaNoServidor) {
     const botoesTamanho = document.querySelectorAll('.detalhes-tamanhos button');
     const botoesCompra = document.querySelectorAll('.detalhes-compra .js-add-carrinho');
 
-    function sincronizarTamanho(tam) {
+    function sincronizarTamanho(tam, btnTamanho) {
         botoesCompra.forEach((btn) => btn.setAttribute('data-tamanho', tam));
+        // Estoque do tamanho escolhido: texto já calculado pelo servidor (quantidade real ou pronta entrega)
+        const textoEstoque = btnTamanho?.getAttribute('data-estoque-texto');
+        const rotuloEstoque = document.querySelector('.detalhes-estoque');
+        if (rotuloEstoque && textoEstoque) rotuloEstoque.textContent = textoEstoque;
     }
 
     botoesTamanho.forEach((btn) => {
@@ -237,7 +241,7 @@ if (searchForm && !buscaNoServidor) {
             });
             btn.classList.add('ativo');
             btn.setAttribute('aria-pressed', 'true');
-            sincronizarTamanho(btn.getAttribute('data-tamanho') || btn.textContent.trim());
+            sincronizarTamanho(btn.getAttribute('data-tamanho') || btn.textContent.trim(), btn);
         });
     });
 
@@ -265,7 +269,7 @@ if (searchForm && !buscaNoServidor) {
 
     const ativoInicial = document.querySelector('.detalhes-tamanhos button.ativo');
     if (ativoInicial) {
-        sincronizarTamanho(ativoInicial.getAttribute('data-tamanho') || ativoInicial.textContent.trim());
+        sincronizarTamanho(ativoInicial.getAttribute('data-tamanho') || ativoInicial.textContent.trim(), ativoInicial);
     }
 })();
 

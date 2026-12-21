@@ -202,6 +202,21 @@ class ModelosTests {
 		}
 
 		@Test
+		void textoPublicoDeEstoquePorTamanho() {
+			Produto p = produto("P,M,G,GG,XG", Map.of("P", 1, "M", 3, "G", 50, "GG", 0));
+			List<Produto.EstoqueTamanho> linhas = p.getEstoquePorTamanho();
+			assertEquals("Última unidade — pronta entrega", linhas.get(0).getTextoPublico());
+			assertEquals("Últimas 3 unidades — pronta entrega", linhas.get(1).getTextoPublico());
+			assertEquals("Pronta entrega", linhas.get(2).getTextoPublico());
+			assertNull(linhas.get(3).getTextoPublico(), "esgotado mantém o texto atual da página");
+			assertNull(linhas.get(4).getTextoPublico(), "sem estoque cadastrado mantém o texto atual da página");
+			assertEquals("Última unidade — pronta entrega", p.getTextoEstoqueInicial(),
+					"texto inicial é o do primeiro tamanho com estoque");
+			assertNull(produto("P", Map.of()).getTextoEstoqueInicial(), "sem cadastro, página igual à atual");
+			assertNull(produto("P", Map.of("P", 0)).getTextoEstoqueInicial(), "esgotado mantém avise-me e texto atual");
+		}
+
+		@Test
 		void estoqueTotal() {
 			assertEquals(55, produto("P,M,G", Map.of("P", 0, "M", 5, "G", 50)).getEstoqueTotal());
 			assertNull(produto("P", Map.of()).getEstoqueTotal());
