@@ -121,8 +121,8 @@
 ## 4. Condições comerciais de teste
 
 - [ ] **Desconto no Pix de 5% "só pra testar"** — decisão de teste do Thiago em
-  2026-12-21, configurável no admin (tarefa 6 da Fase 2). Onde: configuração do
-  admin quando implementado.
+  2026-12-21, configurável no admin (tarefa 6 da Fase 2). Onde: Configurações ›
+  Textos › Desconto no Pix (`geral.pixDescontoPct`; 0 desliga).
   Confirmar o percentual final (ou desligar) antes de anunciar.
   Quem fornece: **Thiago/cliente** (decisão comercial).
 - [ ] **Regras de frete de vitrine** — frete grátis a partir de R$ 99 no Sul /

@@ -83,6 +83,24 @@ public class PedidoService {
 		return personalizacao == null ? List.of() : KitFilamento.ler(personalizacao.texto("geral.kitFilamentoFaixas"));
 	}
 
+	/** % de desconto no Pix em uso (Configurações › Textos, geral.pixDescontoPct); 0 = desligado. */
+	public int pctPix() {
+		return personalizacao == null ? 0 : PrecoPix.pct(personalizacao.texto("geral.pixDescontoPct"));
+	}
+
+	/** Preço no Pix do produto (com Outlet e o acréscimo do material, se houver); null com o desconto desligado. */
+	public BigDecimal precoPix(Produto produto, Material material) {
+		int pct = pctPix();
+		if (pct == 0 || produto == null) return null;
+		BigDecimal preco = precoDe(produto);
+		if (material != null && produto.isImpressa()) preco = preco.add(produto.acrescimoDo(material));
+		return PrecoPix.aplicar(preco, pct);
+	}
+
+	public BigDecimal precoPix(Produto produto) {
+		return precoPix(produto, null);
+	}
+
 	/** Filamento que entra no kit: ativo e fora do Outlet (promoções não acumulam). */
 	static boolean entraNoKit(Produto p) {
 		return p != null && p.isStatus() && p.getCategoria() == Categoria.FILAMENTO && !p.isOutlet();
@@ -179,7 +197,7 @@ public class PedidoService {
 		}
 		Map<Long, Produto> produtos = new HashMap<>();
 		cache.forEach((id, p) -> p.ifPresent(produto -> produtos.put(id, produto)));
-		return resumir(linhas, pacoteDe(linhas, produtos), entrega);
+		return resumir(linhas, pacoteDe(linhas, produtos), entrega).comPix(pctPix());
 	}
 
 	// ---------------------------------------------------------------- finalizar
@@ -244,11 +262,13 @@ public class PedidoService {
 			throw new CheckoutException(Map.of(), mensagens);
 		}
 
-		ResumoCheckout resumo = resumir(linhas, pacoteDe(linhas, produtos), dados);
+		// Pix: desconto por unidade sobre o preço já conferido (Outlet/kit/material); frete e cupom ficam como no cartão
+		int pctPix = FormaPagamento.deTexto(dados.getFormaPagamento()) == FormaPagamento.PIX ? pctPix() : 0;
+		ResumoCheckout resumo = resumir(linhas, pacoteDe(linhas, produtos), dados).comPix(pctPix);
 		Pedido pedido = new Pedido();
 		pedido.setUsuario(usuario);
 		preencherEntrega(pedido, dados);
-		pedido.setSubtotal(resumo.getSubtotal());
+		pedido.setSubtotal(resumo.getSubtotal().subtract(resumo.getDescontoPix()));
 		pedido.setFrete(resumo.getFrete());
 		if (resumo.getFreteEscolhido() != null) {
 			pedido.setServicoFrete(resumo.getFreteEscolhido().nome());
@@ -256,7 +276,7 @@ public class PedidoService {
 			pedido.setPrazoFreteDias(resumo.getFreteEscolhido().prazoDias());
 			usuario.setServicoFretePreferido(resumo.getFreteEscolhido().codigo()); // vem marcada na próxima compra
 		}
-		BigDecimal totalComCupom = resumo.getTotal();
+		BigDecimal totalComCupom = resumo.getTotal().subtract(resumo.getDescontoPix());
 		if (cupom != null && !cupom.isBlank()) {
 			if (cupomService == null) {
 				throw new CheckoutException(Map.of("cupom", "Cupons não estão disponíveis agora."), List.of());
@@ -265,7 +285,8 @@ public class PedidoService {
 				CupomService.Aplicacao ap = cupomService.usar(cupom, usuarioId, resumo.getSubtotal(), resumo.getSubtotalSemPromocao());
 				pedido.setCupomCodigo(ap.codigo());
 				pedido.setDescontoCupom(ap.desconto());
-				totalComCupom = totalComCupom.subtract(ap.desconto());
+				// Pix + cupom de valor alto não deixa o total negativo
+				totalComCupom = totalComCupom.subtract(ap.desconto()).max(BigDecimal.ZERO);
 			} catch (CupomService.CupomException e) {
 				throw new CheckoutException(Map.of("cupom", e.getMessage()), List.of("Cupom: " + e.getMessage()));
 			}
@@ -295,7 +316,7 @@ public class PedidoService {
 			item.setTamanho(tamanho);
 			item.setMaterial(linha.getMaterial() == null ? null : linha.getMaterial().name());
 			item.setQuantidade(linha.getQuantidade());
-			item.setPrecoUnitario(linha.getPrecoUnitario());
+			item.setPrecoUnitario(PrecoPix.aplicar(linha.getPrecoUnitario(), pctPix));
 			item.setImagem(produto.getImagemFrente());
 			pedido.adicionarItem(item);
 		}

@@ -140,7 +140,9 @@ public final class CatalogoPersonalizacao {
 						opc("geral.avaliacaoTexto", "Convite", "Sua avaliação é muito importante para o nosso crescimento e ajuda mais gente a conhecer a loja."),
 						t("geral.avaliacaoBotao", "Botão", "Avalie-nos no Google")),
 				grupo("Kit de filamentos (desconto por quantidade; cada carretel = 1 kg)",
-						opc("geral.kitFilamentoFaixas", "Faixas no formato kg:% separadas por ; (ex.: 5:5;10:10). Vazio = sem desconto", "5:5;10:10")));
+						opc("geral.kitFilamentoFaixas", "Faixas no formato kg:% separadas por ; (ex.: 5:5;10:10). Vazio = sem desconto", "5:5;10:10")),
+				grupo("Desconto no Pix (página do produto, cards e cobrança no checkout; o frete não entra)",
+						opc("geral.pixDescontoPct", "% de desconto no Pix, de 1 a 30 (0 ou vazio = sem desconto)", "5")));
 
 		CORES = List.of(
 				// Variáveis do tema: mudam tudo o que usa aquela cor

@@ -71,6 +71,8 @@ a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3
 .produto-card .preco { margin: 0; }
 
 .parcelamento { margin: 4px 0 0; font: 500 13px var(--font-body); color: var(--muted); }
+.preco-pix { margin: 4px 0 0; font: 500 13px var(--font-body); color: var(--muted); }
+.preco-pix strong { color: var(--ink); font-weight: 700; }
 
 /* Botão de favorito (coração): flutua no canto superior direito da foto, nos cards e nos detalhes */
 .produto-media-box { position: relative; }
@@ -1653,6 +1655,7 @@ body.admin-dashboard-page .adm-tabela-larga td { display: table-cell; padding: 8
 .checkout-total dt { font: 400 22px var(--font-display); text-transform: uppercase; }
 /* de paginas/checkout.css */
 .checkout-total dd { font: 800 22px var(--font-body); }
+.checkout-total-pix dt, .checkout-total-pix dd { color: var(--ink); font-weight: 700; }
 /* de paginas/checkout.css */
 .checkout-resumo { background: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, .06); }
 /* de paginas/checkout.css */

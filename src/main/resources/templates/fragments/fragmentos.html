@@ -762,6 +762,11 @@
             <span th:text="${'R$ ' + #numbers.formatDecimal(produto.precoComDescontoOutlet, 1, 'POINT', 2, 'COMMA')}"></span>
         </p>
 
+        <!-- Preço no Pix: mesmo cálculo do servidor que o checkout cobra (PedidoService.precoPix); some com 0% -->
+        <th:block th:with="pix=${@pedidoService.precoPix(produto)}">
+            <p class="preco-pix" th:if="${pix != null}"><strong th:text="${'R$ ' + #numbers.formatDecimal(pix, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong> no Pix</p>
+        </th:block>
+
         <!-- Parcelamento calculado só quando o preço é numérico (BigDecimal, Double...) -->
         <p class="parcelamento" th:if="${recursos.mostraParcelamento() and produto.preco instanceof T(java.lang.Number)}"
            th:text="${txt['geral.cardParcelamento']} + ' R$ ' + ${#numbers.formatDecimal((produto.precoComDescontoOutlet) / recursos.parcelas(), 1, 'POINT', 2, 'COMMA')}"></p>
