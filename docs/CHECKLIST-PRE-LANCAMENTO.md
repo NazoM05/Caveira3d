@@ -118,6 +118,16 @@
   link do Google é o perfil oficial da loja.
   Quem fornece: **cliente** (fotos/autorizações e perfil).
 
+- [ ] **Vídeo do ambiente em "Venha nos visitar" é de terceiro** — vídeo do
+  @whelixd (reel https://www.instagram.com/reel/DhBlbo1Sf9n/), editado pelo Muse,
+  com crédito na seção; o letreiro que aparece nele é "3D STORE", não o da Caveira 3D.
+  Onde: `static/img/ambiente-loja.mp4` e `ambiente-loja-poster.jpg`, `berzerk.html`
+  (`.visita-video`, `.visita-credito`).
+  Antes do lançamento: confirmar por escrito a autorização do @whelixd e
+  substituir por vídeo próprio da loja (tirando o crédito junto); sem vídeo
+  próprio, remover o vídeo e deixar só a foto da fachada.
+  Quem fornece: **cliente/loja** (vídeo), Thiago (autorização).
+
 ## 4. Condições comerciais de teste
 
 - [ ] **Desconto no Pix de 5% "só pra testar"** — decisão de teste do Thiago em

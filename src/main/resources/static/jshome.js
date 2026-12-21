@@ -568,3 +568,18 @@ iniciarNovidades(document);
         if (principal()) carregar(window.location.href, { semHistorico: true });
     });
 })();
+
+// ===== Vídeo do ambiente em "Venha nos visitar": toca só visível e sem movimento reduzido =====
+(function () {
+    const video = document.querySelector('.visita-video');
+    if (!video) return;
+    const reduzir = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    // Vídeo que não carrega sai de cena e deixa a foto da fachada por baixo
+    video.querySelector('source')?.addEventListener('error', function () { video.remove(); });
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entradas) {
+        const parado = reduzir.matches || document.documentElement.hasAttribute('data-acess-animacoes');
+        if (entradas[0].isIntersecting && !parado) video.play()?.catch(function () {});
+        else video.pause();
+    }, { threshold: 0.25 }).observe(video);
+})();
