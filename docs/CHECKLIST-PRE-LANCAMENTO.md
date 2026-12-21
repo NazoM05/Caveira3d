@@ -91,7 +91,7 @@
 - [ ] **Estoque fictício gerado por fórmula** — quantidades calculadas do id do
   produto (2 a 25; outlet 1 a 5), aplicadas uma vez por banco. Onde:
   `data.sql`, bloco `estoque-dog-v1` (`produto_estoque`).
-  Substituir por: estoque real contado, por tamanho; zerar o que não existe.
+  Substituir por: estoque real contado, por tamanho; zerar o que não existe. Atenção: a página do produto agora exibe esse estoque ("últimas X unidades — pronta entrega" / "Pronta entrega", tarefa 5 da Fase 2), então quantidade fictícia vira promessa visível ao cliente.
   Quem fornece: **cliente/loja**.
 - [ ] **Ficha técnica genérica das peças** — peso, tempo, camada, preenchimento
   e dimensões iguais para toda estátua/busto/miniatura. Onde: `data.sql`,
