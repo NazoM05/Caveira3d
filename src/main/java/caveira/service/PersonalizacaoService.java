@@ -94,6 +94,8 @@ public class PersonalizacaoService {
 		lidos.replace("geral.rodapeWhatsapp", "WhatsApp (51) 99913-3678 · apenas mensagens", "WhatsApp (51) 99913-3678");
 		lidos.replace("pg.detalhes.item3", "Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678 (apenas mensagens).",
 				"Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678.");
+		// Grafia da rua confirmada pelo Thiago (2026-12-21): "Botafogo", tudo junto, também em textos já salvos
+		lidos.replaceAll((chave, valor) -> valor.replace("Bota Fogo", "Botafogo"));
 		aplicar(lidos);
 	}
 

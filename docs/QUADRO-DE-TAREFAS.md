@@ -12,6 +12,11 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 
 1. **Etapa D** — Muse: detalhes do vídeo (`feat/detalhes-video`) — agora nasce da `master`
 
+Ordem de merge em 2026-12-21 (fim da manhã): não havia PR aberto quando a branch
+`feat/claude-visita-video-esquerda-botafogo` nasceu da `master` (`20b0c6a`, depois dos PRs #60–#63). Ela é o único
+PR aberto da rodada e pode entrar direto; o próximo PR que mexer em `berzerk.html`/`home.css` ou na seção
+"Venha nos visitar" deve nascer dela (ou da `master` depois do merge).
+
 ## Tarefas
 
 | Tarefa | Responsável | Branch / PR | Status | Próximo passo |
@@ -36,8 +41,9 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Botões de ação azuis (desconto continua vermelho) | Muse | `feat/muse-botoes-azuis` | 🟢 na master (PR #49) | — |
 | Selo de desconto vermelho também nos cards (outlet/home/catálogo/busca) | Muse | `feat/muse-selo-desconto-vermelho-v3` | 🟡 implementado, validação pendente | Thiago revisar CI e mergear; decisão dele em 2026-12-21 |
 | **Pré-lançamento: tirar todo conteúdo genérico/de protótipo** | Thiago + cliente (dados reais) | `feat/muse-checklist-pre-lancamento` | 🔴 **bloqueante antes de subir o site final** | Cumprir [CHECKLIST-PRE-LANCAMENTO.md](CHECKLIST-PRE-LANCAMENTO.md) item a item; site atual é protótipo/apresentação, conteúdo de exemplo (ex.: seminovo/outlet do PR #51) só pode ficar até lá |
-| Visual Versão G (branco + azul vivo #2B5CFF + acento ciano, decisão do Thiago) | Muse | `feat/muse-visual-versao-g` | 🟡 implementado, validação pendente | Thiago revisar CI/prints e mergear **depois dos PRs #64 e #65**, resolvendo registros/`v=` |
-| Vídeo do ambiente em "Venha nos visitar" (vídeo do @whelixd editado pelo Muse, provisório) | Claude (edição: Muse) | `feat/claude-video-ambiente-visita` | 🟡 implementado, validação pendente | Thiago revisar CI e mergear **depois do PR #60** (mesmos arquivos da home); autorização do @whelixd e vídeo próprio no checklist de pré-lançamento |
+| Visual Versão G (branco + azul vivo #2B5CFF + acento ciano, decisão do Thiago) | Muse | `feat/muse-visual-versao-g` | 🟡 implementado, validação pendente | Thiago aprovou merge após #64 (mergeado) e fechamento do #65; registros/`v=` combinados |
+| Vídeo do ambiente em "Venha nos visitar" (vídeo do @whelixd editado pelo Muse, provisório) | Claude (edição: Muse) | `feat/claude-video-ambiente-visita` | 🟢 na master (PR #61) | Autorização do @whelixd e vídeo próprio no checklist de pré-lançamento |
+| "Venha nos visitar": vídeo na extrema esquerda, texto ao lado (PC e celular) + rua "Botafogo" | Claude | `feat/claude-visita-video-esquerda-botafogo` | 🟡 implementado, validação pendente | Thiago revisar CI/prints e mergear (sem conflito com PR aberto) |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 
