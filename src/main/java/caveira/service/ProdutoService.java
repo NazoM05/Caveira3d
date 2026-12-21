@@ -262,6 +262,21 @@ public class ProdutoService {
 		return r;
 	}
 
+	/** Marcas com produtos ativos na loja, agrupadas pelas categorias em que estão disponíveis. */
+	public Map<String, String> categoriasPorMarcaAtivas() {
+		Map<String, java.util.TreeSet<String>> categorias = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+		for (String marca : produtoRepository.marcasDeImpressora()) {
+			categorias.computeIfAbsent(marca, k -> new java.util.TreeSet<>()).add(Categoria.IMPRESSORA.name());
+		}
+		for (Object[] linha : produtoRepository.materiaisEMarcasDeFilamento()) {
+			String marca = (String) linha[1];
+			categorias.computeIfAbsent(marca, k -> new java.util.TreeSet<>()).add(Categoria.FILAMENTO.name());
+		}
+		Map<String, String> resultado = new LinkedHashMap<>();
+		categorias.forEach((marca, grupos) -> resultado.put(marca, String.join(" ", grupos)));
+		return resultado;
+	}
+
 	/** Marcas já cadastradas (ordem alfabética), para escolher no cadastro do produto. */
 	public List<String> marcas() {
 		return produtoRepository.marcas();

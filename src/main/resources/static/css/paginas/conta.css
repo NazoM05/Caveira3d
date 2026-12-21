@@ -1,0 +1,239 @@
+/* =====================================================================
+   paginas/conta.css — Caveira 3D
+   Area do usuario compartilhada: login/criar conta/senha, campos de conta,
+   sidebar da conta, cartoes salvos e enderecos. Carregado como "comum" nas
+   paginas da conta, checkout, carteira, perfil e meus pedidos.
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+/* ---------- Login ---------- */
+.login { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+.login-marca { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px 24px 32px; background: var(--primary-color); color: var(--primary-contrast); }
+.login-logo { align-self: flex-start; display: block; }
+.login-logo img { display: block; height: 36px; width: auto; max-width: 100%; }
+.login-titulo { margin: 0; font: 400 clamp(44px, 12vw, 88px)/1 var(--font-display); letter-spacing: .01em; text-transform: uppercase; }
+.login-area { display: grid; place-items: center; padding: 32px 20px 48px; }
+.login-form { width: 100%; max-width: 400px; display: flex; flex-direction: column; }
+.login-form h2 { margin: 0 0 24px; font: 400 clamp(32px, 7vw, 44px)/1 var(--font-display); text-transform: uppercase; }
+.login-form label { margin-bottom: 6px; font: 600 13px var(--font-body); }
+.login-form input {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 14px;
+    background: var(--soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 500 15px var(--font-body);
+    transition: border-color .15s, background .15s;
+}
+.login-form input:focus { outline: none; border-color: var(--ink); background: #fff; }
+/* Mostrar/ocultar senha (ver-senha.js): o olho fica dentro do campo, à direita */
+.login-form .campo-senha { position: relative; display: block; margin-bottom: 18px; }
+.login-campo .campo-senha { margin-bottom: 6px; }
+.login-form .campo-senha input { margin-bottom: 0; padding-right: 52px; }
+.ver-senha {
+    position: absolute; top: 50%; right: 4px; transform: translateY(-50%);
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    background: none; border: 0; border-radius: 4px; color: var(--muted); cursor: pointer;
+}
+.ver-senha:hover { color: var(--ink); }
+.ver-senha:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; color: var(--ink); }
+.ver-senha[aria-pressed="true"] .ver-senha-risco { display: none; }
+.login-esqueci { align-self: flex-end; margin: -6px 0 20px; color: var(--muted); font: 500 13px var(--font-body); text-decoration: underline; }
+.login-esqueci:hover { color: var(--ink); }
+.login-btn {
+    width: 100%;
+    padding: 15px 12px;
+    background: var(--primary-color);
+    color: var(--primary-contrast);
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    font: 800 13px var(--font-body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+.login-btn:hover,
+.login-btn:focus-visible { background: #fff; color: var(--ink); }
+.login-cadastro { margin: 22px 0 0; text-align: center; color: var(--muted); font: 500 14px var(--font-body); }
+.login-cadastro a { color: var(--ink); font-weight: 600; text-decoration: underline; }
+.login-voltar { align-self: center; margin-top: 28px; padding-bottom: 3px; color: var(--ink); border-bottom: 2px solid var(--primary-color); font: 800 11px var(--font-body); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.login-erro, .login-info { margin: 0 0 18px; padding: 12px 14px; border-radius: 4px; font: 600 13px var(--font-body); }
+.login-erro { background: var(--primary-color); color: var(--primary-contrast); }
+.login-info { background: var(--soft); color: var(--ink); }
+/* ---------- Conta: campos com erro/ajuda (criar conta e perfil) e dados do perfil ---------- */
+.login-campo { display: flex; flex-direction: column; margin-bottom: 18px; }
+.login-campo input { margin-bottom: 6px; }
+/* Aceite dos termos no cadastro: caixinha ao lado do texto (não herda o visual dos campos de texto) */
+.login-form .login-aceite-rotulo { display: flex; align-items: flex-start; gap: 10px; font: 500 13px/1.5 var(--font-body); color: var(--ink); cursor: pointer; }
+.login-form .login-aceite-rotulo input { flex: 0 0 auto; width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; border-radius: 4px; accent-color: var(--ink); cursor: pointer; }
+.login-form .login-aceite-rotulo a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+.campo-erro { margin: 0; color: #b3202a; font: 600 12px var(--font-body); }
+.campo-ajuda { margin: 0; color: var(--muted); font: 500 12px var(--font-body); }
+input[aria-invalid="true"] { border-color: #b3202a; }
+.perfil-container { max-width: 920px; }
+.cadastro-campo[hidden] { display: none; }
+.perfil-dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin: 0; }
+.perfil-dados dt { margin: 0 0 4px; color: var(--muted); font: 800 11px var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.perfil-dados dd { margin: 0; font: 600 15px var(--font-body); overflow-wrap: anywhere; }
+@media (max-width: 600px) { .perfil-dados { grid-template-columns: 1fr; } }
+
+/* Modal de zoom da galeria (frente, verso, modelo e guia de tamanhos) */
+.detalhes-imagem img { cursor: zoom-in; }
+.detalhes-ampliar {
+    position: absolute; right: 10px; bottom: 10px;
+    padding: 6px 12px; border: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .92); color: var(--ink);
+    font: 800 11px var(--font-body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+}
+.detalhes-ampliar:hover { background: #fff; }
+body.zoom-aberto { overflow: hidden; }
+.zoom-modal {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 24px; background: rgba(0, 0, 0, .86);
+}
+.zoom-modal[hidden] { display: none; }
+.zoom-figura { margin: 0; max-width: min(92vw, 900px); max-height: 92vh; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.zoom-figura img { max-width: 100%; max-height: 82vh; object-fit: contain; background: #fff; border-radius: 6px; cursor: zoom-out; }
+.zoom-figura figcaption { color: #fff; font: 800 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.zoom-fechar, .zoom-nav {
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff;
+    cursor: pointer; line-height: 1; transition: background .15s;
+}
+.zoom-fechar:hover, .zoom-nav:hover { background: rgba(255, 255, 255, .32); }
+.zoom-fechar { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; font-size: 28px; }
+.zoom-nav { flex: none; width: 48px; height: 48px; font-size: 34px; }
+.zoom-nav[hidden] { display: none; }
+@media (max-width: 600px) {
+    .zoom-modal { padding: 12px; gap: 4px; }
+    .zoom-nav { width: 36px; height: 36px; font-size: 26px; }
+}
+/* =====================================================================
+   7. Área do usuário: sidebar e página Meus pedidos (meus-pedidos.html)
+   Mobile-first: o padrão vale para telas estreitas; os @media min-width
+   só ampliam o layout. Cores vêm das variáveis do tema.
+   ===================================================================== */
+
+/* --- Sidebar: título e item ativo da área do usuário --- */
+.sidebar-conta-titulo { margin: 0 0 4px; padding: 0 28px; color: var(--primary-faint); font: 800 10px var(--font-body); letter-spacing: .22em; text-transform: uppercase; }
+/* --- Sidebar: grupo "Geral" (primeiro grupo do menu: sem linha de topo) --- */
+.sidebar-geral { margin-top: 0; padding-top: 0; border-top: 0; }
+.sidebar nav .sidebar-conta a.sidebar-conta-link.sidebar-conta-ativo { color: var(--primary-contrast); }
+@media (max-width: 640px) {
+    .sidebar-conta-titulo { padding-inline: 22px; font-size: 9px; }
+}
+/* Pagamento com cartão: campos digitados na própria loja (checkout e tela do pedido) */
+.cartao-detalhe { flex-wrap: wrap; }
+.cartao-corpo { min-width: 0; flex: 1; }
+.cartao-campos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 16px; margin-top: 14px; }
+.cartao-c-numero { grid-column: span 4; }
+.cartao-c-nome { grid-column: span 2; }
+.cartao-c-validade, .cartao-c-cvv { grid-column: span 1; }
+.cartao-bandeira { margin-left: 6px; color: var(--muted); font-weight: 700; text-transform: none; letter-spacing: 0; }
+.cartao-cvv-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+.cartao-cvv-wrap input { width: 100%; padding-right: 46px !important; }
+.cartao-cvv-toggle { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 5px; color: var(--muted); background: transparent; cursor: pointer; }
+.cartao-cvv-toggle:hover, .cartao-cvv-toggle:focus-visible { color: var(--ink); background: var(--surface-2, rgba(127,127,127,.12)); }
+.cartao-cvv-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.cartao-cvv-olho { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cartao-seguranca { display: block; margin-top: 12px; }
+.cartao-parcelas { margin-top: 14px; max-width: 460px; }
+.cartao-parcelas select { width: 100%; min-height: 44px; }
+.cartao-parcelas .campo-ajuda { margin-top: 6px; }
+.cartao-pedido-form { margin-top: 14px; }
+.cartao-pedido-form .btn-comprar { margin-top: 16px; }
+.cartao-campos[hidden] { display: none; }
+
+/* Cartões salvos: lista na carteira e escolha no checkout */
+.cartoes-salvos { display: grid; gap: 10px; margin-top: 14px; }
+.cartao-opcao { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.cartao-opcao:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.cartao-opcao input { flex: none; margin: 0; }
+.cartao-opcao-vencido { opacity: .6; cursor: not-allowed; }
+.cartao-opcao-info, .cartao-salvo-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.cartao-opcao-info small, .cartao-salvo-info small { color: var(--muted); }
+.cartao-tag { flex: none; padding: 3px 9px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--ink); border-radius: 999px; }
+.cartao-tag-alerta { background: #b3261e; }
+
+.carteira-cartoes .cartoes-lista { display: grid; gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
+.cartao-salvo { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.cartao-salvo-vencido { opacity: .75; }
+.cartao-salvo-marca { flex: none; font-size: 1.6rem; line-height: 1; }
+.cartao-salvo-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.cartao-salvo-acoes form { margin: 0; }
+.cartao-btn { min-height: 38px; padding: 0 14px; font: inherit; font-size: .85rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
+.cartao-btn:hover { border-color: var(--ink); }
+.cartao-btn-perigo { color: #b3261e; }
+.cartao-novo { margin-top: 18px; }
+.cartao-novo summary { display: inline-block; padding: 10px 16px; font-weight: 700; border: 1px dashed var(--ink); border-radius: 5px; cursor: pointer; }
+.cartao-novo[open] summary { margin-bottom: 14px; }
+.cartao-padrao-check { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.carteira-aviso-ok { margin: 12px 0 0; padding: 10px 14px; color: #1b5e20; background: #e8f5e9; border-radius: 5px; }
+.carteira-nota { margin-top: 14px; color: var(--muted); }
+@media (max-width: 640px) {
+    .cartao-salvo-acoes { width: 100%; margin-left: 0; }
+}
+@media (max-width: 640px) {
+    .cartao-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cartao-c-numero, .cartao-c-nome { grid-column: span 2; }
+}
+/* =====================================================================
+   Perfil > Meus endereços (vários endereços, etiquetas e endereço padrão) e lista no checkout
+   ===================================================================== */
+.enderecos-box .cadastro-titulo { margin-bottom: 6px; }
+.enderecos-box > .adm-sub { margin: 0 0 18px; }
+.enderecos-lista { display: grid; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+.endereco-item { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.endereco-item-padrao { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+.endereco-item-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 260px; }
+.endereco-item-info strong { overflow-wrap: anywhere; }
+.endereco-item-info small { color: var(--muted); overflow-wrap: anywhere; }
+.endereco-item-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.endereco-item-tags:empty { display: none; }
+.endereco-tag { color: var(--ink); background: transparent; border: 1px solid var(--ink); }
+.endereco-novo .cadastro-form { margin-top: 4px; }
+.endereco-padrao-campo { justify-content: flex-end; padding-bottom: 12px; }
+.endereco-padrao-campo .cartao-padrao-check { margin-top: 0; font-weight: 600; }
+.endereco-novo #cepStatus:empty { display: none; }
+
+.checkout-enderecos-salvos { display: flex; flex-direction: column; gap: 8px; margin: 0 0 22px; padding: 14px 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; }
+.checkout-enderecos-salvos label { font-weight: 700; }
+.checkout-enderecos-salvos select { width: 100%; }
+
+:root[data-theme="dark"] .endereco-item { background: #1e1e1e; border-color: #383838; }
+:root[data-theme="dark"] .endereco-item-padrao { border-color: #ededed; box-shadow: inset 3px 0 0 #ededed; }
+:root[data-theme="dark"] .endereco-tag { color: #ededed; border-color: #ededed; }
+:root[data-theme="dark"] .checkout-enderecos-salvos { background: #1e1e1e; border-color: #383838; }
+
+@media (max-width: 640px) {
+    .endereco-item .cartao-salvo-acoes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-left: 0; }
+    .endereco-item .cartao-salvo-acoes .endereco-acao-padrao { grid-column: 1 / -1; }
+    .endereco-item .cartao-salvo-acoes .cartao-btn { width: 100%; }
+    .endereco-padrao-campo { padding-bottom: 0; }
+}
+/* Ícones da navegação e dos cartões da área do usuário */
+.sidebar nav .sidebar-conta-link .adm-ico { flex:0 0 21px; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+.sidebar nav .sidebar-conta-link { display:flex; align-items:center; gap:14px; }
+
+.sidebar nav .sidebar-conta-link span { min-width:0; }
+.usuario-secao-titulo { display:flex; align-items:center; gap:11px; }
+.usuario-secao-icone { flex:none; width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.usuario-card-icone { display:grid; flex:0 0 44px; width:44px; height:44px; place-items:center; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--soft); }
+.usuario-card-icone svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.endereco-item .usuario-card-icone { align-self:center; }
+.cartao-salvo-marca { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--soft); }
+.cartao-salvo-marca svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.carteira-saldo { position:relative; }
+.carteira-saldo-icone { position:absolute; top:18px; right:20px; border-color:#ffffff55; color:inherit; background:#ffffff18; }
+.carteira-saldo-icone svg { width:25px; height:25px; }
+@media (max-width:600px) {
+  .endereco-item .usuario-card-icone { flex-basis:38px; width:38px; height:38px; }
+  .cartao-salvo-marca { flex-basis:38px; width:38px; height:38px; }
+  .carteira-saldo-icone { top:12px; right:12px; }
+}

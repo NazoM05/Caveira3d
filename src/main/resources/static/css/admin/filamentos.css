@@ -1,0 +1,16 @@
+/* =====================================================================
+   admin/filamentos.css — Caveira 3D
+   Admin > Filamentos: estoque de carreteis.
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+.fil-cor { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); background: var(--cor, #ccc); vertical-align: -2px; }
+.fil-barra { display: block; width: 100%; max-width: 180px; height: 8px; margin-bottom: 4px; border-radius: 999px; background: rgba(0,0,0,.08); overflow: hidden; }
+.fil-barra i { display: block; height: 100%; width: var(--pct, 0%); background: #2e8b57; border-radius: inherit; }
+.fil-acabando .fil-barra i { background: #c62828; }
+.fil-alerta { margin-left: 6px; color: #c62828; font-style: normal; font-weight: 700; font-size: 12px; }
+.fil-ajuste { display: flex; gap: 6px; align-items: center; }
+.fil-ajuste input { width: 120px; }
+.fil-novo { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; align-items: end; margin-bottom: 40px; }
+.fil-novo label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }

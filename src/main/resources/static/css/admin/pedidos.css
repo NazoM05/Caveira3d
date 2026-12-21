@@ -1,0 +1,125 @@
+/* =====================================================================
+   admin/pedidos.css — Caveira 3D
+   Admin > Pedidos: lista, acompanhamento, historico e trocas.
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+/* ==========================================================
+   Admin: aba Pedidos (lista + acompanhamento)
+   ========================================================== */
+.status-pedido {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font: 800 10px var(--font-body);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+.status-pedido-aguardando { background: #FFF3BF; color: #5C4400; border-color: #E0B000; }
+.status-pedido-pago { background: #DBEAFE; color: #1E3A8A; border-color: #93C5FD; }
+.status-pedido-separacao { background: #EDE9FE; color: #4C1D95; border-color: #C4B5FD; }
+.status-pedido-separado { background: #FFEDD5; color: #7C2D12; border-color: #FDBA74; }
+.status-pedido-enviado { background: var(--primary-color); color: var(--primary-contrast); }
+.status-pedido-entregue { background: #DCFCE7; color: #14532D; border-color: #86EFAC; }
+.status-pedido-cancelado { background: #fff; color: #b3202a; border-color: #b3202a; text-decoration: line-through; }
+
+.pedidos-codigo { color: var(--ink); font: 800 14px var(--font-body); letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+.pedidos-codigo:hover { text-decoration: underline; }
+.pedidos-data { white-space: nowrap; color: var(--muted); font-size: 13px !important; }
+.pedidos-col-num { text-align: center !important; }
+.pedidos-tabela .listagem-col-nome { display: block; }
+
+.pedido-admin-rotulo { margin: 0 0 6px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+.pedido-admin-codigo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; letter-spacing: .02em; }
+.pedido-admin-totais { margin-top: 16px; }
+.pedido-admin .adm-topo { align-items: flex-start; }
+
+.pedido-admin-campos { display: flex; flex-direction: column; gap: 8px; }
+.pedido-admin-campos .adm-rotulo { margin-top: 6px; }
+.pedido-admin-campos .adm-campo {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 500 14px var(--font-body);
+    resize: vertical;
+}
+.pedido-admin-campos .adm-campo:focus { outline: none; border-color: var(--ink); }
+.pedido-admin-campos .adm-campo:disabled { color: var(--muted); background: var(--soft); }
+.pedido-admin-campos .btn-comprar { margin-top: 10px; }
+
+.pedido-historico { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.pedido-historico li { position: relative; padding: 0 0 18px 22px; border-left: 2px solid var(--line); margin-left: 6px; }
+.pedido-historico li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.pedido-historico li::before { content: ""; position: absolute; left: -7px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary-color); }
+.pedido-historico-meta { margin: 6px 0 0; font: 500 12px var(--font-body); color: var(--muted); }
+.pedido-historico-meta strong { color: var(--ink); }
+.pedido-historico-obs { margin: 6px 0 0; font: 500 14px/1.5 var(--font-body); color: var(--ink); white-space: pre-line; }
+
+/* Tela do cliente: código do pedido em destaque */
+.pedido-codigo-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 6px; padding: 12px 22px; border: 2px dashed var(--primary-color); border-radius: 6px; background: #fff; }
+.pedido-codigo-box small { font: 800 10px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pedido-codigo { font: 800 22px var(--font-body); letter-spacing: .06em; color: var(--ink); }
+
+/* Painel do administrador: sem barra de anúncios (só a loja mostra) */
+.admin-ui .barra-anuncios { display: none; }
+
+/* =====================================================================
+   Histórico de alterações dos pedidos (/admin/historico)
+   ===================================================================== */
+/* Os filtros usam a barra .filtros-admin; o período abre num menu com as duas datas */
+.hist-periodo { min-width: 260px; padding: 12px; gap: 10px; }
+.hist-data { display: flex; flex-direction: column; gap: 4px; font: 700 12px var(--font-body); color: var(--muted); }
+.hist-data input { min-height: 42px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg, #fff); color: var(--ink); font: 500 14px var(--font-body); }
+.hist-periodo .filtro-aplicar { margin: 4px 0 0; }
+
+.hist-tabela td { vertical-align: top; }
+.hist-quem { font-weight: 600; }
+.hist-tabela .status-pedido { white-space: nowrap; }
+.hist-quando { white-space: nowrap; color: var(--muted); font-size: 13px !important; font-variant-numeric: tabular-nums; }
+.hist-mudanca { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hist-seta { color: var(--muted); font-weight: 800; }
+.hist-novo { color: var(--muted); font: 600 12px var(--font-body); }
+.hist-valor { font: 700 13px var(--font-body); letter-spacing: .03em; }
+.hist-vazio { color: var(--muted); }
+.hist-obs { max-width: 280px; color: var(--ink); font-size: 13px !important; white-space: pre-line; }
+.hist-tabela .listagem-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+
+/* Link do histórico completo na ficha do pedido */
+.pedido-historico-link { display: inline-block; margin-top: 14px; color: var(--ink); font: 700 13px var(--font-body); }
+
+@media (max-width: 640px) {
+    /* Cada registro vira um cartão com rótulos */
+    .listagem-tabela.hist-tabela tbody tr.hist-linha { display: block; padding: 14px; }
+    .listagem-tabela.hist-tabela tbody tr.hist-linha td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; padding: 4px 0 !important; max-width: none; }
+    .listagem-tabela.hist-tabela tbody tr.hist-linha td::before {
+        content: attr(data-rotulo);
+        font: 800 10px var(--font-body);
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-top: 3px;
+    }
+    .listagem-tabela.hist-tabela tbody tr.hist-linha + tr td { border-top: 0 !important; }
+    .listagem-tabela.hist-tabela .hist-cel { min-width: 0; }
+    .listagem-tabela.hist-tabela tbody tr.hist-linha + tr.hist-linha { border-top: 1px solid var(--line); }
+}
+
+/* Pix (Asaas) na tela do pedido */
+.pedido-pix { margin-bottom: 24px; }
+.pix-conteudo { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.pix-qr { width: 220px; height: 220px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 8px; }
+.pix-texto { flex: 1 1 260px; min-width: 0; }
+.pix-codigo { width: 100%; box-sizing: border-box; resize: none; margin: 8px 0 12px; padding: 10px; font: 500 12px/1.4 monospace; border: 1px solid var(--line); border-radius: 6px; background: #fafafa; }
+.pix-validade { margin-top: 12px; font: 500 12px var(--font-body); color: var(--muted); }
+/* Trocas e devoluções no pedido do admin: separa uma solicitação da outra */
+.adm-devolucao + .adm-devolucao { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--borda, #e5e5e5); }
+.adm-devolucao-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.adm-devolucao-acoes .adm-btn { flex: 1 1 140px; }

@@ -44,7 +44,7 @@ com as mesmas funções e a marca, o contato e o catálogo da Caveira 3D.
 | Camada | Uso |
 |---|---|
 | Back-end | Java 25, Spring Boot 4 (Web MVC, Data JPA, Security, Mail), Lombok |
-| Front-end | Thymeleaf, HTML, CSS único (`static/css/site.css`), JavaScript puro |
+| Front-end | Thymeleaf, HTML, CSS por página (`static/css/base.css` + `paginas/` + `admin/` + `ajustes-globais.css`), JavaScript puro |
 | Banco | H2 (desenvolvimento e testes), PostgreSQL (produção), Flyway (opcional) |
 | Integrações | Asaas (pagamentos), Melhor Envio (frete), Focus NFe (nota fiscal), SMTP (e-mails), ViaCEP |
 | Qualidade | JUnit 5, MockMvc, GitHub Actions (testes e subida com PostgreSQL a cada PR) |

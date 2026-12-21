@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
-    <th:block th:replace="~{fragments/css :: css}"></th:block>
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('admin/pedidos', 'admin/comum')}"></th:block>
 
     <title th:text="${txt['pg.adminPedido.titulo']} + ' ' + ${pedido.codigo} + ' - ' + ${txt['geral.nomeLoja']}">Pedido - Caveira 3D</title>
 

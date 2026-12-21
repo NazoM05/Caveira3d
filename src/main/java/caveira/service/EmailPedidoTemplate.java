@@ -12,7 +12,7 @@ import caveira.model.Pedido;
 import caveira.model.StatusPedido;
 
 /**
- * Texto dos e-mails de pedido (HTML e texto simples). E-mail não carrega o site.css, por isso o estilo é inline
+ * Texto dos e-mails de pedido (HTML e texto simples). E-mail não carrega o CSS do site, por isso o estilo é inline
  * (mesmo visual do e-mail de recuperação de senha). Todo texto vindo de cliente ou produto é escapado.
  */
 final class EmailPedidoTemplate {
