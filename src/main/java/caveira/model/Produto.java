@@ -570,5 +570,33 @@ public class Produto {
 		public String getTamanho() { return tamanho; }
 		public Integer getQuantidade() { return quantidade; }
 		public String getSituacao() { return situacao; }
+
+		/**
+		 * Texto de estoque para a página do produto, só com o que está cadastrado:
+		 * estoque baixo mostra a quantidade real, estoque normal diz pronta entrega
+		 * (unidade cadastrada em estoque) e esgotado/sem cadastro devolve null para
+		 * a página manter o texto atual. Retirada na loja não entra: depende de
+		 * confirmação do Thiago para o produto/categoria.
+		 */
+		public String getTextoPublico() {
+			if ("BAIXO".equals(situacao) && quantidade != null) {
+				return quantidade == 1 ? "Última unidade — pronta entrega"
+						: "Últimas " + quantidade + " unidades — pronta entrega";
+			}
+			return "OK".equals(situacao) ? "Pronta entrega" : null;
+		}
+	}
+
+	/** Texto público de estoque do tamanho que já vem selecionado; null mantém o texto atual da página. */
+	@Transient
+	public String getTextoEstoqueInicial() {
+		String inicial = getTamanhoInicial();
+		if (inicial == null) {
+			return null;
+		}
+		return getEstoquePorTamanho().stream()
+				.filter(l -> l.getTamanho().equals(inicial))
+				.map(EstoqueTamanho::getTextoPublico)
+				.findFirst().orElse(null);
 	}
 }

@@ -157,7 +157,7 @@
                             th:classappend="${ativo} ? 'ativo'"
                             th:disabled="${esgotado}"
                             th:title="${esgotado} ? 'Esgotado' : (${linha.situacao == 'BAIXO'} ? |Últimas ${linha.quantidade} unidades| : null)"
-                            th:attr="data-tamanho=${linha.tamanho},aria-pressed=${ativo ? 'true' : 'false'}">M</button>
+                            th:attr="data-tamanho=${linha.tamanho},data-estoque-texto=${linha.textoPublico},aria-pressed=${ativo ? 'true' : 'false'}">M</button>
                 </div>
                 <p class="detalhes-sem-tamanho" th:if="${produto.tamanhoInicial == null}">Nenhum tamanho disponível no momento.</p>
 
@@ -185,7 +185,9 @@
                             <option value="3">3 unidades</option>
                             <option value="4">4 unidades</option>
                         </select>
-                        <span class="detalhes-estoque" th:text="${produto.tamanhoInicial != null} ? ${txt['pg.detalhes.estoque']} : ${txt['pg.detalhes.esgotado']}">Estoque disponível</span>
+                        <!-- Estoque real do tamanho selecionado (jshome.js atualiza ao trocar): baixo mostra a
+                             quantidade cadastrada, normal diz pronta entrega; sem cadastro/esgotado mantém o texto atual -->
+                        <span class="detalhes-estoque" role="status" th:text="${produto.textoEstoqueInicial != null} ? ${produto.textoEstoqueInicial} : (${produto.tamanhoInicial != null} ? ${txt['pg.detalhes.estoque']} : ${txt['pg.detalhes.esgotado']})">Estoque disponível</span>
                     </div>
 
                     <div class="detalhes-botoes">
@@ -413,7 +415,7 @@
         <button type="button" class="zoom-nav zoom-prox" id="zoomProx" aria-label="Próxima foto">&#8250;</button>
     </div>
 
-    <script th:src="@{/jshome.js(v=15)}"></script>
+    <script th:src="@{/jshome.js(v=16)}"></script>
     <script th:src="@{/js/frete-produto.js(v=1)}" defer></script>
 </body>
 </html>
