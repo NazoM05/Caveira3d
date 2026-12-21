@@ -25,6 +25,14 @@
     </div>
 
     <main class="institucional">
+        <nav class="institucional-menu" aria-label="Páginas institucionais">
+            <a th:href="@{/sobre}" th:classappend="${paginaInstitucional == 'sobre'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'sobre'} ? 'page'" th:text="${txt['geral.rodapeSobre']}">Sobre nós</a>
+            <a th:href="@{/frete-e-entrega}" th:classappend="${paginaInstitucional == 'frete'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'frete'} ? 'page'" th:text="${txt['geral.rodapeFrete']}">Frete e Entrega</a>
+            <a th:href="@{/trocas-e-devolucoes}" th:classappend="${paginaInstitucional == 'trocas'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'trocas'} ? 'page'" th:text="${txt['geral.rodapeTrocas']}">Trocas e Devoluções</a>
+            <a th:href="@{/politica-de-privacidade}" th:classappend="${paginaInstitucional == 'privacidade'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'privacidade'} ? 'page'" th:text="${txt['geral.rodapePrivacidade']}">Política de Privacidade</a>
+            <a th:href="@{/guia-de-filamentos}" th:classappend="${paginaInstitucional == 'guia'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'guia'} ? 'page'">Guia de filamentos</a>
+            <a th:href="@{/termos-e-condicoes}" th:classappend="${paginaInstitucional == 'termos'} ? 'atual'" th:attr="aria-current=${paginaInstitucional == 'termos'} ? 'page'" th:text="${txt['geral.rodapeTermos']}">Termos e Condições</a>
+        </nav>
         <article class="institucional-texto">
             <header class="inst-page-head"><p class="institucional-kicker">Guia</p><h1 class="adm-titulo">Qual filamento usar?</h1><p class="institucional-lead">PLA, PETG e PLA Silk lado a lado: o que cada um faz bem, onde ele não é a melhor escolha e como guardar o rolo para ele durar.</p></header>
 
