@@ -564,6 +564,14 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   outro resolvendo os registros. Teste: `ModelosTests` (texto público por situação). Arquivos:
   `model/Produto.java`, `templates/detalhes.html`, `static/jshome.js`, `ModelosTests.java`. Status:
   🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/muse-estoque-exibido`.
+- 2026-12-21 — Claude (pedido do responsável, ao Claude; briefing da tarefa 3 da Fase 2, sugerida ao Grok, feita em
+  `feat/claude-specs-produto`): **especificações técnicas** de impressora e filamento. Campo opcional
+  `Produto.especificacoes` (até 1000 caracteres, uma por linha "Rótulo: valor"; aparado em
+  `ProdutoService.aparaEspecificacoes`: sem linhas vazias, até 20 linhas de 120 caracteres), textarea no cadastro e na
+  edição do produto (`campos-produto :: impressao3d`, logo abaixo da ficha) e seção aberta "Especificações técnicas" na
+  página do produto (`detalhes.html`, `.detalhes-specs`: rótulo/valor em duas colunas, uma no celular; linha sem ":"
+  ocupa a largura). Sem cadastro, a página não muda. Nenhuma especificação foi preenchida (dados reais são da loja).
+  Migração `V20__produto_especificacoes.sql` (`add column if not exists`). Teste: `EspecificacoesProdutoTests`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 

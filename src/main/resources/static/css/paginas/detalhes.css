@@ -475,3 +475,13 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
     font-weight: 700;
 }
 .detalhes-condicao p { margin: 5px 0 0; }
+
+/* Especificações técnicas (impressora/filamento): lista rótulo/valor, legível no celular */
+.detalhes-specs dl { margin: 0; border-top: 1px solid var(--line); }
+.detalhes-specs dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.detalhes-specs dt { color: var(--muted); font-size: 14px; }
+.detalhes-specs dd { margin: 0; color: var(--ink); font-size: 14px; font-weight: 600; }
+.detalhes-specs dd.detalhes-specs-livre { grid-column: 1 / -1; font-weight: 500; }
+@media (max-width: 640px) {
+    .detalhes-specs dl > div { grid-template-columns: 1fr; }
+}
