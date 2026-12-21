@@ -3,6 +3,10 @@
 Projeto: loja Spring Boot + Thymeleaf (Caveira 3D).
 Leia este arquivo **antes de qualquer alteração visual**.
 
+Trabalho dividido entre IAs (Muse, Claude, Grok, ChatGPT): papéis, fluxo, templates de
+briefing/relatório e ordem de merge em `docs/COORDENACAO-IAS.md`; tarefas e responsáveis em
+`docs/QUADRO-DE-TAREFAS.md`. Uma tarefa = uma branch `feat/<ia>-<slug>` = um PR; merge é do Thiago.
+
 ## Regra principal: CSS quebrado por página (desde 2026-12-21)
 
 O CSS **não** é mais centralizado num arquivo só. Cada página carrega, nesta ordem
@@ -251,6 +255,14 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   por `CssPorPaginaTests`. Refactor sem mudança visual intencional: nenhuma regra foi reescrita, só movida
   de arquivo, e a cascata (mesmo seletor/propriedade) foi conferida página a página contra o arquivo antigo.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR). Branch `feat/css-por-pagina`.
+
+- 2026-12-21 — Sistema de coordenação das IAs (pedido do responsável): `docs/COORDENACAO-IAS.md`
+  (papéis de Thiago/Muse/Claude/Grok/ChatGPT, regras, fluxo, templates de briefing e de relatório,
+  checklist de revisão e o caso real PR #7 do Grok empilhado com o PR #8 do Muse),
+  `docs/QUADRO-DE-TAREFAS.md` (pilha atual, ordem de merge, fases seguintes com sugestão de IA e
+  briefing pronto para o Claude) e template de issue `.github/ISSUE_TEMPLATE/tarefa-ia.md`.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão do PR). Branch
+  `feat/coordenacao-ias`, empilhada sobre `feat/css-por-pagina`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
