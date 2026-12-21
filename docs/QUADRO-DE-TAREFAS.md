@@ -26,7 +26,7 @@ Merge é sempre do Thiago, nesta ordem:
 | Detalhes do vídeo (navbar, scrollbar, animações, footer…) | Muse | `feat/detalhes-video` | ⬜ na fila | Auditar os 9 itens e implementar o que faltar, PR sobre a Etapa B |
 | Recorte do texto da logo (miolo das letras, serrilhado, letra preta no tema claro) | Claude | `feat/claude-logo-texto-recorte` | 🟡 aguardando CI/revisão | Merge depois da pilha atual (base `feat/coordenacao-ias`) |
 | Fundo preto abaixo do rodapé no celular | Claude | `feat/claude-rodape-mobile` | 🟡 aguardando CI/revisão | Merge depois da pilha atual |
-| Fase 2: fotos reais e página do produto completa (Pix, frete por CEP, especificações) | não atribuída | — | ⬜ | Sugestão: **Claude** — tarefa delimitada, mexe em template/serviço/testes; briefing pronto abaixo |
+| Fase 2: fotos reais e página do produto completa (Pix, frete por CEP, especificações) | Claude (recorte inicial) | `feat/claude-produto-pix-garantia` | 🟡 garantia + informações abertas; 🔴 Pix sem desconto definido | Sugestão: **Claude** — tarefa delimitada, mexe em template/serviço/testes; briefing pronto abaixo |
 | Fase 3: navegação e catálogo (filtros, ordenação, header consistente) | não atribuída | — | ⬜ | Sugestão: **Grok** — já mexeu no topo/logo, conhece a barra; ou ChatGPT para a parte de filtros |
 | Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | não atribuída | — | ⬜ | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
 | Fase 5: infra e polimento (domínio próprio, velocidade, SEO, teste mobile) | não atribuída | — | ⬜ | Sugestão: **Muse** — envolve deploy/Render e conferência geral; domínio depende de decisão/compra do Thiago |

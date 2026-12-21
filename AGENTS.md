@@ -287,6 +287,15 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `ajustes-globais.css`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR).
   Branch `feat/claude-rodape-mobile`, empilhada sobre `feat/coordenacao-ias`.
 
+- 2026-12-21 — Claude (Fase 2, recorte inicial do quadro): campo opcional **Garantia / assistência** no cadastro
+  do produto (`Produto.garantia`, até 80 caracteres, aparado em `ProdutoService.validarFicha`), mostrado na página do
+  produto só quando preenchido; "O que você precisa saber" agora vem aberto. Migração `V19__produto_marca_garantia.sql`
+  (também cria `produto.marca`, que faltava para o perfil prod com Flyway). **Preço no Pix não feito:** a loja não tem
+  desconto no Pix em lugar nenhum (nem no checkout); mostrar um preço de Pix sem o checkout cobrar esse valor seria
+  enganoso, e o briefing proíbe mexer no checkout — fica 🔴 bloqueado até decidirem o desconto e ele valer no checkout.
+  Testes: `ImpressaoRecursosTests` (garantia some sem cadastro, aparece com cadastro, informações abertas, campo
+  aparado/limitado). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-produto-pix-garantia`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
