@@ -453,3 +453,90 @@
 @media (max-width: 760px) { .trabalhos { margin-bottom: 36px; } .trabalhos-grade { grid-template-columns: 1fr; gap: 16px; } .trabalho-card { display: grid; grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); align-items: stretch; } .trabalho-card img { height: 100%; min-height: 132px; aspect-ratio: auto; } .trabalho-conteudo { align-self: center; padding: 12px; } }
 @media (min-width: 761px) and (max-width: 1050px) { .trabalhos-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 :root[data-theme="dark"] .trabalho-card { background: var(--soft); }
+
+/* =====================================================================
+   Visual Versão G (decisão do Thiago, 2026-12-21): startup de produto claro.
+   Fundo branco, azul vivo, degradê azul->ciano só em acento decorativo.
+   Fica no fim do arquivo para não brigar com o layout da visita do PR #64.
+   ===================================================================== */
+
+/* Títulos de seção gigantes com ponto de acento em degradê (assinatura da referência) */
+.pg-inicio .secao-titulo::after {
+    content: ".";
+    background: var(--acento-gradiente);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.pg-inicio .secao-titulo { letter-spacing: -.01em; }
+
+/* Hero: tipografia maior e CTA no azul vivo (branco sobre #2B5CFF = 5,15:1, AA) */
+.hero__title { font-size: clamp(2.6rem, 6vw, 5.4rem); }
+.hero__eyebrow::before { background: var(--acento-gradiente); }
+.hero__cta {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-contrast);
+}
+.hero__cta:hover,
+.hero__cta:focus-visible {
+    background: var(--primary-escura);
+    border-color: var(--primary-escura);
+    color: var(--primary-contrast);
+}
+@media (max-width: 760px) {
+    .hero__title { font-size: clamp(1.7rem, 8.5vw, 2.3rem); }
+}
+
+/* Faixa de confiança: cards brancos, ícone no azul vivo e fio de acento no topo */
+.faixa-confianca li {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+}
+.faixa-confianca li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--acento-gradiente);
+}
+.faixa-confianca svg { stroke: var(--primary-color); }
+
+/* Novidades: setas ganham o azul no hover/foco */
+.novidades-seta:hover:not(:disabled),
+.novidades-seta:focus-visible { background: var(--soft); color: var(--primary-color); border-color: var(--primary-color); }
+
+/* Trabalhos entregues: kicker azul, card branco com fio de acento e barra da citação */
+.trabalhos-kicker { color: var(--primary-color); }
+.trabalho-card {
+    position: relative;
+    background: #fff;
+}
+.trabalho-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    z-index: 1;
+    background: var(--acento-gradiente);
+}
+.trabalhos-intro {
+    border-left: 4px solid var(--acento-ciano);
+    padding-left: 16px;
+}
+
+/* Venha nos visitar: superfície escura derivada (texto secundário AA) e acentos ciano.
+   Não altera o layout vídeo/texto — só as cores (convive com o PR #64). */
+.visita-texto { background: var(--primary-escura); }
+.visita-kicker { color: var(--acento-ciano); }
+.visita-horario { color: var(--acento-ciano); }
+.visita-sub,
+.visita-avaliacao { color: var(--primary-soft); }
+.visita-btn { background: var(--primary-color); }
+.visita-btn:hover { background: var(--primary-hover); }
+.visita-video { background: #050B1D; }

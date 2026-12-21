@@ -6,7 +6,10 @@ package caveira.model;
  */
 public class Aparencia {
 
-	public static final String COR_PADRAO = "#0B1A3A";
+	// Versão G (decisão do Thiago, 2026-12-21): azul vivo sobre fundo claro, acento ciano no CSS
+	public static final String COR_PADRAO = "#2B5CFF";
+	/** Padrão anterior (azul-marinho), para migrar quem nunca trocou a cor no painel. */
+	public static final String COR_PADRAO_ANTERIOR = "#0B1A3A";
 	private static final String COR_TEXTO_ESCURO = "#0A0A0A";
 	private static final String COR_TEXTO_CLARO = "#FFFFFF";
 

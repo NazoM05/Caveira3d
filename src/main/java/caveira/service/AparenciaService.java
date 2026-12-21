@@ -38,6 +38,9 @@ public class AparenciaService {
 	private static final Pattern COR_HEX = Pattern.compile("^#[0-9A-Fa-f]{6}$");
 	private static final Pattern NOME_LOGO = Pattern.compile("^[0-9a-f\\-]{36}\\.(png|jpg|webp|gif)$");
 
+	// Marca que a migração para a Versão G já rodou: quem voltar ao azul-marinho de propósito não é remigrado
+	private static final String CHAVE_VERSAO_G = "visualVersaoG";
+
 	private volatile Aparencia atual = Aparencia.padrao();
 
 	@PostConstruct
@@ -54,6 +57,12 @@ public class AparenciaService {
 		}
 		String cor = p.getProperty("corPrimaria", Aparencia.COR_PADRAO);
 		if (!COR_HEX.matcher(cor).matches()) {
+			cor = Aparencia.COR_PADRAO;
+		}
+		// Versão G (2026-12-21): o padrão antigo salvo no painel vira o azul vivo novo uma única vez;
+		// cor personalizada diferente do padrão antigo não é tocada.
+		if (!"1".equals(p.getProperty(CHAVE_VERSAO_G))
+				&& Aparencia.COR_PADRAO_ANTERIOR.equalsIgnoreCase(cor)) {
 			cor = Aparencia.COR_PADRAO;
 		}
 		String logo = p.getProperty("logoArquivo");
@@ -108,6 +117,7 @@ public class AparenciaService {
 	private void persistir(String cor, String logo) throws IOException {
 		Properties p = new Properties();
 		p.setProperty("corPrimaria", cor);
+		p.setProperty(CHAVE_VERSAO_G, "1");
 		if (logo != null) {
 			p.setProperty("logoArquivo", logo);
 		}
