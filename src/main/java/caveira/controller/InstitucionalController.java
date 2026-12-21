@@ -15,6 +15,7 @@ import caveira.model.PrazoEntrega;
 import caveira.service.PrazoEntregaService;
 import caveira.service.PrazoRealService;
 import caveira.service.PrazoRealService.PrazoReal;
+import caveira.service.ProdutoService;
 
 /** Páginas institucionais do rodapé (públicas). */
 @Controller
@@ -24,6 +25,7 @@ public class InstitucionalController {
 
 	private final PrazoRealService prazoRealService;
 	private final FreteService freteService;
+	private final ProdutoService produtoService;
 
 	/** Linha da tabela/mapa: a estimativa do estado e, quando há entregas suficientes, a média real da loja. */
 	public record PrazoEstado(PrazoEntrega base, PrazoReal real) {
@@ -40,10 +42,11 @@ public class InstitucionalController {
 	}
 
 	public InstitucionalController(PrazoEntregaService prazoEntregaService, PrazoRealService prazoRealService,
-			FreteService freteService) {
+			FreteService freteService, ProdutoService produtoService) {
 		this.freteService = freteService;
 		this.prazoEntregaService = prazoEntregaService;
 		this.prazoRealService = prazoRealService;
+		this.produtoService = produtoService;
 	}
 
 	// Valores de frete vêm da mesma regra da finalização da compra, então a página nunca fica desatualizada
@@ -65,6 +68,7 @@ public class InstitucionalController {
 	@GetMapping("/sobre")
 	public String sobre(Model model) {
 		model.addAttribute("paginaInstitucional", "sobre");
+		model.addAttribute("categoriasPorMarca", produtoService.categoriasPorMarca());
 		return "institucional/sobre";
 	}
 
