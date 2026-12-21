@@ -28,10 +28,11 @@ async function login(page, user, senha) {
 
 // PRINTS_CELULAR=1: as mesmas telas em 390 px (iPhone), para conferir a responsividade
 const CELULAR = process.env.PRINTS_CELULAR === '1';
+const TEMA = process.env.PRINTS_TEMA || "light";
 async function contexto(browser) {
   const c = await browser.newContext(CELULAR
-    ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'pt-BR' }
-    : { viewport: { width: 1440, height: 900 }, locale: 'pt-BR' });
+    ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'pt-BR', colorScheme: TEMA }
+    : { viewport: { width: 1440, height: 900 }, locale: 'pt-BR', colorScheme: TEMA });
   const p = await c.newPage();
   p.on('pageerror', e => erros.push(p.url() + ' ' + e.message));
   return [c, p];
