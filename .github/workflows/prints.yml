@@ -26,6 +26,8 @@ jobs:
       - name: Empacotar
         run: |
           sed -i 's/\r$//' mvnw && chmod +x mvnw
+          # baixar o Maven às vezes falha no repositório central: tenta de novo antes de desistir
+          for i in 1 2 3 4; do ./mvnw -B -q -v > /dev/null && break; echo "Maven não baixou, tentando de novo ($i)"; sleep 15; done
           ./mvnw -B -q -DskipTests package
       - name: Subir a loja
         env:
