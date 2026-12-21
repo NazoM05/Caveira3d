@@ -32,7 +32,7 @@
                 </th:block>
                 <th:block th:unless="${formularioExpirado}">
                     <h1 class="adm-titulo acesso-negado-titulo">Pare aí!</h1>
-                    <p class="acesso-negado-destaque">Você não tem o cheiro da matilha.</p>
+                    <p class="acesso-negado-destaque">Essa área é só da equipe da Caveira 3D.</p>
                     <p>Esta área é só para quem tem o crachá certo: o seu perfil não tem permissão para abrir esta página.</p>
                     <p>Se você acha que deveria entrar, fale com o administrador da loja. O segurança libera na hora.</p>
                 </th:block>
@@ -44,7 +44,7 @@
             </div>
             <figure class="acesso-negado-mascote">
                 <img th:src="@{/img/mascote-seguranca.png(v=4)}" alt="Mascote da Caveira 3D: a caveira de cristal azul com boné escrito 3D" width="620" height="900">
-                <figcaption th:text="${formularioExpirado} ? 'Tente de novo!' : 'Acesso só da matilha'">Acesso só da matilha</figcaption>
+                <figcaption th:text="${formularioExpirado} ? 'Tente de novo!' : 'Acesso só da equipe'">Acesso só da equipe</figcaption>
             </figure>
         </article>
     </main>

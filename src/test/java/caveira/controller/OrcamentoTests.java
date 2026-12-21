@@ -1,7 +1,9 @@
 package caveira.controller;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -67,5 +69,21 @@ class OrcamentoTests {
 				.with(csrf())).andExpect(flash().attribute("erro", containsString("descreva")));
 		assertEquals(antes, repositorio.count());
 		assertTrue(antes >= 0);
+	}
+
+	@Test
+	void arquivoAcimaDoLimiteVoltaParaOOrcamentoComAvisoEOutrosEnviosSeguemPara413() {
+		ArquivoGrandeAdvice advice = new ArquivoGrandeAdvice();
+		org.springframework.web.multipart.MaxUploadSizeExceededException grande =
+				new org.springframework.web.multipart.MaxUploadSizeExceededException(10L * 1024 * 1024);
+
+		org.springframework.mock.web.MockHttpServletRequest req = new org.springframework.mock.web.MockHttpServletRequest("POST", "/orcamento");
+		org.springframework.web.servlet.FlashMap flash = new org.springframework.web.servlet.FlashMap();
+		req.setAttribute(org.springframework.web.servlet.DispatcherServlet.OUTPUT_FLASH_MAP_ATTRIBUTE, flash);
+		assertEquals("redirect:/orcamento", assertDoesNotThrow(() -> advice.arquivoGrande(grande, req)));
+		assertEquals(ArquivoGrandeAdvice.AVISO, flash.get("erro"));
+
+		org.springframework.mock.web.MockHttpServletRequest outro = new org.springframework.mock.web.MockHttpServletRequest("POST", "/admin/produtos/salvar");
+		assertThrows(org.springframework.web.multipart.MaxUploadSizeExceededException.class, () -> advice.arquivoGrande(grande, outro));
 	}
 }

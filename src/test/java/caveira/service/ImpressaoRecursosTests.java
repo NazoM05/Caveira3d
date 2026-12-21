@@ -1,6 +1,7 @@
 package caveira.service;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -155,6 +156,32 @@ class ImpressaoRecursosTests {
 				.andExpect(content().string(containsString("+ R$ 8,00")))
 				.andExpect(content().string(containsString("Ficha técnica")))
 				.andExpect(content().string(containsString("2 h 30 min")));
+	}
+
+	@Test
+	void garantiaSoApareceQuandoCadastradaEInformacoesVemAbertas() throws Exception {
+		Long semGarantia = produto("Preto");
+		mvc.perform(get("/detalhes/" + semGarantia)).andExpect(status().isOk())
+				.andExpect(content().string(not(containsString("detalhes-garantia"))))
+				.andExpect(content().string(containsString("class=\"detalhes-mais\" open")));
+
+		Produto p = produtoRepository.findById(produto("Branco")).orElseThrow();
+		p.setGarantia("12 meses de fábrica");
+		produtoRepository.save(p);
+		mvc.perform(get("/detalhes/" + p.getId())).andExpect(status().isOk())
+				.andExpect(content().string(containsString("detalhes-garantia")))
+				.andExpect(content().string(containsString("12 meses de fábrica")));
+	}
+
+	@Test
+	void garantiaDoFormularioEhAparadaELimitada() {
+		Produto form = new Produto();
+		form.setGarantia("   ");
+		ProdutoService.validarFicha(form);
+		assertNull(form.getGarantia());
+		form.setGarantia("  " + "x".repeat(100) + " ");
+		ProdutoService.validarFicha(form);
+		assertEquals(80, form.getGarantia().length());
 	}
 
 	@Test

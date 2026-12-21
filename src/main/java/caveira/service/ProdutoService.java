@@ -307,6 +307,10 @@ public class ProdutoService {
 			String d = form.getDimensoes().trim();
 			form.setDimensoes(d.isEmpty() ? null : d.substring(0, Math.min(d.length(), 60)));
 		}
+		if (form.getGarantia() != null) {
+			String g = form.getGarantia().trim();
+			form.setGarantia(g.isEmpty() ? null : g.substring(0, Math.min(g.length(), 80)));
+		}
 		String materiais = form.getMateriais() == null ? null : form.getMateriais().trim();
 		if (materiais == null || materiais.isEmpty()) {
 			form.setMateriais(null);
@@ -369,6 +373,7 @@ public class ProdutoService {
 		atual.setAlturaCamadaMm(form.getAlturaCamadaMm());
 		atual.setPreenchimentoPct(form.getPreenchimentoPct());
 		atual.setDimensoes(form.getDimensoes());
+		atual.setGarantia(form.getGarantia());
 		// Imagens: só troca a que veio preenchida (arquivo novo enviado). Vazio/nulo significa
 		// "não alterada", então a imagem já salva no produto é mantida.
 		atual.setImagemFrente(manterSeVazio(form.getImagemFrente(), atual.getImagemFrente()));
