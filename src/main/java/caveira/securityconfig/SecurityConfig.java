@@ -110,7 +110,7 @@ public class SecurityConfig {
 				// Coleções (Impressoras 3D, Feirão de Filamentos, Peças 3D): públicas; o login só é pedido ao adicionar ao carrinho/comprar
 				.requestMatchers("/colecao/**").permitAll()
 				.requestMatchers("/orcamento", "/robots.txt", "/sitemap.xml").permitAll()
-				.requestMatchers("/sobre", "/frete-e-entrega", "/trocas-e-devolucoes", "/politica-de-privacidade", "/termos-e-condicoes").permitAll()
+				.requestMatchers("/sobre", "/frete-e-entrega", "/trocas-e-devolucoes", "/politica-de-privacidade", "/termos-e-condicoes", "/guia-de-filamentos").permitAll()
 				.requestMatchers("/css/**", "/js/**", "/jshome.js", "/mapa-frete.js", "/institucional.js", "/reveal-scroll.js", "/img/**", "/brand/**", "/logo-site/**", "/campanha-img/**", "/favicon.ico").permitAll()
 				// Webhook do Asaas: sem login; o token de autenticação é conferido no AsaasWebhookTokenFilter (e de novo no controller)
 				.requestMatchers(HttpMethod.POST, "/webhooks/asaas").permitAll()

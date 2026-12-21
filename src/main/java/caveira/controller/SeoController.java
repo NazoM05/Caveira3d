@@ -14,7 +14,7 @@ import caveira.repository.ProdutoRepository;
 public class SeoController {
 
 	static final List<String> PAGINAS = List.of("/", "/colecao/impressoras", "/colecao/filamentos", "/colecao/pecas-3d", "/outlet",
-			"/orcamento", "/sobre", "/frete-e-entrega", "/trocas-e-devolucoes", "/politica-de-privacidade", "/termos-e-condicoes");
+			"/orcamento", "/guia-de-filamentos", "/sobre", "/frete-e-entrega", "/trocas-e-devolucoes", "/politica-de-privacidade", "/termos-e-condicoes");
 
 	private final ProdutoRepository produtos;
 

@@ -51,4 +51,15 @@ class SeoTests {
 				.andExpect(content().string(not(containsString("/detalhes/" + id + "</loc>"))))
 				.andExpect(content().string(not(containsString("/admin"))));
 	}
+
+	@Test
+	void guiaDeFilamentosAbertoATodosComOsTresMateriaisENoSitemap() throws Exception {
+		mvc.perform(get("/guia-de-filamentos")).andExpect(status().isOk())
+				.andExpect(content().string(containsString("Qual filamento usar?")))
+				.andExpect(content().string(containsString("PETG")))
+				.andExpect(content().string(containsString("PLA Silk")))
+				.andExpect(content().string(containsString("guia-tabela")));
+		mvc.perform(get("/sitemap.xml")).andExpect(content().string(containsString("/guia-de-filamentos</loc>")));
+		mvc.perform(get("/home")).andExpect(content().string(containsString("href=\"/guia-de-filamentos\"")));
+	}
 }

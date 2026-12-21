@@ -333,8 +333,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 - 2026-12-21 — Claude (Fase 5, parte SEO): `/robots.txt` (tira admin, checkout, carrinho, conta e busca; aponta o
   sitemap) e `/sitemap.xml` (páginas públicas, coleções e todos os produtos ativos), em `SeoController`, liberados no
-  `SecurityConfig`. Endereço montado a partir da requisição. Teste: `SeoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
-  PENDENTE (aguardando CI). Branch `feat/claude-seo-basico`.
+  `SecurityConfig`. Endereço montado a partir da requisição. Teste: `SeoTests`. Status: 🟢 CONCLUÍDO E VALIDADO
+  (CI verde; PR #21). Branch `feat/claude-seo-basico`.
+
+- 2026-12-21 — Claude (Fase 4, conteúdo de apoio): página `/guia-de-filamentos` (PLA, PETG e PLA Silk: para que serve
+  cada um, a partir das descrições de `Material`, tabela comparativa com faixas típicas de temperatura e uso, e cuidados
+  para guardar o rolo), link no rodapé (Coleções) e no sitemap. CSS `guia-tabela` em `paginas/institucional.css`.
+  Teste: `SeoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-guia-filamentos`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
