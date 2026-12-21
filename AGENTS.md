@@ -485,6 +485,14 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `js/frete-produto.js`, `paginas/detalhes.css`. Teste: `FreteEstimativaTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando CI). Branch `feat/claude-frete-cep-produto`.
 
+- 2026-12-21 — Muse: decisão do Thiago registrada no `docs/QUADRO-DE-TAREFAS.md` — **desconto de 5% no Pix,
+  percentual configurável no admin, "só pra testar"** (valor inicial de teste, ajustável pelo painel sem mexer em
+  código). Isso destrava a tarefa 6 da Fase 2 (preço no Pix, Claude, `feat/claude-preco-pix`): briefing atualizado
+  com o percentual, mesmo cálculo no servidor para página, cards, carrinho e checkout, sem desconto duplicado e
+  arredondamento consistente. Só documentação; a feature em si continua sendo a tarefa 6 na ordem da rodada.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão/merge do Thiago). Branch
+  `feat/muse-pix-5-briefing`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
