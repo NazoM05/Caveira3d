@@ -78,6 +78,169 @@ SELECT v.* FROM (VALUES
 ) AS v(nome, tamanho, preco, tipo, imagem_frente, status, cor, categoria, genero, colecao, outlet, desconto_outlet, descricao)
 WHERE NOT EXISTS (SELECT 1 FROM produto p WHERE p.nome = v.nome);
 
+-- Fotos reais (PRs #34, #37 e #38): as ilustrações .png abaixo foram removidas e substituídas por .jpg de mesmo nome.
+-- O INSERT acima só cria produto novo; quem já estava no banco (Render) continuaria apontando para o .png
+-- apagado e a foto quebraria. Este UPDATE troca só onde o valor atual é exatamente um dos .png removidos:
+-- rodar de novo não faz nada (já virou .jpg) e foto trocada manualmente no painel para outro arquivo fica.
+-- Vale para as 4 posições da galeria e para a imagem copiada nos itens de pedidos já feitos.
+UPDATE produto
+   SET imagem_frente = CASE WHEN imagem_frente IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       ) THEN REPLACE(imagem_frente, '.png', '.jpg') ELSE imagem_frente END,
+       imagem_costas = CASE WHEN imagem_costas IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       ) THEN REPLACE(imagem_costas, '.png', '.jpg') ELSE imagem_costas END,
+       imagem_modelo = CASE WHEN imagem_modelo IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       ) THEN REPLACE(imagem_modelo, '.png', '.jpg') ELSE imagem_modelo END,
+       imagem_guia_tamanhos = CASE WHEN imagem_guia_tamanhos IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       ) THEN REPLACE(imagem_guia_tamanhos, '.png', '.jpg') ELSE imagem_guia_tamanhos END
+ WHERE imagem_frente IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       )
+    OR imagem_costas IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       )
+    OR imagem_modelo IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       )
+    OR imagem_guia_tamanhos IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       );
+
+UPDATE item_pedido
+   SET imagem = REPLACE(imagem, '.png', '.jpg')
+ WHERE imagem IN (
+        'astronauta-explorador-branco.png', 'astronauta-explorador-cinza.png', 'astronauta-explorador-dourado.png',
+        'bruxa-da-floresta-branco.png', 'bruxa-da-floresta-cinza.png', 'bruxa-da-floresta-dourado.png',
+        'cavaleiro-runico-branco.png', 'cavaleiro-runico-cinza.png', 'cavaleiro-runico-dourado.png',
+        'dragao-ancestral-branco.png', 'dragao-ancestral-cinza.png', 'dragao-ancestral-dourado.png',
+        'filamento-petg-azul.png', 'filamento-petg-branco.png', 'filamento-petg-preto.png',
+        'filamento-pla-azul.png', 'filamento-pla-bambu-branco.png', 'filamento-pla-bambu-preto.png',
+        'filamento-pla-branco.png', 'filamento-pla-matte-branco.png', 'filamento-pla-matte-cinza.png',
+        'filamento-pla-matte-preto.png', 'filamento-pla-preto.png', 'filamento-pla-vermelho.png',
+        'filamento-silk-dourado.png', 'golem-de-pedra-branco.png', 'golem-de-pedra-cinza.png',
+        'golem-de-pedra-dourado.png', 'impressora-bambu-a1-mini.png', 'impressora-bambu-a1.png',
+        'impressora-creality-k1-seminova.png', 'impressora-creality-k1c.png', 'impressora-ender-3-v2-seminova.png',
+        'impressora-ender-3-v3-se.png', 'pirata-caveira-branco.png', 'pirata-caveira-cinza.png',
+        'pirata-caveira-dourado.png', 'robo-sucata-branco.png', 'robo-sucata-cinza.png',
+        'robo-sucata-dourado.png', 'samurai-raposa-branco.png', 'samurai-raposa-cinza.png',
+        'samurai-raposa-dourado.png'
+       );
+
 -- Data de cadastro para o selo "Novo" e o carrossel de Novidades (só preenche se estiver vazia).
 UPDATE produto SET criado_em = CURRENT_TIMESTAMP WHERE criado_em IS NULL;
 
