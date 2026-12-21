@@ -1,0 +1,84 @@
+# Quadro de tarefas — Caveira 3D
+
+Fonte inicial de coordenação entre as IAs (ver [COORDENACAO-IAS.md](COORDENACAO-IAS.md)).
+Quem pega uma tarefa atualiza a linha dela **no mesmo PR** em que entrega o trabalho.
+Status seguem a legenda do `AGENTS.md`: ⬜ não iniciado · 🟡 implementado, validação
+pendente · 🟢 concluído e validado · 🔴 bloqueado · ♻️ reaberto.
+
+## Pilha atual e ordem de merge
+
+Merge é sempre do Thiago, nesta ordem:
+
+1. **PR #7** — Grok: logo/wordmark (`feat/logo-wordmark-espacamento` → `master`)
+2. **PR #8** — Muse: CSS por página (`feat/css-por-pagina`, base na branch do #7)
+3. **Etapa C** — Muse: coordenação das IAs (`feat/coordenacao-ias`, base na branch do #8)
+4. **Etapa B** — Muse: Fase 1 + WhatsApp + slogan (`feat/fase1-correcoes-rapidas-v2`, base na branch da C)
+5. **Etapa D** — Muse: detalhes do vídeo (`feat/detalhes-video`, base na branch da B)
+
+## Tarefas
+
+| Tarefa | Responsável | Branch / PR | Status | Próximo passo |
+| --- | --- | --- | --- | --- |
+| Logo/wordmark menor na barra | Grok | `feat/logo-wordmark-espacamento` · PR #7 | 🟡 aguardando merge | Thiago revisar e mergear (1º da pilha) |
+| Quebra do CSS por página | Muse | `feat/css-por-pagina` · PR #8 | 🟡 aguardando CI/revisão | Merge depois do #7, trocando a base para `master` |
+| Sistema de coordenação das IAs | Muse | `feat/coordenacao-ias` | 🟡 em andamento | Abrir PR empilhado sobre o #8 |
+| Fase 1: correções rápidas + WhatsApp corrigido + slogan | Muse | `feat/fase1-correcoes-rapidas-v2` | ⬜ na fila (código preparado) | PR empilhado sobre a Etapa C |
+| Detalhes do vídeo (navbar, scrollbar, animações, footer…) | Muse | `feat/detalhes-video` | ⬜ na fila | Auditar os 9 itens e implementar o que faltar, PR sobre a Etapa B |
+| Fase 2: fotos reais e página do produto completa (Pix, frete por CEP, especificações) | não atribuída | — | ⬜ | Sugestão: **Claude** — tarefa delimitada, mexe em template/serviço/testes; briefing pronto abaixo |
+| Fase 3: navegação e catálogo (filtros, ordenação, header consistente) | não atribuída | — | ⬜ | Sugestão: **Grok** — já mexeu no topo/logo, conhece a barra; ou ChatGPT para a parte de filtros |
+| Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | não atribuída | — | ⬜ | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
+| Fase 5: infra e polimento (domínio próprio, velocidade, SEO, teste mobile) | não atribuída | — | ⬜ | Sugestão: **Muse** — envolve deploy/Render e conferência geral; domínio depende de decisão/compra do Thiago |
+
+Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
+
+## Briefing pronto para o Claude (Fase 2, recorte inicial)
+
+Copiar e colar para o Claude quando o Thiago decidir. Recorte pequeno de propósito:
+preço no Pix e valor das parcelas já existem parcialmente; o foco aqui é a página do
+produto decidir a compra sem chamar no WhatsApp.
+
+```markdown
+# Tarefa: página do produto — preço no Pix, garantia e especificações abertas
+
+## Objetivo
+Na página do produto (detalhes.html), mostrar o preço no Pix com desconto (se o
+desconto estiver configurado), a garantia/assistência quando cadastrada e as
+especificações técnicas já abertas, sem precisar expandir seção recolhida.
+
+## Contexto
+Loja Caveira 3D (Spring Boot + Thymeleaf). O CSS agora é quebrado por página:
+estilo novo da página do produto vai em static/css/paginas/detalhes.css.
+PRs empilhados em andamento (logo do Grok, CSS por página, coordenação, Fase 1):
+sua branch nasce de master depois que eles mergearem, ou empilhada sobre a última
+branch da pilha se ainda não tiverem mergeado — confirme com o Thiago antes.
+
+## Antes de começar
+- Leia o AGENTS.md inteiro e o docs/COORDENACAO-IAS.md.
+- Branch: feat/claude-produto-pix-garantia. Não faça merge de nada.
+
+## Arquivos prováveis
+- src/main/resources/templates/detalhes.html
+- src/main/resources/static/css/paginas/detalhes.css
+- src/main/java/caveira/model/Produto.java (só leitura, salvo necessidade real)
+- testes em src/test/java/caveira/ (criar/ampliar o que cobrir a exibição)
+
+## Regras
+- Sem <style>, sem style=, sem @import; aumentar o v= em fragments/css.html se mexer em CSS.
+- Não inventar desconto, garantia ou especificação: só mostrar o que estiver
+  cadastrado/configurado; sem dado, o bloco some.
+- Fotos reais dos produtos estão fora deste recorte (dependem da loja).
+
+## Critérios de aceite
+- [ ] Preço no Pix visível na página do produto quando houver desconto configurado
+- [ ] Garantia/assistência visível quando cadastrada, ausente quando não
+- [ ] Especificações técnicas abertas por padrão
+- [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
+- [ ] Testes pertinentes passando, com resultado registrado no PR
+
+## O que NÃO fazer
+- Não mexer em checkout, carrinho, cálculo de frete ou nas branches de outras IAs.
+- Não alterar preços/descontos padrão da loja.
+
+## Relatório de retorno
+Use o template de relatório do docs/COORDENACAO-IAS.md.
+```
