@@ -44,3 +44,4 @@
   .kit-qtd { grid-column: 1 / -1; justify-content: flex-end; }
 }
 :root[data-theme="dark"] .kit-resumo-desconto { color: var(--ink); }
+.kit-resumo-linha[hidden] { display: none; }
