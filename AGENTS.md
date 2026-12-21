@@ -604,7 +604,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/claude-video-ambiente-visita`.
 - 2026-12-21 — Claude (pedido do Thiago): **"Venha nos visitar" com o vídeo na extrema esquerda** e o texto ao lado,
   ocupando o resto da largura, no PC e no celular (sem empilhar). Coluna do vídeo `clamp(200px, 24%, 300px)` no desktop
-  e `clamp(112px, 34%, 220px)` até 820px; vídeo vertical em `object-fit: cover` (não distorce); texto com
+  e `clamp(128px, 40%, 220px)` até 820px, sempre na proporção do vídeo (576×832, `aspect-ratio`): no celular ele não
+  estica até a altura do texto (o fundo do bloco continua abaixo); `object-fit: cover` (não distorce); texto com
   `min-width: 0` e quebra de palavra, tamanhos do guia no celular (título 26–34px, corpo 14–15px, botão 44px) e
   parágrafo limitado a 60ch no desktop; crédito "Vídeo: @whelixd" mantido discreto. Junto: grafia da rua corrigida para
   **Rua Botafogo, 761 - Loja 12, Vila Branca, Gravataí/RS** (padrão `geral.rodapeEndereco`, textos de exemplo da home,
