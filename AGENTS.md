@@ -341,6 +341,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   para guardar o rolo), link no rodapé (Coleções) e no sitemap. CSS `guia-tabela` em `paginas/institucional.css`.
   Teste: `SeoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-guia-filamentos`.
 
+- 2026-12-21 — Claude (pedido do responsável): sidebar sem os grupos "Impressoras" e "Filamentos" com chips de
+  marca (muita informação). No lugar, filtro **Marca** na barra de filtros do catálogo (home, coleções e Outlet), ao
+  lado de Categoria: uma marca por vez, só marcas à venda e, com categoria marcada, só as daquela categoria; vira
+  etiqueta removível e entra na paginação (`?marca=`). Consulta pela coluna `produto.marca` (`ProdutoRepository.filtrar`
+  e `buscarEmTudo`). Teste: `ColecaoAcessoPublicoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI).
+  Branch `feat/claude-filtro-marca`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

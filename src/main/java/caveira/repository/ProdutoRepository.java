@@ -43,6 +43,7 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 			  and p.status = true
 			  and p.outlet = :outlet
 			  and (:colecao is null or p.colecao = :colecao)
+			  and (cast(:marca as String) is null or lower(p.marca) = lower(cast(:marca as String)))
 			""", countQuery = """
 			select count(p) from Produto p
 			where (cast(:termo as String) is null or lower(p.nome) like lower(concat('%', cast(:termo as String), '%')))
@@ -51,10 +52,12 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 			  and p.status = true
 			  and p.outlet = :outlet
 			  and (:colecao is null or p.colecao = :colecao)
+			  and (cast(:marca as String) is null or lower(p.marca) = lower(cast(:marca as String)))
 			""")
 	Page<Produto> filtrar(@Param("termo") String termo, @Param("categorias") java.util.Collection<Categoria> categorias,
 			@Param("g1") Genero g1, @Param("g2") Genero g2, @Param("outlet") boolean outlet,
-			@Param("colecao") String colecao, @Param("todasCategorias") boolean todasCategorias, Pageable pageable);
+			@Param("colecao") String colecao, @Param("todasCategorias") boolean todasCategorias, @Param("marca") String marca,
+			Pageable pageable);
 
 	/**
 	 * Busca da vitrine principal: procura em TODOS os produtos ativos (coleções e Outlet inclusive), para quem digita
@@ -66,16 +69,18 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 			  and (:todasCategorias = true or p.categoria in :categorias)
 			  and (:g1 is null or p.genero = :g1 or p.genero = :g2)
 			  and p.status = true
+			  and (cast(:marca as String) is null or lower(p.marca) = lower(cast(:marca as String)))
 			""", countQuery = """
 			select count(p) from Produto p
 			where lower(p.nome) like lower(concat('%', cast(:termo as String), '%'))
 			  and (:todasCategorias = true or p.categoria in :categorias)
 			  and (:g1 is null or p.genero = :g1 or p.genero = :g2)
 			  and p.status = true
+			  and (cast(:marca as String) is null or lower(p.marca) = lower(cast(:marca as String)))
 			""")
 	Page<Produto> buscarEmTudo(@Param("termo") String termo, @Param("categorias") java.util.Collection<Categoria> categorias,
 			@Param("g1") Genero g1, @Param("g2") Genero g2, @Param("todasCategorias") boolean todasCategorias,
-			Pageable pageable);
+			@Param("marca") String marca, Pageable pageable);
 
 	/** Categoria e marca de cada produto com marca: o cadastro mostra só as marcas da categoria escolhida. */
 	@Query("select distinct p.categoria, p.marca from Produto p where p.marca is not null and p.categoria is not null")

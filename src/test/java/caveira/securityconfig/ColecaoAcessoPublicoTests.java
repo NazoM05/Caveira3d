@@ -36,13 +36,17 @@ class ColecaoAcessoPublicoTests {
 	}
 
 	@Test
-	void menuDeFilamentosPorMaterialEMarcaFiltraAVitrine() throws Exception {
+	void filtroDeMarcaNaVitrineESemGruposDeMarcaNaSidebar() throws Exception {
 		mvc.perform(get("/home")).andExpect(status().isOk())
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"sidebar-filamento-marca\"")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("busca=PLA%20Elegoo")));
-		mvc.perform(get("/home").param("categoria", "FILAMENTO").param("busca", "PLA Elegoo")).andExpect(status().isOk())
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"marca\" value=\"Elegoo\"")))
+				.andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("sidebar-filamento-marca"))));
+		mvc.perform(get("/home").param("categoria", "FILAMENTO").param("marca", "elegoo")).andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Filamento PLA Elegoo Matte 1,75 mm 1 kg Cinza")))
 				.andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Filamento PLA FusionX"))));
+		// com categoria Impressoras marcada, a lista de marcas não oferece marca que só vende filamento
+		mvc.perform(get("/colecao/impressoras").param("categoria", "IMPRESSORA")).andExpect(status().isOk())
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"marca\" value=\"Creality\"")))
+				.andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("name=\"marca\" value=\"Elegoo\""))));
 	}
 
 	@Test
