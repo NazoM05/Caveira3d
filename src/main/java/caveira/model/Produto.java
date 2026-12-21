@@ -358,6 +358,20 @@ public class Produto {
 		return categoria == null || categoria.isImpressa();
 	}
 
+	/**
+	 * A página do produto mostra o seletor de tamanho? Impressora e filamento com um único tamanho "Único"
+	 * não têm o que escolher, então o seletor some (o tamanho inicial continua indo para o carrinho).
+	 * Peça impressa mantém o seletor, e qualquer produto com mais de um tamanho também.
+	 */
+	@Transient
+	public boolean isMostraSeletorTamanho() {
+		if (isImpressa()) {
+			return true;
+		}
+		List<String> tamanhos = getTamanhosDisponiveis();
+		return tamanhos.size() != 1 || !"UNICO".equals(normalizarTamanho(tamanhos.get(0)));
+	}
+
 	/** Todos os materiais, para as flags do cadastro. */
 	@Transient
 	public List<Material> getMateriaisOpcoes() {

@@ -1131,9 +1131,16 @@ a.paginacao-seta:hover { border-color: var(--ink); background: transparent; }
     }
 }
 /* Menu de filamentos por material e marca (sidebar) e marca na página do produto */
-.sidebar-filamentos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 4px; }
+.sidebar-filamentos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 4px; padding-right: 16px; }
 .sidebar-filamentos .sidebar-filamento-material { flex-basis: 100%; }
-.sidebar-filamento-marca { margin-left: 34px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 12px; text-decoration: none; }
-.sidebar-filamento-marca + .sidebar-filamento-marca { margin-left: 0; }
-.sidebar-filamento-marca:hover, .sidebar-filamento-marca:focus-visible { background: var(--ink); color: #fff; }
+/* Especificidade maior que ".sidebar nav a" (que dava aos chips fonte de 26px e padding de link de menu,
+   estourando a largura da gaveta): chip pequeno, dentro do menu, nas cores do fundo da sidebar. */
+.sidebar nav a.sidebar-filamento-marca {
+    display: inline-flex; align-items: center; max-width: calc(100% - 34px);
+    margin-left: 34px; padding: 3px 10px; border: 1px solid var(--primary-line-forte); border-radius: 999px;
+    color: var(--primary-soft); font: 600 12px/1.5 var(--font-body); letter-spacing: 0; text-transform: none;
+    text-decoration: none; overflow-wrap: anywhere;
+}
+.sidebar nav a.sidebar-filamento-marca + a.sidebar-filamento-marca { margin-left: 0; max-width: 100%; }
+.sidebar nav a.sidebar-filamento-marca:hover, .sidebar nav a.sidebar-filamento-marca:focus-visible { background: var(--primary-contrast); color: var(--primary-color); }
 

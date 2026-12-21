@@ -22,7 +22,7 @@ Merge é sempre do Thiago, nesta ordem:
 | Logo/wordmark menor na barra | Grok | `feat/logo-wordmark-espacamento` · PR #7 | 🟡 aguardando merge | Thiago revisar e mergear (1º da pilha) |
 | Quebra do CSS por página | Muse | `feat/css-por-pagina` · PR #8 | 🟡 aguardando CI/revisão | Merge depois do #7, trocando a base para `master` |
 | Sistema de coordenação das IAs | Muse | `feat/coordenacao-ias` | 🟡 em andamento | Abrir PR empilhado sobre o #8 |
-| Fase 1: correções rápidas + WhatsApp corrigido + slogan | Muse | `feat/fase1-correcoes-rapidas-v2` | ⬜ na fila (código preparado) | PR empilhado sobre a Etapa C |
+| Fase 1: correções rápidas + WhatsApp corrigido + slogan | Muse | `feat/fase1-correcoes-rapidas-v2` | 🟡 em andamento | PR empilhado sobre a Etapa C |
 | Detalhes do vídeo (navbar, scrollbar, animações, footer…) | Muse | `feat/detalhes-video` | ⬜ na fila | Auditar os 9 itens e implementar o que faltar, PR sobre a Etapa B |
 | Fase 2: fotos reais e página do produto completa (Pix, frete por CEP, especificações) | não atribuída | — | ⬜ | Sugestão: **Claude** — tarefa delimitada, mexe em template/serviço/testes; briefing pronto abaixo |
 | Fase 3: navegação e catálogo (filtros, ordenação, header consistente) | não atribuída | — | ⬜ | Sugestão: **Grok** — já mexeu no topo/logo, conhece a barra; ou ChatGPT para a parte de filtros |

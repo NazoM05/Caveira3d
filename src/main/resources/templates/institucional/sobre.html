@@ -43,7 +43,7 @@
                     <p class="institucional-lead" th:text="${txt['pg.sobre.lead']}">Somos a maior loja de impressão 3D do Rio Grande do Sul: impressoras novas e seminovas, filamentos, peças impressas sob encomenda e manutenção, tudo em um só lugar.</p>
                     <div class="institucional-acoes"><a class="btn-comprar" th:href="@{/home}" th:text="${txt['pg.sobre.btn']}">Conhecer a coleção</a></div>
                 </div>
-                <aside class="inst-hero-aside"><span class="inst-aside-eyebrow">NOSSA ESSÊNCIA</span><strong>A maior do estado no segmento.</strong><p>Da impressora ao filamento, da peça pronta à manutenção: a gente imprime, testa e conserta — no Willi Garden Mall, em Gravataí.</p><span class="inst-aside-mark">CAVEIRA3D</span></aside>
+                <aside class="inst-hero-aside"><span class="inst-aside-eyebrow">NOSSA ESSÊNCIA</span><strong th:text="${#strings.isEmpty(txt['geral.slogan']) ? 'A maior do estado no segmento.' : txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</strong><p>Da impressora ao filamento, da peça pronta à manutenção: a gente imprime, testa e conserta — no Willi Garden Mall, em Gravataí.</p><span class="inst-aside-mark">CAVEIRA3D</span></aside>
             </header>
 
             <section class="inst-section" aria-labelledby="sobre-proposta"><div class="inst-section-heading"><span class="inst-index">01 / A LOJA</span><h2 id="sobre-proposta">Impressoras, filamentos e peças prontas</h2><p>Um catálogo para quem está começando, para quem já imprime e para quem só quer a peça pronta.</p></div>
