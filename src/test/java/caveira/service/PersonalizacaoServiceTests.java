@@ -152,4 +152,13 @@ class PersonalizacaoServiceTests {
 		assertEquals("5551999133678", s.texto("geral.whatsappNumero"));
 		assertEquals("WhatsApp (51) 99913-3678", s.texto("geral.rodapeWhatsapp"));
 	}
+
+	@Test
+	void enderecoBotaFogoSalvoNoPainelViraBotafogo() throws Exception {
+		Files.writeString(pasta.resolve("personalizacao.properties"),
+				"geral.rodapeEndereco=Rua Bota Fogo, 761 - Loja 12, Gravata\\u00ED/RS\n");
+		PersonalizacaoService s = novo();
+		assertEquals("Rua Botafogo, 761 - Loja 12, Gravataí/RS", s.texto("geral.rodapeEndereco"));
+		assertTrue(caveira.model.CatalogoPersonalizacao.campo("geral.rodapeEndereco").padrao().startsWith("Rua Botafogo, 761 - Loja 12, Vila Branca, Gravataí/RS"));
+	}
 }

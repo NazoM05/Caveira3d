@@ -129,7 +129,7 @@ public final class CatalogoPersonalizacao {
 						t("geral.rodapeColecoes", "Título da coluna de coleções (os nomes vêm de Campanhas e coleções)", "Coleções"),
 						t("geral.rodapeOutlet", "Link: outlet", "Outlet"),
 						opc("geral.rodapeCopyright", "Linha de direitos / CNPJ", "© 2026 Caveira 3D · Gravataí/RS"),
-						opc("geral.rodapeEndereco", "Endereço", "Rua Bota Fogo, 761 - Loja 12, Gravataí/RS · das 10h às 19h, sem fechar ao meio-dia")),
+						opc("geral.rodapeEndereco", "Endereço", "Rua Botafogo, 761 - Loja 12, Vila Branca, Gravataí/RS · das 10h às 19h, sem fechar ao meio-dia")),
 				grupo("Redes sociais no rodapé (endereço começando com https://; vazio = ícone escondido)",
 						opc("geral.redeInstagram", "Instagram", "https://www.instagram.com/caveiraa3d/"),
 						opc("geral.redeFacebook", "Facebook", ""),

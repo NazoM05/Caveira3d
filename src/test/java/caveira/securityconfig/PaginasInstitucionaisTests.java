@@ -24,7 +24,7 @@ class PaginasInstitucionaisTests {
 	@Test
 	void sobreMostraColecoesNoArEALojaFisica() throws Exception {
 		mvc.perform(get("/sobre")).andExpect(status().isOk()).andExpect(content().string(allOf(
-				containsString("Feirão de Filamentos"), containsString("Rua Bota Fogo, 761"),
+				containsString("Feirão de Filamentos"), containsString("Rua Botafogo, 761"),
 				not(containsString("{parcelas}")), not(containsString("{freteSul}")))));
 	}
 
