@@ -28,6 +28,7 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Fase 3: navegação e catálogo (filtros, ordenação, header consistente) | não atribuída | — | ⬜ | Sugestão: **Grok** — já mexeu no topo/logo, conhece a barra; ou ChatGPT para a parte de filtros |
 | Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | Claude (orçamento em destaque) | `feat/claude-orcamento-destaque` · PR #20 | 🟢 destaque do orçamento (na master); 🟡 guia de filamentos (`feat/claude-guia-filamentos`) | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
 | Fase 5: infra e polimento (domínio próprio, velocidade, SEO, teste mobile) | Claude (robots/sitemap) | `feat/claude-seo-basico` · PR #21 | 🟢 robots + sitemap (na master); ⬜ domínio, velocidade | Sugestão: **Muse** — envolve deploy/Render e conferência geral; domínio depende de decisão/compra do Thiago |
+| UX/UI premium: guia + auditoria da home e da página do produto | Claude (guia do Muse) | guia: `feat/muse-ux-ui-premium` · auditoria: branch a criar | 🟡 guia em PR; auditoria ⬜ | Thiago colar o prompt do PR do guia no Claude; briefing pronto abaixo |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 
@@ -78,6 +79,62 @@ branch da pilha se ainda não tiverem mergeado — confirme com o Thiago antes.
 ## O que NÃO fazer
 - Não mexer em checkout, carrinho, cálculo de frete ou nas branches de outras IAs.
 - Não alterar preços/descontos padrão da loja.
+
+## Relatório de retorno
+Use o template de relatório do docs/COORDENACAO-IAS.md.
+```
+
+## Briefing pronto para o Claude (UX/UI premium — auditoria inicial)
+
+Copiar e colar para o Claude depois que o PR do guia (`feat/muse-ux-ui-premium`)
+entrar na `master`. Primeira aplicação do `docs/UX-UI-PREMIUM.md`: auditar antes
+de redesenhar, uma tela por PR.
+
+```markdown
+# Tarefa: auditoria UX/UI premium da home e da página do produto
+
+## Objetivo
+Auditar a home (berzerk.html) e a página do produto (detalhes.html) contra o
+docs/UX-UI-PREMIUM.md e entregar a primeira tela corrigida em PR, com prints
+antes/depois em 390px e 1440px, claro e escuro.
+
+## Contexto
+Loja Caveira 3D (Spring Boot + Thymeleaf). O Thiago pediu um "modelo premium":
+hierarquia, respiro, alinhamento, consistência e contenção — não mais efeitos.
+O guia docs/UX-UI-PREMIUM.md traz os tokens e componentes atuais e o checklist
+de revisão. A lição dos PRs #24/#27 vale aqui: regra compartilhada mora no
+base/comum, nunca só no CSS da página.
+
+## Antes de começar
+- Leia o AGENTS.md inteiro, o docs/COORDENACAO-IAS.md e o docs/UX-UI-PREMIUM.md.
+- Branch: feat/claude-ux-premium-home, a partir da master atual.
+- Não toque em branches/PRs de outras IAs. Merge segue a regra de coordenação vigente.
+
+## Arquivos prováveis
+- src/main/resources/templates/berzerk.html e static/css/paginas/home.css (home)
+- src/main/resources/templates/detalhes.html e static/css/paginas/detalhes.css (produto)
+- static/css/base.css (só componente compartilhado: cards, botões, barra, rodapé)
+- static/css/ajustes-globais.css (só responsivo/tema/motion que precisa vencer a página)
+
+## Regras
+- Auditoria primeiro: liste no PR o que fere o guia em cada tela, com print do antes.
+- Uma tela por PR: comece pela home; a página do produto é o PR seguinte.
+- Só tokens e componentes existentes; token novo precisa de justificativa no PR.
+- Sem <style>, sem style=, sem @import; aumentar o v= em fragments/css.html se mexer em CSS.
+- Alvos de toque ≥ 44px, foco visível, contraste AA, prefers-reduced-motion respeitado.
+- Não inventar preço, desconto, garantia, avaliação ou foto.
+
+## Critérios de aceite
+- [ ] Auditoria das duas telas registrada no PR (o que fere o guia, por tela)
+- [ ] Home corrigida conforme o checklist do docs/UX-UI-PREMIUM.md, colado no PR
+- [ ] Prints antes/depois 390px e 1440px, claro e escuro, sem rolagem horizontal
+- [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
+- [ ] CssPorPaginaTests e testes pertinentes passando, com resultado registrado
+
+## O que NÃO fazer
+- Não redesenhar o site inteiro, trocar paleta/fonte ou mexer em checkout/preços.
+- Não mover regra compartilhada para o CSS de uma página.
+- Não adicionar selo, pop-up ou animação que compita com produto e preço.
 
 ## Relatório de retorno
 Use o template de relatório do docs/COORDENACAO-IAS.md.

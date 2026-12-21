@@ -1,0 +1,352 @@
+# UX/UI Premium — Caveira 3D
+
+Guia prático para qualquer IA (principalmente o **Claude**, executor visual do
+projeto) deixar o site com cara de profissional premium **sem redesenhar tudo de
+uma vez** e sem quebrar o que já funciona. Pedido do Thiago em 2026-12-21:
+"ensina meu Claude a fazer uso das regras de UX/UI pra deixar o site com cara de
+profissional. Quero um modelo premium."
+
+Leia junto com o `AGENTS.md` (regras do repo e do CSS por página) e o
+`docs/COORDENACAO-IAS.md` (fluxo, branches, PRs). Em conflito: o `AGENTS.md`
+manda no código, este guia manda nas decisões visuais.
+
+## O que "premium" significa aqui
+
+Premium não é mais efeito, mais cor ou mais animação. É o contrário:
+
+1. **Hierarquia clara** — em cada tela, uma coisa manda (o produto, o preço, o
+   botão de comprar) e o resto obedece. Se tudo grita, nada é premium.
+2. **Respiro consistente** — espaçamentos repetidos de uma escala curta, nunca
+   valores avulsos ("margin-top: 13px" aqui, "17px" ali).
+3. **Alinhamento rigoroso** — bordas esquerdas alinhadas, grades regulares,
+   textos que começam na mesma linha. Desalinhamento de 2px é o que mais entrega
+   amadorismo.
+4. **Consistência** — mesmo botão, mesmo raio, mesma sombra, mesmo tom em todas
+   as telas. Componente novo nasce do componente existente, não do zero.
+5. **Contenção** — menos elementos, melhor executados. Antes de adicionar,
+   pergunte o que dá para tirar. Um selo bem feito vale mais que cinco.
+6. **Foto e tipografia carregam o luxo** — imagem real, grande e bem cortada +
+   título com presença valem mais que qualquer gradiente.
+
+Regra de bolso: se uma mudança visual não melhora hierarquia, respiro,
+alinhamento, consistência ou confiança, ela não é premium — é ruído.
+
+## Base atual do projeto (não invente tokens)
+
+Estes são os tokens e componentes que **existem hoje** no código. Use-os; não
+crie variáveis novas sem necessidade real e registro no PR.
+
+### Cores (`static/css/base.css`, `:root`)
+
+| Variável | Valor | Uso |
+| --- | --- | --- |
+| `--bg` | `#F4F7FC` | fundo geral (azul bem claro) |
+| `--tile` | `#E3EAF6` | fundo de foto/card (`.produto-media`) |
+| `--ink` | `#0A1124` | texto principal (azul-marinho quase preto) |
+| `--primary-color` | `#0B1A3A` | cor principal da marca, **editável no painel** |
+| `--primary-contrast` | `#FFFFFF` | texto sobre a cor principal |
+| `--primary-soft` / `--primary-faint` | derivados via `color-mix` | texto secundário sobre fundo escuro |
+| `--primary-line` / `--primary-line-forte` | derivados via `color-mix` | linhas/bordas sobre fundo escuro |
+| `--primary-hover` | derivado via `color-mix` | hover sobre fundo escuro |
+| `--muted` | `#5D6B86` | texto secundário sobre fundo claro |
+| `--line` | `#D4DDEC` | bordas e divisórias sobre fundo claro |
+| `--soft` | `#EAF0FA` | fundo suave de campo/painel |
+
+Regras:
+
+- **Nunca fixe cor que o painel pode trocar.** Botão, barra e rodapé usam
+  `--primary-color`/`--primary-contrast` e os derivados `--primary-*`. Cor fixa
+  nova só para estado semântico (erro, sucesso) e mesmo assim reaproveitando o
+  que já existe (ex.: `#b3202a` erro, `#2f7a4b` sucesso em `.avise-me-*`).
+- A paleta é azul-marinho + azul elétrico sobre fundo azulado claro. Não
+  introduza uma segunda cor de destaque (verde, roxo, laranja) sem decisão do
+  Thiago. O verde do WhatsApp e o vermelho do coração (`.btn-favorito.ativo`)
+  são exceções semânticas, não paleta.
+- Sobre fundo escuro, texto secundário é `--primary-soft`; `--primary-faint` é
+  só para o menor nível (rodapé base). Se precisar de mais contraste, suba de
+  nível, não invente um cinza novo.
+- Tema noturno: os blocos gerados em `ajustes-globais.css` (entre
+  `MODO NOTURNO GERADO ... BEGIN/END`) **não se editam à mão**. Toda cor nova
+  precisa funcionar nos dois temas — confira o print escuro antes de entregar.
+
+### Tipografia
+
+- `--font-display: 'Anton', Impact, 'Arial Narrow', sans-serif` — títulos de
+  impacto, banner, nome grande do rodapé (`.rodape-nome-grande` usa
+  `clamp(38px, 6vw, 64px)`). Anton é condensada e pesada: use pouco, grande e
+  com respiro. Nunca para texto corrido, preço ou botão pequeno.
+- `--font-body: 'Montserrat', Arial, sans-serif` — todo o resto.
+- Escala recomendada para trabalho novo (o site hoje usa muitos tamanhos
+  avulsos entre 11px e 15px; **não crie tamanhos novos fora desta escala**):
+
+  | Papel | Tamanho | Peso | Observação |
+  | --- | --- | --- | --- |
+  | Display (banner/rodapé) | `clamp(38px, 6vw, 64px)` | Anton 400 | caixa-alta, `line-height: 1` |
+  | Título de seção | 24–32px | 800 | caixa-alta só com `letter-spacing` |
+  | Título de card/produto | 14–15px | 500–600 | como `.produto-card h3` |
+  | Corpo | 14–16px | 500 | `line-height: 1.5` |
+  | Secundário | 13px | 500 | `--muted`, ex.: `.parcelamento` |
+  | Rótulo/selo | 11–12px | 800 | caixa-alta + `letter-spacing: .06em–.18em` |
+
+- Caixa-alta é tempero: selo, botão e título curto. Frase longa em caixa-alta
+  cansa e perde o premium. Se passar de ~4 palavras, caixa normal.
+- Comprimento de linha de texto corrido: no máximo ~65–75 caracteres
+  (`max-width` em `ch` ou px equivalente). Texto institucional esticado na
+  largura inteira da tela é anti-premium.
+- Preço é informação, não decoração: `.preco` (600, 17px) manda, preço antigo
+  (`.preco-antigo`) e parcelamento (`.parcelamento`) obedecem. Não inverta.
+
+### Espaçamento, raio e sombra
+
+- Escala de espaçamento para trabalho novo: **4, 8, 12, 16, 24, 32, 48, 64px**.
+  Margem/padding/gap fora da escala precisa de justificativa no PR.
+- Raios que já existem e devem ser repetidos: **4px** botão/campo
+  (`.btn-comprar`), **6px** foto/card (`.produto-media`), **999px** pílula
+  (busca, chips), **50%** botão redondo de ícone (`.btn-favorito`). Não
+  introduza raio novo (7px, 10px, 14px avulsos) num componente isolado; se um
+  componente novo pede outro raio, ele provavelmente deve reusar um existente.
+- Sombra é rara neste site — e é assim que fica premium. Use sombra só para
+  elemento que flutua de verdade (`.btn-favorito`, gavetas, flutuantes), suave
+  e curta (referência atual: `0 2px 8px rgba(0,0,0,.16)`). Card de produto não
+  tem sombra: quem separa é o fundo `--tile` e o respiro da grade.
+- Borda: 1px em `--line` sobre claro, `--primary-line` sobre escuro. Borda
+  grossa ou colorida só como acento deliberado (ex.: `.busca-corrigida`).
+
+## Componentes
+
+### Botões
+
+- Primário: `.btn-comprar` (fundo `--primary-color`, texto
+  `--primary-contrast`, 800 12px caixa-alta, raio 4px). Secundário:
+  `.btn-secundario` (branco, borda, inverte no hover). **Uma ação primária por
+  tela/bloco**; o resto é secundário ou link.
+- Estados obrigatórios em todo botão/link clicável: repouso, `:hover` (só onde
+  há mouse — proteja com `@media (hover: hover)` quando o hover desloca algo),
+  `:focus-visible` (contorno visível, ver Acessibilidade), `:active` (resposta
+  imediata ao toque) e desabilitado (opacidade reduzida + `cursor: not-allowed`,
+  sem sumir com o texto).
+- Área de toque mínima: **44×44px** para qualquer alvo principal. Hoje
+  `.btn-favorito` tem 38px e `.menu-btn` 40px — ao mexer neles, suba para 44px
+  sem aumentar o desenho (padding/área clicável maior que o ícone).
+- Texto de botão diz a ação e o destino: "Adicionar ao carrinho", "Pedir
+  orçamento", "Como chegar". Nunca "Clique aqui", "Enviar" sozinho ou "OK".
+- Botão que processa (checkout, orçamento) mostra estado de carregando e
+  bloqueia clique duplo; ao terminar, confirma com mensagem, não só some.
+
+### Cards de produto
+
+- Estrutura atual: `.produto-card` + `.produto-media` (foto 4/5, `object-fit:
+  cover`, fundo `--tile`, raio 6px), `.badge-desconto` no canto, coração
+  `.btn-favorito`, título, `.preco`, `.parcelamento`.
+- Foto é o elemento premium do card: mesma proporção em todos os cards da
+  grade, sem faixa vazia, sem distorcer. Ilustração genérica derruba o premium
+  mais que qualquer CSS — foto real é prioridade de conteúdo (Fase 2 do plano).
+- Hover atual (zoom leve da foto, troca frente/costas quando há foto) é o
+  teto: não adicione sombra forte, borda colorida ou salto do card no hover.
+- Título com no máximo 2 linhas (corte com reticências), preço alinhado entre
+  cards vizinhos mesmo com títulos de alturas diferentes.
+- Selo: um por card, curto ("-10%", "Seminovo", "Outlet"). Dois selos brigando
+  no mesmo canto = cara de liquidação barata.
+
+### Formulários
+
+- Label visível sempre (placeholder não é label), acima do campo, 13–14px,
+  peso 600. Campo com altura mínima de 44px, raio 4px, borda `--line`, fundo
+  branco ou `--soft` consistente com a tela.
+- Foco do campo: borda `--ink` ou contorno `:focus-visible` — nunca remover o
+  foco sem substituir por algo igualmente visível.
+- Erro: mensagem ao lado/abaixo do campo, em linguagem humana ("Arquivo acima
+  de 10 MB — compacte em ZIP ou mande pelo WhatsApp"), cor de erro + texto
+  (nunca só cor). O que a pessoa digitou **não se perde** ao voltar com erro.
+- Sucesso: confirmação explícita do que aconteceu e do próximo passo (prazo de
+  resposta do orçamento, número do pedido), não só uma cor verde.
+- No celular, campo de texto com `font-size` de pelo menos 16px evita o zoom
+  automático do iOS; se o desenho pede menor, compense e teste no aparelho.
+
+### Navegação, menu e rodapé
+
+- Barra do topo (`.barrabranca`, sticky com blur) recolhe ao rolar para baixo
+  e volta ao rolar para cima — mas **nunca esconde busca/carrinho de quem está
+  comprando**: não recolhe com menu/carrinho aberto, busca focada ou no admin.
+- Menu lateral: poucos grupos, nomes do cliente ("Impressoras", "Filamentos",
+  "Peças 3D"), nada de despejar todas as marcas/categorias de uma vez. Filtro
+  mora na barra do catálogo, não no menu.
+- Logo clicável volta para a home em todas as páginas, com `:focus-visible`.
+- Rodapé (`.rodape`): fundo `--primary-color`, nome/slogan com presença,
+  colunas com títulos em rótulo (800 11px, `letter-spacing: .18em`), links com
+  área de toque generosa. Rodapé não é depósito de links: se não ajuda a
+  comprar ou confiar, não entra.
+- Botões flutuantes (WhatsApp, voltar ao topo, Preferências) numa pilha só,
+  sem se sobreporem em nenhuma página nem cobrirem o botão de comprar no
+  celular. Confira no print de 390px.
+
+### Banners e seções
+
+- Um banner = uma mensagem + uma ação. Título curto em Anton, subtítulo em
+  Montserrat, botão único. Texto sobre foto exige contraste garantido
+  (sombra/escurecimento atrás), nunca "torcer para ler".
+- Seção nova entra com título, respiro vertical da escala (48–64px no desktop,
+  32px no celular) e largura máxima alinhada com o resto da página
+  (referência atual: 1440px no rodapé). Seção colada na anterior sem respiro
+  parece erro, não economia.
+
+## Feedback e motion
+
+- Transição padrão: **150–250ms** para hover/estado, até **400–500ms** para
+  abertura de gaveta/acordeão e troca de foto (referências atuais: `.15s` nos
+  botões, `.5s` no zoom da foto do card). Mais que isso parece lento; instantâneo
+  demais parece seco.
+- Anime `transform` e `opacity`, não `width`/`height`/`margin` (evita tremida
+  de layout). Acordeão `<details>` animado só onde o navegador suporta, sem
+  quebrar onde não suporta.
+- **`prefers-reduced-motion: reduce` é obrigatório** em toda animação nova —
+  o projeto já faz isso em vários lugares (`.btn-favorito`, motion.js, rodapé
+  impressora). Com movimento reduzido: sem deslocamento, sem loop, estado final
+  direto.
+- Carregamento: se algo demora, mostre que está carregando (skeleton no formato
+  do conteúdo ou indicador no botão). Tela branca/parada sem sinal = quebrado.
+- Nada de animação que atrase ou esconda a compra: preço, botão e formulário
+  aparecem de imediato; animação de entrada (reveal) é só para bloco decorativo
+  abaixo da dobra, e nunca deixa conteúdo invisível se o JS falhar.
+- Loop infinito só com propósito e pausa respeitando movimento reduzido
+  (exemplo aceito: cabeçote da impressora no rodapé). Piscar, girar e flutuar
+  sem motivo é anti-premium.
+
+## Responsivo — celular primeiro
+
+- A maioria do tráfego de loja é celular: desenhe e confira **390px primeiro**,
+  depois 1440px. Os prints do CI já cobrem os dois — olhe os dois antes do PR.
+- Breakpoints: o CSS atual tem muitos valores históricos (480, 600, 620, 640,
+  700, 760, 800, 900, 1000...). Para trabalho novo, prefira os que já mandam no
+  layout: **640px** (grade de produtos 2→3 colunas), **760px** e **900px**
+  (estruturas maiores). Não crie breakpoint novo para um componente só sem
+  registrar o porquê.
+- Nada de rolagem horizontal, texto cortado ou botão fora da tela em 390px.
+  Nome de produto, preço e e-mail longos quebram linha (`overflow-wrap`) em vez
+  de estourar o card.
+- Alvo de toque ≥ 44px, espaçamento entre alvos vizinhos ≥ 8px. Hover não
+  existe no toque: nenhuma informação essencial pode depender de passar o mouse.
+- Grade de produtos: 2 colunas no celular (atual), respiro consistente; card
+  não vira lista de 1 coluna só porque a tela é pequena, salvo decisão registrada.
+
+## Acessibilidade (faz parte do premium)
+
+- Contraste mínimo WCAG AA: **4.5:1** para texto normal, **3:1** para texto
+  grande (≥ 24px ou 19px negrito) e elementos de interface. `--muted` sobre
+  `--bg` e `--primary-soft` sobre `--primary-color` são os pares de risco:
+  confira antes de usar em texto pequeno.
+- Foco visível em tudo que é clicável: o padrão do site é
+  `:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }`.
+  Nunca `outline: none` sem substituto equivalente.
+- Toda imagem informativa tem `alt` que descreve o produto/cena; imagem
+  decorativa tem `alt=""`. Alt não é nome de arquivo nem repete o título ao lado.
+- Botão só de ícone (coração, menu, redes) tem nome acessível
+  (`aria-label`) e estado quando alterna (`aria-pressed`/`aria-expanded`).
+- Navegação por teclado completa: ordem de tabulação segue a ordem visual,
+  menu/gaveta fecha com Esc e devolve o foco para quem abriu.
+- Cor nunca é o único sinal: erro tem texto, desconto tem número, estado ativo
+  tem forma/peso além da cor.
+- Respeite as Preferências do próprio site (tema, movimento, acessibilidade):
+  mudança visual nova não pode furar o que o usuário escolheu lá.
+
+## Confiança de e-commerce premium
+
+Premium em loja é, antes de tudo, **não gerar dúvida**:
+
+- Preço completo e honesto na página do produto: valor, preço no Pix **somente
+  se o checkout cobrar esse valor**, valor de cada parcela ("3x de R$ X"), e o
+  que está incluso. Nunca mostre desconto que não existe no fechamento.
+- Frete: condição clara antes do checkout (hoje: grátis a partir de R$ 99 para
+  a Região Sul, divulgado na barra de anúncios). Surpresa no frete mata a venda.
+- Garantia/assistência e condição de seminovo/outlet escritos na página do
+  produto quando cadastrados; sem cadastro, o bloco some — não invente texto.
+- Prova social real: avaliações de clientes, fotos de trabalhos entregues, foto
+  da fachada ("Venha nos visitar"), endereço e horário consistentes em site,
+  Google e Instagram. Número inventado ou avaliação falsa destrói o premium.
+- Contato fácil e honesto: WhatsApp visível, clicável, com o número certo
+  ((51) 99913-3678). Prometa só o canal que a loja atende.
+- Página do produto decide sem chamar no WhatsApp: especificações abertas,
+  material, prazo, troca/devolução resumidos com link para a página completa.
+- Enquanto os Termos disserem "loja em fase de testes", nenhum polimento visual
+  compensa: sair do modo teste (cobrança, envio, nota e domínio próprios) é a
+  mudança premium número um. Registre isso se a tarefa esbarrar nela.
+
+## Regras de implementação neste repo
+
+Resumo do `AGENTS.md` aplicado a trabalho visual — leia o original antes:
+
+1. **Onde o estilo mora** (ordem de carregamento: base → comum → página →
+   ajustes-globais → cores do painel):
+   - Componente de fragmento ou site todo (barra, sidebar, rodapé, cards,
+     botões) → `static/css/base.css`.
+   - Várias telas do mesmo grupo → `admin/comum.css` ou `paginas/conta.css`.
+   - Só uma página → `paginas/<pagina>.css` ou `admin/<tela>.css`.
+   - Precisa vencer regra de página (responsivo, tema, acessibilidade, motion)
+     → `ajustes-globais.css`.
+2. **Lição dos PRs #24/#27 (não repetir):** na quebra do CSS por página, regras
+   compartilhadas foram parar no arquivo de uma página só e quebraram as outras
+   (sidebar gigante, coração fora do lugar, cards sem estilo, checkout sem
+   formulário). Antes de mover/criar regra, pergunte: **"quais páginas usam esta
+   classe?"** Se a resposta for mais de uma, a regra é do base/comum — nunca só
+   da página onde você está mexendo. Na dúvida, base.
+3. Proibido: `<style>` em template, atributo `style="..."`, `@import`,
+   `<link rel="stylesheet">` fora do fragmento, `.css` fora de
+   `static/css/{,paginas/,admin/}`. Exceções dinâmicas estão no `AGENTS.md`.
+4. Mexeu em qualquer `.css` → aumente o `v=` em `fragments/css.html`
+   (um só, vale para todos). Imagem trocada → aumente o `?v=` dela.
+5. Classe nova de tela leva prefixo da tela (`detalhes-`, `checkout-`, `adm-`,
+   `config-`...). Classe compartilhada não leva prefixo de página.
+6. `CssPorPaginaTests` precisa passar; ele protege exatamente as lições acima
+   (arquivo certo, sem declaração solta, sidebar no base). Não afrouxe o teste
+   para a mudança passar — corrija a mudança.
+
+## Processo de trabalho (para o Claude aplicar)
+
+1. **Auditar antes de mexer:** prints da tela atual em 390px e 1440px, claro e
+   escuro, listando o que fere este guia (hierarquia, respiro, alinhamento,
+   contraste, toque, estados). Sem print do "antes", não há como provar o depois.
+2. **Uma tela por PR** (ex.: home; depois página do produto). Redesenho geral de
+   uma vez é proibido: mistura risco, impede revisão e quebra a coordenação.
+3. Branch `feat/claude-<slug>` a partir da `master` (ou empilhada, se sobrepõe
+   PR aberto — ver `docs/COORDENACAO-IAS.md`). Não toque em branch de outra IA.
+4. Mudança mínima que resolve o problema da auditoria. Se a tela pede token ou
+   componente novo, registre a proposta no PR em vez de espalhar pelo site.
+5. Conferir prints do CI (390/1440, claro/escuro) e os estados: hover, foco,
+   erro, vazio, carregando, movimento reduzido.
+6. Atualizar `AGENTS.md` (seção 3) e `docs/QUADRO-DE-TAREFAS.md` no mesmo PR,
+   com status honesto e testes reais. Merge segue a regra de coordenação vigente.
+
+## Checklist de revisão UX/UI (colar no PR)
+
+- [ ] Uma ação primária clara por tela/bloco; hierarquia legível em 3 segundos?
+- [ ] Espaçamentos só da escala (4/8/12/16/24/32/48/64) e alinhamentos conferidos?
+- [ ] Cores só dos tokens existentes; nada fixo que o painel deveria controlar?
+- [ ] Tipografia dentro da escala; caixa-alta só em rótulo/título curto?
+- [ ] Botões e links com hover, foco visível, ativo e desabilitado?
+- [ ] Alvos de toque ≥ 44px e nada essencial dependendo de hover?
+- [ ] Formulários com label visível, erro em texto humano e dado preservado?
+- [ ] Motion ≤ 500ms, só transform/opacity, com `prefers-reduced-motion`?
+- [ ] 390px e 1440px conferidos (print), claro e escuro, sem rolagem horizontal?
+- [ ] Contraste AA, `alt` nas imagens, `aria-label` nos botões de ícone?
+- [ ] Preço/Pix/parcelas/frete/garantia claros e verdadeiros (sem inventar)?
+- [ ] Estilo no arquivo certo (base/comum/página/ajustes) e `v=` aumentado?
+- [ ] Sem `<style>`, sem `style=`, sem `@import`; `CssPorPaginaTests` passando?
+- [ ] Prints antes/depois no PR e registro no `AGENTS.md`/quadro?
+
+## Não faça (o que tira a cara premium)
+
+- Não adicione uma segunda cor de destaque, gradiente chamativo ou sombra forte
+  para "dar vida" — vida vem de foto, respiro e hierarquia.
+- Não coloque tudo em caixa-alta, tudo em negrito ou tudo grande: sem contraste
+  de peso/tamanho, nada se destaca.
+- Não empilhe selos, faixas e pop-ups competindo com o produto e o preço.
+- Não esconda preço, frete ou condição atrás de clique/hover/WhatsApp.
+- Não anime a entrada de preço, botão de comprar ou formulário.
+- Não crie botão/card/campo novo se `.btn-comprar`, `.produto-card` ou o campo
+  padrão resolvem com ajuste pequeno.
+- Não mova regra compartilhada para o CSS de uma página (lição #24/#27).
+- Não "melhore" dez telas num PR só, nem mude paleta/fonte sem decisão do Thiago.
+- Não use foto de banco genérica fingindo ser a loja/produto, nem avaliação,
+  número ou garantia inventados.
+- Não remova foco visível, não baixe contraste para ficar "suave" e não ignore
+  o tema escuro nem o movimento reduzido.
