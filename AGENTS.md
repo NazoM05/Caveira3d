@@ -420,6 +420,10 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   vazio esconde). CSS em `base.css`. Nenhuma nota ou avaliação do Google é mostrada no site. Teste:
   `ColecaoAcessoPublicoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-avalie-google`.
 
+- 2026-12-21 — Claude: fotos reais (900×900 JPG, fundo branco) da Estátua Samurai Raposa (cinza enviada pelo
+  responsável; branco e dourado gerados pelo `recolor`) e das impressoras seminovas Ender 3 V2 e K1. `data.sql` aponta
+  para os .jpg; os .png antigos foram removidos. Status: 🟡 aguardando CI. Branch `feat/claude-fotos-samurai-impressoras`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
