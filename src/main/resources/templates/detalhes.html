@@ -161,7 +161,7 @@
                 <fieldset class="detalhes-materiais" th:if="${produto.impressa}">
                     <legend class="detalhes-opcao">Material:</legend>
                     <label class="detalhes-material" th:each="m, st : ${produto.materiaisDisponiveis}"
-                           th:with="extra=${produto.acrescimoDo(m)}" th:title="${m.descricao}">
+                           th:with="extra=${produto.acrescimoDo(m)}" th:title="${m.descricao}" th:attr="data-descricao=${m.descricao}">
                         <input type="radio" name="material" th:value="${m.name()}" th:checked="${st.first}"
                                th:attr="data-acrescimo=${extra}">
                         <span class="detalhes-material-nome" th:text="${m.rotulo}">PLA</span>
