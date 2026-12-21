@@ -341,6 +341,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   para guardar o rolo), link no rodapé (Coleções) e no sitemap. CSS `guia-tabela` em `paginas/institucional.css`.
   Teste: `SeoTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-guia-filamentos`.
 
+- 2026-12-21 — Claude (pedido do responsável): a divisória do rodapé deixou de ser o papel rasgado e virou uma
+  impressora 3D imprimindo: o cabeçote (SVG em `.rodape::after`) corre da esquerda para a direita e a linha de filamento
+  (`.rodape::before`) vai sendo depositada atrás dele, em loop de 9 s. Com movimento reduzido (sistema ou Preferências),
+  a linha fica pronta e o cabeçote some. Junto: no celular o espaço reservado para os botões flutuantes saiu do `body`
+  (aparecia uma faixa clara abaixo do rodapé) e foi para o próprio rodapé. Arquivo: `ajustes-globais.css`.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-rodape-impressora`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
