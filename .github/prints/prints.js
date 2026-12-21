@@ -85,6 +85,8 @@ async function contexto(browser) {
       await pm.goto(BASE + '/sobre', { waitUntil: 'networkidle', timeout: 30000 });
       await pm.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await pm.waitForTimeout(600);
+      // congela a impressora do rodapé no meio do caminho, para o print mostrar cabeçote e linha
+      await pm.evaluate(() => document.getAnimations().forEach(a => { try { a.pause(); a.currentTime = 4000; } catch (_) {} }));
       await pm.screenshot({ path: `${OUT}/${String(++n).padStart(2, '0')}-celular-${tema}-rodape.png` });
     } catch (e) { erros.push('celular ' + tema + ': ' + e.message); }
     await cm.close();
