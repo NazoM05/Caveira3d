@@ -1592,11 +1592,15 @@ input, select, textarea { min-width: 0; }
 
 /* Vermelho de ação usado como texto/contorno precisa clarear para ter contraste sobre fundo escuro */
 :root[data-theme="dark"] .pg-detalhes .btn-vermelho-borda {
-  color: #ff7b7b !important;
-  border-color: #ff7b7b !important;
+  color: var(--ink) !important;
+  border-color: var(--ink) !important;
 }
-:root[data-theme="dark"] .pg-detalhes .btn-vermelho-borda:hover:not(:disabled) { color: #ffa3a3 !important; }
-:root[data-theme="dark"] .pg-detalhes .vantagem-item svg { color: #ff7b7b; }
+:root[data-theme="dark"] .pg-detalhes .btn-vermelho-borda:hover:not(:disabled) { color: var(--ink) !important; background: var(--primary-hover) !important; }
+/* no escuro o azul-marinho some no fundo preto: a ação principal inverte (claro sobre escuro) */
+:root[data-theme="dark"] .pg-detalhes .btn-vermelho-cheio { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--bg) !important; }
+:root[data-theme="dark"] .pg-detalhes .btn-vermelho-cheio:hover:not(:disabled) { background: #fff !important; border-color: #fff !important; }
+:root[data-theme="dark"] .pg-detalhes .vantagem-item svg { color: var(--ink); }
+:root[data-theme="dark"] .pg-detalhes .detalhes-imagem { background: #fff; }
 :root[data-theme="dark"] .pg-detalhes .detalhes-faixa-preco .outlet-desconto { color: #ff9b9b; }
 
 /* Preenchimento automático do navegador (Chrome/Safari pintam o campo de branco/amarelo) */
