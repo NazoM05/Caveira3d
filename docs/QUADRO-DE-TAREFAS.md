@@ -421,3 +421,5 @@ Use o template de relatório do docs/COORDENACAO-IAS.md.
 - Os cards e o aviso deixam explícito que imagens/textos são exemplos e não representam clientes, pedidos ou entregas reais.
 - Antes do lançamento, substituir as imagens e textos por trabalhos reais e obter autorização dos clientes. Não publicar rostos, nomes ou depoimentos sem autorização.
 
+
+- 2026-12-21 — Organização mobile da home + equilíbrio em telas largas (Muse, branch `feat/muse-mobile-organizado`): 🟡 validação pendente (CI e prints 390px/1920px claro/escuro).

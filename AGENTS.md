@@ -650,6 +650,19 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI e prints 390px/1440px claro/escuro).
   Branch `feat/muse-visual-versao-g-fiel`, sem PR aberto concorrente na abertura.
 
+- 2026-12-21 — Muse (print do Thiago: "ficou muito bagunçado no móbile"): **organização
+  mobile da home + equilíbrio em telas largas**. Mobile (<=760px): faixa degradê de microtexto
+  em duas linhas centradas, barra de anúncios enxuta, títulos de seção proporcionais
+  (28–36px), carrosséis com card de 68% mostrando o próximo parcial com blur, cards de
+  confiança 2x2 com ícone acima do texto, flutuantes menores (WhatsApp 48px, aba
+  Preferências 28px). Telas largas (>=1280px): visita e CTA final com largura máxima
+  1280px e conteúdo distribuído (CTA em duas colunas), rodapé com colunas distribuídas;
+  grade de produtos com título limitado a 2 linhas de altura igualada e preço alinhado.
+  Arquivos: `css/paginas/home.css`, `css/base.css`, `css/ajustes-globais.css`,
+  `fragments/css.html` (`v=20261221-mobile-organizado`), quadro e checklist.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI e prints 390px/1920px).
+  Branch `feat/muse-mobile-organizado`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
