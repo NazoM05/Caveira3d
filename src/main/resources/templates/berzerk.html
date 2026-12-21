@@ -30,6 +30,14 @@
     
 	</div>
 	
+    <!-- Faixa de microtexto em degradê, assinatura da prévia Versão G -->
+    <div class="faixa-micro" aria-label="Resumo da loja"
+         th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
+        <span>■ Gravataí/RS</span>
+        <span>Impressoras · Filamentos · Peças</span>
+        <span>WhatsApp: apenas mensagens</span>
+    </div>
+
     <!-- Banner promocional: somente na primeira página da Home (nunca no Outlet nem nas coleções). -->
     <th:block th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and recursos.carrossel() and !#lists.isEmpty(campanhasHome)}">
         <section th:replace="~{fragments/fragmentos :: banner-novidades}"></section>
@@ -38,7 +46,7 @@
 	
     <!-- Banner da coleção criada em Configurações > Campanhas -->
 
-    <main class="container-produtos">
+    <main class="container-produtos" id="catalogo">
         <th:block th:if="${avisoPerfil != null}"><aside th:replace="~{fragments/fragmentos :: aviso-perfil(${avisoPerfil})}"></aside></th:block>
 
         <th:block th:if="${faixaColecao != null}"><section th:replace="~{fragments/fragmentos :: faixa-colecao(${faixaColecao})}"></section></th:block>
@@ -152,6 +160,29 @@
             </article>
         </div>
         <p class="trabalhos-aviso">Imagens e textos meramente demonstrativos. Não representam pedidos, clientes ou entregas reais.</p>
+    </section>
+
+    <!-- Citação/manifesto + chamada final colorida, como na prévia Versão G.
+         Sem depoimento inventado: a frase é o slogan confirmado da loja. -->
+    <section class="manifesto container-produtos" aria-label="Manifesto da loja"
+             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.slogan'])}">
+        <blockquote class="manifesto-citacao">
+            <p th:text="${'“' + txt['geral.slogan'] + '”'}">“O maior Showroom de impressoras 3D do Rio Grande do Sul”</p>
+            <footer>Caveira 3D · Gravataí/RS</footer>
+        </blockquote>
+    </section>
+
+    <section class="chamada-final" aria-labelledby="chamadaFinalTitulo"
+             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
+        <div class="chamada-final-interno">
+            <p class="chamada-final-kicker">■ Orçamento de impressão</p>
+            <h2 class="chamada-final-titulo" id="chamadaFinalTitulo">Sua próxima peça<br>começa aqui.</h2>
+            <p class="chamada-final-sub">Manda o arquivo ou a ideia pra gente e recebe o orçamento pelo WhatsApp.</p>
+            <div class="chamada-final-acoes">
+                <a class="chamada-final-btn" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+                <a class="chamada-final-link" th:href="@{/orcamento}">Pedir orçamento →</a>
+            </div>
+        </div>
     </section>
 
     <!-- Rodapé (textos, links e dados da empresa são genéricos: troque pelos seus) -->
