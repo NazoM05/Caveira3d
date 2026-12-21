@@ -462,6 +462,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   10 kg 10%; vazio desliga; % limitado a 1–30). Links: rodapé (Coleções) e página de cada filamento. Teste:
   `KitFilamentoTests`. Branch `feat/claude-kit-filamentos`.
 
+- 2026-12-21 — ChatGPT (Fase 5, polimento SEO): criado teste de regressão `SeoMetadataTests` para garantir que a home pública continue expondo description, Open Graph (site_name, type, title, description e image) e Twitter Card. Não altera templates, controllers ou o trabalho de outras IAs. Arquivo: `src/test/java/caveira/controller/SeoMetadataTests.java`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI; execução local não realizada neste ambiente). Branch `feat/chatgpt-seo-meta-regression-tests`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

@@ -32,6 +32,8 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | UX/UI premium: guia + auditoria da home e da página do produto | Claude (guia do Muse) | guia: `feat/muse-ux-ui-premium` · auditoria: branch a criar | 🟡 guia em PR; auditoria ⬜ | Thiago colar o prompt do PR do guia no Claude; briefing pronto abaixo |
 | Ajuste das fotos reais no banco existente (UPDATE .png→.jpg no data.sql) | Muse | `feat/muse-ajuste-fotos-v2` | 🟡 aguardando CI/revisão | Mergear para as fotos do PR #34 não quebrarem nos produtos já cadastrados no Render |
 
+| Regressão dos metadados SEO/Open Graph da home | ChatGPT | `feat/chatgpt-seo-meta-regression-tests` | 🟡 implementado, validação pendente | Aguardar CI e revisar resultado do teste `SeoMetadataTests` |
+
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 
 ## Briefing pronto para o Claude (Fase 2, recorte inicial)
