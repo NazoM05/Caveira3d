@@ -398,6 +398,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   página do produto). Só documentação, sem mudança visual. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando revisão/merge do PR). Branch `feat/muse-ux-ui-premium`.
 
+- 2026-12-21 — Claude: fotos reais (enviadas pelo responsável) no lugar das ilustrações de 5 produtos: Creality Ender 3
+  V3 SE, Creality K1C, Bambu Lab A1, Bambu Lab A1 Mini e Filamento PLA Bambu Lab Basic Preto (`static/img/*.jpg`,
+  900×900, recorte quadrado; `data.sql` aponta para os .jpg). As seminovas (Ender 3 V2, K1) e os outros filamentos
+  continuam com ilustração até chegarem fotos do modelo certo. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
+  (aguardando CI). Branch `feat/claude-fotos-produtos`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
