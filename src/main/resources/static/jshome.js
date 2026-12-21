@@ -257,7 +257,8 @@ if (searchForm && !buscaNoServidor) {
         });
         const ajuda = document.querySelector('.detalhes-material-ajuda');
         const rotulo = radio.closest('label');
-        if (ajuda && rotulo && rotulo.title) ajuda.textContent = rotulo.title;
+        const descricao = rotulo?.getAttribute("data-descricao") || rotulo?.title;
+        if (ajuda && descricao) ajuda.textContent = descricao;
     }
     materiais.forEach((r) => r.addEventListener('change', () => aplicarMaterial(r)));
     aplicarMaterial(document.querySelector('.detalhes-materiais input[name="material"]:checked'));
