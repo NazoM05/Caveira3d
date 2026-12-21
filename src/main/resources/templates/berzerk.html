@@ -95,11 +95,20 @@
         <section class="visita" aria-labelledby="visitaTitulo"
                  th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.rodapeEndereco'])}"
                  th:with="endereco=${#strings.contains(txt['geral.rodapeEndereco'], ' | CEP ')} ? ${#strings.substringBefore(txt['geral.rodapeEndereco'], ' | CEP ')} : ${txt['geral.rodapeEndereco']}">
-            <picture class="visita-foto">
-                <source type="image/webp" th:srcset="@{/img/fachada-caveira.webp(v=1)}">
-                <img th:src="@{/img/fachada-caveira.jpg(v=1)}" width="1200" height="900" loading="lazy"
-                     alt="Letreiro da loja Caveira 3D, com a caveira de boné azul, na fachada em Gravataí">
-            </picture>
+            <div class="visita-foto">
+                <picture>
+                    <source type="image/webp" th:srcset="@{/img/fachada-caveira.webp(v=1)}">
+                    <img th:src="@{/img/fachada-caveira.jpg(v=1)}" width="1200" height="900" loading="lazy"
+                         alt="Letreiro da loja Caveira 3D, com a caveira de boné azul, na fachada em Gravataí">
+                </picture>
+                <!-- Vídeo do ambiente por cima da foto: o jshome.js só dá play quando visível e sem movimento reduzido;
+                     se o vídeo falhar, ele sai e a foto da fachada aparece -->
+                <video class="visita-video" muted loop playsinline preload="none" width="576" height="832"
+                       th:poster="@{/img/ambiente-loja-poster.jpg(v=1)}" aria-label="Vídeo do ambiente de uma loja 3D, por @whelixd">
+                    <source th:src="@{/img/ambiente-loja.mp4(v=1)}" type="video/mp4">
+                </video>
+                <a class="visita-credito" href="https://www.instagram.com/reel/DhBlbo1Sf9n/" target="_blank" rel="noopener">Vídeo: @whelixd</a>
+            </div>
             <div class="visita-texto">
                 <p class="visita-kicker">Loja física</p>
                 <h2 class="visita-titulo" id="visitaTitulo">Venha nos visitar</h2>
@@ -128,7 +137,7 @@
 
     <div class="overlay" id="overlay"></div>
 
-    <script th:src="@{/jshome.js(v=15)}"></script>
+    <script th:src="@{/jshome.js(v=16)}"></script>
 
 </body>
 </html>
