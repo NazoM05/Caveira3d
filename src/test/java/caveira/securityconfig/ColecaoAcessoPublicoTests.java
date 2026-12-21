@@ -50,6 +50,14 @@ class ColecaoAcessoPublicoTests {
 	}
 
 	@Test
+	void rodapeConvidaAAvaliarNoGoogle() throws Exception {
+		mvc.perform(get("/sobre")).andExpect(status().isOk())
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("search.google.com/local/writereview?placeid=")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Avalie-nos no Google")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("muito importante para o nosso crescimento")));
+	}
+
+	@Test
 	void homeConvidaAVisitarALojaFisica() throws Exception {
 		mvc.perform(get("/home")).andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Venha nos visitar")))
