@@ -184,7 +184,7 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 - Marca: caveira de cristal azul com boné "3D" (recortada da foto do letreiro da loja) em `static/brand/logo-caveira*.png`,
   favicon, `og-image.png` e nas páginas de erro (`static/img/mascote-*.png`). Paleta azul-marinho + azul elétrico
   (`css/base.css` `:root` e `Aparencia.COR_PADRAO`).
-- Contato padrão (Configurações › Textos): WhatsApp (51) 9913-3678, Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
+- Contato padrão (Configurações › Textos): WhatsApp (51) 99913-3678 (apenas mensagens), Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
   Loja 12, Gravataí/RS, das 10h às 19h. Sem e-mail cadastrado: os links de contato das páginas institucionais caem no WhatsApp.
 - Categorias (`model/Categoria`): IMPRESSORA e FILAMENTO (revenda) + ESTATUA, BUSTO e MINIATURA (peças impressas). `Categoria.isImpressa()` decide quem tem escolha de material, ficha de impressão e baixa de
   filamento; impressoras e filamentos não têm.
@@ -263,6 +263,18 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   briefing pronto para o Claude) e template de issue `.github/ISSUE_TEMPLATE/tarefa-ia.md`.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão do PR). Branch
   `feat/coordenacao-ias`, empilhada sobre `feat/css-por-pagina`.
+
+- 2026-12-21 — Fase 1 do plano de melhorias (correções rápidas), já sobre o CSS por página: chips de marca
+  da sidebar sem estourar a gaveta, título da faixa de coleção legível de imediato, aba Preferências inteira
+  na borda, botão flutuante de WhatsApp nas páginas públicas, valor de cada parcela na página do produto,
+  "Cor" só quando cadastrada e seletor de tamanho só onde faz sentido (`Produto.isMostraSeletorTamanho`,
+  teste `ProdutoSeletorTamanhoTests`). Junto: WhatsApp corrigido para (51) 99913-3678 / 5551999133678
+  (padrão em `CatalogoPersonalizacao` e migração do valor antigo salvo no painel em
+  `PersonalizacaoService`), "apenas mensagens" no rodapé, no botão flutuante e no destaque do produto, e
+  slogan editável `geral.slogan` ("O maior Showroom de impressoras 3D do Rio Grande do Sul") na seção
+  "Venha nos visitar" da home e no destaque da página Sobre. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE (aguardando CI e revisão do PR). Branch `feat/fase1-correcoes-rapidas-v2`, empilhada sobre
+  `feat/coordenacao-ias`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 

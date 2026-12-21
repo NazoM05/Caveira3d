@@ -1474,15 +1474,19 @@ input, select, textarea { min-width: 0; }
 /* Gaveta "Preferências" (theme.js): aba vertical presa à borda direita; ao tocar, desliza o painel com
    Modo escuro e Acessibilidade. Fica abaixo da gaveta do carrinho (1050), do zoom (1000) e do menu lateral (999). */
 .pref-gaveta {
+  --pref-aba-largura: 34px;
   position: fixed; right: 0; bottom: 96px; z-index: 900;
   display: flex; align-items: stretch;
   font-family: var(--font-body);
-  transform: translateX(200px); transition: transform .3s ease;
+  /* fechada, só a aba aparece — inteira, encostada na borda (antes o deslocamento fixo de 200px
+     dependia da largura exata do painel e a aba podia ficar parcialmente cortada) */
+  transform: translateX(calc(100% - var(--pref-aba-largura))); transition: transform .3s ease;
   /* uma sombra só para aba + painel: duas sombras marcavam a emenda */
   filter: drop-shadow(-4px 4px 10px rgba(0,0,0,.16));
 }
 .pref-gaveta.aberta { transform: none; }
 .pref-aba {
+  flex: 0 0 var(--pref-aba-largura); width: var(--pref-aba-largura);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   padding: 10px 6px; border: 1.5px solid #0a0a0a; border-right: 0; border-radius: 10px 0 0 10px;
   background: #fff; color: #0a0a0a; cursor: pointer;
@@ -1961,8 +1965,8 @@ html[data-sem-favoritos] a[href$="/favoritos"] { display: none !important; }
 .secao-titulo.reveal-scroll, .novidades-cab .secao-titulo { filter: none; transform: none; }
 .secao-titulo.reveal-scroll { opacity: 1; clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--mo-ease) var(--reveal-delay, 0ms); }
 .secao-titulo.reveal-scroll.reveal-visivel { clip-path: inset(0 0 0 0); }
+/* O título da faixa de coleção fica fora da máscara: é o nome da página e precisa estar legível de imediato. */
 .motion-pronto .novidades-cab .secao-titulo,
-.motion-pronto .faixa-colecao h1,
 .motion-pronto .detalhes-titulo { animation: mo-mascara .7s var(--mo-ease) both; }
 @keyframes mo-mascara { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
@@ -2010,7 +2014,7 @@ html[data-sem-favoritos] a[href$="/favoritos"] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
     .motion-onda, .motion-faisca, .motion-voa { display: none !important; }
     .motion-pulso, .el-cart-badge.motion-salto, .btn-favorito.motion-troca svg, .el-cart-item,
-    .pg-detalhes .detalhes-info > *, .motion-pronto .novidades-cab .secao-titulo, .motion-pronto .faixa-colecao h1,
+    .pg-detalhes .detalhes-info > *, .motion-pronto .novidades-cab .secao-titulo,
     .motion-pronto .detalhes-titulo, .detalhes-mais[open] .detalhes-lista, .zoom-modal:not([hidden]),
     .js-add-carrinho.motion-feito::after { animation: none !important; }
     .secao-titulo.reveal-scroll { clip-path: none; transition: none; }
@@ -2064,10 +2068,36 @@ html[data-sem-favoritos] a[href$="/favoritos"] { display: none !important; }
         padding-bottom: calc(100lvh - 100dvh + var(--barra-safari));
     }
 
-    /* Com um menu aberto, os botões flutuantes (tema e atalho do painel) não ficam por cima */
+    /* Com um menu aberto, os botões flutuantes (tema, atalho do painel e WhatsApp) não ficam por cima */
     body:has(.sidebar.active) .pref-gaveta,
+    body:has(.sidebar.active) .whats-flutuante,
     body:has(.sidebar.active) .adm-atalho-painel { display: none; }
 }
+
+/* WhatsApp flutuante: botão fixo no canto inferior direito das páginas públicas
+   (fragmento rodape). Fica abaixo da aba "Preferências" e na mesma camada dela:
+   menu lateral, carrinho e zoom abrem por cima. */
+.whats-flutuante {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    color: #fff;
+    background: #1faa55;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.whats-flutuante:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, .32); }
+.whats-flutuante:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.whats-flutuante svg { width: 27px; height: 27px; fill: currentColor; }
+@media print { .whats-flutuante { display: none; } }
 
 /* Wordmark na barra do topo (sem caveira) — fica no fim para vencer o tema noturno gerado.
    Veio do antigo <style> de fragments/css.html, já com os valores do PR #7 (Grok):

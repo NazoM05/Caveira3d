@@ -128,12 +128,15 @@
                     </p>
                     <span class="outlet-desconto" th:if="${produto.outlet}" th:text="${produto.descontoOutlet} + '% OFF'"></span>
                 </div>
-                <p class="detalhes-pagamento" th:unless="${#strings.isEmpty(txt['pg.detalhes.pagamento'])}" th:text="${txt['pg.detalhes.pagamento']}">ou em até 3x sem juros</p>
+                <!-- Parcelamento com o valor de cada parcela, igual aos cards (preço já com desconto do outlet) -->
+                <p class="detalhes-pagamento" th:unless="${#strings.isEmpty(txt['pg.detalhes.pagamento'])}"
+                   th:text="${txt['pg.detalhes.pagamento']} + (${recursos.mostraParcelamento()} ? ' de R$ ' + #numbers.formatDecimal(produto.precoComDescontoOutlet / recursos.parcelas(), 1, 'POINT', 2, 'COMMA') : '')">ou em até 3x sem juros de R$ 0,00</p>
 
-                <p class="detalhes-opcao detalhes-cor">
+                <!-- Cor só quando cadastrada: impressora sem cor não mostra "Cor: Não informada" -->
+                <p class="detalhes-opcao detalhes-cor" th:if="${produto.corNome != null}">
                     <th:block th:text="${txt['pg.detalhes.rotuloCor']}">Cor:</th:block>
                     <span class="detalhes-cor-amostra" aria-hidden="true"></span>
-                    <strong th:text="${produto.corNome != null} ? ${produto.corNome} : 'Não informada'">Preto</strong>
+                    <strong th:text="${produto.corNome}">Preto</strong>
                 </p>
                 <!-- Outras cores de filamento da mesma peça (cada cor é um produto; o link troca de página) -->
                 <nav class="detalhes-cores" th:if="${coresDoModelo != null and #lists.size(coresDoModelo) > 1}" aria-label="Outras cores desta peça">
@@ -144,8 +147,9 @@
                     </a>
                 </nav>
 
-                <p class="detalhes-opcao" th:text="${txt['pg.detalhes.rotuloTamanho']}">Selecione o Tamanho:</p>
-                <div class="detalhes-tamanhos" role="group" aria-label="Escolha o tamanho do produto">
+                <!-- Sem escolha de tamanho (impressora/filamento "Único"), o seletor some; o tamanho inicial segue no botão de compra -->
+                <p class="detalhes-opcao" th:if="${produto.mostraSeletorTamanho}" th:text="${txt['pg.detalhes.rotuloTamanho']}">Selecione o Tamanho:</p>
+                <div class="detalhes-tamanhos" role="group" aria-label="Escolha o tamanho do produto" th:if="${produto.mostraSeletorTamanho}">
                     <button type="button" th:each="linha : ${produto.estoquePorTamanho}"
                             th:with="esgotado=${linha.quantidade == null or linha.quantidade le 0},
                                       ativo=${linha.tamanho == produto.tamanhoInicial}"
