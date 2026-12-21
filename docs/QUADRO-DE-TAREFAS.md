@@ -67,8 +67,8 @@ especificações básicas.
 | # | Tarefa | IA sugerida | Branch | Depende de |
 | --- | --- | --- | --- | --- |
 | 1 | Frete por CEP na página do produto — 🟢 PR #47 | Claude | `feat/claude-frete-cep-produto` | — |
-| 2 | UX/UI premium da página do produto — 🟡 em PR | Claude | `feat/claude-ux-premium-produto` | depois da 1 (mesma tela) |
-| 3 | Especificações técnicas de impressora/filamento abertas | Grok | `feat/grok-specs-produto` | dados das specs no cadastro (Thiago) |
+| 2 | UX/UI premium da página do produto — 🟢 PR #50 | Claude | `feat/claude-ux-premium-produto` | depois da 1 (mesma tela) |
+| 3 | Especificações técnicas de impressora/filamento abertas — 🟡 em PR (feita pelo Claude a pedido do Thiago) | Claude | `feat/claude-specs-produto` | dados das specs no cadastro (Thiago) |
 | 4 | Condição de seminovo/outlet explicada na página | ChatGPT | `feat/chatgpt-condicao-seminovo` | texto de garantia de seminovo (Thiago) |
 | 5 | Estoque real exibido ("últimas X", pronta entrega/retirada) | Grok | `feat/grok-estoque-exibido` | estoque real cadastrado (Thiago) |
 | 6 | Preço no Pix com desconto de 5% (página, cards e checkout iguais) | Claude | `feat/claude-preco-pix` | decisão registrada em 2026-12-21: 5% configurável no admin, em caráter de teste |

@@ -119,6 +119,10 @@ public class Produto {
 	@Column(length = 80)
 	private String garantia;
 
+	// Especificações técnicas (impressora/filamento): uma por linha, "Rótulo: valor"; vazio = não aparece na página.
+	@Column(length = 1000)
+	private String especificacoes;
+
 	// Estoque por tamanho (ex.: P=10, M=3). Só guarda tamanhos que o admin informou a quantidade.
 	@ElementCollection(fetch = FetchType.EAGER)
 	@CollectionTable(name = "produto_estoque", joinColumns = @JoinColumn(name = "produto_id"))
@@ -407,6 +411,24 @@ public class Produto {
 
 	/** Há algum dado de ficha técnica para mostrar. */
 	@Transient
+	/** Uma linha das especificações; rótulo vazio quando a linha não tem "Rótulo: valor". */
+	public record Especificacao(String rotulo, String valor) {}
+
+	/** Especificações cadastradas, na ordem digitada, para a página do produto. */
+	@Transient
+	public java.util.List<Especificacao> getEspecificacoesLista() {
+		java.util.List<Especificacao> lista = new java.util.ArrayList<>();
+		if (especificacoes == null) return lista;
+		for (String linha : especificacoes.split("\\R")) {
+			String l = linha.trim();
+			if (l.isEmpty()) continue;
+			int i = l.indexOf(':');
+			if (i > 0 && i < l.length() - 1) lista.add(new Especificacao(l.substring(0, i).trim(), l.substring(i + 1).trim()));
+			else lista.add(new Especificacao("", l));
+		}
+		return lista;
+	}
+
 	public boolean isTemFichaTecnica() {
 		return pesoGramas != null || tempoImpressaoMin != null || alturaCamadaMm != null || preenchimentoPct != null
 				|| (dimensoes != null && !dimensoes.isBlank());

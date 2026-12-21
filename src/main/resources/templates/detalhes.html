@@ -278,6 +278,17 @@
                     <strong>Garantia:</strong> <span th:text="${produto.garantia}">12 meses de fábrica</span>
                 </p>
 
+                <!-- Especificações técnicas (impressora/filamento): só o que foi cadastrado, aberto -->
+                <section class="detalhes-specs" th:unless="${#lists.isEmpty(produto.especificacoesLista)}" aria-labelledby="specsTitulo">
+                    <h2 class="detalhes-subtitulo" id="specsTitulo">Especificações técnicas</h2>
+                    <dl>
+                        <div th:each="e : ${produto.especificacoesLista}">
+                            <dt th:unless="${#strings.isEmpty(e.rotulo)}" th:text="${e.rotulo}">Área de impressão</dt>
+                            <dd th:classappend="${#strings.isEmpty(e.rotulo)} ? 'detalhes-specs-livre'" th:text="${e.valor}">220 x 220 x 250 mm</dd>
+                        </div>
+                    </dl>
+                </section>
+
                 <!-- Ficha técnica da impressão: só os campos preenchidos no cadastro -->
                 <section class="detalhes-ficha" th:if="${produto.temFichaTecnica}" aria-labelledby="fichaTitulo">
                     <h2 class="detalhes-subtitulo" id="fichaTitulo">Ficha técnica</h2>

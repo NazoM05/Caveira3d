@@ -309,6 +309,23 @@ public class ProdutoService {
 		return m;
 	}
 
+	/** Especificações: linhas aparadas, sem linhas vazias, até 20 linhas de 120 caracteres e 1000 no total; vazio = null. */
+	static String aparaEspecificacoes(String texto) {
+		if (texto == null) return null;
+		StringBuilder sb = new StringBuilder();
+		int linhas = 0;
+		for (String linha : texto.split("\\R")) {
+			String l = linha.trim();
+			if (l.isEmpty() || linhas == 20) continue;
+			l = l.substring(0, Math.min(l.length(), 120));
+			if (sb.length() + l.length() + 1 > 1000) break;
+			if (sb.length() > 0) sb.append('\n');
+			sb.append(l);
+			linhas++;
+		}
+		return sb.length() == 0 ? null : sb.toString();
+	}
+
 	/** Ficha técnica e materiais vindos do formulário: valores fora da faixa são recusados; materiais viram a lista limpa. */
 	static void validarFicha(Produto form) {
 		if (fora(form.getPesoGramas(), 0, 20000) || fora(form.getTempoImpressaoMin(), 0, 10000) || fora(form.getPreenchimentoPct(), 0, 100)
@@ -323,6 +340,7 @@ public class ProdutoService {
 			String g = form.getGarantia().trim();
 			form.setGarantia(g.isEmpty() ? null : g.substring(0, Math.min(g.length(), 80)));
 		}
+		form.setEspecificacoes(aparaEspecificacoes(form.getEspecificacoes()));
 		String materiais = form.getMateriais() == null ? null : form.getMateriais().trim();
 		if (materiais == null || materiais.isEmpty()) {
 			form.setMateriais(null);
@@ -386,6 +404,7 @@ public class ProdutoService {
 		atual.setPreenchimentoPct(form.getPreenchimentoPct());
 		atual.setDimensoes(form.getDimensoes());
 		atual.setGarantia(form.getGarantia());
+		atual.setEspecificacoes(form.getEspecificacoes());
 		// Imagens: só troca a que veio preenchida (arquivo novo enviado). Vazio/nulo significa
 		// "não alterada", então a imagem já salva no produto é mantida.
 		atual.setImagemFrente(manterSeVazio(form.getImagemFrente(), atual.getImagemFrente()));
