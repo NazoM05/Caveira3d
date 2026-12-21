@@ -59,7 +59,7 @@ class EspecificacoesProdutoTests {
 		p.setEspecificacoes(null);
 		produtos.save(p);
 		mvc.perform(get("/detalhes/25")).andExpect(status().isOk())
-				.andExpect(content().string(not(containsString("Especificações técnicas"))));
+				.andExpect(content().string(not(containsString("class=\"detalhes-specs\""))));
 
 		p.setEspecificacoes("Área de impressão: 220 x 220 x 250 mm\nVelocidade máxima: 250 mm/s");
 		produtos.save(p);
