@@ -184,7 +184,7 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   o primeiro (ordem do enum) é o padrão e já está no preço (`Produto.acrescimoDo` soma só a diferença). O carrinho
   manda `id:tamanho:quantidade:material` (o 4º campo é opcional); `PedidoService.conferir` recusa material não
   oferecido; `ItemPedido.material` guarda o escolhido.
-- **Recomendações de materiais**: `Material.descricao` orienta usos típicos de PLA, PETG e PLA Silk; a página de detalhes atualiza a recomendação conforme o material selecionado, sem alterar preço ou carrinho. A página Sobre lista marcas por categoria a partir dos produtos cadastrados.
+- **Recomendações de materiais**: `Material.descricao` orienta usos típicos de PLA, PETG e PLA Silk; a página de detalhes atualiza a recomendação conforme o material selecionado, sem alterar preço ou carrinho. A página Sobre lista marcas por categoria a partir dos produtos ativos cadastrados.
 - **Ficha técnica** no produto (peso, tempo de impressão, altura de camada, preenchimento, medidas): cadastro em
   `campos-produto :: impressao3d`, exibição em `detalhes.html` (`.detalhes-ficha`).
 - **Etapas de produção**: `StatusPedido.IMPRIMINDO` e `ACABAMENTO` entre PAGO e EM_SEPARACAO, com colunas no quadro
