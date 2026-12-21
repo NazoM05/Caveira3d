@@ -70,8 +70,8 @@ especificações básicas.
 | 1 | Frete por CEP na página do produto — 🟢 PR #47 | Claude | `feat/claude-frete-cep-produto` | — |
 | 2 | UX/UI premium da página do produto — 🟢 PR #50 | Claude | `feat/claude-ux-premium-produto` | depois da 1 (mesma tela) |
 | 3 | Especificações técnicas de impressora/filamento abertas — 🟢 PR #59 | Claude (reatribuída do Grok em 2026-12-21: Grok sem tokens) | `feat/claude-specs-produto` | dados das specs no cadastro (Thiago) |
-| 4 | Condição de seminovo/outlet explicada na página | ChatGPT | `feat/chatgpt-condicao-seminovo` | texto de garantia de seminovo (Thiago) |
-| 5 | Estoque real exibido ("últimas X", pronta entrega) — 🟡 em PR | Muse (assumiu a pedido do Thiago em 2026-12-21; era do ChatGPT, reatribuída do Grok sem tokens) | `feat/muse-estoque-exibido` | estoque real cadastrado (Thiago); retirada na loja só com confirmação dele |
+| 4 | Condição de seminovo/outlet explicada na página | ChatGPT | `feat/chatgpt-condicao-seminovo` · PR #51 | textos genéricos de protótipo aprovados pelo Thiago para apresentação; trocar pelos reais antes do lançamento (checklist de pré-lançamento) |
+| 5 | Estoque real exibido ("últimas X", pronta entrega) — 🟢 PR #58 | Muse (assumiu a pedido do Thiago em 2026-12-21; era do ChatGPT, reatribuída do Grok sem tokens) | `feat/muse-estoque-exibido` | estoque real cadastrado (Thiago); retirada na loja só com confirmação dele |
 | 6 | Preço no Pix com desconto de 5% (página, cards e checkout iguais) | Claude | `feat/claude-preco-pix` | decisão registrada em 2026-12-21: 5% configurável no admin, em caráter de teste |
 | 7 | Prova social: fotos de trabalhos entregues | ChatGPT | `feat/chatgpt-prova-social` | 🔴 fotos e autorização dos clientes (Thiago) |
 
@@ -277,7 +277,8 @@ padronizado de condição nem garantia de seminovo publicada.
 - Linguagem direta, sem selo chamativo competindo com preço e foto (guia premium).
 
 ## Critérios de aceite
-- [ ] Seminovo/outlet exibe condição e garantia confirmadas pelo Thiago
+- [ ] Thiago aprovar os textos de condição, revisões e garantia antes de preencher os campos em Configurações
+- [ ] CI/testes pertinentes verdes; só então validar a entrega
 - [ ] Produto novo sem bloco; nenhum texto de garantia inventado
 - [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
 - [ ] Testes pertinentes passando, com resultado registrado no PR
