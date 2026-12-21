@@ -42,6 +42,16 @@ class MarcaProdutoTests {
 	}
 
 	@Test
+	void paginaSobreMostraMarcasReaisDoCatalogoPorCategoria() throws Exception {
+		mvc.perform(get("/sobre")).andExpect(status().isOk())
+				.andExpect(content().string(containsString("Marcas reconhecidas no universo 3D")))
+				.andExpect(content().string(containsString("FusionX")))
+				.andExpect(content().string(containsString("Creality")))
+				.andExpect(content().string(containsString("Bambu Lab")))
+				.andExpect(content().string(containsString("Ver filamentos")));
+	}
+
+	@Test
 	void cadastroMostraAsMarcasExistentesEOCampoDeMarcaNova() throws Exception {
 		mvc.perform(get("/admin/produto/cadastrar").with(user("admin").roles("ADMIN"))).andExpect(status().isOk())
 				.andExpect(content().string(containsString("name=\"marca\" value=\"FusionX\"")))
