@@ -404,6 +404,14 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   (sumiu a faixa vazia em cima e embaixo da foto); coração com área de toque de 44px sem aumentar o desenho; setas das
   Novidades 44px; coluna da marca do rodapé alinhada ao topo das outras colunas. Prints do CI agora também no tema
   escuro (prefixo `esc-`). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-ux-premium-home`.
+- 2026-12-21 — Claude: fotos reais (enviadas pelo responsável) no lugar das ilustrações: impressoras Creality Ender 3
+  V3 SE, Creality K1C, Bambu Lab A1 e A1 Mini; filamentos PLA Bambu Lab Basic Preto e PLA Elegoo Matte Preto; peças
+  Cavaleiro Rúnico, Dragão Ancestral, Busto Pirata Caveira, Busto Astronauta Explorador, Golem de Pedra, Bruxa da
+  Floresta e Robô Sucata. As outras cores de cada peça (Cinza/Branco/Dourado) e o PLA Elegoo Matte Branco/Cinza foram
+  geradas da foto enviada, trocando só a cor da peça/do fio (pedido do responsável, script fora do repo), 900×900 JPG
+  em `static/img/`, `data.sql` apontando para os .jpg. Continuam ilustração: seminovas (Ender 3 V2, K1), Samurai Raposa,
+  PLA Bambu Branco e os filamentos FusionX. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch
+  `feat/claude-fotos-produtos`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
