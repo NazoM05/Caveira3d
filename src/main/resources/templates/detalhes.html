@@ -224,6 +224,20 @@
                 </details>
                 </th:block>
 
+                <!-- Frete por CEP: estimativa pública com as mesmas regras do checkout (FreteController /frete/estimar) -->
+                <form class="detalhes-frete" data-frete-produto th:if="${produto.tamanhoInicial != null}" th:attr="data-produto=${produto.id}" novalidate>
+                    <label class="detalhes-frete-rotulo" for="freteCep">Calcular frete e prazo</label>
+                    <div class="detalhes-frete-linha">
+                        <input id="freteCep" class="detalhes-frete-cep" type="text" inputmode="numeric" autocomplete="postal-code"
+                               maxlength="9" placeholder="00000-000" aria-describedby="freteStatus">
+                        <button type="submit" class="detalhes-frete-btn">Calcular</button>
+                    </div>
+                    <p class="detalhes-frete-status" id="freteStatus" role="status"></p>
+                    <ul class="detalhes-frete-opcoes" hidden></ul>
+                    <p class="detalhes-frete-motivo" hidden></p>
+                    <p class="detalhes-frete-nota">Estimativa para a quantidade escolhida. O valor que vale é o recalculado ao confirmar o pedido.</p>
+                </form>
+
                 <!-- Faixa de Vantagens (estilo da referência) -->
                 <div class="detalhes-vantagens">
                     <div class="vantagem-item">
@@ -386,5 +400,6 @@
     </div>
 
     <script th:src="@{/jshome.js(v=15)}"></script>
+    <script th:src="@{/js/frete-produto.js(v=1)}" defer></script>
 </body>
 </html>
