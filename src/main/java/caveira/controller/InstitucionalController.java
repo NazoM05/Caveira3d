@@ -68,7 +68,7 @@ public class InstitucionalController {
 	@GetMapping("/sobre")
 	public String sobre(Model model) {
 		model.addAttribute("paginaInstitucional", "sobre");
-		model.addAttribute("categoriasPorMarca", produtoService.categoriasPorMarca());
+		model.addAttribute("categoriasPorMarca", produtoService.categoriasPorMarcaAtivas());
 		return "institucional/sobre";
 	}
 
