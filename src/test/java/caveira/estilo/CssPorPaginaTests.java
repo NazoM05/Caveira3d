@@ -122,4 +122,23 @@ class CssPorPaginaTests {
 			}
 		}
 	}
+
+	/** Toda regra abre e fecha no mesmo arquivo: declaração solta ou chave aberta = regra cortada ao meio na divisão. */
+	@Test
+	void nenhumArquivoTemRegraCortadaAoMeio() throws IOException {
+		for (Path css : arquivos(CSS, ".css")) {
+			String t = ler(css).replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("\"(?:[^\"\\\\]|\\\\.)*\"", "\"\"");
+			int nivel = 0;
+			StringBuilder solto = new StringBuilder();
+			for (char c : t.toCharArray()) {
+				if (c == '{') { nivel++; solto.setLength(0); }
+				else if (c == '}') { nivel--; solto.setLength(0); assertTrue(nivel >= 0, css + ": '}' sobrando"); }
+				else if (c == ';' && nivel == 0) {
+					assertTrue(solto.toString().strip().startsWith("@"), css + ": declaração fora de regra: " + solto.toString().strip());
+					solto.setLength(0);
+				} else solto.append(c);
+			}
+			assertTrue(nivel == 0, css + ": chave aberta no fim do arquivo");
+		}
+	}
 }
