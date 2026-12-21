@@ -188,8 +188,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 - Marca: caveira de cristal azul com boné "3D" (recortada da foto do letreiro da loja) em `static/brand/logo-caveira*.png`,
   favicon, `og-image.png` e nas páginas de erro (`static/img/mascote-*.png`). Paleta azul-marinho + azul elétrico
   (`css/base.css` `:root` e `Aparencia.COR_PADRAO`).
-- Contato padrão (Configurações › Textos): WhatsApp (51) 99913-3678 (apenas mensagens), Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
-  Loja 12, Gravataí/RS, das 10h às 19h. Sem e-mail cadastrado: os links de contato das páginas institucionais caem no WhatsApp.
+- Contato padrão (Configurações › Textos): WhatsApp (51) 99913-3678 (apenas mensagens), Instagram @caveiraa3d, endereço Rua Botafogo, 761 -
+  Loja 12, Vila Branca, Gravataí/RS, das 10h às 19h (grafia "Botafogo", tudo junto, confirmada pelo Thiago em 2026-12-21). Sem e-mail cadastrado: os links de contato das páginas institucionais caem no WhatsApp.
 - Categorias (`model/Categoria`): IMPRESSORA e FILAMENTO (revenda) + ESTATUA, BUSTO e MINIATURA (peças impressas). `Categoria.isImpressa()` decide quem tem escolha de material, ficha de impressão e baixa de
   filamento; impressoras e filamentos não têm.
 - Catálogo inicial (`data.sql`): 6 impressoras (4 novas, 2 seminovas), 8 carretéis de filamento (PLA, PETG, PLA Silk) e
@@ -210,8 +210,9 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   O menu lateral "Filamentos" lista material (coluna `tipo`) → marcas à venda (`AparenciaAdvice.filamentosMenu`) e abre a
   vitrine com `categoria=FILAMENTO` e a busca "PLA FusionX"; por isso o nome do filamento segue
   "Filamento <material> <marca> ...". Ideia tirada da Caverna 3D.
-- **Venha nos visitar** (home, `berzerk.html` seção `.visita`): vídeo do ambiente (`img/ambiente-loja.mp4` + poster,
-  de @whelixd, provisório) por cima da foto da fachada (`img/fachada-caveira.*`, que fica de fallback), endereço e
+- **Venha nos visitar** (home, `berzerk.html` seção `.visita`): vídeo vertical do ambiente (`img/ambiente-loja.mp4` + poster,
+  de @whelixd, provisório) numa coluna estreita na extrema esquerda (`object-fit: cover`) e o texto no resto da largura,
+  lado a lado também no celular; o vídeo fica por cima da foto da fachada (`img/fachada-caveira.*`, que fica de fallback), endereço e
   horário vindos de Configurações › Textos (`geral.rodapeEndereco`, o horário depois de " · "), botão "Como chegar"
   (Google Maps) e WhatsApp. Só na 1ª página da home sem filtros.
 - Código do pedido começa com `CV-`; referências no Asaas com `CAV3D-`.
@@ -601,6 +602,18 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `v=` do CSS `20261221-video-visita`, `jshome.js(v=16)` na home. Sobrepõe `berzerk.html`, `home.css`, `css.html` e os
   docs com o PR #60 (prova social): mergear o #60 primeiro e depois atualizar esta branch com a master. Status:
   🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/claude-video-ambiente-visita`.
+- 2026-12-21 — Claude (pedido do Thiago): **"Venha nos visitar" com o vídeo na extrema esquerda** e o texto ao lado,
+  ocupando o resto da largura, no PC e no celular (sem empilhar). Coluna do vídeo `clamp(200px, 24%, 300px)` no desktop
+  e `clamp(128px, 40%, 220px)` até 820px, sempre na proporção do vídeo (576×832, `aspect-ratio`): no celular ele não
+  estica até a altura do texto (o fundo do bloco continua abaixo); `object-fit: cover` (não distorce); texto com
+  `min-width: 0` e quebra de palavra, tamanhos do guia no celular (título 26–34px, corpo 14–15px, botão 44px) e
+  parágrafo limitado a 60ch no desktop; crédito "Vídeo: @whelixd" mantido discreto. Junto: grafia da rua corrigida para
+  **Rua Botafogo, 761 - Loja 12, Vila Branca, Gravataí/RS** (padrão `geral.rodapeEndereco`, textos de exemplo da home,
+  Sobre e Política de Privacidade, testes) e `PersonalizacaoService` troca "Bota Fogo" por "Botafogo" em textos já
+  salvos no painel. `data.sql` não tinha o endereço. CSS em `paginas/home.css`, `v=20261221-visita-botafogo`. Teste novo
+  em `PersonalizacaoServiceTests`; `ColecaoAcessoPublicoTests` e `PaginasInstitucionaisTests` atualizados. Testes não
+  rodados localmente (Maven Central bloqueado nesta sessão): validação pelo CI. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE. Branch `feat/claude-visita-video-esquerda-botafogo`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 

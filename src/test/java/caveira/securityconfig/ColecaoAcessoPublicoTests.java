@@ -61,7 +61,7 @@ class ColecaoAcessoPublicoTests {
 	void homeConvidaAVisitarALojaFisica() throws Exception {
 		mvc.perform(get("/home")).andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Venha nos visitar")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Rua Bota Fogo, 761 - Loja 12, Gravataí/RS")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Rua Botafogo, 761 - Loja 12, Vila Branca, Gravataí/RS")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Das 10h às 19h")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("https://www.google.com/maps/search/?api=1&amp;query=Rua")));
 		mvc.perform(get("/outlet")).andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Venha nos visitar"))));
