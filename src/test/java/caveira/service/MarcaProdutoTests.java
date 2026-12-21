@@ -35,10 +35,22 @@ class MarcaProdutoTests {
 	}
 
 	@Test
+	void menuDaLojaTemImpressorasPorMarca() throws Exception {
+		mvc.perform(get("/home")).andExpect(status().isOk())
+				.andExpect(content().string(containsString("categoria=IMPRESSORA&amp;busca=Creality")))
+				.andExpect(content().string(containsString("categoria=IMPRESSORA&amp;busca=Bambu%20Lab")));
+	}
+
+	@Test
 	void cadastroMostraAsMarcasExistentesEOCampoDeMarcaNova() throws Exception {
 		mvc.perform(get("/admin/produto/cadastrar").with(user("admin").roles("ADMIN"))).andExpect(status().isOk())
 				.andExpect(content().string(containsString("name=\"marca\" value=\"FusionX\"")))
-				.andExpect(content().string(containsString("name=\"marcaNova\"")));
+				.andExpect(content().string(containsString("name=\"marcaNova\"")))
+				// cada marca diz em que categorias aparece; a tela mostra só as da categoria escolhida
+				.andExpect(content().string(containsString("data-categorias=\"FILAMENTO IMPRESSORA\"")))
+				.andExpect(content().string(containsString("data-categorias=\"IMPRESSORA\"")));
+		assertEquals("FILAMENTO", produtoService.categoriasPorMarca().get("FusionX"));
+		assertEquals("IMPRESSORA", produtoService.categoriasPorMarca().get("Creality"));
 		mvc.perform(get("/admin/produto/editar/25").with(user("admin").roles("ADMIN"))).andExpect(status().isOk())
 				.andExpect(content().string(containsString("value=\"Creality\" checked=\"checked\"")));
 	}

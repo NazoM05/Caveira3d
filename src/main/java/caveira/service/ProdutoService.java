@@ -251,6 +251,17 @@ public class ProdutoService {
 		return lista;
 	}
 
+	/** Cada marca e as categorias em que já aparece (ex.: "Bambu Lab" → "IMPRESSORA FILAMENTO"), em ordem alfabética. */
+	public Map<String, String> categoriasPorMarca() {
+		Map<String, java.util.TreeSet<String>> m = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+		for (Object[] l : produtoRepository.categoriasEMarcas()) {
+			m.computeIfAbsent((String) l[1], k -> new java.util.TreeSet<>()).add(((Categoria) l[0]).name());
+		}
+		Map<String, String> r = new java.util.LinkedHashMap<>();
+		m.forEach((marca, cats) -> r.put(marca, String.join(" ", cats)));
+		return r;
+	}
+
 	/** Marcas já cadastradas (ordem alfabética), para escolher no cadastro do produto. */
 	public List<String> marcas() {
 		return produtoRepository.marcas();

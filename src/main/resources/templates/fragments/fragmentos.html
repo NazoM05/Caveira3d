@@ -78,7 +78,14 @@
                     <a class="sidebar-conta-link" th:href="@{${c.link()}}"><svg th:replace="~{fragments/icones :: icone('campanhas')}"></svg><span th:text="${c.nome()}">Coleção</span></a>
                 </th:block>
                 <a class="sidebar-conta-link" th:href="@{/outlet}"><svg th:replace="~{fragments/icones :: icone('outlet')}"></svg><span th:text="${txt['geral.menuOutlet']}">Outlet</span></a>
-                <!-- Filamentos por material e marca (como na vitrine física): só o que está à venda -->
+                <!-- Impressoras por marca e filamentos por material e marca: só o que está à venda -->
+                <th:block th:unless="${#lists.isEmpty(impressorasMenu)}">
+                    <p class="sidebar-conta-titulo sidebar-filamentos-titulo">Impressoras</p>
+                    <div class="sidebar-filamentos">
+                        <a class="sidebar-conta-link sidebar-filamento-material" th:href="@{/home(categoria='IMPRESSORA')}"><svg th:replace="~{fragments/icones :: icone('loja')}"></svg><span>Todas as impressoras</span></a>
+                        <a class="sidebar-filamento-marca" th:each="m : ${impressorasMenu}" th:href="@{/home(categoria='IMPRESSORA',busca=${m})}" th:text="${m}">Creality</a>
+                    </div>
+                </th:block>
                 <th:block th:unless="${#maps.isEmpty(filamentosMenu)}">
                     <p class="sidebar-conta-titulo sidebar-filamentos-titulo">Filamentos</p>
                     <div class="sidebar-filamentos" th:each="g : ${filamentosMenu}">

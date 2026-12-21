@@ -95,6 +95,12 @@ public class AparenciaAdvice {
 		return menu;
 	}
 
+	/** Menu "Impressoras": marcas das impressoras à venda (link abre a vitrine de impressoras com a busca da marca). */
+	@ModelAttribute("impressorasMenu")
+	public List<String> impressorasMenu() {
+		return produtoRepository == null ? List.of() : produtoRepository.marcasDeImpressora();
+	}
+
 	/** Redes sociais do rodapé: só os endereços https preenchidos em Configurações › Textos do site. */
 	@ModelAttribute("redes")
 	public Map<String, String> redes() {

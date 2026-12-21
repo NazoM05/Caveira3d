@@ -7468,3 +7468,4 @@ html[data-sem-favoritos] a[href$="/favoritos"] { display: none !important; }
 /* Cadastro do produto: marcas existentes (chips) + campo de marca nova */
 .adm-marca-nova { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 600; }
 .adm-marca-nova input { max-width: 320px; }
+.adm-marca-opcao[hidden] { display: none; }

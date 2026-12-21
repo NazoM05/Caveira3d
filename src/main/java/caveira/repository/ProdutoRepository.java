@@ -77,6 +77,15 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 			@Param("g1") Genero g1, @Param("g2") Genero g2, @Param("todasCategorias") boolean todasCategorias,
 			Pageable pageable);
 
+	/** Categoria e marca de cada produto com marca: o cadastro mostra só as marcas da categoria escolhida. */
+	@Query("select distinct p.categoria, p.marca from Produto p where p.marca is not null and p.categoria is not null")
+	List<Object[]> categoriasEMarcas();
+
+	/** Marcas das impressoras à venda, para o menu "Impressoras" por marca. */
+	@Query("select distinct p.marca from Produto p where p.categoria = caveira.model.Categoria.IMPRESSORA"
+			+ " and p.status = true and p.marca is not null order by p.marca")
+	List<String> marcasDeImpressora();
+
 	/** Marcas já usadas no catálogo, para o cadastro do produto oferecer as existentes. */
 	@Query("select distinct p.marca from Produto p where p.marca is not null order by p.marca")
 	List<String> marcas();

@@ -45,10 +45,10 @@ public class AdminController {
 		return Categoria.values();
 	}
 
-	// Marcas já usadas: o cadastro mostra como opções e aceita uma nova
+	// Marcas já usadas, com as categorias de cada uma: o cadastro mostra as da categoria escolhida e aceita uma nova
 	@ModelAttribute("marcas")
-	public List<String> marcas() {
-		return produtoService.marcas();
+	public java.util.Map<String, String> marcas() {
+		return produtoService.categoriasPorMarca();
 	}
 
 	@ModelAttribute("generos")

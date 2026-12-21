@@ -71,14 +71,33 @@
             <input type="radio" name="marca" value="" th:checked="${#strings.isEmpty(produto.marca)}">
             <span>Sem marca</span>
         </label>
-        <label class="adm-chip" th:each="m : ${marcas}">
-            <input type="radio" name="marca" th:value="${m}" th:checked="${m == produto.marca}">
-            <span th:text="${m}">FusionX</span>
+        <label class="adm-chip adm-marca-opcao" th:each="m : ${marcas}" th:attr="data-categorias=${m.value}">
+            <input type="radio" name="marca" th:value="${m.key}" th:checked="${m.key == produto.marca}">
+            <span th:text="${m.key}">FusionX</span>
         </label>
     </div>
+    <p class="adm-ajuda" id="marcaAjuda">Aparecem as marcas já usadas na categoria escolhida (impressoras, filamentos...).</p>
     <label class="adm-marca-nova" for="marcaNova">Ou adicione uma nova marca
         <input type="text" id="marcaNova" name="marcaNova" maxlength="40" placeholder="Ex.: Creality" autocomplete="off">
     </label>
+    <script>
+        // Mostra só as marcas da categoria escolhida; sem categoria, todas. Marca escondida que estava marcada vira "Sem marca".
+        (function () {
+            var sel = document.getElementById('categoria');
+            if (!sel) return;
+            function filtrar() {
+                var cat = sel.value;
+                document.querySelectorAll('.adm-marca-opcao').forEach(function (op) {
+                    var serve = !cat || (' ' + op.getAttribute('data-categorias') + ' ').indexOf(' ' + cat + ' ') >= 0;
+                    op.hidden = !serve;
+                    var r = op.querySelector('input');
+                    if (!serve && r.checked) { r.checked = false; document.querySelector('input[name="marca"][value=""]').checked = true; }
+                });
+            }
+            sel.addEventListener('change', filtrar);
+            filtrar();
+        })();
+    </script>
 </div>
 
 <!-- Impressão 3D: materiais oferecidos (o 1º marcado é o padrão, já incluso no preço) e ficha técnica -->
