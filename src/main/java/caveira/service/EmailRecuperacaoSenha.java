@@ -4,7 +4,7 @@ import org.springframework.web.util.HtmlUtils;
 
 /**
  * Texto do e-mail de recuperação de senha, em HTML e em texto simples (a versão simples vai junto para
- * leitores de e-mail que não mostram HTML). E-mail não carrega o site.css, por isso o estilo é inline.
+ * leitores de e-mail que não mostram HTML). E-mail não carrega o CSS do site, por isso o estilo é inline.
  */
 final class EmailRecuperacaoSenha {
 

@@ -29,7 +29,7 @@ class Visitante404Tests {
 		org.junit.jupiter.api.Assertions.assertNotNull(r.getRequest().getSession(false));
 	}
 
-	/** Sem cookie ainda, o id de sessão ia na URL (";jsessionid=") e o firewall recusava o site.css: página sem estilo. */
+	/** Sem cookie ainda, o id de sessão ia na URL (";jsessionid=") e o firewall recusava os .css: página sem estilo. */
 	@Test
 	void sessaoSoPorCookieSemIdNaUrl() {
 		org.junit.jupiter.api.Assertions.assertEquals("cookie", env.getProperty("server.servlet.session.tracking-modes"));

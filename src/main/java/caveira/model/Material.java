@@ -9,9 +9,9 @@ import java.util.Locale;
  * no item do pedido, o escolhido). O acréscimo soma no preço da peça.
  */
 public enum Material {
-	PLA("PLA", "0.00", "Fosco, rígido e o mais usado. Bom para peças decorativas e de uso leve."),
-	PETG("PETG", "8.00", "Mais resistente a impacto e calor (carro, janela, cozinha)."),
-	SILK("PLA Silk", "5.00", "Acabamento acetinado com brilho suave.");
+	PLA("PLA", "0.00", "Recomendado para miniaturas, peças decorativas, protótipos visuais e objetos de uso interno. É fácil de imprimir, mas não é indicado para calor elevado ou esforço mecânico contínuo."),
+	PETG("PETG", "8.00", "Recomendado para peças funcionais, suportes e organizadores que precisam de mais resistência a impacto e umidade que o PLA. Os ajustes de impressão podem variar conforme a marca e a formulação."),
+	SILK("PLA Silk", "5.00", "Recomendado para miniaturas, peças decorativas e modelos de apresentação que pedem brilho e acabamento acetinado. Em geral, não é a primeira escolha para peças sujeitas a calor ou esforço mecânico.");
 
 	private final String rotulo;
 	private final BigDecimal acrescimo;

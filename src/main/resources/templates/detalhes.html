@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <th:block th:replace="~{fragments/css :: css}"></th:block>
+    <th:block th:replace="~{fragments/css :: css('paginas/detalhes', null)}"></th:block>
 
     <th:block th:with="ogImagem=${not #lists.isEmpty(produto.galeria)} ? @{'/img/' + ${produto.galeria[0].arquivo}} : (${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : @{/img/sem-foto.svg})">
         <title th:text="${produto.nome} + ' - ' + ${txt['geral.nomeLoja']}">Detalhes do produto - Caveira 3D</title>
@@ -161,7 +161,7 @@
                 <fieldset class="detalhes-materiais" th:if="${produto.impressa}">
                     <legend class="detalhes-opcao">Material:</legend>
                     <label class="detalhes-material" th:each="m, st : ${produto.materiaisDisponiveis}"
-                           th:with="extra=${produto.acrescimoDo(m)}" th:title="${m.descricao}">
+                           th:with="extra=${produto.acrescimoDo(m)}" th:title="${m.descricao}" th:attr="data-descricao=${m.descricao}">
                         <input type="radio" name="material" th:value="${m.name()}" th:checked="${st.first}"
                                th:attr="data-acrescimo=${extra}">
                         <span class="detalhes-material-nome" th:text="${m.rotulo}">PLA</span>

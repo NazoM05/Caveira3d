@@ -6,8 +6,8 @@
     <!-- Token CSRF: as mudanças de etapa só são aceitas quando vêm desta página -->
     <meta name="_csrf" th:content="${_csrf.token}">
     <meta name="_csrf_header" th:content="${_csrf.headerName}">
-    <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
-    <th:block th:replace="~{fragments/css :: css}"></th:block>
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('admin/separacao', 'admin/comum')}"></th:block>
     <title>Separação de pedidos</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
 </head>

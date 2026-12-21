@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Conheça a Caveira 3D, a maior do Rio Grande do Sul no segmento de impressão 3D: impressoras, filamentos, peças e oficina no Willi Garden Mall, em Gravataí.">
 
-    <!-- CSS único do site: fontes, site.css e cores do painel (ver AGENTS.md) -->
-    <th:block th:replace="~{fragments/css :: css}"></th:block>
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('paginas/institucional', null)}"></th:block>
 
     <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.sobre.titulo']})}">Sobre nós - Caveira 3D</title>
     <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
@@ -53,20 +53,43 @@
                     <div class="inst-feature-card"><span class="inst-card-number">03</span><h3>Estátuas e miniaturas</h3><p>Estátuas, bustos e miniaturas de RPG, impressos em PLA cinza para pintar ou no acabamento que você escolher.</p></div>
                 </div>
             </section>
-            <section class="inst-section" aria-labelledby="sobre-experiencia"><div class="inst-section-heading"><span class="inst-index">02 / EXPERIÊNCIA</span><h2 id="sobre-experiencia">Uma compra mais simples, do início ao fim</h2><p>Organizamos informações importantes para que você escolha com mais segurança.</p></div>
+            <section class="inst-section" aria-labelledby="sobre-marcas">
+                <div class="inst-section-heading">
+                    <span class="inst-index">02 / MARCAS</span>
+                    <h2 id="sobre-marcas">Marcas reconhecidas no universo 3D</h2>
+                    <p>Buscamos trabalhar com marcas reconhecidas de impressoras 3D e filamentos, priorizando qualidade e confiabilidade. A seleção abaixo reflete as marcas presentes no nosso catálogo e pode variar conforme a disponibilidade.</p>
+                </div>
+                <div class="inst-feature-grid">
+                    <div class="inst-feature-card" th:each="marca : ${categoriasPorMarca}"
+                         th:if="${#strings.contains(marca.value, 'IMPRESSORA')}">
+                        <span class="inst-card-number">IMPRESSORAS 3D</span>
+                        <h3 th:text="${marca.key}">Creality</h3>
+                        <p>Confira os modelos desta marca disponíveis no catálogo.</p>
+                        <a th:href="@{/home(categoria='IMPRESSORA',busca=${marca.key})}">Ver impressoras</a>
+                    </div>
+                    <div class="inst-feature-card" th:each="marca : ${categoriasPorMarca}"
+                         th:if="${#strings.contains(marca.value, 'FILAMENTO')}">
+                        <span class="inst-card-number">FILAMENTOS</span>
+                        <h3 th:text="${marca.key}">FusionX</h3>
+                        <p>Encontre os filamentos desta marca disponíveis na loja.</p>
+                        <a th:href="@{/home(categoria='FILAMENTO',busca=${marca.key})}">Ver filamentos</a>
+                    </div>
+                </div>
+            </section>
+            <section class="inst-section" aria-labelledby="sobre-experiencia"><div class="inst-section-heading"><span class="inst-index">03 / EXPERIÊNCIA</span><h2 id="sobre-experiencia">Uma compra mais simples, do início ao fim</h2><p>Organizamos informações importantes para que você escolha com mais segurança.</p></div>
                 <div class="inst-benefit-list">
                     <div class="inst-benefit"><span class="inst-icon">✓</span><div><h3>Estoque informado</h3><p>As opções disponíveis são apresentadas na página do produto. Quando uma cor ou tamanho acaba, aparece como esgotado.</p></div></div>
                     <div class="inst-benefit"><span class="inst-icon">↔</span><div><h3>Manutenção de impressoras</h3><p>Sua impressora parou ou está imprimindo mal? Traga na loja ou chame no WhatsApp para um orçamento.</p></div></div>
                     <div class="inst-benefit"><span class="inst-icon">♡</span><div><h3>Compra e pós-venda</h3><p>Você encontra informações sobre pagamento, entrega, trocas e devoluções nas páginas institucionais.</p></div></div>
                 </div>
             </section>
-            <section class="inst-section" aria-labelledby="sobre-colecoes" th:unless="${#lists.isEmpty(colecoesMenu)}"><div class="inst-section-heading"><span class="inst-index">03 / COLEÇÕES</span><h2 id="sobre-colecoes">Cada coleção, uma história</h2><p>Além do catálogo geral, as peças se reúnem em coleções temáticas.</p></div>
+            <section class="inst-section" aria-labelledby="sobre-colecoes" th:unless="${#lists.isEmpty(colecoesMenu)}"><div class="inst-section-heading"><span class="inst-index">04 / COLEÇÕES</span><h2 id="sobre-colecoes">Cada coleção, uma história</h2><p>Além do catálogo geral, as peças se reúnem em coleções temáticas.</p></div>
                 <div class="inst-feature-grid">
                     <a class="inst-feature-card" th:each="c, st : ${colecoesMenu}" th:href="@{${c.link()}}"><span class="inst-card-number" th:text="${#numbers.formatInteger(st.count, 2)}">01</span><h3 th:text="${c.nome()}">Coleção</h3><p th:text="${c.texto()}">Frase da coleção.</p></a>
                 </div>
             </section>
-            <section class="inst-section" aria-labelledby="sobre-projeto"><div class="inst-section-heading"><span class="inst-index">04 / A LOJA FÍSICA</span><h2 id="sobre-projeto">Venha conhecer a oficina</h2><p>Estamos no <strong>Willi Garden Mall</strong> — Rua Bota Fogo, 761 - Loja 12, Gravataí/RS. Abrimos das 10h às 19h, sem fechar ao meio-dia. Venha ver de perto as máquinas, os produtos e a oficina 3D que tornam possível imprimir as suas ideias. Siga <a href="https://www.instagram.com/caveiraa3d/" rel="noopener" target="_blank">@caveiraa3d</a> para ver as novidades. Veja também os <a th:href="@{/termos-e-condicoes}">Termos e Condições</a>.</p></div></section>
-            <section class="inst-contact-panel"><div><span class="inst-index">05 / CONTE COM A GENTE</span><h2>Estamos aqui para ajudar.</h2><p>Dúvidas, sugestões ou elogios? Fale com a gente pelo WhatsApp ou passe na loja.</p></div><a href="#" th:href="${#strings.isEmpty(txt['geral.rodapeEmail'])} ? 'https://wa.me/' + ${txt['geral.whatsappNumero']} : |mailto:${txt['geral.rodapeEmail']}|" class="inst-contact-link">[[${#strings.isEmpty(txt['geral.rodapeEmail'])} ? ${txt['geral.rodapeWhatsapp']} : ${txt['geral.rodapeEmail']}]] <span>↗</span></a></section>
+            <section class="inst-section" aria-labelledby="sobre-projeto"><div class="inst-section-heading"><span class="inst-index">05 / A LOJA FÍSICA</span><h2 id="sobre-projeto">Venha conhecer a oficina</h2><p>Estamos no <strong>Willi Garden Mall</strong> — Rua Bota Fogo, 761 - Loja 12, Gravataí/RS. Abrimos das 10h às 19h, sem fechar ao meio-dia. Venha ver de perto as máquinas, os produtos e a oficina 3D que tornam possível imprimir as suas ideias. Siga <a href="https://www.instagram.com/caveiraa3d/" rel="noopener" target="_blank">@caveiraa3d</a> para ver as novidades. Veja também os <a th:href="@{/termos-e-condicoes}">Termos e Condições</a>.</p></div></section>
+            <section class="inst-contact-panel"><div><span class="inst-index">06 / CONTE COM A GENTE</span><h2>Estamos aqui para ajudar.</h2><p>Dúvidas, sugestões ou elogios? Fale com a gente pelo WhatsApp ou passe na loja.</p></div><a href="#" th:href="${#strings.isEmpty(txt['geral.rodapeEmail'])} ? 'https://wa.me/' + ${txt['geral.whatsappNumero']} : |mailto:${txt['geral.rodapeEmail']}|" class="inst-contact-link">[[${#strings.isEmpty(txt['geral.rodapeEmail'])} ? ${txt['geral.rodapeWhatsapp']} : ${txt['geral.rodapeEmail']}]] <span>↗</span></a></section>
 
         </article>
     </main>

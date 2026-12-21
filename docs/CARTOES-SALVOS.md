@@ -42,4 +42,4 @@ pré-selecionado) no **/checkout**.
 `model/CartaoSalvo`, `repository/CartaoSalvoRepository`, `service/CartaoSalvoService`, `service/CartaoSalvoException`,
 `GatewayPagamento` (`tokenizarCartao`, `pagarComCartaoSalvo`), `AsaasClient`, `PagamentoAsaasService`,
 `CarteiraController`, `CheckoutController`, `templates/carteira.html`, `templates/checkout.html`,
-`static/js/cartao-salvo.js`, `static/js/carteira-cartoes.js`, `static/css/site.css`.
+`static/js/cartao-salvo.js`, `static/js/carteira-cartoes.js`, `static/css/paginas/conta.css`.
