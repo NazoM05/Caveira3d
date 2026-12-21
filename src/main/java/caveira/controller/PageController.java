@@ -80,6 +80,7 @@ public class PageController {
 				&& (genero == null || genero.isBlank()) && (ordem == null || ordem.isBlank());
 		if (semFiltro && numeroDaPagina(pagina) == 1) {
 			model.addAttribute("novidades", produtoService.novidades(QUANTIDADE_NOVIDADES));
+			model.addAttribute("carrosseisCategorias", produtoService.carrosseisPorCategoria());
 		}
 		return "berzerk";
 	}

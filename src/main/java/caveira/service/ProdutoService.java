@@ -208,6 +208,35 @@ public class ProdutoService {
 	 */
 	@Transactional(readOnly = true)
 	/** Os {@code quantidade} produtos cadastrados mais recentemente (ativos, fora do Outlet), para o carrossel Novidades. */
+	/** Carrossel da home: título da categoria + produtos dela (categoria vazia não entra). */
+	public record CarrosselCategoria(String titulo, String ancora, List<Produto> produtos) {}
+
+	/**
+	 * Produtos da home separados por categoria, em carrosséis (pedido do Thiago):
+	 * Impressoras 3D, Filamentos, Peças impressas e Seminovos/Outlet, conforme as
+	 * categorias reais do catálogo. Grupo sem produto ativo não aparece.
+	 */
+	public List<CarrosselCategoria> carrosseisPorCategoria() {
+		List<Produto> ativos = produtoRepository.findByStatusTrueOrderByIdAsc();
+		List<CarrosselCategoria> carrosseis = new java.util.ArrayList<>();
+		adicionarCarrossel(carrosseis, "Impressoras 3D", "impressoras",
+				ativos.stream().filter(p -> p.getCategoria() == Categoria.IMPRESSORA && !p.isOutlet()).toList());
+		adicionarCarrossel(carrosseis, "Filamentos", "filamentos",
+				ativos.stream().filter(p -> p.getCategoria() == Categoria.FILAMENTO && !p.isOutlet()).toList());
+		adicionarCarrossel(carrosseis, "Peças impressas", "pecas-impressas",
+				ativos.stream().filter(p -> (p.getCategoria() == null || p.getCategoria().isImpressa()) && !p.isOutlet()).toList());
+		adicionarCarrossel(carrosseis, "Seminovos e Outlet", "seminovos-outlet",
+				ativos.stream().filter(p -> p.isOutlet() || "Seminova".equalsIgnoreCase(p.getTipo())).toList());
+		return carrosseis;
+	}
+
+	private void adicionarCarrossel(List<CarrosselCategoria> carrosseis, String titulo, String ancora,
+			List<Produto> produtos) {
+		if (!produtos.isEmpty()) {
+			carrosseis.add(new CarrosselCategoria(titulo, ancora, produtos));
+		}
+	}
+
 	public List<Produto> novidades(int quantidade) {
 		return produtoRepository.maisRecentes(org.springframework.data.domain.PageRequest.of(0, Math.max(quantidade, 1)));
 	}

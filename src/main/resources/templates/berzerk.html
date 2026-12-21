@@ -66,6 +66,22 @@
             </div>
         </section>
 
+        <!-- Carrosséis por categoria (pedido do Thiago): produtos separados por categoria,
+             reaproveitando o trilho/setas de Novidades; categoria sem produto não vem do servidor. -->
+        <section class="novidades categoria-carrossel" th:each="carrossel : ${carrosseisCategorias}"
+                 aria-roledescription="carrossel" th:attr="aria-labelledby=${'categoria-' + carrossel.ancora()}" data-novidades>
+            <div class="novidades-cab">
+                <h2 class="secao-titulo" th:id="${'categoria-' + carrossel.ancora()}" th:text="${carrossel.titulo()}">Categoria</h2>
+                <div class="novidades-setas">
+                    <button type="button" class="novidades-seta" data-novidades-passo="-1" th:attr="aria-label=${'Produtos anteriores de ' + carrossel.titulo()}">&#8249;</button>
+                    <button type="button" class="novidades-seta" data-novidades-passo="1" th:attr="aria-label=${'Próximos produtos de ' + carrossel.titulo()}">&#8250;</button>
+                </div>
+            </div>
+            <div class="novidades-trilho" tabindex="0" th:attr="aria-label=${'Produtos de ' + carrossel.titulo() + ', role para o lado'}">
+                <th:block th:each="produto : ${carrossel.produtos()}"><div th:replace="~{fragments/fragmentos :: card-produto(${produto})}"></div></th:block>
+            </div>
+        </section>
+
         <h2 class="secao-titulo" th:if="${faixaColecao == null}" th:text="${paginaColecao} ? ${colecaoTitulo} : (${paginaOutlet} ? 'Outlet' : (${ordem != null} ? ${ordem.titulo} : ${txt['pg.inicio.tituloSecao']}))">Produtos</h2>
 
         <!-- Subtítulo da coleção (frase da campanha em Configurações > Campanhas e coleções) -->
