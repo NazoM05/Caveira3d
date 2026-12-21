@@ -225,10 +225,8 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
    quadrados). Escopo: body.pg-detalhes.
    ===================================================================== */
 /* Vermelho fica só no selo/porcentagem de desconto (decisão do Thiago, 2026-12-21);
-   botões de ação usam o azul da marca (--primary-color e derivados). */
-:root {
-    --vermelho-desconto: #D32F2F;
-}
+   botões de ação usam o azul da marca. Token --vermelho-desconto mora no base.css,
+   compartilhado com o selo dos cards (.badge-desconto). */
 
 .pg-detalhes .detalhes-box {
     grid-template-columns: minmax(360px, 1.15fr) minmax(320px, 1fr);

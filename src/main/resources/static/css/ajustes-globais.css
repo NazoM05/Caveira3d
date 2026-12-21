@@ -177,7 +177,7 @@ input, select, textarea { min-width: 0; }
 
 /* Outlet: preço antigo riscado e selo de desconto */
 .preco-antigo.preco-antigo-outlet { text-decoration: line-through; opacity: .65; }
-.outlet-desconto { font-weight: 700; color: #c62828; }
+.outlet-desconto { font-weight: 700; color: var(--vermelho-desconto); }
 .preco .preco-outlet-antigo { display: block; font-size: .82em; opacity: .65; }
 
 /* Admin */
