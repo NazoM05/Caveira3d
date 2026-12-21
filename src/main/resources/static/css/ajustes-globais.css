@@ -493,7 +493,7 @@ input, select, textarea { min-width: 0; }
   background: #191919;
 }
 :root[data-theme="dark"] .el-cart-remove {
-  color: #e7888f;
+  color: var(--primary-soft);
 }
 :root[data-theme="dark"] .btn-comprar:hover,
 :root[data-theme="dark"] .btn-comprar:focus-visible {
@@ -1389,8 +1389,8 @@ input, select, textarea { min-width: 0; }
   border: 1px solid #434343;
   background: #191919;
 }
-:root[data-theme="dark"] .pg-detalhes .btn-vermelho-borda:hover:not(:disabled) {
-  background: #371414 !important;
+:root[data-theme="dark"] .pg-detalhes .btn-azul-borda:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary-color) 35%, transparent) !important;
 }
 :root[data-theme="dark"] .pg-detalhes .detalhes-vantagens {
   border-top: 1px solid #343434;
@@ -1580,7 +1580,7 @@ input, select, textarea { min-width: 0; }
    Modo noturno — complementos escritos à mão
    As cores literais de todas as telas são convertidas pela camada gerada
    (bloco "MODO NOTURNO GERADO", via tools/gerar-tema-noturno.py). Aqui ficam só
-   os casos que dependem de contexto: logo, papel impresso, vermelho de ação,
+   os casos que dependem de contexto: logo, papel impresso, azul de ação,
    preenchimento automático do navegador e notificações.
    ========================================================== */
 
@@ -1590,16 +1590,20 @@ input, select, textarea { min-width: 0; }
 
 /* Etiqueta de envio é papel: continua branca com texto preto, igual ao que será impresso */
 
-/* Vermelho de ação usado como texto/contorno precisa clarear para ter contraste sobre fundo escuro */
-:root[data-theme="dark"] .pg-detalhes .btn-vermelho-borda {
-  color: var(--ink) !important;
-  border-color: var(--ink) !important;
+/* Azul de ação usado como texto/contorno precisa clarear para ter contraste sobre fundo escuro:
+   --primary-soft é o derivado claro do azul da marca. O selo de desconto continua vermelho. */
+:root[data-theme="dark"] .pg-detalhes .btn-azul-borda {
+  color: var(--primary-soft) !important;
+  border-color: var(--primary-soft) !important;
 }
-:root[data-theme="dark"] .pg-detalhes .btn-vermelho-borda:hover:not(:disabled) { color: var(--ink) !important; background: var(--primary-hover) !important; }
-/* no escuro o azul-marinho some no fundo preto: a ação principal inverte (claro sobre escuro) */
-:root[data-theme="dark"] .pg-detalhes .btn-vermelho-cheio { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--bg) !important; }
-:root[data-theme="dark"] .pg-detalhes .btn-vermelho-cheio:hover:not(:disabled) { background: #fff !important; border-color: #fff !important; }
-:root[data-theme="dark"] .pg-detalhes .vantagem-item svg { color: var(--ink); }
+:root[data-theme="dark"] .pg-detalhes .btn-azul-borda:hover:not(:disabled) { color: var(--primary-contrast) !important; }
+:root[data-theme="dark"] .pg-detalhes .btn-azul-cheio { border-color: var(--primary-soft) !important; }
+:root[data-theme="dark"] .pg-detalhes .vantagem-item svg { color: var(--primary-soft); }
+:root[data-theme="dark"] .pg-detalhes .detalhes-mini.ativa { border-color: var(--primary-soft); }
+:root[data-theme="dark"] .perfil-completude { --cor-selo: var(--primary-soft); }
+:root[data-theme="dark"] .aviso-perfil-anel {
+  background: conic-gradient(var(--primary-soft) calc(var(--pct) * 1%), var(--line) 0);
+}
 :root[data-theme="dark"] .pg-detalhes .detalhes-imagem { background: #fff; }
 :root[data-theme="dark"] .pg-detalhes .detalhes-faixa-preco .outlet-desconto { color: #ff9b9b; }
 
@@ -1915,14 +1919,14 @@ html[data-acess-animacoes] .rodape::after { display: none; }
     color: var(--primary-contrast, #fff);
     animation: mo-entra-blur .24s var(--mo-ease) both;
 }
-.btn-vermelho-borda.js-add-carrinho.motion-feito { background: var(--primary-color); border-color: var(--primary-color); }
+.btn-azul-borda.js-add-carrinho.motion-feito { background: var(--primary-color); border-color: var(--primary-color); }
 /* Na página do produto o hover do botão usa !important com seletor mais forte; o "Adicionado ✓" precisa ganhar dele
    (o mouse ainda está em cima do botão logo depois do clique), em qualquer tema */
 :root .pg-detalhes .js-add-carrinho.motion-feito,
 :root .pg-detalhes .js-add-carrinho.motion-feito:hover:not(:disabled) { color: transparent !important; }
-:root .pg-detalhes .btn-vermelho-borda.js-add-carrinho.motion-feito,
-:root .pg-detalhes .btn-vermelho-borda.js-add-carrinho.motion-feito:hover:not(:disabled) {
-    background: var(--vermelho-acao) !important; border-color: var(--vermelho-acao) !important;
+:root .pg-detalhes .btn-azul-borda.js-add-carrinho.motion-feito,
+:root .pg-detalhes .btn-azul-borda.js-add-carrinho.motion-feito:hover:not(:disabled) {
+    background: var(--primary-color) !important; border-color: var(--primary-color) !important;
 }
 :root .pg-detalhes .js-add-carrinho.motion-feito::after { color: #fff; }
 @keyframes mo-entra-blur { from { opacity: 0; filter: blur(8px); transform: scale(.85); } to { opacity: 1; filter: none; transform: none; } }

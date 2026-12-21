@@ -485,10 +485,28 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `js/frete-produto.js`, `paginas/detalhes.css`. Teste: `FreteEstimativaTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando CI). Branch `feat/claude-frete-cep-produto`.
 
+- 2026-12-21 — Muse: decisão do Thiago registrada no `docs/QUADRO-DE-TAREFAS.md` — **desconto de 5% no Pix,
+  percentual configurável no admin, "só pra testar"** (valor inicial de teste, ajustável pelo painel sem mexer em
+  código). Isso destrava a tarefa 6 da Fase 2 (preço no Pix, Claude, `feat/claude-preco-pix`): briefing atualizado
+  com o percentual, mesmo cálculo no servidor para página, cards, carrinho e checkout, sem desconto duplicado e
+  arredondamento consistente. Só documentação; a feature em si continua sendo a tarefa 6 na ordem da rodada.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão/merge do Thiago). Branch
+  `feat/muse-pix-5-briefing`.
+
+- 2026-12-21 — Muse: botões de ação da loja pública em azul da marca, decisão do Thiago após simulação
+  (vermelho × âmbar × marinho): a porcentagem/selo de desconto continua vermelha, os botões não. Classes
+  `btn-vermelho-cheio`/`btn-vermelho-borda` renomeadas para `btn-azul-cheio`/`btn-azul-borda` (comprar, adicionar
+  ao carrinho, avise-me e enviar avaliação em `detalhes.html`), usando `--primary-color`/`--primary-hover`/
+  `--primary-soft` (tema escuro) e `--soft` no hover do contorno; token `--vermelho-acao` virou
+  `--vermelho-desconto`, restrito ao selo de desconto. Também saíram do vermelho: botão/anel do aviso de perfil
+  (`base.css`), selo de completude do perfil (`paginas/perfil.css`), "remover" do carrinho lateral, miniatura
+  ativa e ícones de vantagens da página do produto. Mantidos vermelhos de propósito: selo/porcentagem de
+  desconto (`.outlet-desconto`), erro de formulário, coração de favorito e ações de perigo. `v=` do CSS
+  aumentado para `20261221-botoes-azuis`. Arquivos: `paginas/detalhes.css`, `paginas/perfil.css`, `base.css`,
+  `ajustes-globais.css`, `templates/detalhes.html`, `templates/fragments/css.html`. Status: 🟡 IMPLEMENTADO —
+  VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/muse-botoes-azuis`.
 - 2026-12-21 — Claude (UX/UI premium, 2ª tela: página do produto, tarefa 2 da Fase 2), seguindo
-  `docs/UX-UI-PREMIUM.md`: botões de compra, miniatura ativa e ícones das vantagens na cor principal do painel (o
-  vermelho `--vermelho-acao` era uma 2ª cor de destaque; no escuro a ação principal inverte para claro sobre escuro);
-  % OFF do Outlet segue vermelho semântico; foto principal 1:1 em fundo branco (sem faixa vazia nem borda grossa na cor
+  `docs/UX-UI-PREMIUM.md` e empilhado sobre os botões azuis do Muse (PR #49, cores das ações ficam as dele): foto principal 1:1 em fundo branco (sem faixa vazia nem borda grossa na cor
   do produto) e fixa ao rolar no desktop (sumiu o vão sob a foto); raios 6px no bloco de compra, ficha, garantia e
   miniaturas; seletor de quantidade com 44px; títulos "Ficha técnica" e "O que você precisa saber..." em Montserrat
   700 16px (caixa-alta longa em Anton); textos das vantagens nos tokens `--ink`/`--muted` (12px); trilha do celular sem

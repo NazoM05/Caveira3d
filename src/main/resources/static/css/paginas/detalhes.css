@@ -219,15 +219,15 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 
 
 /* =====================================================================
-   9. Redesign da página de detalhes (galeria lateral + botões vermelhos)
+   9. Redesign da página de detalhes (galeria lateral + botões azuis da marca)
    Vem no fim do arquivo de propósito: sobrescreve as regras antigas de
    .detalhes-* (grade de 4 colunas, caixa .detalhes-compra, tamanhos
    quadrados). Escopo: body.pg-detalhes.
    ===================================================================== */
+/* Vermelho fica só no selo/porcentagem de desconto (decisão do Thiago, 2026-12-21);
+   botões de ação usam o azul da marca (--primary-color e derivados). */
 :root {
-    /* UX premium: as ações seguem a cor principal do painel (o vermelho era uma 2ª cor de destaque fora da paleta) */
-    --vermelho-acao: var(--primary-color);
-    --vermelho-acao-hover: color-mix(in srgb, var(--primary-color) 80%, #000);
+    --vermelho-desconto: #D32F2F;
 }
 
 .pg-detalhes .detalhes-box {
@@ -248,7 +248,7 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
     transition: transform .15s, border-color .15s;
 }
 .pg-detalhes .detalhes-mini img { border: 0; border-radius: 6px; }   /* a borda agora é do botão (evita borda dupla) */
-.pg-detalhes .detalhes-mini.ativa { border-color: var(--vermelho-acao); transform: scale(1.04); }
+.pg-detalhes .detalhes-mini.ativa { border-color: var(--primary-color); transform: scale(1.04); }
 .pg-detalhes .detalhes-mini:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .pg-detalhes .detalhes-imagem {
@@ -287,7 +287,7 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 .pg-detalhes .detalhes-faixa-preco .detalhes-preco { font-size: 32px; font-weight: 800; color: #111; margin: 0; }
 .pg-detalhes .detalhes-faixa-preco .outlet-desconto {
     background: #fee2e2;
-    color: #b3202a;                /* % OFF do Outlet: vermelho semântico de promoção, não cor de ação */
+    color: var(--vermelho-desconto);
     font-size: 12px;
     font-weight: 800;
     padding: 4px 8px;
@@ -320,8 +320,8 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 .pg-detalhes .detalhes-vendedor { margin: 14px 0 0; }
 .pg-detalhes .detalhes-botoes { display: flex; flex-direction: column; gap: 10px; }
 
-.pg-detalhes .btn-vermelho-cheio,
-.pg-detalhes .btn-vermelho-borda {
+.pg-detalhes .btn-azul-cheio,
+.pg-detalhes .btn-azul-borda {
     margin: 0;
     border-radius: 999px !important;
     font-weight: 800 !important;
@@ -330,24 +330,24 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
     text-transform: uppercase !important;
     transition: background .2s, color .2s, transform .1s !important;
 }
-.pg-detalhes .btn-vermelho-cheio {
-    background: var(--vermelho-acao) !important;
-    color: #fff !important;
-    border: 2px solid var(--vermelho-acao) !important;
+.pg-detalhes .btn-azul-cheio {
+    background: var(--primary-color) !important;
+    color: var(--primary-contrast) !important;
+    border: 2px solid var(--primary-color) !important;
     padding: 16px 24px !important;
 }
-.pg-detalhes .btn-vermelho-cheio:hover:not(:disabled) {
-    background: var(--vermelho-acao-hover) !important;
-    border-color: var(--vermelho-acao-hover) !important;
+.pg-detalhes .btn-azul-cheio:hover:not(:disabled) {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
     transform: translateY(-1px);
 }
-.pg-detalhes .btn-vermelho-borda {
+.pg-detalhes .btn-azul-borda {
     background: transparent !important;
-    color: var(--vermelho-acao) !important;
-    border: 2px solid var(--vermelho-acao) !important;
+    color: var(--primary-color) !important;
+    border: 2px solid var(--primary-color) !important;
     padding: 15px 24px !important;
 }
-.pg-detalhes .btn-vermelho-borda:hover:not(:disabled) { background: var(--soft) !important; color: var(--vermelho-acao-hover) !important; }
+.pg-detalhes .btn-azul-borda:hover:not(:disabled) { background: var(--soft) !important; color: var(--primary-color) !important; }
 
 /* Faixa de vantagens */
 .pg-detalhes .detalhes-vantagens {
@@ -360,7 +360,7 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
     margin: 24px 0;
 }
 .pg-detalhes .vantagem-item { display: flex; align-items: center; gap: 12px; }
-.pg-detalhes .vantagem-item svg { color: var(--ink); flex-shrink: 0; }
+.pg-detalhes .vantagem-item svg { color: var(--primary-color); flex-shrink: 0; }
 .pg-detalhes .vantagem-item strong { display: block; font-size: 13px; color: var(--ink); }
 .pg-detalhes .vantagem-item span { font-size: 12px; color: var(--muted); }
 

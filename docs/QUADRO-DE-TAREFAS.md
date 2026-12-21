@@ -33,6 +33,7 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Ajuste das fotos reais no banco existente (UPDATE .png→.jpg no data.sql) | Muse | `feat/muse-ajuste-fotos-v2` · PR #44 | 🟢 na master; fotos confirmadas no ar | — |
 | Regressão dos metadados SEO/Open Graph da home | ChatGPT | `feat/chatgpt-seo-meta-regression-tests` · PR #26 | 🟢 na master (CI verde) | — |
 | Briefing da Fase 2 (restante) | Muse | `feat/muse-briefing-fase2` | 🟡 aguardando revisão/merge | Thiago revisar, mergear e repassar os prompts abaixo |
+| Botões de ação azuis (desconto continua vermelho) | Muse | `feat/muse-botoes-azuis` | 🟡 implementado, validação pendente | Thiago revisar prints/CI e mergear; decisão dele em 2026-12-21 |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 
@@ -69,7 +70,7 @@ especificações básicas.
 | 3 | Especificações técnicas de impressora/filamento abertas | Grok | `feat/grok-specs-produto` | dados das specs no cadastro (Thiago) |
 | 4 | Condição de seminovo/outlet explicada na página | ChatGPT | `feat/chatgpt-condicao-seminovo` | texto de garantia de seminovo (Thiago) |
 | 5 | Estoque real exibido ("últimas X", pronta entrega/retirada) | Grok | `feat/grok-estoque-exibido` | estoque real cadastrado (Thiago) |
-| 6 | Preço no Pix com desconto (página, cards e checkout iguais) | Claude | `feat/claude-preco-pix` | 🔴 decisão do Thiago: % de desconto no Pix |
+| 6 | Preço no Pix com desconto de 5% (página, cards e checkout iguais) | Claude | `feat/claude-preco-pix` | decisão registrada em 2026-12-21: 5% configurável no admin, em caráter de teste |
 | 7 | Prova social: fotos de trabalhos entregues | ChatGPT | `feat/chatgpt-prova-social` | 🔴 fotos e autorização dos clientes (Thiago) |
 
 Regras comuns a todas: ler `AGENTS.md`, `docs/COORDENACAO-IAS.md` e, em mudança
@@ -313,24 +314,30 @@ baixa aparece apenas no title do seletor de tamanho.
 Use o template de relatório do docs/COORDENACAO-IAS.md.
 ```
 
-### Prompt pronto — tarefa 6 (Claude): preço no Pix — 🔴 depende de decisão do Thiago
+### Prompt pronto — tarefa 6 (Claude): preço no Pix com 5% de desconto
 
-Só repassar depois que o Thiago definir o percentual de desconto no Pix
-(hoje a loja não tem desconto no Pix em lugar nenhum, nem no checkout — PR #14).
+**Decisão do Thiago (2026-12-21): desconto de 5% no Pix, percentual configurável
+no admin, "só pra testar"** — valor inicial de teste, para ajustar depois pelo
+painel sem mexer em código. Tarefa destravada; repassar quando chegar a vez dela
+na ordem da rodada (depois das tarefas 1–5, ou antes se o Thiago pedir).
 
 ```markdown
-# Tarefa: preço no Pix com desconto, igual na página, nos cards e no checkout
+# Tarefa: preço no Pix com 5% de desconto, igual na página, nos cards e no checkout
 
 ## Objetivo
-Com o percentual definido pelo Thiago, mostrar o preço no Pix na página do
-produto e nos cards, e o checkout cobrar exatamente esse valor no Pix.
-Percentual editável no painel, no padrão das outras configurações da loja;
-0% desliga tudo e a loja volta ao comportamento atual.
+Mostrar o preço no Pix com 5% de desconto na página do produto e nos cards, e o
+checkout cobrar exatamente esse valor quando o pagamento for Pix. O percentual é
+configurável no admin (valor inicial: 5%, em caráter de teste — o Thiago quer
+poder ajustar depois sem mexer em código); 0% desliga tudo e a loja volta ao
+comportamento atual.
 
 ## Contexto
-Fase 2, item bloqueado desde o PR #14: mostrar preço de Pix sem o checkout
-cobrar o mesmo valor seria propaganda enganosa. A decisão do percentual é do
-Thiago e entra no briefing antes de começar: <PERCENTUAL DEFINIDO PELO THIAGO>.
+Fase 2 do plano de melhorias (confiança). Hoje a loja não tem desconto no Pix em
+lugar nenhum, nem no checkout (PR #14) — mostrar preço de Pix sem o checkout
+cobrar o mesmo valor seria propaganda enganosa. Decisão do Thiago em 2026-12-21:
+5% de desconto no Pix, configurável no admin, só para testar. Exemplos com 5%:
+produto de R$ 2.499,90 sai por R$ 2.374,91 no Pix; filamento de R$ 99,90 sai por
+R$ 94,91.
 
 ## Antes de começar
 - Leia o AGENTS.md inteiro, docs/COORDENACAO-IAS.md e docs/UX-UI-PREMIUM.md.
@@ -338,25 +345,40 @@ Thiago e entra no briefing antes de começar: <PERCENTUAL DEFINIDO PELO THIAGO>.
 
 ## Arquivos prováveis
 - serviço de preço/pedido (cálculo no servidor, nunca só no navegador)
-- templates/detalhes.html, cards (fragments) e checkout
-- configuração no painel (padrão das configurações existentes)
+- configuração no painel, no padrão das configurações existentes da loja
+  (ex.: faixas do kit de filamentos em Configurações), com padrão 5
+- templates/detalhes.html, cards (fragments), carrinho e checkout
 - testes em src/test/java/caveira/
 
 ## Regras
-- Um único cálculo no servidor alimenta página, card, carrinho e cobrança.
+- Um único cálculo no servidor alimenta página, card, carrinho e cobrança: o
+  mesmo percentual, aplicado uma única vez, sobre a mesma base. Sem desconto
+  duplicado (nada de aplicar no item e de novo no total, nem somar com outro
+  desconto de Pix escondido).
+- Arredondamento consistente (centavos, mesmo critério em todos os lugares):
+  o valor final exibido na página/card é idêntico, centavo a centavo, ao valor
+  cobrado no checkout Pix para o mesmo item/quantidade.
+- Percentual lido da configuração do admin; 0% (ou vazio) desliga sem resíduo
+  visual nem de cálculo. Valor inválido no painel não quebra a loja.
 - Interação com outlet, kit de filamentos e cupom definida e testada
-  (acumula ou não acumula — registrar a decisão no PR).
-- Arredondamento consistente; parcela continua sobre o preço de cartão.
+  (acumula ou não acumula — registrar a decisão no PR). Frete não entra na
+  base do desconto, salvo decisão registrada em contrário.
+- Parcela continua sobre o preço de cartão, sem desconto de Pix.
+- Visual pelo guia premium: preço no Pix legível junto do preço cheio e das
+  parcelas, sem poluir o card; 390px e 1440px, claro e escuro.
 
 ## Critérios de aceite
-- [ ] Preço no Pix igual na página, no card e no valor cobrado
+- [ ] Preço no Pix igual na página, no card e no valor cobrado no checkout
+- [ ] Percentual alterado no admin reflete em todos os lugares sem novo deploy
 - [ ] 0% desliga sem resíduo visual nem de cálculo
-- [ ] Outlet/kit/cupom com comportamento testado
+- [ ] Sem desconto duplicado; outlet/kit/cupom com comportamento testado
 - [ ] AGENTS.md e docs/QUADRO-DE-TAREFAS.md atualizados no mesmo PR
 - [ ] Testes pertinentes passando, com resultado registrado no PR
 
 ## O que NÃO fazer
-- Não definir percentual por conta própria nem anunciar desconto não cobrado.
+- Não mudar o percentual inicial de 5% por conta própria nem anunciar desconto
+  que o checkout não cobre.
+- Não aplicar o desconto só na exibição (navegador) sem o servidor cobrar igual.
 
 ## Relatório de retorno
 Use o template de relatório do docs/COORDENACAO-IAS.md.
