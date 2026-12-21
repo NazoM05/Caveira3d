@@ -7,6 +7,10 @@ Trabalho dividido entre IAs (Muse, Claude, Grok, ChatGPT): papéis, fluxo, templ
 briefing/relatório e ordem de merge em `docs/COORDENACAO-IAS.md`; tarefas e responsáveis em
 `docs/QUADRO-DE-TAREFAS.md`. Uma tarefa = uma branch `feat/<ia>-<slug>` = um PR; merge é do Thiago.
 
+Mudança visual segue também o `docs/UX-UI-PREMIUM.md` (modelo premium pedido pelo Thiago):
+princípios, tokens e componentes atuais, regras de implementação, checklist de revisão UX/UI
+para colar no PR e processo de uma tela por PR com prints antes/depois.
+
 ## Regra principal: CSS quebrado por página (desde 2026-12-21)
 
 O CSS **não** é mais centralizado num arquivo só. Cada página carrega, nesta ordem
@@ -383,6 +387,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   ícone do botão flutuante trocado de telefone para o símbolo do WhatsApp; "apenas mensagens" removido de todos os
   textos (padrões e textos já salvos no painel, em `PersonalizacaoService`). Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
   PENDENTE (aguardando CI). Branch `feat/claude-flutuantes-whats`.
+
+- 2026-12-21 — Muse (pedido do responsável: ensinar o Claude a usar regras de UX/UI, "modelo
+  premium"): novo `docs/UX-UI-PREMIUM.md`, guia acionável ancorado nos tokens/componentes atuais
+  (paleta `--primary-color`/`--ink`/`--muted`, Anton + Montserrat, `.btn-comprar`/`.produto-card`,
+  raios 4/6/999px, breakpoints e lição dos PRs #24/#27 sobre regra compartilhada no base/comum),
+  com princípios, tipografia, cor, componentes, motion, responsivo, acessibilidade, confiança de
+  e-commerce, checklist de revisão para PR, lista de "não faça" e processo de uma tela por PR.
+  Ponteiro no topo deste arquivo e tarefa pronta para o Claude no quadro (auditoria da home +
+  página do produto). Só documentação, sem mudança visual. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO
+  PENDENTE (aguardando revisão/merge do PR). Branch `feat/muse-ux-ui-premium`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
