@@ -14,8 +14,8 @@
     <th:block th:fragment="css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap">
-        <link rel="stylesheet" th:href="@{/css/site.css(v=20261221-logo-wordmark)}">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+        <link rel="stylesheet" th:href="@{/css/site.css(v=20261221-logo-wordmark2)}">
         <meta name="cav-recursos" th:content="${recursos.json()}">
         <script th:src="@{/reveal-scroll.js(v=20261213-paginas-legais)}" defer></script>
         <script th:src="@{/js/theme.js(v=7)}"></script>
@@ -25,16 +25,22 @@
         <!-- Ajustes pontuais: wordmark na barra (sem caveira) e espaço marca no detalhe -->
         <style>
             .barra-logo img.logo-padrao {
-                height: 28px;
-                max-width: 200px;
+                height: 22px;
+                max-width: 160px;
                 width: auto;
                 object-fit: contain;
                 image-rendering: auto;
-                content: url("/brand/caveira-texto-escuro.png");
+                content: url("/brand/caveira-texto-escuro.png?v=3");
             }
             :root[data-theme="dark"] .barra-logo img.logo-padrao {
                 filter: none;
-                content: url("/brand/caveira-texto.png");
+                content: url("/brand/caveira-texto.png?v=3");
+            }
+            @media (min-width: 768px) {
+                .barra-logo img.logo-padrao {
+                    height: 26px;
+                    max-width: 180px;
+                }
             }
             .pg-detalhes .detalhes-compra > .detalhes-marca {
                 margin-top: 20px;
