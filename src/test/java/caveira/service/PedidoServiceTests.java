@@ -73,7 +73,7 @@ class PedidoServiceTests {
 		d.setBairro("Centro");
 		d.setCidade("Porto Alegre");
 		d.setUf("RS");
-		d.setFormaPagamento("PIX");
+		d.setFormaPagamento("BOLETO"); // preço de tabela; o desconto do Pix é testado em PrecoPixTests
 		return d;
 	}
 

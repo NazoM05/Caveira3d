@@ -128,6 +128,13 @@
                     </p>
                     <span class="outlet-desconto" th:if="${produto.outlet}" th:text="${produto.descontoOutlet} + '% OFF'"></span>
                 </div>
+                <!-- Preço no Pix calculado no servidor (o mesmo que o checkout cobra); o material troca pelo data-pix do botão -->
+                <th:block th:with="pix=${@pedidoService.precoPix(produto)}">
+                    <p class="detalhes-pix" th:if="${pix != null}">
+                        <strong class="detalhes-pix-valor" th:text="${'R$ ' + #numbers.formatDecimal(pix, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
+                        <th:block th:text="|no Pix (${@pedidoService.pctPix()}% de desconto)|">no Pix (5% de desconto)</th:block>
+                    </p>
+                </th:block>
                 <!-- Parcelamento com o valor de cada parcela, igual aos cards (preço já com desconto do outlet) -->
                 <p class="detalhes-pagamento" th:unless="${#strings.isEmpty(txt['pg.detalhes.pagamento'])}"
                    th:text="${txt['pg.detalhes.pagamento'] + (recursos.mostraParcelamento() ? ' de R$ ' + #numbers.formatDecimal(produto.precoComDescontoOutlet / recursos.parcelas(), 1, 'POINT', 2, 'COMMA') : '')}">ou em até 3x sem juros de R$ 0,00</p>
@@ -165,9 +172,9 @@
                 <fieldset class="detalhes-materiais" th:if="${produto.impressa}">
                     <legend class="detalhes-opcao">Material:</legend>
                     <label class="detalhes-material" th:each="m, st : ${produto.materiaisDisponiveis}"
-                           th:with="extra=${produto.acrescimoDo(m)}" th:title="${m.descricao}" th:attr="data-descricao=${m.descricao}">
+                           th:with="extra=${produto.acrescimoDo(m)},pixMaterial=${@pedidoService.precoPix(produto, m)}" th:title="${m.descricao}" th:attr="data-descricao=${m.descricao}">
                         <input type="radio" name="material" th:value="${m.name()}" th:checked="${st.first}"
-                               th:attr="data-acrescimo=${extra}">
+                               th:attr="data-acrescimo=${extra},data-pix=${pixMaterial}">
                         <span class="detalhes-material-nome" th:text="${m.rotulo}">PLA</span>
                         <small th:if="${extra.signum() > 0}" th:text="${'+ R$ ' + #numbers.formatDecimal(extra, 1, 'POINT', 2, 'COMMA')}">+ R$ 8,00</small>
                     </label>
@@ -426,7 +433,7 @@
         <button type="button" class="zoom-nav zoom-prox" id="zoomProx" aria-label="Próxima foto">&#8250;</button>
     </div>
 
-    <script th:src="@{/jshome.js(v=16)}"></script>
+    <script th:src="@{/jshome.js(v=17)}"></script>
     <script th:src="@{/js/frete-produto.js(v=1)}" defer></script>
 </body>
 </html>

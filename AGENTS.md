@@ -494,6 +494,21 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando revisão/merge do Thiago). Branch
   `feat/muse-pix-5-briefing`.
 
+- 2026-12-21 — Claude: tarefa 6 da Fase 2, **preço no Pix com desconto configurável** (padrão 5%, decisão de teste do
+  Thiago). Percentual em Configurações › Textos › "Desconto no Pix" (`geral.pixDescontoPct`, 1 a 30; 0, vazio ou
+  inválido desliga sem resíduo). Um único cálculo no servidor (`PrecoPix.aplicar`, por unidade, HALF_UP ao centavo,
+  via `PedidoService.precoPix`) alimenta o card, a página do produto (com o valor de cada material pronto em
+  `data-pix`) e a cobrança: no checkout Pix o `ItemPedido.precoUnitario` já sai com o desconto e o subtotal/total do
+  pedido acompanham, sem coluna nova. Regras: o Pix incide uma vez sobre o preço final do item (Outlet, kit de
+  filamentos e acréscimo de material já aplicados), o frete não entra na base nem muda o mínimo do frete grátis, o
+  cupom continua calculado como no cartão e acumula (total nunca negativo), parcelas e boleto seguem sem desconto. No
+  checkout aparece "Total no Pix" abaixo do total, atualizado junto com frete/cupom/cashback. Arquivos: `PrecoPix`,
+  `PedidoService`, `ResumoCheckout`, `CatalogoPersonalizacao`, `fragmentos.html`, `detalhes.html`, `checkout.html`,
+  `jshome.js`, `base.css`, `paginas/detalhes.css`. Testes: `PrecoPixTests` (novo); `PedidoServiceTests` e
+  `ImpressaoRecursosTests` passaram a usar boleto para conferir o preço de tabela. `./mvnw test`: 661 testes, 0 falhas;
+  inicialização com H2 (perfis `render,ci`) sem erro novo. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando
+  CI e revisão do PR). Branch `feat/claude-preco-pix`.
+
 - 2026-12-21 — Muse: botões de ação da loja pública em azul da marca, decisão do Thiago após simulação
   (vermelho × âmbar × marinho): a porcentagem/selo de desconto continua vermelha, os botões não. Classes
   `btn-vermelho-cheio`/`btn-vermelho-borda` renomeadas para `btn-azul-cheio`/`btn-azul-borda` (comprar, adicionar

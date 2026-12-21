@@ -70,6 +70,24 @@ public class ResumoCheckout {
 				.reduce(BigDecimal.ZERO, BigDecimal::add);
 	}
 
+	/** % de desconto no Pix (0 = desligado); o desconto é por unidade, arredondado ao centavo (ver PrecoPix). */
+	private int pctPix;
+
+	public ResumoCheckout comPix(int pct) {
+		this.pctPix = Math.max(pct, 0);
+		return this;
+	}
+
+	public int getPctPix() { return pctPix; }
+
+	/** Quanto o Pix tira dos itens vendáveis; o frete não entra. Zero com o desconto desligado. */
+	public BigDecimal getDescontoPix() {
+		return linhas.stream().filter(l -> l.getErro() == null && l.getPrecoUnitario() != null)
+				.map(l -> l.getTotal().subtract(caveira.service.PrecoPix.aplicar(l.getPrecoUnitario(), pctPix)
+						.multiply(BigDecimal.valueOf(l.getQuantidade()))))
+				.reduce(BigDecimal.ZERO, BigDecimal::add).setScale(2, java.math.RoundingMode.HALF_UP);
+	}
+
 	public boolean isVazio() { return linhas.isEmpty(); }
 	public boolean isTemErros() { return linhas.stream().anyMatch(l -> l.getErro() != null); }
 	public boolean isFreteGratis() { return frete != null && frete.signum() == 0; }

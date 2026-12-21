@@ -73,7 +73,7 @@ especificações básicas.
 | 3 | Especificações técnicas de impressora/filamento abertas — 🟢 PR #59 | Claude (reatribuída do Grok em 2026-12-21: Grok sem tokens) | `feat/claude-specs-produto` | dados das specs no cadastro (Thiago) |
 | 4 | Condição de seminovo/outlet explicada na página | ChatGPT | `feat/chatgpt-condicao-seminovo` · PR #51 | textos genéricos de protótipo aprovados pelo Thiago para apresentação; trocar pelos reais antes do lançamento (checklist de pré-lançamento) |
 | 5 | Estoque real exibido ("últimas X", pronta entrega) — 🟢 PR #58 | Muse (assumiu a pedido do Thiago em 2026-12-21; era do ChatGPT, reatribuída do Grok sem tokens) | `feat/muse-estoque-exibido` | estoque real cadastrado (Thiago); retirada na loja só com confirmação dele |
-| 6 | Preço no Pix com desconto de 5% (página, cards e checkout iguais) | Claude | `feat/claude-preco-pix` | decisão registrada em 2026-12-21: 5% configurável no admin, em caráter de teste |
+| 6 | Preço no Pix com desconto de 5% (página, cards e checkout iguais) | Claude | `feat/claude-preco-pix` | 🟡 implementado em 2026-12-21 (PR aberto, aguardando CI e revisão): 5% configurável em Configurações › Textos › Desconto no Pix |
 | 7 | Prova social: fotos de trabalhos entregues | ChatGPT | `feat/chatgpt-prova-social` | 🔴 fotos e autorização dos clientes (Thiago) |
 
 Regras comuns a todas: ler `AGENTS.md`, `docs/COORDENACAO-IAS.md` e, em mudança

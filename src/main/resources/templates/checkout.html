@@ -171,7 +171,7 @@
                             <span>
                                 <strong th:text="${f.rotulo}">Pix</strong>
                                 <small th:switch="${f.name()}">
-                                    <th:block th:case="'PIX'">Aprovação imediata</th:block>
+                                    <th:block th:case="'PIX'" th:text="${resumo.pctPix > 0} ? |Aprovação imediata · ${resumo.pctPix}% de desconto nos produtos| : 'Aprovação imediata'">Aprovação imediata</th:block>
                                     <th:block th:case="'CARTAO'" th:text="${recursos.parcelas() > 1} ? ${'Crédito em até 12x, até ' + recursos.parcelas() + 'x sem juros'} : 'Crédito em até 12x, processado pelo Asaas'">Crédito em até 12x</th:block>
                                     <th:block th:case="*">Vencimento em 3 dias corridos</th:block>
                                 </small>
@@ -334,6 +334,11 @@
                         <dt>Total</dt>
                         <dd id="totalValor" th:text="${'R$ ' + #numbers.formatDecimal((cupomDesconto != null ? resumo.total.subtract(cupomDesconto) : resumo.total), 1, 'POINT', 2, 'COMMA')}">R$ 0,00</dd>
                     </div>
+                    <!-- Total no Pix = total da tela menos o desconto do Pix nos produtos (o servidor cobra igual); a tela atualiza junto com o total -->
+                    <div class="checkout-total-pix" th:if="${resumo.descontoPix.signum() > 0}">
+                        <dt th:text="|Total no Pix (${resumo.pctPix}% de desconto)|">Total no Pix</dt>
+                        <dd id="totalPix" th:attr="data-desconto=${resumo.descontoPix}">R$ 0,00</dd>
+                    </div>
                 </dl>
 
                 <p class="checkout-bloqueio" th:if="${resumo.temErros}">
@@ -389,6 +394,19 @@
                 };
                 espelhar('freteValor', 'boletoFrete');
                 espelhar('totalValor', 'boletoTotal');
+
+                // Total no Pix acompanha o total (frete, cupom, cashback); nunca fica abaixo de zero, como no servidor
+                const totalPix = document.getElementById('totalPix');
+                const totalValor = document.getElementById('totalValor');
+                if (totalPix && totalValor) {
+                    const atualizarPix = () => {
+                        const total = Number(totalValor.textContent.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+                        const valor = Math.max(0, Math.round((total - Number(totalPix.dataset.desconto)) * 100) / 100);
+                        totalPix.textContent = valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                    };
+                    atualizarPix();
+                    new MutationObserver(atualizarPix).observe(totalValor, { childList: true, characterData: true, subtree: true });
+                }
             }
             const carrinho = window.CaveiraCarrinho;
             if (!pagina || !carrinho) return;

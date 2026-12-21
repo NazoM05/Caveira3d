@@ -256,6 +256,9 @@ if (searchForm && !buscaNoServidor) {
         caixaProduto.setAttribute('data-produto-preco', preco.toFixed(2));
         const atual = document.querySelector('.detalhes-preco > span');
         if (atual) atual.textContent = reais(preco);
+        // preço no Pix vem pronto do servidor para cada material (mesmo arredondamento do checkout)
+        const pix = document.querySelector('.detalhes-pix-valor');
+        if (pix && radio.getAttribute('data-pix')) pix.textContent = reais(Number(radio.getAttribute('data-pix')));
         document.querySelectorAll('.preco-outlet-antigo, .preco-antigo-outlet').forEach((el) => {
             el.textContent = reais(Number(caixaProduto.getAttribute('data-preco-cheio')) + extra);
         });

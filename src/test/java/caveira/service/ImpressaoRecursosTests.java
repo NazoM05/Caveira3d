@@ -109,7 +109,7 @@ class ImpressaoRecursosTests {
 		d.setBairro("Bela Vista");
 		d.setCidade("São Paulo");
 		d.setUf("SP");
-		d.setFormaPagamento("PIX");
+		d.setFormaPagamento("BOLETO"); // preço de tabela; o desconto do Pix é testado em PrecoPixTests
 		return d;
 	}
 

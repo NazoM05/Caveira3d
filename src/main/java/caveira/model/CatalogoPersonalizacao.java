@@ -149,7 +149,9 @@ public final class CatalogoPersonalizacao {
 						opc("geral.trabalhosItem3Titulo", "Exemplo 3: título", "Miniatura — exemplo"),
 						opc("geral.trabalhosItem3Texto", "Exemplo 3: descrição", "Uma miniatura ilustrativa para mostrar possibilidades de acabamento.")),
 				grupo("Kit de filamentos (desconto por quantidade; cada carretel = 1 kg)",
-						opc("geral.kitFilamentoFaixas", "Faixas no formato kg:% separadas por ; (ex.: 5:5;10:10). Vazio = sem desconto", "5:5;10:10")));
+						opc("geral.kitFilamentoFaixas", "Faixas no formato kg:% separadas por ; (ex.: 5:5;10:10). Vazio = sem desconto", "5:5;10:10")),
+				grupo("Desconto no Pix (página do produto, cards e cobrança no checkout; o frete não entra)",
+						opc("geral.pixDescontoPct", "% de desconto no Pix, de 1 a 30 (0 ou vazio = sem desconto)", "5")));
 
 		CORES = List.of(
 				// Variáveis do tema: mudam tudo o que usa aquela cor
