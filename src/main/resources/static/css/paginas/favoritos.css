@@ -24,10 +24,6 @@ a.el-cart-trigger { text-decoration: none; }
 .favoritos-vazio p { margin: 0; color: var(--muted); font: 500 14px/1.5 var(--font-body); }
 .favoritos-vazio .btn-comprar { display: inline-block; margin-top: 12px; padding: 12px 28px; text-decoration: none; text-align: center; }
 
-/* Botão de favorito (coração): flutua no canto superior direito da foto, nos cards e nos detalhes */
-.produto-media-box { position: relative; }
-.btn-favorito {
-    position: absolute;
 /* ---------- Página de favoritos ---------- */
 /* Sem a busca no topo, o carrinho continua colado na direita, no mesmo ponto das outras telas */
 .el-top-actions-isolado { margin-left: auto; }

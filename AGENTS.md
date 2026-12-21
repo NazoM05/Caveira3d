@@ -347,6 +347,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   a linha fica pronta e o cabeçote some. Junto: no celular o espaço reservado para os botões flutuantes saiu do `body`
   (aparecia uma faixa clara abaixo do rodapé) e foi para o próprio rodapé. Arquivo: `ajustes-globais.css`.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-rodape-impressora`.
+- 2026-12-21 — Claude: **coração de favoritar fora do lugar e cards quebrados fora da home** — na quebra do CSS por
+  página a regra `.btn-favorito` foi cortada ao meio (metade no topo do `base.css`, metade aberta no `favoritos.css`) e
+  as regras dos cards de produto ficaram só no `home.css` (cards de detalhes e favoritos sem estilo). Regra do coração
+  refeita inteira no `base.css`; cards e grade movidos para o `base.css`. Teste novo em `CssPorPaginaTests`: nenhum
+  arquivo com declaração solta ou chave aberta. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI).
+  Branch `feat/claude-css-compartilhado`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
