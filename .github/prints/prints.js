@@ -89,6 +89,18 @@ async function contexto(browser) {
       await pm.goto(BASE + '/sobre', { waitUntil: 'networkidle', timeout: 30000 });
       await pm.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await pm.waitForTimeout(600);
+      // botões flutuantes não podem se sobrepor (WhatsApp, voltar ao topo, aba Preferências)
+      const sobrepostos = await pm.evaluate(() => {
+        const r = ['.whats-flutuante', '.inst-top-button', '.pref-gaveta'].map(s => document.querySelector(s))
+          .filter(e => e && getComputedStyle(e).display !== 'none').map(e => [e.className, e.getBoundingClientRect()]);
+        const out = [];
+        for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
+          const a = r[i][1], b = r[j][1];
+          if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) out.push(r[i][0] + ' x ' + r[j][0]);
+        }
+        return out;
+      });
+      if (sobrepostos.length) erros.push('flutuantes sobrepostos (' + tema + '): ' + sobrepostos.join('; '));
       // congela a impressora do rodapé no meio do caminho, para o print mostrar cabeçote e linha
       await pm.evaluate(() => document.getAnimations().forEach(a => { try { a.pause(); a.currentTime = 4000; } catch (_) {} }));
       await pm.screenshot({ path: `${OUT}/${String(++n).padStart(2, '0')}-celular-${tema}-rodape.png` });
