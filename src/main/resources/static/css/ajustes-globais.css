@@ -1586,7 +1586,6 @@ input, select, textarea { min-width: 0; }
 /* Logo escuro da barra superior vira silhueta clara (mesma regra da logo enviada pelo admin) */
 :root[data-theme="dark"] .barra-logo img { filter: brightness(0) invert(1); }
 /* A logo padrão é colorida: no tema escuro troca pela versão de letras brancas em vez de virar silhueta */
-:root[data-theme="dark"] .barra-logo img.logo-padrao { filter: none; content: url("../brand/logo-caveira-branca.png"); }
 
 /* Etiqueta de envio é papel: continua branca com texto preto, igual ao que será impresso */
 
