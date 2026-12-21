@@ -58,7 +58,7 @@
                               th:text="${descricao}"></textarea>
                 </label>
                 <label class="orc-campo-largo orc-arquivo">Arquivo 3D (opcional, até 10 MB)
-                    <input type="file" name="arquivo" accept=".stl,.obj,.3mf,.step,.stp,.zip">
+                    <input type="file" name="arquivo" id="orcArquivo" accept=".stl,.obj,.3mf,.step,.stp,.zip">
                     <small>STL, OBJ, 3MF, STEP ou ZIP. Sem arquivo? Só descreva a ideia acima.</small>
                 </label>
                 <!-- Campo invisível contra robôs: pessoas não veem nem preenchem -->
@@ -78,5 +78,17 @@
     <div class="overlay" id="overlay"></div>
 
     <script th:src="@{/jshome.js(v=15)}"></script>
+    <script>
+        // Avisa antes de enviar: acima de 10 MB o servidor recusa e o texto digitado se perderia
+        (function () {
+            var campo = document.getElementById('orcArquivo');
+            if (!campo) return;
+            campo.addEventListener('change', function () {
+                var f = campo.files && campo.files[0];
+                campo.setCustomValidity(f && f.size > 10 * 1024 * 1024 ? 'O arquivo passou de 10 MB. Compacte em ZIP ou mande pelo WhatsApp.' : '');
+                campo.reportValidity();
+            });
+        })();
+    </script>
 </body>
 </html>
