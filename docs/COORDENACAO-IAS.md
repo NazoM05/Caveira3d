@@ -10,7 +10,7 @@ Quadro de tarefas vivo: [QUADRO-DE-TAREFAS.md](QUADRO-DE-TAREFAS.md).
 
 | Quem | Papel |
 | --- | --- |
-| **Thiago** | Dono do projeto. Decide prioridades, repassa briefings entre as IAs, aprova permissões e **faz todos os merges**. Nenhuma IA mergeia nada. |
+| **Thiago** | Dono do projeto. Decide prioridades, repassa briefings entre as IAs, aprova permissões e **faz os merges**. Exceção (2026-12-21): o Thiago autorizou o **Claude** a mergear o que julgar necessário, inclusive PRs de outras IAs, sempre com CI verde. |
 | **Muse** | Coordenador técnico. Divide o trabalho em tarefas delimitadas, prepara briefings, revisa os PRs das outras IAs, indica a ordem de merge e mantém este documento e o quadro atualizados. |
 | **Claude, Grok, ChatGPT** | Executoras. Pegam uma tarefa delimitada por vez, trabalham na própria branch, abrem PR e devolvem o relatório no formato abaixo. |
 
