@@ -54,6 +54,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
 .produto-media, .produto-media-box { min-width: 0; }
 .produto-media img, .produto-media-box img {
     display: block; width: 100%; height: auto; object-fit: contain;
+    aspect-ratio: 1 / 1; /* fotos do catálogo são quadradas: sem faixa vazia em cima e embaixo da foto no card */
 }
 .produto-titulo { overflow-wrap: anywhere; }
 .preco, .preco-antigo, .parcelamento { overflow-wrap: anywhere; }
