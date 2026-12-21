@@ -16,6 +16,8 @@
 .orc-passos li { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
 .orc-passos span { color: var(--muted); font-size: 14px; }
 .orc-caixa { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(10, 17, 36, .06); }
+/* tema escuro: o cartão branco fixo deixava os textos claros sem contraste */
+:root[data-theme="dark"] .orc-caixa { background: var(--tile); box-shadow: none; }
 .orc-subtitulo { margin: 0 0 14px; font-size: 20px; }
 .orc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .orc-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
