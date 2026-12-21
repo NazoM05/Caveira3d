@@ -276,6 +276,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   PENDENTE (aguardando CI e revisão do PR). Branch `feat/fase1-correcoes-rapidas-v2`, empilhada sobre
   `feat/coordenacao-ias`.
 
+- 2026-12-21 — Claude: recorte do texto da logo refeito (pedido do responsável): fundo liso tirado também do miolo
+  das letras (A, R, D), borda suavizada sem serrilhado e sem halo branco; o texto fica branco e azul nos dois
+  temas (sai `caveira-texto-escuro.png`, que deixava a letra preta no tema claro), com contorno sutil no fundo
+  claro. Arquivos: `static/brand/caveira-texto.png`, `logo-caveira*.png`, `og-image.png`, `ajustes-globais.css`,
+  `fragments/css.html` (v=), templates com `caveira-texto.png(v=4)`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
+  (aguardando CI e revisão do PR). Branch `feat/claude-logo-texto-recorte`, empilhada sobre `feat/coordenacao-ias`.
 - 2026-12-21 — Claude: no celular, o espaço abaixo do rodapé ficava preto (fundo do body vazando para a tela
   inteira); `html` agora usa a cor do rodapé e o `body` ocupa ao menos a altura da tela. Arquivo:
   `ajustes-globais.css`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI e revisão do PR).
