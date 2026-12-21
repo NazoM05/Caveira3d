@@ -37,6 +37,7 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Selo de desconto vermelho também nos cards (outlet/home/catálogo/busca) | Muse | `feat/muse-selo-desconto-vermelho-v3` | 🟡 implementado, validação pendente | Thiago revisar CI e mergear; decisão dele em 2026-12-21 |
 | **Pré-lançamento: tirar todo conteúdo genérico/de protótipo** | Thiago + cliente (dados reais) | `feat/muse-checklist-pre-lancamento` | 🔴 **bloqueante antes de subir o site final** | Cumprir [CHECKLIST-PRE-LANCAMENTO.md](CHECKLIST-PRE-LANCAMENTO.md) item a item; site atual é protótipo/apresentação, conteúdo de exemplo (ex.: seminovo/outlet do PR #51) só pode ficar até lá |
 | Vídeo do ambiente em "Venha nos visitar" (vídeo do @whelixd editado pelo Muse, provisório) | Claude (edição: Muse) | `feat/claude-video-ambiente-visita` | 🟡 implementado, validação pendente | Thiago revisar CI e mergear **depois do PR #60** (mesmos arquivos da home); autorização do @whelixd e vídeo próprio no checklist de pré-lançamento |
+| Correção da grafia da rua para Rua Botafogo | Muse | `feat/muse-rua-botafogo` | 🟡 implementado, validação pendente | Thiago revisar CI e mergear; grafia confirmada por ele em 2026-12-21, "Loja 12" segue no checklist. Sobrepõe registros/`CatalogoPersonalizacao.java` com o PR #62: mergear o #62 primeiro e atualizar esta branch |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 

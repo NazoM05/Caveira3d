@@ -94,6 +94,11 @@ public class PersonalizacaoService {
 		lidos.replace("geral.rodapeWhatsapp", "WhatsApp (51) 99913-3678 · apenas mensagens", "WhatsApp (51) 99913-3678");
 		lidos.replace("pg.detalhes.item3", "Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678 (apenas mensagens).",
 				"Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678.");
+		// Grafia da rua confirmada pelo Thiago (2026-12-21): Botafogo, tudo junto.
+		// Migra só o endereço padrão antigo salvo no painel; texto personalizado fica.
+		lidos.replace("geral.rodapeEndereco",
+				"Rua Bota" + " Fogo, 761 - Loja 12, Gravataí/RS · das 10h às 19h, sem fechar ao meio-dia",
+				"Rua Botafogo, 761 - Loja 12, Gravataí/RS · das 10h às 19h, sem fechar ao meio-dia");
 		aplicar(lidos);
 	}
 

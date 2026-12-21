@@ -68,15 +68,16 @@
   cai para o WhatsApp. Onde: `CatalogoPersonalizacao.java`.
   Substituir por: e-mail oficial da loja (também usado como canal LGPD).
   Quem fornece: **cliente**.
-- [ ] **Endereço, horário e WhatsApp a reconfirmar** — Rua Bota Fogo, 761 -
+- [ ] **Endereço, horário e WhatsApp a reconfirmar** — Rua Botafogo, 761 -
   Loja 12, Gravataí/RS, 10h às 19h sem fechar ao meio-dia; WhatsApp
   (51) 99913-3678 (apenas mensagens); Instagram @caveiraa3d; "Willi Garden
   Mall" na página Sobre. Onde: padrões `geral.rodapeEndereco`,
   `geral.rodapeWhatsapp`, `geral.whatsappNumero`, `geral.redeInstagram` em
   `CatalogoPersonalizacao.java` e texto fixo em `templates/institucional/`
   (sobre, privacidade).
-  Confirmar grafia do endereço (Bota Fogo × Botafogo), CEP, horário (inclusive
-  fim de semana) e número antes de publicar.
+  Grafia da rua resolvida: **Botafogo**, tudo junto, confirmado pelo Thiago
+  em 2026-12-21. Ainda confirmar "Loja 12", CEP, horário (inclusive fim de
+  semana) e número antes de publicar.
   Quem fornece: **cliente**, via Thiago.
 
 ## 3. Catálogo: preços, estoque e fotos de vitrine

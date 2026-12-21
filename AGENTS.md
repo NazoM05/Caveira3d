@@ -188,7 +188,7 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 - Marca: caveira de cristal azul com boné "3D" (recortada da foto do letreiro da loja) em `static/brand/logo-caveira*.png`,
   favicon, `og-image.png` e nas páginas de erro (`static/img/mascote-*.png`). Paleta azul-marinho + azul elétrico
   (`css/base.css` `:root` e `Aparencia.COR_PADRAO`).
-- Contato padrão (Configurações › Textos): WhatsApp (51) 99913-3678 (apenas mensagens), Instagram @caveiraa3d, endereço Rua Bota Fogo, 761 -
+- Contato padrão (Configurações › Textos): WhatsApp (51) 99913-3678 (apenas mensagens), Instagram @caveiraa3d, endereço Rua Botafogo, 761 -
   Loja 12, Gravataí/RS, das 10h às 19h. Sem e-mail cadastrado: os links de contato das páginas institucionais caem no WhatsApp.
 - Categorias (`model/Categoria`): IMPRESSORA e FILAMENTO (revenda) + ESTATUA, BUSTO e MINIATURA (peças impressas). `Categoria.isImpressa()` decide quem tem escolha de material, ficha de impressão e baixa de
   filamento; impressoras e filamentos não têm.
@@ -598,6 +598,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `v=` do CSS `20261221-video-visita`, `jshome.js(v=16)` na home. Sobrepõe `berzerk.html`, `home.css`, `css.html` e os
   docs com o PR #60 (prova social): mergear o #60 primeiro e depois atualizar esta branch com a master. Status:
   🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/claude-video-ambiente-visita`.
+- 2026-12-21 — Muse (confirmação do Thiago): **grafia da rua corrigida para Rua Botafogo** (tudo junto)
+  no padrão `geral.rodapeEndereco`, nos textos fixos da home/Sobre/Privacidade e nos testes; valor antigo
+  salvo no painel é migrado em `PersonalizacaoService` só se for exatamente o padrão anterior. Checklist de
+  pré-lançamento atualizado: grafia resolvida, "Loja 12" segue a confirmar. Sem CSS novo. Sobrepõe
+  `AGENTS.md`, checklist e `CatalogoPersonalizacao.java` com o PR #62 (guia de filamentos): mergear o #62
+  primeiro e atualizar esta branch com a master, ou resolver os registros na ordem inversa. Status:
+  🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago). Branch `feat/muse-rua-botafogo`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
