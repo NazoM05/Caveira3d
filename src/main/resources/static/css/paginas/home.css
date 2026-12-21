@@ -750,3 +750,64 @@
 }
 :root[data-acess-animacoes] .novidades::before,
 :root[data-acess-animacoes] .novidades::after { transition: none; }
+
+/* =====================================================================
+   Organização mobile (print do Thiago, 2026-12-21: "ficou muito
+   bagunçado no móbile") + equilíbrio em telas largas (1920px).
+   Celular primeiro: hierarquia proporcional, nada estourando a largura.
+   ===================================================================== */
+@media (max-width: 760px) {
+    /* Faixa degradê: duas linhas alinhadas e centradas, sem desalinho */
+    .faixa-micro {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2px;
+        padding: 10px 16px;
+        font-size: 10px;
+        letter-spacing: .14em;
+        line-height: 1.6;
+    }
+    .faixa-micro span:last-child { margin-left: 0; }
+    /* Títulos de seção proporcionais ao celular */
+    .pg-inicio .secao-titulo { font-size: clamp(28px, 8.5vw, 36px); margin-bottom: 16px; }
+    .pg-inicio .novidades, .categoria-carrossel { margin-bottom: 36px; }
+    .novidades-cab { margin-bottom: 12px; }
+    /* Carrossel: card confortável com o próximo parcial + blur na borda */
+    .novidades-trilho { grid-auto-columns: 68%; gap: 12px; }
+    .novidades::before, .novidades::after { top: 58px; width: 44px; }
+    /* Confiança: 2x2 legível, ícone acima do texto */
+    .pg-inicio .faixa-confianca { margin-top: 16px; padding: 0 14px; gap: 8px; }
+    .pg-inicio .faixa-confianca li {
+        flex-direction: column; align-items: flex-start; gap: 6px;
+        padding: 12px; font-size: 12.5px; line-height: 1.35;
+    }
+    /* Hero e respiros enxutos */
+    .pg-inicio .hero { margin-top: 18px; }
+    .pg-inicio .visita, .pg-inicio .trabalhos { margin-top: 40px; }
+    .chamada-final { margin-top: 48px; }
+    .chamada-final-titulo { font-size: clamp(34px, 10vw, 44px); }
+    .manifesto-citacao p { font-size: clamp(24px, 7vw, 30px); }
+}
+/* Telas largas: visita/CTA com largura máxima coerente e conteúdo
+   distribuído, sem metade direita vazia */
+@media (min-width: 1280px) {
+    .pg-inicio .visita { max-width: 1280px; margin-left: auto; margin-right: auto; }
+    .pg-inicio .visita-texto { padding: 48px 56px; }
+    .chamada-final-interno {
+        max-width: 1280px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        column-gap: 64px;
+        align-items: center;
+    }
+    .chamada-final-kicker, .chamada-final-titulo { grid-column: 1; }
+    .chamada-final-sub { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-top: 0; }
+    .chamada-final-acoes { grid-column: 2; margin-top: 20px; }
+}
+
+/* Desktop: carrosséis exibem 4 produtos por vez + parcial do próximo
+   com blur nas extremidades (pedido do Thiago, 2026-12-21) */
+@media (min-width: 1024px) {
+    .pg-inicio .novidades-trilho { grid-auto-columns: calc((100% - 48px) / 4.15); gap: 16px; }
+}

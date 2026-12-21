@@ -2255,3 +2255,11 @@ details > summary:focus-visible { outline: 2px solid var(--ink); outline-offset:
 :root[data-theme="dark"] .trabalho-card { background: #0B1730; }
 :root[data-theme="dark"] .rodape { background: #03081A; }
 :root[data-theme="dark"] ::selection { background: var(--primary-color); color: #fff; }
+
+/* Flutuantes no celular: menores e encostados, sem cobrir texto (2026-12-21) */
+@media (max-width: 760px) {
+    .whats-flutuante { width: 48px; height: 48px; right: 12px; bottom: 12px; }
+    .whats-flutuante svg { width: 24px; height: 24px; }
+    .pref-gaveta { --pref-aba-largura: 28px; bottom: 72px; }
+    .pref-aba { font-size: 11px; padding: 8px 4px; }
+}
