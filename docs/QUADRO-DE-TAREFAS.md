@@ -26,7 +26,7 @@ O Thiago autorizou o Claude a mergear o que julgar necessário, inclusive PRs de
 | Fase 2: fotos reais e página do produto completa (Pix, frete por CEP, especificações) | Claude (recorte inicial) | `feat/claude-produto-pix-garantia` · PR #14 | 🟢 garantia + informações abertas (na master); 🔴 Pix sem desconto definido | Sugestão: **Claude** — tarefa delimitada, mexe em template/serviço/testes; briefing pronto abaixo |
 | Orçamento: arquivo acima de 10 MB volta com aviso | Claude | `feat/claude-orcamento-arquivo-grande` · PR #15 | 🟢 na master | — |
 | Fase 3: navegação e catálogo (filtros, ordenação, header consistente) | não atribuída | — | ⬜ | Sugestão: **Grok** — já mexeu no topo/logo, conhece a barra; ou ChatGPT para a parte de filtros |
-| Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | não atribuída | — | ⬜ | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
+| Fase 4: orçamento em destaque e conteúdo de apoio (guias, comparativos) | Claude (orçamento em destaque) | `feat/claude-orcamento-destaque` | 🟡 destaque do orçamento aguardando CI; ⬜ guias/comparativos | Sugestão: **ChatGPT** — texto/conteúdo e página de orçamento |
 | Fase 5: infra e polimento (domínio próprio, velocidade, SEO, teste mobile) | não atribuída | — | ⬜ | Sugestão: **Muse** — envolve deploy/Render e conferência geral; domínio depende de decisão/compra do Thiago |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.

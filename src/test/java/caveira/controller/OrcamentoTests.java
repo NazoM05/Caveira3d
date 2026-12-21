@@ -86,4 +86,15 @@ class OrcamentoTests {
 		org.springframework.mock.web.MockHttpServletRequest outro = new org.springframework.mock.web.MockHttpServletRequest("POST", "/admin/produtos/salvar");
 		assertThrows(org.springframework.web.multipart.MaxUploadSizeExceededException.class, () -> advice.arquivoGrande(grande, outro));
 	}
+
+	@Test
+	void orcamentoEmDestaqueNaHomeENaPecaImpressaMasNaoNaImpressora() throws Exception {
+		mvc.perform(get("/home")).andExpect(status().isOk())
+				.andExpect(content().string(containsString("orc-destaque")))
+				.andExpect(content().string(containsString("Tem uma ideia? A gente imprime.")));
+		mvc.perform(get("/detalhes/1")).andExpect(status().isOk())
+				.andExpect(content().string(containsString("detalhes-orcamento")));
+		mvc.perform(get("/detalhes/25")).andExpect(status().isOk())
+				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("detalhes-orcamento"))));
+	}
 }
