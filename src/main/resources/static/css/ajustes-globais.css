@@ -355,7 +355,8 @@ input, select, textarea { min-width: 0; }
     .listagem-container, .config-container { padding-top: 18px; padding-bottom: 48px; }
     .detalhes-container .container-produtos { padding: 24px 0 8px; }
     .cadastro-form-box { margin-bottom: 20px; padding: 18px 14px; }
-    .adm-topo { margin-bottom: 16px; }
+    /* empilhado no celular: título à esquerda (a regra do base.css vinha antes da regra geral e perdia) */
+    .adm-topo { flex-direction: column; align-items: stretch; margin-bottom: 16px; }
 
     /* --- Rodapé: links em duas colunas e espaçamentos menores (cerca de 1/3 mais baixo) --- */
     .rodape { padding: 32px 16px 22px; }

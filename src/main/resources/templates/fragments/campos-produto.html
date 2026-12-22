@@ -189,19 +189,25 @@
        th:text="${urlAtual != null} ? 'Para trocar a imagem, escolha um novo arquivo (opcional).' : 'Escolha uma imagem (JPG, PNG, WEBP...). Opcional.'"></p>
 </div>
 
-<!-- Imagens do produto: 4 posições (Frente, Verso, Peça em uso e Medidas), 2 por linha -->
+<!-- Imagens do produto: Frente sempre visível; Verso, Peça em uso e Medidas em "Adicionar mais fotos" -->
 <div th:fragment="imagens(produto)" class="cadastro-campo adm-c6">
     <span class="adm-rotulo">Imagens do produto</span>
     <p class="adm-ajuda">Todas são opcionais. Na edição, só as posições em que você escolher um novo arquivo são trocadas; as demais continuam como estão.</p>
 
     <div class="upload-par">
         <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemFrente', '1. Imagem da Frente', ${produto.imagemFrente})}"></div>
-        <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemCostas', '2. Imagem do verso', ${produto.imagemCostas})}"></div>
     </div>
-    <div class="upload-par">
-        <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemModelo', '3. Foto da peça em uso', ${produto.imagemModelo})}"></div>
-        <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemGuiaTamanhos', '4. Medidas da peça', ${produto.imagemGuiaTamanhos})}"></div>
-    </div>
+    <!-- Fotos extras escondidas até alguém usar: abre sozinho quando o produto já tem alguma delas -->
+    <details class="upload-mais" th:open="${!#strings.isEmpty(produto.imagemCostas) or !#strings.isEmpty(produto.imagemModelo) or !#strings.isEmpty(produto.imagemGuiaTamanhos)}">
+        <summary>Adicionar mais fotos (verso, peça em uso e medidas)</summary>
+        <div class="upload-par">
+            <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemCostas', '2. Imagem do verso', ${produto.imagemCostas})}"></div>
+            <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemModelo', '3. Foto da peça em uso', ${produto.imagemModelo})}"></div>
+        </div>
+        <div class="upload-par">
+            <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemGuiaTamanhos', '4. Medidas da peça', ${produto.imagemGuiaTamanhos})}"></div>
+        </div>
+    </details>
 
     <script>
         // Prévia da imagem escolhida; se o usuário cancelar a escolha, volta para a imagem atual (se houver)

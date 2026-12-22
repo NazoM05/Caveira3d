@@ -680,6 +680,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   recusava o encerramento de admin/separador em `ContaService.encerrarConta`. Testes: `PerfilEUsuariosTelaTests`,
   `AdminDashboardTests`. Branch `feat/claude-product-owner`.
 
+- 2026-12-22 — Claude (pedido do Thiago): **cadastro do produto** mostra só a "Imagem da Frente"; verso, peça em uso e
+  medidas ficam em "Adicionar mais fotos" (`<details>` em `campos-produto :: imagens`, aberto sozinho quando o produto já
+  tem alguma delas; os campos e o uso na loja não mudaram). Junto: **título das telas do admin no celular** (ex.: "Produtos
+  / 43 produtos cadastrados") estava jogado para a direita — a regra do celular em `base.css` vinha antes da regra geral
+  `.adm-topo { align-items: flex-end }` e perdia; agora empilha à esquerda (`ajustes-globais.css`, até 640px). CSS em
+  `admin/comum.css`. Branch `feat/claude-admin-campos`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
