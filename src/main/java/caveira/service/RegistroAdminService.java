@@ -47,9 +47,7 @@ public class RegistroAdminService {
 		ACOES.put("/admin/configuracoes/campanhas/salvar", "Salvou campanha");
 		ACOES.put("/admin/configuracoes/campanhas/", "Publicou/excluiu campanha");
 		ACOES.put("/admin/comercial/pix", "Mudou o Pix");
-		ACOES.put("/admin/pix", "Mudou o Pix");
 		ACOES.put("/admin/comercial/cashback", "Mudou o cashback");
-		ACOES.put("/admin/cashback", "Mudou o cashback");
 		ACOES.put("/admin/comercial/emails", "Mudou os e-mails de pedido");
 		ACOES.put("/admin/avaliacoes/", "Moderou avaliação");
 		ACOES.put("/admin/usuarios", "Alterou usuário");
