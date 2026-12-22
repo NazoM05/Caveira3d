@@ -756,3 +756,9 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   de impressão" (repetia o título) e sem os vãos extras antes e depois de "Venha nos visitar". Parcelamento nos cards
   não mudou (é opção do painel). Teste: `MelhoriasCatalogoTests`. `v=20261222-home-polimento`.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-home-polimento`.
+- 2026-12-22 — Claude (pedido do Thiago, prévia aprovada por ele): no celular (até 680px) o hero usa a imagem 4:3
+  enviada por ele (`static/img/hero-suas-ideias-3d-mobile.webp`, 1152×864, via `<picture>`/`<source media>` em
+  `berzerk.html`) cobrindo o hero inteiro, atrás da barra glass e da pílula de avisos, que fica por cima da mesa da
+  impressora. Altura `clamp(440px, 133vw, 600px)` e `object-position: 77% 50%` mantêm "Suas ideias em 3D" inteiro e
+  abaixo da barra de 360 a 680px. Desktop sem mudança (imagem larga). `v=20261222-hero-mobile-4x3`. Direito de uso da
+  imagem continua no `docs/CHECKLIST-PRE-LANCAMENTO.md`. Branch `feat/claude-home-polimento` (PR #73).

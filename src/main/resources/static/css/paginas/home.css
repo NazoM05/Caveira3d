@@ -754,31 +754,18 @@
     }
     .hero-glass-img { object-position: 57% 50%; }
 }
-/* Celular: imagem inteira (contain) sobre o fundo azul, sem cortar o texto;
-   a barra glass com a pesquisa em linha própria flutua no topo */
+/* Celular: imagem própria 4:3 (hero-suas-ideias-3d-mobile.webp, enviada pelo Thiago em 2026-12-22) cobrindo o
+   hero inteiro, atrás da barra glass e da pílula de avisos. Altura 133vw e corte em 77% mantêm "Suas ideias
+   em 3D" inteiro e abaixo da barra de 360 a 680px. */
 @media (max-width: 680px) {
-    /* Celular: sem altura fixa (sobrava um vão azul sobre a imagem). A imagem fica inteira logo abaixo da
-       barra glass (fixa, ~124px) e a pílula de avisos vem embaixo dela, sem o degradê para o fundo claro. */
     .hero-glass {
         aspect-ratio: auto;
-        height: auto;
+        height: clamp(440px, 133vw, 600px);
         min-height: 0;
         max-height: none;
-        padding: 64px 0 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
     }
-    /* A barra glass fica por cima do topo da imagem (vidro sobre a impressora, como no desktop) e a imagem cresce
-       para "Suas ideias em 3D" ganhar destaque: 64px acima deixam o texto abaixo da barra e o corte (76%)
-       mantém o texto inteiro de 360 a 680px; embaixo a imagem se funde no azul */
-    .hero-glass-img {
-        position: relative; inset: auto; width: 100%;
-        height: clamp(280px, 85vw, 420px); aspect-ratio: auto;
-        object-fit: cover; object-position: 76% 50%;
-        -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
-        mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
-    }
+    .hero-glass-img { object-fit: cover; object-position: 77% 50%; }
+    /* só o escurecido do topo (legibilidade da barra); sem degradê para o fundo claro embaixo */
     .hero-glass-sombra { background: linear-gradient(180deg, rgba(2, 8, 26, .55) 0%, transparent 30%); }
 }
 /* Avisos da loja em pílula de vidro no rodapé do hero (rotação em jshome.js) */
@@ -799,8 +786,8 @@
 }
 .hero-glass .barra-anuncios .anuncio { padding: 0 20px; }
 @media (max-width: 680px) {
-    /* no fluxo, abaixo da imagem e na largura toda: o aviso cabe numa linha */
-    .hero-glass .barra-anuncios { position: relative; left: auto; bottom: auto; width: calc(100% - 24px); height: 44px; margin: 0 auto; transform: none; }
+    /* por cima da mesa da impressora, na largura toda: o aviso cabe numa linha */
+    .hero-glass .barra-anuncios { left: 12px; bottom: 14px; width: calc(100% - 24px); height: 44px; transform: none; }
     .hero-glass .barra-anuncios .anuncio { padding: 0 12px; font-size: 10px; letter-spacing: .04em; }
 }
 

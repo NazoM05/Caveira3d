@@ -61,9 +61,12 @@
          a confirmar ou substituir por arte própria antes do lançamento (checklist). -->
     <section class="hero-glass" th:if="${homeHero}" aria-label="Caveira 3D — suas ideias em 3D">
         <h1 class="hero-glass-titulo-oculto">Caveira 3D — Suas ideias em 3D</h1>
-        <img class="hero-glass-img" th:src="@{/img/hero-suas-ideias-3d.svg(v=1)}" width="1120" height="546"
-             fetchpriority="high" decoding="async"
-             alt="Impressora 3D imprimindo as letras 3D em azul brilhante, com o texto Suas ideias em 3D">
+        <picture>
+            <source media="(max-width: 680px)" th:srcset="@{/img/hero-suas-ideias-3d-mobile.webp(v=1)}" width="1152" height="864">
+            <img class="hero-glass-img" th:src="@{/img/hero-suas-ideias-3d.svg(v=1)}" width="1120" height="546"
+                 fetchpriority="high" decoding="async"
+                 alt="Impressora 3D imprimindo as letras 3D em azul brilhante, com o texto Suas ideias em 3D">
+        </picture>
         <div class="hero-glass-sombra" aria-hidden="true"></div>
         <!-- Avisos da loja (frete, parcelas...) em pílula de vidro sobre o hero -->
         <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
