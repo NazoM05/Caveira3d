@@ -722,3 +722,15 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   (`v=20261221-hero-glass`), `CatalogoPersonalizacao.java`, `PersonalizacaoService.java`,
   teste `ConfiguracoesCampanhasTelaTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
   (CI e prints 390px/1440px claro/escuro).
+
+- 2026-12-21 — Claude (pedido do Thiago: "hero section bugada" no celular e "verifique toda informação redundante e
+  desnecessária, remova da página principal"): **hero do celular** sem a altura fixa que deixava um vão azul em cima da
+  imagem: a imagem fica inteira logo abaixo da barra glass e a pílula de avisos (frete) vem embaixo dela, numa linha e
+  sem a faixa cinza do degradê para o fundo claro. **Home enxuta**: saíram a faixa azul de microtexto (cidade, categorias
+  e "WhatsApp: apenas mensagens", repetidos no menu, no hero e na seção da loja), a seção "Trabalhos entregues" (exemplos
+  demonstrativos com as mesmas fotos dos produtos), o "manifesto" (repetia o slogan que já está em "Venha nos visitar"),
+  a frase longa de avaliação, o parágrafo de enchimento da visita (fica "Dentro do Willi Garden Mall.") e o botão "Chamar
+  no WhatsApp" da chamada final (o flutuante já faz isso; fica só "Pedir orçamento"). Chaves sem uso tiradas de
+  Configurações › Textos (`geral.trabalhos*`, `geral.avaliacaoTexto`) e o CSS dessas seções removido de `paginas/home.css`
+  e `ajustes-globais.css`. Os carrosséis de produto (Novidades e por categoria) e a grade não mudaram. `v=20261221-home-enxuta`.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-hero-mobile`, independente do PR #71.
