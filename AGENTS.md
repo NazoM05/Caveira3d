@@ -693,7 +693,7 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   separação, dashboard, e-mail e nota fiscal (`sufixoEscala`: " - Escala Média"). Cadastro: "Escala e estoque", e com
   categoria Impressora ou Filamento só "Único" fica à vista (escala marcada é desmarcada). Página do produto: "Escala da
   peça:", avise-me e chamada de orçamento falam em escala. Junto: ícone de camiseta do menu "Produtos" do admin trocado
-  por um cubo; textos de filtro de "Gênero" tirados de Configurações › Textos (sem uso); exemplos "Camiseta/Calça" dos
+  por uma impressora 3D (moldura, cabeçote com bico e peça na mesa); textos de filtro de "Gênero" tirados de Configurações › Textos (sem uso); exemplos "Camiseta/Calça" dos
   templates e do teste de NF-e trocados por itens da loja. Testes: `ProdutoEscalaTests`, `NfePayloadBuilderTests`.
   Branch `feat/claude-admin-campos`.
 
