@@ -753,6 +753,6 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   no azul (`mask-image`) e a pílula de avisos fica logo abaixo. **Home sem o carrossel "Novidades"** (repetia os produtos
   dos carrosséis por categoria e da grade; saem também `ProdutoService.novidades` e `ProdutoRepository.maisRecentes`, que
   só ele usava). Faixa de vantagens compacta no celular (ícone ao lado do texto), chamada final sem o kicker "■ Orçamento
-  de impressão" (repetia o título) e sem o vão extra entre "Venha nos visitar" e a chamada final. Parcelamento nos cards
+  de impressão" (repetia o título) e sem os vãos extras antes e depois de "Venha nos visitar". Parcelamento nos cards
   não mudou (é opção do painel). Teste: `MelhoriasCatalogoTests`. `v=20261222-home-polimento`.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-home-polimento`.
