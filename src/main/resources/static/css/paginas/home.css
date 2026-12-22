@@ -811,3 +811,94 @@
 @media (min-width: 1024px) {
     .pg-inicio .novidades-trilho { grid-auto-columns: calc((100% - 48px) / 4.15); gap: 16px; }
 }
+
+/* =====================================================================
+   Hero glass da home (prévia aprovada pelo Thiago em 2026-12-21):
+   imagem azul "SUAS IDEIAS EM 3D" em tela cheia no lugar dos banners
+   de campanha, com a barra glass (base.css) flutuando por cima.
+   ===================================================================== */
+:root:has(.barra-glass) { scroll-padding-top: 104px; }
+.hero-glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: min(100svh, 960px);
+    min-height: 600px;
+    background:
+        radial-gradient(90% 70% at 72% 38%, rgba(34, 184, 240, .28), transparent 60%),
+        linear-gradient(160deg, #0A2A6B 0%, #04122E 55%, #02081A 100%);
+}
+.hero-glass-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 56% 42%;
+}
+.hero-glass-sombra {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(2, 8, 26, .42) 0%, transparent 26%),
+        linear-gradient(0deg, var(--bg) 0%, transparent 14%);
+}
+.hero-glass-titulo-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+/* Tablet: proporção que mantém "SUAS IDEIAS EM 3D" inteiro no recorte */
+@media (max-width: 1080px) {
+    .hero-glass {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 1.35;
+        max-height: 78svh;
+    }
+    .hero-glass-img { object-position: 57% 50%; }
+}
+/* Celular: imagem inteira (contain) sobre o fundo azul, sem cortar o texto;
+   a barra glass com a pesquisa em linha própria flutua no topo */
+@media (max-width: 680px) {
+    .hero-glass {
+        aspect-ratio: auto;
+        height: clamp(440px, 74svh, 580px);
+        max-height: none;
+    }
+    .hero-glass-img { object-fit: contain; object-position: center 76%; }
+    .hero-glass-sombra {
+        background:
+            linear-gradient(180deg, rgba(2, 8, 26, .5) 0%, transparent 34%),
+            linear-gradient(0deg, var(--bg) 0%, transparent 12%);
+    }
+}
+/* Avisos da loja em pílula de vidro no rodapé do hero (rotação em jshome.js) */
+.hero-glass .barra-anuncios {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    z-index: 2;
+    width: min(92%, 680px);
+    height: 38px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 999px;
+    background: rgba(5, 11, 29, .55);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    box-shadow: 0 12px 34px rgba(3, 8, 25, .4);
+}
+.hero-glass .barra-anuncios .anuncio { padding: 0 20px; }
+@media (max-width: 680px) {
+    /* deslocada para a esquerda: o botão flutuante do WhatsApp mora no canto direito */
+    .hero-glass .barra-anuncios { bottom: 16px; left: 12px; width: calc(100% - 84px); height: 44px; transform: none; }
+    .hero-glass .barra-anuncios .anuncio { padding: 0 14px; font-size: 10px; letter-spacing: .05em; }
+}

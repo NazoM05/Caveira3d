@@ -696,3 +696,29 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
 - 2026-12-21 — Protótipo da seção de trabalhos entregues: inclusão na home de três cards com imagens já existentes de peças impressas, textos editáveis em Admin > Configurações > Textos e aviso explícito de conteúdo demonstrativo. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI e revisão visual pendentes). Branch `feat/chatgpt-prova-social-prototipo`. Antes do lançamento, substituir imagens/textos por trabalhos reais e obter autorização de publicação dos clientes; ver `docs/CHECKLIST-PRE-LANCAMENTO.md`.
 
 - 2026-12-21 — Login e criar conta em degradê (Muse, branch `feat/muse-login-degrade`): estilo da referência aprovada pelo Thiago ("gostei da tela de login") — página escura dividida 55/45, painel com cantos arredondados em degradê ciano → azul vivo → marinho/preto com grão fino, logo, título, subtítulo e stepper de 3 passos da loja (ativo branco); formulário sem cartão à direita, campos escuros sem borda, CTA branco sólido, mobile com painel compacto no topo. Só visual/estrutura: autenticação e cadastro reais mantidos, erros/ajudas preservados; sem botões sociais (não há login Google/Apple no backend) e sem "lembrar de mim" (não há remember-me configurado) para não fingir função. Arquivos: `templates/login.html`, `templates/criar-conta.html`, `css/paginas/conta.css` (escopo `.login-degrade`), `v=20261221-login-degrade`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI: 586 testes verdes, um job falhou em etapa transitória e foi reexecutado; prints 390px/1440px pendentes).
+
+- 2026-12-21 — Hero glass da home sem banners (Muse, branch `feat/muse-hero-glass`, pedido do
+  Thiago após aprovar a prévia: "ficou massa implemente ao site, e remova os banners"): na 1ª
+  página da home sem filtros, o carrossel de banners de campanha saiu e entrou hero em tela
+  cheia com a imagem azul "SUAS IDEIAS EM 3D" enviada pelo Thiago (recortada sem a barra/HUD
+  "3D STUDIO" da referência, 1120×546) e a barra da loja flutuante em vidro fosco
+  (`.barra-glass` em `css/base.css`: blur/backdrop-filter com fallback, fixa ao rolar e com
+  fundo mais fechado sobre conteúdo claro via classe `.rolou` do `jshome.js`). Na barra: só o
+  nome CAVEIRA 3D (wordmark, sem a caveira), links Início/Impressoras/Filamentos/Peças/Outlet/
+  Sobre (somem ≤1080px, viram menu lateral), barra de pesquisa visível em vidro ligada à busca
+  real (`formBusca`, placeholder padrão "Buscar impressoras, filamentos…" com migração do
+  padrão antigo salvo no painel), favoritos, carrinho e botão ciano "Pedir orçamento" (some
+  ≤680px, fica no menu; nesse tamanho a pesquisa ganha linha própria dentro do vidro). Avisos
+  da loja viram pílula glass no rodapé do hero; faixa de microtexto e faixa de confiança seguem
+  abaixo do hero. Coleções, Outlet, busca/filtros e página 2+ mantêm barra de anúncios + barra
+  branca atuais. **Banners removidos só da exibição na home**: campanhas continuam cadastráveis
+  em Admin > Configurações > Campanhas e coleções, páginas `/colecao/...` e faixa de coleção
+  intactas, fragmento `banner-novidades`/`js/hero.js` preservados sem uso na home. A imagem vai
+  em `static/img/hero-suas-ideias-3d.svg` com o JPEG otimizado (91 KB, q84) embutido em base64
+  (arquivo de texto de 123 KB) porque o conector do GitHub das IAs só empurra UTF-8, sem
+  binário; origem/direito de uso a confirmar ou substituir por arte própria antes do lançamento
+  (item novo no `docs/CHECKLIST-PRE-LANCAMENTO.md`). Arquivos: `templates/berzerk.html`,
+  `css/base.css`, `css/paginas/home.css`, `static/jshome.js` (v=19), `fragments/css.html`
+  (`v=20261221-hero-glass`), `CatalogoPersonalizacao.java`, `PersonalizacaoService.java`,
+  teste `ConfiguracoesCampanhasTelaTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
+  (CI e prints 390px/1440px claro/escuro).
