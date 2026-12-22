@@ -237,10 +237,6 @@ public class ProdutoService {
 		}
 	}
 
-	public List<Produto> novidades(int quantidade) {
-		return produtoRepository.maisRecentes(org.springframework.data.domain.PageRequest.of(0, Math.max(quantidade, 1)));
-	}
-
 	public List<Produto> completeOLook(Produto produto, int limite) {
 		if (produto == null || produto.getId() == null) {
 			return List.of();

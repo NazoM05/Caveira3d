@@ -32,7 +32,6 @@ import org.springframework.web.server.ResponseStatusException;
 @Controller 
 public class PageController {
 
-	static final int QUANTIDADE_NOVIDADES = 15;
 
 	ProdutoService produtoService;
 	CampanhaService campanhaService;
@@ -75,11 +74,10 @@ public class PageController {
 		}
 		carregarCatalogo(model, "/home", busca, categoria, genero, ordem, pagina);
 		carregarAvisoPerfil(model, principal);
-		// Carrossel "Novidades": só na primeira página da home, sem busca nem filtro
+		// Carrosséis por categoria: só na primeira página da home, sem busca nem filtro
 		boolean semFiltro = (busca == null || busca.isBlank()) && (categoria == null || categoria.isBlank()) && marcaDaRequisicao() == null
 				&& (genero == null || genero.isBlank()) && (ordem == null || ordem.isBlank());
 		if (semFiltro && numeroDaPagina(pagina) == 1) {
-			model.addAttribute("novidades", produtoService.novidades(QUANTIDADE_NOVIDADES));
 			model.addAttribute("carrosseisCategorias", produtoService.carrosseisPorCategoria());
 		}
 		return "berzerk";

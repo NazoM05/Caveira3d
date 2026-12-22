@@ -59,13 +59,11 @@ class MelhoriasCatalogoTests {
 	}
 
 	@Test
-	void homeMostraCarrosselDeNovidadesSoNaPrimeiraPaginaSemFiltro() throws Exception {
-		var novidades = produtoService.novidades(15);
-		org.junit.jupiter.api.Assertions.assertEquals(15, novidades.size());
-		org.junit.jupiter.api.Assertions.assertTrue(novidades.stream().noneMatch(Produto::isOutlet));
+	void homeMostraSoCarrosseisPorCategoriaNaPrimeiraPaginaSemFiltro() throws Exception {
+		// "Novidades" saiu da home (repetia os produtos dos carrosséis por categoria); o trilho continua nos carrosséis
 		mvc.perform(get("/home")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("novidades-trilho")))
-				.andExpect(content().string(containsString(novidades.get(0).getNome())));
+				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("novidadesTitulo"))));
 		mvc.perform(get("/home").param("busca", "dragão")).andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("novidades-trilho"))));
 		mvc.perform(get("/home").param("pagina", "2")).andExpect(status().isOk())
