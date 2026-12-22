@@ -53,8 +53,7 @@ class ColecaoAcessoPublicoTests {
 	void homeConvidaAAvaliarNoGoogle() throws Exception {
 		mvc.perform(get("/home")).andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("search.google.com/local/writereview?placeid=")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Avalie-nos no Google")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("muito importante para o nosso crescimento")));
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Avalie-nos no Google")));
 	}
 
 	@Test

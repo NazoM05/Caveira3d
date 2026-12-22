@@ -69,13 +69,6 @@
         <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
     </section>
 
-    <!-- Faixa de microtexto em degradê, assinatura da prévia Versão G -->
-    <div class="faixa-micro" aria-label="Resumo da loja" th:if="${homeHero}">
-        <span>■ Gravataí/RS</span>
-        <span>Impressoras · Filamentos · Peças</span>
-        <span>WhatsApp: apenas mensagens</span>
-    </div>
-
     <!-- Faixa de confiança logo abaixo do hero (antes vivia dentro do bloco dos banners) -->
     <th:block th:if="${homeHero}"><ul th:replace="~{fragments/fragmentos :: faixa-confianca}"></ul></th:block>
 
@@ -172,54 +165,16 @@
                 <p class="visita-slogan" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
                 <p class="visita-endereco" th:text="${#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco}">Rua Botafogo, 761 - Loja 12, Vila Branca, Gravataí/RS</p>
                 <p class="visita-horario" th:if="${#strings.contains(endereco, ' · ')}" th:text="${#strings.capitalize(#strings.substringAfter(endereco, ' · '))}">Das 10h às 19h</p>
-                <p class="visita-sub">Estamos no <strong>Willi Garden Mall</strong>. Venha conhecer a oficina 3D, os produtos e as máquinas que tornam possível imprimir as suas ideias.</p>
+                <p class="visita-sub">Dentro do <strong>Willi Garden Mall</strong>.</p>
                 <div class="visita-acoes">
                     <a class="visita-btn" target="_blank" rel="noopener"
                        th:href="${'https://www.google.com/maps/search/?api=1&query=' + #uris.escapeQueryParam(#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco)}">Como chegar</a>
                     <a class="visita-link" th:if="${#strings.startsWith(txt['geral.avaliacaoLink'], 'https://')}" th:href="${txt['geral.avaliacaoLink']}"
                        target="_blank" rel="noopener" th:text="${txt['geral.avaliacaoBotao']}">Avalie-nos no Google</a>
                 </div>
-                <p class="visita-avaliacao" th:if="${#strings.startsWith(txt['geral.avaliacaoLink'], 'https://') and !#strings.isEmpty(txt['geral.avaliacaoTexto'])}"
-                   th:text="${txt['geral.avaliacaoTexto']}">Sua avaliação é muito importante para o nosso crescimento.</p>
             </div>
         </section>
     </div>
-
-    <!-- Portfólio demonstrativo: substituir por trabalhos reais autorizados antes do lançamento. -->
-    <section class="trabalhos container-produtos"
-             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.trabalhosTitulo'])}"
-             aria-labelledby="trabalhosTitulo">
-        <header class="trabalhos-cabecalho">
-            <p class="trabalhos-kicker">Impressão 3D · possibilidades</p>
-            <h2 class="secao-titulo" id="trabalhosTitulo" th:text="${txt['geral.trabalhosTitulo']}">Trabalhos entregues</h2>
-            <p class="trabalhos-intro" th:if="${!#strings.isEmpty(txt['geral.trabalhosSubtitulo'])}" th:text="${txt['geral.trabalhosSubtitulo']}">Conheça exemplos ilustrativos de peças e aplicações que podem ser produzidas em impressão 3D.</p>
-        </header>
-        <div class="trabalhos-grade">
-            <article class="trabalho-card">
-                <img src="/img/golem-de-pedra-cinza.jpg" width="720" height="900" loading="lazy" alt="Peça demonstrativa de impressão 3D: figura de pedra em tom cinza">
-                <div class="trabalho-conteudo"><h3 th:text="${txt['geral.trabalhosItem1Titulo']}">Peça técnica — exemplo</h3><p th:text="${txt['geral.trabalhosItem1Texto']}">Uma demonstração de geometria e encaixes produzidos em impressão 3D.</p></div>
-            </article>
-            <article class="trabalho-card">
-                <img src="/img/dragao-ancestral-cinza.jpg" width="720" height="900" loading="lazy" alt="Peça decorativa demonstrativa impressa em 3D: dragão articulado">
-                <div class="trabalho-conteudo"><h3 th:text="${txt['geral.trabalhosItem2Titulo']}">Decoração — exemplo</h3><p th:text="${txt['geral.trabalhosItem2Texto']}">Uma peça decorativa demonstrativa, com formas e detalhes personalizados.</p></div>
-            </article>
-            <article class="trabalho-card">
-                <img src="/img/robo-sucata-cinza.jpg" width="720" height="900" loading="lazy" alt="Miniatura demonstrativa impressa em 3D: robô estilizado">
-                <div class="trabalho-conteudo"><h3 th:text="${txt['geral.trabalhosItem3Titulo']}">Miniatura — exemplo</h3><p th:text="${txt['geral.trabalhosItem3Texto']}">Uma miniatura ilustrativa para mostrar possibilidades de acabamento.</p></div>
-            </article>
-        </div>
-        <p class="trabalhos-aviso">Imagens e textos meramente demonstrativos. Não representam pedidos, clientes ou entregas reais.</p>
-    </section>
-
-    <!-- Citação/manifesto + chamada final colorida, como na prévia Versão G.
-         Sem depoimento inventado: a frase é o slogan confirmado da loja. -->
-    <section class="manifesto container-produtos" aria-label="Manifesto da loja"
-             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.slogan'])}">
-        <blockquote class="manifesto-citacao">
-            <p th:text="${'“' + txt['geral.slogan'] + '”'}">“O maior Showroom de impressoras 3D do Rio Grande do Sul”</p>
-            <footer>Caveira 3D · Gravataí/RS</footer>
-        </blockquote>
-    </section>
 
     <section class="chamada-final" aria-labelledby="chamadaFinalTitulo"
              th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
@@ -228,8 +183,7 @@
             <h2 class="chamada-final-titulo" id="chamadaFinalTitulo">Sua próxima peça<br>começa aqui.</h2>
             <p class="chamada-final-sub">Manda o arquivo ou a ideia pra gente e recebe o orçamento pelo WhatsApp.</p>
             <div class="chamada-final-acoes">
-                <a class="chamada-final-btn" th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-                <a class="chamada-final-link" th:href="@{/orcamento}">Pedir orçamento →</a>
+                <a class="chamada-final-btn" th:href="@{/orcamento}">Pedir orçamento</a>
             </div>
         </div>
     </section>

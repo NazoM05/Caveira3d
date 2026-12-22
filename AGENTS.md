@@ -731,4 +731,17 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   Preferências não cobrir a borda. Chaves sem uso tiradas de Configurações › Textos (`pg.login.h2`, `pg.login.voltar`,
   `pg.criarConta.h2`, `pg.criarConta.voltar`). Esqueci/Redefinir senha não mudaram. CSS em `paginas/conta.css`,
   `v=20261221-login-enxuto`. Teste: `PersonalizacaoServiceTests` (chave de exemplo trocada para `pg.login.btnEntrar`).
-  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-login-enxuto`.
+  Status: 🟢 CONCLUÍDO E VALIDADO (CI verde `98eb885`; prints 390px de login e cadastro conferidos; merge PR #71). Branch `feat/claude-login-enxuto`.
+- 2026-12-21 — Claude (pedido do Thiago: "hero section bugada" no celular e "verifique toda informação redundante e
+  desnecessária, remova da página principal"): **hero do celular** sem a altura fixa que deixava um vão azul em cima da
+  imagem: a imagem fica inteira logo abaixo da barra glass e a pílula de avisos (frete) vem embaixo dela, numa linha e
+  sem a faixa cinza do degradê para o fundo claro. **Home enxuta**: saíram a faixa azul de microtexto (cidade, categorias
+  e "WhatsApp: apenas mensagens", repetidos no menu, no hero e na seção da loja), a seção "Trabalhos entregues" (exemplos
+  demonstrativos com as mesmas fotos dos produtos), o "manifesto" (repetia o slogan que já está em "Venha nos visitar"),
+  a frase longa de avaliação, o parágrafo de enchimento da visita (fica "Dentro do Willi Garden Mall.") e o botão "Chamar
+  no WhatsApp" da chamada final (o flutuante já faz isso; fica só "Pedir orçamento"). Chaves sem uso tiradas de
+  Configurações › Textos (`geral.trabalhos*`, `geral.avaliacaoTexto`) e o CSS dessas seções removido de `paginas/home.css`
+  e `ajustes-globais.css`. Os carrosséis de produto (Novidades e por categoria) e a grade não mudaram. `v=20261221-home-enxuta`.
+  No celular (até 820px), "Venha nos visitar" ocupa só a altura do vídeo (pedido do Thiago): coluna do vídeo em 44%,
+  ficam título, endereço, horário e "Como chegar" (kicker, slogan, shopping e "Avalie-nos" aparecem a partir do tablet).
+  Status: 🟢 CONCLUÍDO E VALIDADO (CI verde `052fa3b`; prints 390/360px e 1440px conferidos; merge PR #72). Branch `feat/claude-hero-mobile`.

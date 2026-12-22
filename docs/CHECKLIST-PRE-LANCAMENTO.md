@@ -112,7 +112,7 @@
   seminovas (foto da unidade). Produto sem foto cai em imagem "Sem foto" do
   placehold.co no admin — nenhum item à venda pode ficar sem foto.
   Quem fornece: **cliente/loja** (fotos), Thiago confere.
-- [ ] **Prova social real** — o protótipo da seção "Trabalhos entregues" já aparece na home com imagens e textos explicitamente demonstrativos, editáveis em Admin > Configurações > Textos. Onde: `templates/berzerk.html`, `static/css/paginas/home.css` e chaves `geral.trabalhos*` em `CatalogoPersonalizacao.java`. Antes do lançamento, substituir as imagens ilustrativas por fotos de trabalhos efetivamente entregues e os textos por legendas verdadeiras; obter autorização de publicação dos clientes. Não apresentar exemplos como entregas reais nem inventar avaliações/depoimentos. Também confirmar que `geral.avaliacaoLink` aponta para o perfil oficial do Google. Quem fornece: **cliente/loja** (fotos e autorizações), via Thiago.
+- [ ] **Prova social real** — a seção demonstrativa "Trabalhos entregues" saiu da home em 2026-12-21 (pedido do Thiago: informação desnecessária). Se a loja quiser mostrar trabalhos, volta só com fotos de trabalhos efetivamente entregues, legendas verdadeiras e autorização dos clientes; nada de exemplos apresentados como entregas reais nem avaliações/depoimentos inventados. Confirmar também que `geral.avaliacaoLink` aponta para o perfil oficial do Google. Quem fornece: **cliente/loja** (fotos e autorizações), via Thiago.
 
 - [ ] **Vídeo do ambiente em "Venha nos visitar" é de terceiro** — vídeo do
   @whelixd (reel https://www.instagram.com/reel/DhBlbo1Sf9n/), editado pelo Muse,

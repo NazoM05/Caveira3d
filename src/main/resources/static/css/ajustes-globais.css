@@ -2251,8 +2251,7 @@ details > summary:focus-visible { outline: 2px solid var(--ink); outline-offset:
   border-color: #33508C;
 }
 :root[data-theme="dark"] .btn-secundario { background: #0E1B3D; color: var(--ink); }
-:root[data-theme="dark"] .faixa-confianca li,
-:root[data-theme="dark"] .trabalho-card { background: #0B1730; }
+:root[data-theme="dark"] .faixa-confianca li { background: #0B1730; }
 :root[data-theme="dark"] .rodape { background: #03081A; }
 :root[data-theme="dark"] ::selection { background: var(--primary-color); color: #fff; }
 
