@@ -13,7 +13,7 @@ async function shot(page, nome, url) {
   try {
     if (url) await page.goto(BASE + url, { waitUntil: 'networkidle', timeout: 30000 });
     await page.waitForTimeout(800);
-    await page.evaluate(() => document.querySelectorAll('*').forEach(e => e.classList.add('revelado', 'visivel', 'is-visible')));
+    await page.evaluate(() => document.querySelectorAll('*').forEach(e => e.classList.add('revelado', 'visivel', 'is-visible', 'reveal-visivel')));
     await page.screenshot({ path: `${OUT}/${arq}.png`, fullPage: true });
     console.log('ok', arq, page.url());
   } catch (e) { console.log('FALHOU', arq, e.message); erros.push(arq + ': ' + e.message); }

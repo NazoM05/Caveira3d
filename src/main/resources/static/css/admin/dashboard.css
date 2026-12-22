@@ -58,7 +58,9 @@
   background: linear-gradient(90deg, color-mix(in srgb, var(--acento-ciano) 22%, transparent), transparent);
   color: var(--dash-texto);
 }
-.admin-dashboard-page .adm-nav > a.active svg { color: var(--dash-azul); }
+.admin-dashboard-page .adm-nav > a .adm-ico, .admin-dashboard-page .adm-logout .adm-ico { color: currentColor; }
+.admin-dashboard-page .adm-nav > a:hover .adm-ico { color: var(--dash-texto); }
+.admin-dashboard-page .adm-nav > a.active .adm-ico { color: var(--dash-azul); }
 .admin-dashboard-page .adm-nav > a.active::before {
   content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
   background: linear-gradient(180deg, var(--primary-color), var(--acento-ciano));
