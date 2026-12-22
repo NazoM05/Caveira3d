@@ -144,15 +144,15 @@
     </div>
 
     <div class="adm-estoque" id="estoqueCampos">
-        <label th:each="t : ${produto.tamanhosOpcoes}" class="adm-estoque-item"
+        <label th:each="t : ${produto.tamanhosOpcoes}" class="adm-estoque-item" th:with="rotulo=${T(caveira.model.Produto).rotuloEscala(t)}"
                th:classappend="${produto.tamanhosDisponiveis.contains(t)} ? '' : 'oculto'"
                th:attr="data-tamanho=${t}">
-            <span class="adm-estoque-rotulo" th:text="${T(caveira.model.Produto).rotuloEscala(t)}"></span>
+            <span class="adm-estoque-rotulo" th:text="${rotulo}"></span>
             <input type="number" min="0" step="1" inputmode="numeric" placeholder="0"
                    th:name="|estoque[${t}]|"
                    th:value="${produto.estoque.get(t)}"
                    th:disabled="${!produto.tamanhosDisponiveis.contains(t)}"
-                   th:attr="aria-label=|Estoque: ${T(caveira.model.Produto).rotuloEscala(t)}|">
+                   th:attr="aria-label=|Estoque: ${rotulo}|">
         </label>
     </div>
 
