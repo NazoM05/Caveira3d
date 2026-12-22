@@ -302,7 +302,7 @@
                     // Estoque do tamanho (vem da página do produto): tamanho esgotado não entra no carrinho.
                     const estoqueNum = estoque === null || estoque === "" || Number.isNaN(Number(estoque)) ? null : Number(estoque);
                     if (estoqueNum !== null && estoqueNum <= 0) {
-                        mostrarToast("Tamanho esgotado");
+                        mostrarToast("Escala esgotada");
                         return false;
                     }
 
@@ -433,10 +433,13 @@
 
                         const info = criar("div", "el-cart-item-info");
                         info.appendChild(criar("h4", "", item.nome));
-                        const meta = criar("div", "el-cart-item-meta", "Tamanho: ");
-                        meta.appendChild(criar("strong", "", item.tamanho));
+                        // escala da peça impressa (P/M/G); "Único" (impressora/filamento) não aparece
+                        const ESCALAS = { P: "Pequena", M: "Média", G: "Grande" };
+                        const escala = ESCALAS[String(item.tamanho || "").toUpperCase()];
+                        const meta = criar("div", "el-cart-item-meta", escala ? "Escala: " : "");
+                        if (escala) meta.appendChild(criar("strong", "", escala));
                         if (MATERIAIS[item.material]) {
-                            meta.appendChild(document.createTextNode(" · "));
+                            if (escala) meta.appendChild(document.createTextNode(" · "));
                             meta.appendChild(criar("strong", "", MATERIAIS[item.material]));
                         }
                         meta.appendChild(document.createTextNode(" · Unit.: " + formatarBRL(item.preco)));
@@ -586,7 +589,7 @@
                         <input type="checkbox" name="categoria" th:value="${c.name()}" form="formBusca"
                                th:id="'filtroCat-' + ${c.name()}" th:checked="${#lists.contains(selecionadas, c)}">
                         <th:block th:replace="~{:: icone-categoria(${c})}"></th:block>
-                        <span th:text="${c.rotulo}">Camiseta</span>
+                        <span th:text="${c.rotulo}">Estátuas</span>
                         <svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg>
                     </label>
                     <noscript><button type="submit" form="formBusca" class="filtro-aplicar">Aplicar</button></noscript>
@@ -619,7 +622,7 @@
             <label class="filtro-tag" th:each="c : ${categoriasSelecionadas}" th:for="'filtroCat-' + ${c.name()}"
                    th:aria-label="'Remover filtro ' + ${c.rotulo}">
                 <th:block th:replace="~{:: icone-categoria(${c})}"></th:block>
-                <span th:text="${c.rotulo}">Calça</span><b aria-hidden="true">&times;</b>
+                <span th:text="${c.rotulo}">Bustos</span><b aria-hidden="true">&times;</b>
             </label>
 
             <label class="filtro-tag" th:if="${marcaSelecionada != null}" for="filtroMarcaTodas"

@@ -144,6 +144,28 @@ public class Produto {
 	// Tamanhos oferecidos nas telas de cadastro e edição (letras + numeração)
 	public static final List<String> TAMANHOS_PADRAO = List.of("Único", "P", "M", "G");
 
+	/** Nome da escala da peça impressa para exibir (P/M/G guardados no banco viram Pequena/Média/Grande). */
+	public static String rotuloEscala(String tamanho) {
+		if (tamanho == null) return "";
+		return switch (tamanho.trim().toUpperCase()) {
+			case "P" -> "Pequena";
+			case "M" -> "Média";
+			case "G" -> "Grande";
+			case "UNICO", "ÚNICO" -> "Único";
+			default -> tamanho;
+		};
+	}
+
+	/** Sufixo do nome do item em e-mail e nota fiscal: " - Escala Média"; vazio para "Único". */
+	public static String sufixoEscala(String tamanho) {
+		return temEscala(tamanho) ? " - Escala " + rotuloEscala(tamanho) : "";
+	}
+
+	/** "Único" não é escala: não aparece no carrinho, no pedido nem na separação. */
+	public static boolean temEscala(String tamanho) {
+		return tamanho != null && !"Único".equals(rotuloEscala(tamanho));
+	}
+
 	// Abaixo (ou igual) a esse número o tamanho é sinalizado como "poucas unidades"
 	public static final int ESTOQUE_BAIXO = 5;
 

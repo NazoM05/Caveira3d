@@ -120,12 +120,12 @@
     <section class="adm-panel" th:if="${not #lists.isEmpty(estoqueBaixo)}">
       <div class="adm-panel-head"><div><span class="adm-eyebrow">ESTOQUE</span><h2>Estoque baixo</h2></div>
         <a th:href="@{/admin/produto/listar}">Ver produtos →</a></div>
-      <p class="adm-estoque-resumo" th:text="${estoqueBaixoTotal} + ' tamanho(s) com ' + ${limiteEstoqueBaixo} + ' unidades ou menos' + (${estoqueBaixoTotal > 12} ? ' (mostrando os 12 mais críticos)' : '') + '.'">3 tamanhos</p>
+      <p class="adm-estoque-resumo" th:text="${estoqueBaixoTotal} + ' item(ns) de estoque com ' + ${limiteEstoqueBaixo} + ' unidades ou menos' + (${estoqueBaixoTotal > 12} ? ' (mostrando os 12 mais críticos)' : '') + '.'">3 tamanhos</p>
       <ul class="adm-estoque-lista">
         <li th:each="e : ${estoqueBaixo}">
           <a th:href="@{/admin/produto/editar/{id}(id=${e.produtoId()})}" th:title="'Repor ' + ${e.produto()}">
             <b th:text="${e.produto()}">Produto</b>
-            <span class="adm-estoque-tam" th:text="'Tam. ' + ${e.tamanho()}">Tam. M</span>
+            <span class="adm-estoque-tam" th:text="${T(caveira.model.Produto).temEscala(e.tamanho())} ? 'Escala ' + ${T(caveira.model.Produto).rotuloEscala(e.tamanho())} : 'Estoque'">Escala Média</span>
             <span class="adm-status" th:classappend="${e.esgotado()} ? ' status-cancelado' : ' status-em_separacao'" th:text="${e.esgotado()} ? 'Esgotado' : ${e.quantidade()} + ' un.'">0</span>
           </a>
         </li>

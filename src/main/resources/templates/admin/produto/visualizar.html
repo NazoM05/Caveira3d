@@ -82,10 +82,10 @@
                         <dd th:text="${produto.status} ? 'Ativo (aparece na loja)' : 'Inativo (oculto)'">Ativo</dd>
                     </div>
                     <div class="vis-dados-largo">
-                        <dt>Tamanhos disponíveis</dt>
+                        <dt>Escalas</dt>
                         <dd>
                             <span class="vis-tamanhos">
-                                <span th:each="t : ${produto.tamanhosDisponiveis}" th:text="${t}">M</span>
+                                <span th:each="t : ${produto.tamanhosDisponiveis}" th:text="${T(caveira.model.Produto).rotuloEscala(t)}">Média</span>
                             </span>
                             <span th:if="${#lists.isEmpty(produto.tamanhosDisponiveis)}" class="vis-vazio">Nenhum tamanho cadastrado</span>
                         </dd>
@@ -108,7 +108,7 @@
             <article class="vis-card">
                 <p class="vis-card-rotulo">Estoque total</p>
                 <p class="vis-card-valor" th:text="${produto.estoqueTotal != null} ? ${produto.estoqueTotal} : '—'">—</p>
-                <p class="vis-card-nota" th:text="${produto.estoqueTotal != null} ? 'unidades somando todos os tamanhos' : 'estoque ainda não informado'">nota</p>
+                <p class="vis-card-nota" th:text="${produto.estoqueTotal != null} ? 'unidades somando todas as escalas' : 'estoque ainda não informado'">nota</p>
             </article>
             <article class="vis-card">
                 <p class="vis-card-rotulo">Unidades vendidas</p>
@@ -134,24 +134,24 @@
         </section>
 
         <p class="vis-nota">
-            As vendas são somadas a cada pedido finalizado na loja, e o estoque de cada tamanho é descontado na hora.
+            As vendas são somadas a cada pedido finalizado na loja, e o estoque de cada escala é descontado na hora.
             As visualizações são contadas a cada acesso à página do produto na loja.
         </p>
 
         <!-- Estoque por tamanho -->
         <section class="vis-bloco">
-            <h2 class="vis-secao">Estoque por tamanho</h2>
+            <h2 class="vis-secao">Estoque por escala</h2>
 
             <div th:if="${produto.temAlertaEstoque}" class="cadastro-alerta"
                  th:classappend="${#lists.isEmpty(produto.estoquePorTamanho.?[situacao == 'ESGOTADO'])} ? 'cadastro-alerta-aviso' : 'cadastro-alerta-erro'" role="alert">
-                Atenção: há tamanhos esgotados ou com poucas unidades (até <span th:text="${T(caveira.model.Produto).ESTOQUE_BAIXO}">5</span>).
+                Atenção: há escalas esgotadas ou com poucas unidades (até <span th:text="${T(caveira.model.Produto).ESTOQUE_BAIXO}">5</span>).
             </div>
 
             <div class="listagem-painel ativo">
                 <table class="listagem-tabela">
                     <thead>
                         <tr>
-                            <th scope="col">Tamanho</th>
+                            <th scope="col">Escala</th>
                             <th scope="col">Quantidade</th>
                             <th scope="col">Situação</th>
                         </tr>
@@ -159,7 +159,7 @@
                     <tbody>
                         <tr th:each="e : ${produto.estoquePorTamanho}"
                             th:classappend="'vis-linha-' + ${#strings.toLowerCase(e.situacao)}">
-                            <td class="listagem-col-nome" th:text="${e.tamanho}">M</td>
+                            <td class="listagem-col-nome" th:text="${T(caveira.model.Produto).rotuloEscala(e.tamanho)}">Média</td>
                             <td th:text="${e.quantidade != null} ? ${e.quantidade} : '—'">0</td>
                             <td>
                                 <span class="vis-badge" th:classappend="'vis-badge-' + ${#strings.toLowerCase(e.situacao)}"
@@ -167,7 +167,7 @@
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(produto.estoquePorTamanho)}" class="listagem-vazio">
-                            <td colspan="3">Nenhum tamanho cadastrado. Marque os tamanhos em “Editar produto”.</td>
+                            <td colspan="3">Nenhuma escala cadastrada. Marque as escalas em “Editar produto”.</td>
                         </tr>
                     </tbody>
                 </table>

@@ -156,11 +156,11 @@
 
                 <!-- Sem escolha de tamanho (impressora/filamento "Único"), o seletor some; o tamanho inicial segue no botão de compra -->
                 <p class="detalhes-opcao" th:if="${produto.mostraSeletorTamanho}" th:text="${txt['pg.detalhes.rotuloTamanho']}">Selecione o Tamanho:</p>
-                <div class="detalhes-tamanhos" role="group" aria-label="Escolha o tamanho do produto" th:if="${produto.mostraSeletorTamanho}">
+                <div class="detalhes-tamanhos" role="group" aria-label="Escolha a escala da peça" th:if="${produto.mostraSeletorTamanho}">
                     <button type="button" th:each="linha : ${produto.estoquePorTamanho}"
                             th:with="esgotado=${linha.quantidade == null or linha.quantidade le 0},
                                       ativo=${linha.tamanho == produto.tamanhoInicial}"
-                            th:text="${linha.tamanho}"
+                            th:text="${T(caveira.model.Produto).rotuloEscala(linha.tamanho)}"
                             th:classappend="${ativo} ? 'ativo'"
                             th:disabled="${esgotado}"
                             th:title="${esgotado} ? 'Esgotado' : (${linha.situacao == 'BAIXO'} ? |Últimas ${linha.quantidade} unidades| : null)"
@@ -213,16 +213,16 @@
                 <th:block th:with="esgotados=${produto.estoquePorTamanho.?[quantidade == null or quantidade le 0]}">
                 <details class="avise-me-caixa" th:if="${!#lists.isEmpty(esgotados)}"
                          th:attr="open=${avisoOk != null or avisoErro != null} ? 'open' : null">
-                <summary>Seu tamanho esgotou? <strong>Avise-me quando chegar</strong></summary>
+                <summary>A escala que você quer esgotou? <strong>Avise-me quando chegar</strong></summary>
                 <form class="avise-me" id="avise-me" method="post" th:action="@{/produto/{id}/avise-me(id=${produto.id})}"
                       >
-                    <p class="avise-me-titulo">Avisamos por e-mail quando o tamanho chegar.</p>
+                    <p class="avise-me-titulo">Avisamos por e-mail quando essa escala chegar.</p>
                     <p class="avise-me-ok" th:if="${avisoOk}" th:text="${avisoOk}" role="status"></p>
                     <p class="avise-me-erro" th:if="${avisoErro}" th:text="${avisoErro}" role="alert"></p>
                     <div class="avise-me-linha">
-                        <label class="sr-only" for="aviseTamanho">Tamanho</label>
+                        <label class="sr-only" for="aviseTamanho">Escala</label>
                         <select id="aviseTamanho" name="tamanho" required>
-                            <option th:each="l : ${esgotados}" th:value="${l.tamanho}" th:text="${l.tamanho}">P</option>
+                            <option th:each="l : ${esgotados}" th:value="${l.tamanho}" th:text="${T(caveira.model.Produto).rotuloEscala(l.tamanho)}">Pequena</option>
                         </select>
                         <label class="sr-only" for="aviseEmail">Seu e-mail</label>
                         <input type="email" id="aviseEmail" name="email" maxlength="150" required placeholder="seu@email.com" autocomplete="email"
@@ -274,7 +274,7 @@
 
                 <!-- Peça impressa: convite para orçamento sob medida (texto em Configurações › Detalhes do produto) -->
                 <p class="detalhes-orcamento" th:if="${produto.impressa and !#strings.isEmpty(txt['pg.detalhes.orcamento'])}">
-                    <a th:href="@{/orcamento}" th:text="${txt['pg.detalhes.orcamento']}">Quer em outra cor, outro tamanho ou um personagem seu? Peça um orçamento.</a>
+                    <a th:href="@{/orcamento}" th:text="${txt['pg.detalhes.orcamento']}">Quer em outra cor, outra escala ou um personagem seu? Peça um orçamento.</a>
                 </p>
 
                 <!-- Filamento: convite para o kit com desconto por quantidade (faixas em Configurações › Textos) -->

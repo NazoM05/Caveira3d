@@ -20,7 +20,7 @@
     </select>
 </div>
 
-<!-- Gênero: peça 3D não tem público por gênero; o campo segue no banco e vai sempre como UNISSEX -->
+<!-- Coluna antiga de gênero (veio da loja de roupas): só vai no banco como UNISSEX, não aparece em tela -->
 <input th:fragment="genero(produto)" type="hidden" name="genero" value="UNISSEX">
 
 <!-- Outlet: ao marcar, revela o percentual de desconto aplicado na vitrine -->
@@ -130,16 +130,16 @@
               th:text="${produto.especificacoes}"></textarea>
 </div>
 
-<!-- Tamanhos: flags clicáveis + estoque de cada tamanho marcado -->
+<!-- Escala da peça (no banco: Único/P/M/G) + estoque de cada uma marcada. Impressora e filamento: só "Único". -->
 <div th:fragment="tamanhos(produto)" class="cadastro-campo adm-c6">
-    <span class="adm-rotulo" id="rotuloTamanhos">Tamanhos disponíveis</span>
-    <p class="adm-ajuda">Clique para marcar ou desmarcar. Para cada tamanho marcado, informe a quantidade em estoque.</p>
+    <span class="adm-rotulo" id="rotuloTamanhos">Escala e estoque</span>
+    <p class="adm-ajuda">Impressoras e filamentos usam "Único". Peças impressas podem ter escala Pequena, Média e Grande. Para cada opção marcada, informe a quantidade em estoque.</p>
 
     <div class="adm-chips" role="group" aria-labelledby="rotuloTamanhos">
-        <label th:each="t : ${produto.tamanhosOpcoes}" class="adm-chip">
+        <label th:each="t : ${produto.tamanhosOpcoes}" class="adm-chip" th:classappend="${T(caveira.model.Produto).temEscala(t)} ? 'js-escala-peca'">
             <input type="checkbox" name="tamanho" th:value="${t}"
                    th:checked="${produto.tamanhosDisponiveis.contains(t)}">
-            <span th:text="${t}"></span>
+            <span th:text="${T(caveira.model.Produto).rotuloEscala(t)}"></span>
         </label>
     </div>
 
@@ -147,12 +147,12 @@
         <label th:each="t : ${produto.tamanhosOpcoes}" class="adm-estoque-item"
                th:classappend="${produto.tamanhosDisponiveis.contains(t)} ? '' : 'oculto'"
                th:attr="data-tamanho=${t}">
-            <span class="adm-estoque-rotulo" th:text="${t}"></span>
+            <span class="adm-estoque-rotulo" th:text="${T(caveira.model.Produto).rotuloEscala(t)}"></span>
             <input type="number" min="0" step="1" inputmode="numeric" placeholder="0"
                    th:name="|estoque[${t}]|"
                    th:value="${produto.estoque.get(t)}"
                    th:disabled="${!produto.tamanhosDisponiveis.contains(t)}"
-                   aria-label="Estoque do tamanho">
+                   th:attr="aria-label=|Estoque: ${T(caveira.model.Produto).rotuloEscala(t)}|">
         </label>
     </div>
 
@@ -171,6 +171,17 @@
                     });
                 });
             });
+            // Impressora e filamento não têm escala: só "Único" fica à vista (escala marcada é desmarcada)
+            var sel = document.getElementById('categoria');
+            function escalas() {
+                var semEscala = sel && (sel.value === 'IMPRESSORA' || sel.value === 'FILAMENTO');
+                document.querySelectorAll('.js-escala-peca').forEach(function (chip) {
+                    chip.hidden = semEscala;
+                    var chk = chip.querySelector('input');
+                    if (semEscala && chk.checked) { chk.checked = false; chk.dispatchEvent(new Event('change')); }
+                });
+            }
+            if (sel) { sel.addEventListener('change', escalas); escalas(); }
         })();
     </script>
 </div>

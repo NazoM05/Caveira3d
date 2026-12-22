@@ -687,6 +687,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `.adm-topo { align-items: flex-end }` e perdia; agora empilha à esquerda (`ajustes-globais.css`, até 640px). CSS em
   `admin/comum.css`. Branch `feat/claude-admin-campos`.
 
+- 2026-12-22 — Claude (pedido do Thiago: "tirar o que tem a ver com roupas"): **tamanho P/M/G virou "Escala da
+  peça"** (decisão dele entre tirar tudo e renomear). No banco segue Único/P/M/G (sem migração); na tela
+  `Produto.rotuloEscala` mostra Pequena/Média/Grande e `temEscala` esconde o "Único" de carrinho, checkout, pedido,
+  separação, dashboard, e-mail e nota fiscal (`sufixoEscala`: " - Escala Média"). Cadastro: "Escala e estoque", e com
+  categoria Impressora ou Filamento só "Único" fica à vista (escala marcada é desmarcada). Página do produto: "Escala da
+  peça:", avise-me e chamada de orçamento falam em escala. Junto: ícone de camiseta do menu "Produtos" do admin trocado
+  por um cubo; textos de filtro de "Gênero" tirados de Configurações › Textos (sem uso); exemplos "Camiseta/Calça" dos
+  templates e do teste de NF-e trocados por itens da loja. Testes: `ProdutoEscalaTests`, `NfePayloadBuilderTests`.
+  Branch `feat/claude-admin-campos`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
