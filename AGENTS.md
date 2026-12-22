@@ -663,6 +663,17 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI e prints 390px/1920px).
   Branch `feat/muse-mobile-organizado`.
 
+- 2026-12-22 — Claude (pedido do Thiago, com referência de dashboard escuro): **dashboard do admin** grafite escuro
+  (sempre, nos dois temas) com detalhes no degradê azul do site (`--acento-gradiente`, `--acento-ciano`). No topo do menu,
+  a caveira da marca num anel em degradê no lugar da foto, com o primeiro nome do admin logado; item ativo com filete em
+  degradê; contador de pedidos em pílula degradê. Conteúdo: "Bem-vindo, <nome>!" + pedidos aguardando ação; gráfico de
+  barras finas com as vendas pagas dos últimos 12 meses (dados reais, `AdminDashboardController.Mes`, faturamento por mês
+  e total no selo); três números (total de pedidos e faturamento com mini gráfico de linha dos 12 meses, clientes) e
+  barras de progresso dos produtos ativos por categoria. Painéis de cupons, estoque baixo, estornos, pedidos recentes e
+  atalhos mantidos no mesmo visual. `admin/dashboard.css` reescrito (sem bloco de tema noturno gerado, já que a tela é
+  sempre escura); repositório ganhou `findAllByCriadoEmGreaterThanEqualAndStatusNotIn`. Prints do CI: dashboard com o
+  menu aberto. Teste: `AdminDashboardTests`. Branch `feat/claude-dashboard-escuro`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

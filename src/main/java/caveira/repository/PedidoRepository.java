@@ -60,6 +60,9 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
 	List<Pedido> findTop6ByOrderByCriadoEmDescIdDesc();
 
+	/** Pedidos desde uma data, fora de alguns status (gráfico de vendas do dashboard). */
+	List<Pedido> findAllByCriadoEmGreaterThanEqualAndStatusNotIn(java.time.LocalDateTime desde, Collection<StatusPedido> fora);
+
 	List<Pedido> findAllByEstornoStatusIsNotNullAndEstornoStatusNotOrderByCriadoEmDescIdDesc(String estornoStatus);
 
 	/** Usos de um cupom (pedidos não cancelados). */

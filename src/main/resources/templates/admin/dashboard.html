@@ -17,8 +17,10 @@
   <aside class="adm-sidebar" id="admSidebar">
     <!-- Camada com rolagem: no celular termina acima da barra do Safari; o fundo preto do aside vai até o fim da tela -->
     <div class="adm-sidebar-rolagem">
-    <a class="adm-brand" th:href="@{/admin/dashboard}">
-      <img class="adm-brand-logo" th:src="@{/brand/caveira-marca.png}" alt=""><span><img class="adm-brand-texto" th:src="@{/brand/caveira-texto.png(v=4)}" alt="Caveira 3D"><small>Painel administrativo</small></span>
+    <!-- Perfil no topo do menu: a caveira da marca no lugar da foto -->
+    <a class="adm-perfil" th:href="@{/perfil}">
+      <img class="adm-perfil-foto" th:src="@{/brand/caveira-marca.png}" alt="" width="48" height="48">
+      <span><b th:text="${adminNome}">Administrador</b><small>Caveira 3D · Admin</small></span>
     </a>
     <nav class="adm-nav" aria-label="Navegação administrativa">
       <span class="adm-nav-label">PAINEL</span>
@@ -45,21 +47,52 @@
   </aside>
 
   <main class="adm-main">
-    <header class="adm-topbar">
-      <div><span class="adm-breadcrumb">Administração</span><b>/ Dashboard</b></div>
-      <div class="adm-top-user"><span class="adm-live"></span><span class="adm-top-area">Área administrativa</span><span class="adm-avatar">A</span><b>Administrador</b></div>
-    </header>
+    <section class="adm-visao" aria-labelledby="admBoasVindas">
+      <header class="adm-visao-topo">
+        <div><span class="adm-eyebrow">PAINEL ADMINISTRATIVO</span><h1 id="admBoasVindas" th:text="|Bem-vindo, ${adminNome}!|">Bem-vindo, Administrador!</h1></div>
+        <a class="adm-visao-destaque" th:href="@{/admin/pedidos}"><span class="adm-eyebrow">PEDIDOS AGUARDANDO AÇÃO</span><strong th:text="${pedidosAbertos}">0</strong></a>
+      </header>
 
-    <section class="adm-welcome">
-      <div><span class="adm-eyebrow">CENTRAL DE CONTROLE</span><h1>Dashboard</h1><p>Acompanhe a operação da sua loja em um só lugar.</p></div>
-      <a class="adm-primary" th:href="@{/admin/pedidos}">Ver pedidos <span>→</span></a>
-    </section>
+      <div class="adm-grafico">
+        <div class="adm-grafico-topo"><span class="adm-eyebrow">VENDAS POR MÊS · ÚLTIMOS 12 MESES</span>
+          <span class="adm-grafico-total" th:text="${#numbers.formatCurrency(faturamento)}">R$ 0,00</span></div>
+        <ol class="adm-barras">
+          <li th:each="m : ${meses}" th:style="|--h: ${m.altura}%|"
+              th:title="|${m.rotulo}: ${m.pedidos} pedido(s), ${#numbers.formatCurrency(m.faturamento)}|">
+            <span class="adm-barra" aria-hidden="true"></span>
+            <span class="adm-barra-mes" th:text="${m.rotulo}">JAN</span>
+            <span class="adm-sr" th:text="|${m.pedidos} pedido(s), ${#numbers.formatCurrency(m.faturamento)}|"></span>
+          </li>
+        </ol>
+      </div>
 
-    <section class="adm-stats">
-      <a class="adm-stat" th:href="@{/admin/pedidos}"><span class="adm-stat-icon"><svg th:replace="~{fragments/icones :: icone('pedidos')}"></svg></span><small>Total de pedidos</small><strong th:text="${totalPedidos}">0</strong><em>Pedidos registrados</em></a>
-      <a class="adm-stat" th:href="@{/admin/usuarios}"><span class="adm-stat-icon"><svg th:replace="~{fragments/icones :: icone('usuarios')}"></svg></span><small>Clientes e usuários</small><strong th:text="${totalClientes}">0</strong><em>Contas cadastradas</em></a>
-      <a class="adm-stat" th:href="@{/admin/produto/listar}"><span class="adm-stat-icon"><svg th:replace="~{fragments/icones :: icone('produtos')}"></svg></span><small>Produtos ativos</small><strong th:text="${produtosAtivos}">0</strong><em><span th:text="${totalProdutos}">0</span> produtos cadastrados</em></a>
-      <a class="adm-stat" th:href="@{/admin/pedidos}"><span class="adm-stat-icon"><svg th:replace="~{fragments/icones :: icone('faturamento')}"></svg></span><small>Faturamento confirmado</small><strong class="adm-money" th:text="${#numbers.formatCurrency(faturamento)}">R$ 0,00</strong><em>Pedidos pagos, em separação, enviados ou entregues</em></a>
+      <div class="adm-kpis">
+        <a class="adm-kpi" th:href="@{/admin/pedidos}">
+          <span class="adm-eyebrow">TOTAL DE PEDIDOS</span>
+          <svg class="adm-spark" viewBox="0 0 110 30" aria-hidden="true" focusable="false"><polyline th:attr="points=${sparkPedidos}" points="0,28 110,28"/></svg>
+          <strong th:text="${totalPedidos}">0</strong><small>pedidos registrados</small>
+        </a>
+        <a class="adm-kpi" th:href="@{/admin/pedidos}">
+          <span class="adm-eyebrow">FATURAMENTO CONFIRMADO</span>
+          <svg class="adm-spark" viewBox="0 0 110 30" aria-hidden="true" focusable="false"><polyline th:attr="points=${sparkFaturamento}" points="0,28 110,28"/></svg>
+          <strong th:text="${#numbers.formatCurrency(faturamento)}">R$ 0,00</strong><small>pagos, em separação, enviados ou entregues</small>
+        </a>
+        <a class="adm-kpi" th:href="@{/admin/usuarios}">
+          <span class="adm-eyebrow">CLIENTES E USUÁRIOS</span>
+          <strong th:text="${totalClientes}">0</strong><small>contas cadastradas</small>
+        </a>
+      </div>
+
+      <div class="adm-progresso">
+        <span class="adm-eyebrow" th:text="|PRODUTOS ATIVOS POR CATEGORIA · ${produtosAtivos} DE ${totalProdutos}|">PRODUTOS ATIVOS POR CATEGORIA</span>
+        <ul>
+          <li th:each="c : ${categorias}" th:style="|--p: ${c.pct}%|">
+            <span class="adm-progresso-nome" th:text="${c.rotulo}">Impressoras</span>
+            <span class="adm-progresso-barra" aria-hidden="true"></span>
+            <span class="adm-progresso-qtd" th:text="${c.quantidade}">0</span>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section class="adm-panel adm-orders adm-tabela-larga" id="cupons" th:if="${cuponsLigados}">
@@ -145,7 +178,6 @@
     </section>
 
     <section class="adm-bottom-grid">
-      <article class="adm-highlight"><div><span class="adm-eyebrow">OPERAÇÃO</span><h2>Pedidos aguardando ação</h2><p>Pedidos que ainda precisam de acompanhamento pela equipe.</p><strong th:text="${pedidosAbertos}">0</strong></div><a th:href="@{/admin/pedidos}">Acompanhar pedidos →</a></article>
       <article class="adm-highlight adm-highlight-soft"><div><span class="adm-eyebrow">LOJA ONLINE</span><h2>Veja sua loja como cliente</h2><p>Acesse a vitrine pública sem sair da área administrativa.</p></div><a th:href="@{/home}">Abrir loja →</a></article>
     </section>
     <footer class="adm-footer">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> Caveira 3D · Painel administrativo</footer>
