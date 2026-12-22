@@ -315,7 +315,7 @@ public final class CatalogoPersonalizacao {
 								t("pg.criarConta.confirmar", "Rótulo de confirmar senha", "Confirmar senha"),
 								t("pg.criarConta.btnCriar", "Botão criar conta", "Criar conta"),
 								t("pg.criarConta.jaTem", "Texto antes do link de login", "Já tem uma conta?"),
-								t("pg.criarConta.linkLogin", "Link fazer login", "Fazer login")))),
+								t("pg.criarConta.linkLogin", "Link fazer login", "Fazer login"))),
 				pagina("perfil", "Meu perfil", "Dados da conta do cliente.", "/perfil",
 						grupo("Página", t("pg.perfil.titulo", "Nome da página (aba do navegador)", "Meu perfil"),
 								t("pg.perfil.h1", "Título", "Meu perfil"),
