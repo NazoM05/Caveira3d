@@ -799,3 +799,16 @@
     .hero-glass .barra-anuncios { position: relative; left: auto; bottom: auto; width: calc(100% - 24px); height: 44px; margin: 0 auto; transform: none; }
     .hero-glass .barra-anuncios .anuncio { padding: 0 12px; font-size: 10px; letter-spacing: .04em; }
 }
+
+/* Celular: o texto de "Venha nos visitar" ocupa a mesma altura do vídeo (pedido do Thiago, 2026-12-21).
+   Ficam só título, endereço, horário e "Como chegar"; o resto aparece a partir do tablet. */
+@media (max-width: 820px) {
+    .pg-inicio .visita { grid-template-columns: clamp(140px, 44%, 240px) minmax(0, 1fr); background: var(--primary-escura); }
+    .pg-inicio .visita-texto { gap: 6px; padding: 12px 14px; }
+    .pg-inicio .visita-kicker, .pg-inicio .visita-slogan, .pg-inicio .visita-sub, .pg-inicio .visita-link { display: none; }
+    .pg-inicio .visita-titulo { font-size: clamp(22px, 6.4vw, 30px); line-height: 1; }
+    .pg-inicio .visita-endereco { margin: 2px 0 0; font-size: 13px; line-height: 1.35; }
+    .pg-inicio .visita-horario { font-size: 12px; line-height: 1.35; }
+    .pg-inicio .visita-acoes { margin-top: 4px; }
+    .pg-inicio .visita-btn { padding: 0 16px; font-size: 12px; }
+}

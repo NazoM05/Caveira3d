@@ -733,4 +733,6 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   no WhatsApp" da chamada final (o flutuante já faz isso; fica só "Pedir orçamento"). Chaves sem uso tiradas de
   Configurações › Textos (`geral.trabalhos*`, `geral.avaliacaoTexto`) e o CSS dessas seções removido de `paginas/home.css`
   e `ajustes-globais.css`. Os carrosséis de produto (Novidades e por categoria) e a grade não mudaram. `v=20261221-home-enxuta`.
+  No celular (até 820px), "Venha nos visitar" ocupa só a altura do vídeo (pedido do Thiago): coluna do vídeo em 44%,
+  ficam título, endereço, horário e "Como chegar" (kicker, slogan, shopping e "Avalie-nos" aparecem a partir do tablet).
   Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-hero-mobile`, independente do PR #71.
