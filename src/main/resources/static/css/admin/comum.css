@@ -139,6 +139,18 @@ th.listagem-col-acoes { text-align: right; }
 .upload-card input[type="file"] { width: 100%; max-width: 100%; box-sizing: border-box; }
 @media (max-width: 480px) { .upload-par { grid-template-columns: 1fr; } }
 .upload-par + .upload-par { margin-top: 24px; }
+/* Fotos extras do produto (verso, em uso, medidas) recolhidas até serem usadas */
+.upload-mais { margin-top: 16px; }
+.upload-mais > summary {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px dashed var(--line);
+    border-radius: 6px; color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; list-style: none;
+}
+.upload-mais > summary::-webkit-details-marker { display: none; }
+.upload-mais > summary::before { content: "+"; margin-right: 8px; font-size: 18px; line-height: 1; }
+.upload-mais[open] > summary::before { content: "−"; }
+.upload-mais > summary:hover { border-color: var(--primary-color); }
+.upload-mais > summary:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.upload-mais[open] > summary { margin-bottom: 16px; }
 /* Guia de tamanhos é uma tabela/medidas: mostrar inteira, sem cortar */
 .upload-card:has(input[name="arquivoImagemGuiaTamanhos"]) .upload-previa img { object-fit: contain; background: #fff; }
 

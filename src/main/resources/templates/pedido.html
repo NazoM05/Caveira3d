@@ -140,7 +140,7 @@
                             <div class="checkout-item-info">
                                 <span class="checkout-item-nome" th:text="${item.nomeProduto}">Produto</span>
                                 <p>
-                                    Tam. <strong th:text="${item.tamanho}">M</strong>
+                                    <th:block th:if="${T(caveira.model.Produto).temEscala(item.tamanho)}">Escala <strong th:text="${T(caveira.model.Produto).rotuloEscala(item.tamanho)}">Média</strong></th:block>
                                     <th:block th:if="${item.materialRotulo != null}">· <strong th:text="${item.materialRotulo}">PLA</strong></th:block>
                                     · Qtd. <strong th:text="${item.quantidade}">1</strong>
                                     · Unit. <span th:text="${'R$ ' + #numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>

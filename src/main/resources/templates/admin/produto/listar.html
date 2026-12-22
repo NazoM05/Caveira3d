@@ -67,7 +67,7 @@
                 <summary><span class="filtro-drop-nome">Categoria</span><small>Todas</small><svg class="filtro-drop-seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
                 <div class="filtro-menu" role="radiogroup" aria-label="Categoria">
                     <label class="filtro-op"><input type="radio" name="categoria" value="" checked><th:block th:replace="~{fragments/fragmentos :: icone-categoria(null)}"></th:block><span>Todas</span><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
-                    <label class="filtro-op" th:each="c : ${categorias}"><input type="radio" name="categoria" th:value="${c.name()}"><th:block th:replace="~{fragments/fragmentos :: icone-categoria(${c})}"></th:block><span th:text="${c.rotulo}">Camiseta</span><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
+                    <label class="filtro-op" th:each="c : ${categorias}"><input type="radio" name="categoria" th:value="${c.name()}"><th:block th:replace="~{fragments/fragmentos :: icone-categoria(${c})}"></th:block><span th:text="${c.rotulo}">Estátuas</span><svg class="filtro-op-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg></label>
                 </div>
             </details>
             <span class="filtro-tags" data-tags></span>

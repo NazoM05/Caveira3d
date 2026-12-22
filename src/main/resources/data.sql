@@ -291,7 +291,7 @@ ALTER TABLE historico_pedido DROP CONSTRAINT IF EXISTS historico_pedido_status_a
 UPDATE produto SET materiais = CASE WHEN cor = 'Dourado' THEN 'SILK' ELSE 'PLA,PETG' END
  WHERE materiais IS NULL AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
 
-UPDATE produto SET peso_gramas = 320, tempo_impressao_min = 1080, altura_camada_mm = 0.12, preenchimento_pct = 15, dimensoes = '12 x 10 x 18 cm (tam. M)'
+UPDATE produto SET peso_gramas = 320, tempo_impressao_min = 1080, altura_camada_mm = 0.12, preenchimento_pct = 15, dimensoes = '12 x 10 x 18 cm (escala Média)'
  WHERE nome LIKE 'Estátua %' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');
 UPDATE produto SET peso_gramas = 180, tempo_impressao_min = 600, altura_camada_mm = 0.12, preenchimento_pct = 15, dimensoes = '10 x 8 x 14 cm'
  WHERE nome LIKE 'Busto %' AND NOT EXISTS (SELECT 1 FROM seed_controle WHERE chave = 'impressao3d-v1');

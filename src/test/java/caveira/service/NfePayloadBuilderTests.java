@@ -25,8 +25,8 @@ class NfePayloadBuilderTests {
 	private static DadosNota dados(String uf, String cpf, BigDecimal frete, BigDecimal pago, BigDecimal cashback) {
 		return new DadosNota("NF-DP-1", OffsetDateTime.parse("2026-11-30T10:00:00-03:00"), "Maria Teste", cpf, "51999999999",
 				"maria@teste.com", "90010000", "Rua A", "10", "", "Centro", "Porto Alegre", uf,
-				List.of(new DadosNota.Item("P1", "Camiseta - Tam. M", "CAMISETA", 2, new BigDecimal("50.00")),
-						new DadosNota.Item("P2", "Calça - Tam. 40", "CALCA", 1, new BigDecimal("100.00"))),
+				List.of(new DadosNota.Item("P1", "Estátua Dragão - Escala Média", "ESTATUA", 2, new BigDecimal("50.00")),
+						new DadosNota.Item("P2", "Filamento PLA 1 kg Preto", "FILAMENTO", 1, new BigDecimal("100.00"))),
 				frete, pago, cashback, FormaPagamento.PIX);
 	}
 
@@ -40,7 +40,7 @@ class NfePayloadBuilderTests {
 	void semNcmOuCpfInvalidoBloqueia() {
 		List<String> p = NfePayloadBuilder.problemas(
 				dados("RS", "11111111111", BigDecimal.ZERO, new BigDecimal("200.00"), BigDecimal.ZERO), props("homologacao", ""));
-		assertTrue(p.stream().anyMatch(s -> s.contains("NCM da categoria CAMISETA")));
+		assertTrue(p.stream().anyMatch(s -> s.contains("NCM da categoria ESTATUA")));
 		assertTrue(p.stream().anyMatch(s -> s.contains("CPF")));
 	}
 

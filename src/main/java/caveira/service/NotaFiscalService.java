@@ -114,7 +114,7 @@ public class NotaFiscalService {
 		Pedido p = n.getPedido();
 		int[] ordem = { 0 };
 		List<NotaSimulada.Linha> itens = p.getItens().stream().map(i -> new NotaSimulada.Linha(++ordem[0],
-				i.getNomeProduto() + (i.getTamanho() == null || i.getTamanho().isBlank() ? "" : " - Tam. " + i.getTamanho()),
+				i.getNomeProduto() + caveira.model.Produto.sufixoEscala(i.getTamanho()),
 				i.getQuantidade(), i.getPrecoUnitario(), i.getTotal())).toList();
 		String endereco = String.join(", ", java.util.stream.Stream.of(p.getEndereco(), p.getNumero(), p.getComplemento(),
 				p.getBairro(), p.getCidade() == null ? null : p.getCidade() + "/" + p.getUf(), p.getCep())
@@ -343,7 +343,7 @@ public class NotaFiscalService {
 	private static DadosNota.Item itemDe(ItemPedido i) {
 		boolean temProduto = i.getProduto() != null;
 		return new DadosNota.Item(temProduto ? "P" + i.getProduto().getId() : "I" + i.getId(),
-				i.getNomeProduto() + " - Tam. " + i.getTamanho(),
+				i.getNomeProduto() + caveira.model.Produto.sufixoEscala(i.getTamanho()),
 				temProduto && i.getProduto().getCategoria() != null ? i.getProduto().getCategoria().name() : null,
 				i.getQuantidade(), i.getPrecoUnitario());
 	}

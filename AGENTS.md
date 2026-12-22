@@ -680,6 +680,24 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   recusava o encerramento de admin/separador em `ContaService.encerrarConta`. Testes: `PerfilEUsuariosTelaTests`,
   `AdminDashboardTests`. Branch `feat/claude-product-owner`.
 
+- 2026-12-22 — Claude (pedido do Thiago): **cadastro do produto** mostra só a "Imagem da Frente"; verso, peça em uso e
+  medidas ficam em "Adicionar mais fotos" (`<details>` em `campos-produto :: imagens`, aberto sozinho quando o produto já
+  tem alguma delas; os campos e o uso na loja não mudaram). Junto: **título das telas do admin no celular** (ex.: "Produtos
+  / 43 produtos cadastrados") estava jogado para a direita — a regra do celular em `base.css` vinha antes da regra geral
+  `.adm-topo { align-items: flex-end }` e perdia; agora empilha à esquerda (`ajustes-globais.css`, até 640px). CSS em
+  `admin/comum.css`. Branch `feat/claude-admin-campos`.
+
+- 2026-12-22 — Claude (pedido do Thiago: "tirar o que tem a ver com roupas"): **tamanho P/M/G virou "Escala da
+  peça"** (decisão dele entre tirar tudo e renomear). No banco segue Único/P/M/G (sem migração); na tela
+  `Produto.rotuloEscala` mostra Pequena/Média/Grande e `temEscala` esconde o "Único" de carrinho, checkout, pedido,
+  separação, dashboard, e-mail e nota fiscal (`sufixoEscala`: " - Escala Média"). Cadastro: "Escala e estoque", e com
+  categoria Impressora ou Filamento só "Único" fica à vista (escala marcada é desmarcada). Página do produto: "Escala da
+  peça:", avise-me e chamada de orçamento falam em escala. Junto: ícone de camiseta do menu "Produtos" do admin trocado
+  por uma impressora 3D (moldura, cabeçote com bico e peça na mesa); textos de filtro de "Gênero" tirados de Configurações › Textos (sem uso); exemplos "Camiseta/Calça" dos
+  templates e do teste de NF-e trocados por itens da loja. Junto: o contador de pedidos do menu do dashboard só aparece com pedido aguardando ação
+  (zero some). Testes: `ProdutoEscalaTests`, `NfePayloadBuilderTests`.
+  Branch `feat/claude-admin-campos`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

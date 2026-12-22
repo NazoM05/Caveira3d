@@ -69,7 +69,7 @@
                             <div class="sepd-item-info">
                                 <span class="sepd-item-nome" th:text="${item.nomeProduto}">Produto</span>
                                 <div class="sepd-item-dados">
-                                    <span class="sepd-chip">Tamanho <strong th:text="${item.tamanho}">M</strong></span>
+                                    <span class="sepd-chip" th:if="${T(caveira.model.Produto).temEscala(item.tamanho)}">Escala <strong th:text="${T(caveira.model.Produto).rotuloEscala(item.tamanho)}">Média</strong></span>
                                     <span class="sepd-chip" th:if="${item.materialRotulo != null}">Material <strong th:text="${item.materialRotulo}">PLA</strong></span>
                                     <span class="sepd-chip sepd-chip-qtd">Quantidade <strong th:text="${item.quantidade}">1</strong></span>
                                 </div>

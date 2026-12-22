@@ -263,7 +263,7 @@
                         <div class="checkout-item-info">
                             <a th:href="@{'/detalhes/' + ${linha.produtoId}}" th:text="${linha.nome}">Produto</a>
                             <p>
-                                Tam. <strong th:text="${linha.tamanho}">M</strong>
+                                <th:block th:if="${T(caveira.model.Produto).temEscala(linha.tamanho)}">Escala <strong th:text="${T(caveira.model.Produto).rotuloEscala(linha.tamanho)}">Média</strong></th:block>
                                 <th:block th:if="${linha.material != null}">· <strong th:text="${linha.material.rotulo}">PLA</strong></th:block>
                                 · Qtd. <strong th:text="${linha.quantidade}">1</strong>
                             </p>

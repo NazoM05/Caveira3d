@@ -219,7 +219,7 @@ final class EmailPedidoTemplate {
 		for (ItemPedido i : p.getItens()) {
 			itens.append("<tr><td style=\"padding:3px 4px;border-bottom:1px solid #dddddd;\">").append(n++)
 					.append("</td><td style=\"padding:3px 4px;border-bottom:1px solid #dddddd;\">").append(esc(i.getNomeProduto()))
-					.append(i.getTamanho() == null || i.getTamanho().isBlank() ? "" : " - Tam. " + esc(i.getTamanho()))
+					.append(esc(caveira.model.Produto.sufixoEscala(i.getTamanho())))
 					.append("</td><td align=\"right\" style=\"padding:3px 4px;border-bottom:1px solid #dddddd;\">").append(i.getQuantidade())
 					.append("</td><td align=\"right\" style=\"padding:3px 4px;border-bottom:1px solid #dddddd;white-space:nowrap;\">")
 					.append(esc(dinheiro(i.getPrecoUnitario())))
