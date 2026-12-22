@@ -26,7 +26,7 @@
       <span class="adm-nav-label">PAINEL</span>
       <a class="active" th:href="@{/admin/dashboard}"><svg th:replace="~{fragments/icones :: icone('painel')}"></svg> Dashboard</a>
       <span class="adm-nav-label">GESTÃO DA LOJA</span>
-      <a th:href="@{/admin/pedidos}"><svg th:replace="~{fragments/icones :: icone('pedidos')}"></svg> Pedidos <span class="adm-nav-count" th:text="${pedidosAbertos}">0</span></a>
+      <a th:href="@{/admin/pedidos}"><svg th:replace="~{fragments/icones :: icone('pedidos')}"></svg> Pedidos <span class="adm-nav-count" th:if="${pedidosAbertos > 0}" th:text="${pedidosAbertos}" th:attr="aria-label=|${pedidosAbertos} aguardando ação|">0</span></a>
       <a th:href="@{/admin/separacao}"><svg th:replace="~{fragments/icones :: icone('separacao')}"></svg> Separação de pedidos</a>
       <a th:href="@{/admin/produto/listar}"><svg th:replace="~{fragments/icones :: icone('produtos')}"></svg> Produtos</a>
       <a th:href="@{/admin/usuarios}"><svg th:replace="~{fragments/icones :: icone('usuarios')}"></svg> Usuários e clientes</a>

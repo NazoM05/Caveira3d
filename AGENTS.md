@@ -694,7 +694,8 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   categoria Impressora ou Filamento só "Único" fica à vista (escala marcada é desmarcada). Página do produto: "Escala da
   peça:", avise-me e chamada de orçamento falam em escala. Junto: ícone de camiseta do menu "Produtos" do admin trocado
   por uma impressora 3D (moldura, cabeçote com bico e peça na mesa); textos de filtro de "Gênero" tirados de Configurações › Textos (sem uso); exemplos "Camiseta/Calça" dos
-  templates e do teste de NF-e trocados por itens da loja. Testes: `ProdutoEscalaTests`, `NfePayloadBuilderTests`.
+  templates e do teste de NF-e trocados por itens da loja. Junto: o contador de pedidos do menu do dashboard só aparece com pedido aguardando ação
+  (zero some). Testes: `ProdutoEscalaTests`, `NfePayloadBuilderTests`.
   Branch `feat/claude-admin-campos`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
