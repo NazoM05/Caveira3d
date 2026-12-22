@@ -17,7 +17,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** Dashboard do admin: gráfico dos 12 meses, mini gráficos e barras por categoria. */
-@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:admindashboard")
+@SpringBootTest(properties = {"spring.datasource.url=jdbc:h2:mem:admindashboard", "app.admin-inicial.email=dono@teste.com"})
 @AutoConfigureMockMvc
 class AdminDashboardTests {
 
@@ -35,6 +35,9 @@ class AdminDashboardTests {
 				.andExpect(content().string(containsString("Bem-vindo,")))
 				.andExpect(content().string(containsString("class=\"adm-barras\"")))
 				.andExpect(content().string(containsString("PRODUTOS ATIVOS POR CATEGORIA")))
-				.andExpect(content().string(containsString("class=\"adm-perfil-foto\"")));
+				.andExpect(content().string(containsString("class=\"adm-perfil-foto\"")))
+				.andExpect(content().string(containsString("Caveira 3D · Admin")));
+		mvc.perform(get("/admin/dashboard").with(user("DONO@teste.com").roles("ADMIN"))).andExpect(status().isOk())
+				.andExpect(content().string(containsString("Product Owner")));
 	}
 }

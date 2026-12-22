@@ -90,8 +90,14 @@ public class AdminDashboardController {
         return sb.toString();
     }
 
+    // Conta do admin inicial (Render: ADMIN_INICIAL_EMAIL): é o Product Owner da loja
+    @org.springframework.beans.factory.annotation.Value("${app.admin-inicial.email:}")
+    private String emailProductOwner;
+
     @GetMapping("/admin/dashboard")
     public String dashboard(Model model, java.security.Principal principal) {
+        boolean productOwner = principal != null && !emailProductOwner.isBlank() && emailProductOwner.trim().equalsIgnoreCase(principal.getName());
+        model.addAttribute("adminPapel", productOwner ? "Product Owner" : "Caveira 3D · Admin");
         // Saudação com o primeiro nome do admin logado (cai em "Administrador" se não houver nome)
         String nome = principal == null ? null : usuarioRepository.findByUsername(principal.getName())
                 .map(u -> u.getNome()).filter(n -> n != null && !n.isBlank()).map(n -> n.trim().split("\\s+")[0]).orElse(null);

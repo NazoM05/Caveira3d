@@ -674,6 +674,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   sempre escura); repositório ganhou `findAllByCriadoEmGreaterThanEqualAndStatusNotIn`. Prints do CI: dashboard com o
   menu aberto. Teste: `AdminDashboardTests`. Branch `feat/claude-dashboard-escuro`.
 
+- 2026-12-22 — Claude (pedido do Thiago): o **admin inicial** (`app.admin-inicial.email`, no Render
+  `ADMIN_INICIAL_EMAIL`) aparece como **"Product Owner"** no topo do menu do dashboard (os outros admins: "Caveira 3D ·
+  Admin"). A "Área perigosa" (encerrar minha conta) do perfil só aparece para clientes (`ROLE_USUARIO`); o servidor já
+  recusava o encerramento de admin/separador em `ContaService.encerrarConta`. Testes: `PerfilEUsuariosTelaTests`,
+  `AdminDashboardTests`. Branch `feat/claude-product-owner`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
