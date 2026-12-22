@@ -127,7 +127,7 @@
 .checkout-frete-progresso { display: flex; flex-direction: column; gap: 8px; }
 .checkout-frete-progresso[hidden], .checkout-frete-progresso > [hidden] { display: none; }
 .checkout-frete-dica { color: var(--ink); font-weight: 500; }
-.checkout-barra { width: 100%; height: 6px; overflow: hidden; border-radius: 999px; background: #ececec; }
+.checkout-barra { width: 100%; height: 6px; overflow: hidden; border-radius: calc(6px / 2); background: #ececec; }
 .checkout-barra > span { display: block; height: 100%; border-radius: inherit; background: #b3202a; transition: width .35s ease, background-color .35s ease; }
 .checkout-barra.completa > span { background: #1a7f37; }
 

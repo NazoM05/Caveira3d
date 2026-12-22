@@ -1674,12 +1674,14 @@ input, select, textarea { min-width: 0; }
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
-    padding: 0 16px 0 12px;
+    --botao-altura: 40px;
+    min-height: var(--botao-altura);
+    /* icone de 18px no centro da ponta: padding esquerdo = raio 20 - 9 = 11 */
+    padding: 0 16px 0 11px;
     color: var(--primary-contrast);
     background: var(--primary-color);
     border: 1px solid var(--primary-color);
-    border-radius: 999px;
+    border-radius: calc(var(--botao-altura) / 2);
     box-shadow: 0 3px 12px rgba(0, 0, 0, .22);
     font: 800 12px var(--font-body);
     letter-spacing: .06em;
@@ -1881,7 +1883,7 @@ html[data-acess-animacoes] .rodape::after { display: none; }
 
 /* Catálogo trocado sem recarregar (jshome.js): a lista antiga esmaece enquanto a nova chega */
 .catalogo-carregando { opacity: .45; pointer-events: none; transition: opacity .15s ease; }
-.filtro-aplicar { margin: 6px; min-height: 40px; border: 0; border-radius: 999px; background: var(--primary-color); color: var(--primary-contrast); font: 700 13px var(--font-body); cursor: pointer; }
+.filtro-aplicar { --botao-altura: 40px; margin: 6px; min-height: var(--botao-altura); padding: 0 calc(var(--botao-altura) / 2); border: 0; border-radius: calc(var(--botao-altura) / 2); background: var(--primary-color); color: var(--primary-contrast); font: 700 13px var(--font-body); cursor: pointer; }
 /* =====================================================================
    Motion e microinterações (motion.js) — 10 diretrizes de UI/UX
    Tempos curtos (até ~400 ms), uma curva de saída suave e uma "mola".

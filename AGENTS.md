@@ -247,6 +247,21 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
 
 ## 3. Registro de execução
 
+- 2026-12-22 — Muse (pedido do Thiago a partir do reel do @josecarlosamorim.ai, metodologia
+  creditada ao @ariakitjs): **regra de proporção em botões/pílulas/selos** ("bonito é conta") no
+  `docs/UX-UI-PREMIUM.md` (raio derivado da altura em vez de 999px, respiro lateral ≈ raio com a
+  correção da curva `0,215r`, ícone no centro do semicírculo, elemento interno concêntrico,
+  escala de alturas 32/40/44/48/52, exemplo numérico e checklist) + auditoria dos botões do site
+  e correções mínimas de CSS onde a violação era clara: lupa da busca no centro da ponta,
+  `.filtro-tag`/paginação com respiro derivado do raio, botões de compra da página do produto
+  com a mesma altura (o secundário tinha padding 15px contra 16px do primário), chip de material
+  de ~38px para 44px, e `--botao-altura`/`calc(altura/2)` nos pills de altura fixa (home,
+  detalhes, orçamento, kit, meus pedidos, erros, institucional, perfil, checkout, admin).
+  Cores intactas (ação azul, desconto vermelho); selos de altura automática e links da barra
+  glass ficaram como estavam (registrado no PR). `v=` do CSS: `20261222-proporcao-botoes`.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI/revisão do Thiago).
+  Branch `feat/muse-regra-proporcao-botoes`.
+
 - 2026-12-21 — Guia de filamentos evoluído na branch `feat/chatgpt-guia-filamentos`: comparação de PLA, PETG e PLA Silk (somente materiais presentes no catálogo), temperaturas típicas com ressalva de fabricante, facilidade, resistência, recomendações e links dinâmicos para filamentos ativos; CSS exclusivo da página, textos principais editáveis em Admin > Configurações e versão de cache atualizada. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (CI/testes e revisão visual pendentes). Arquivos: `ProdutoService.java`, `InstitucionalController.java`, `CatalogoPersonalizacao.java`, `templates/institucional/guia-de-filamentos.html`, `static/css/paginas/guia-filamentos.css`, `templates/fragments/css.html`.
 
 

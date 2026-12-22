@@ -102,8 +102,9 @@
 .perfil-completude-num { position: relative; font: 400 17px/1 var(--font-display); color: var(--cor-selo); white-space: nowrap; }
 .perfil-completude-lista { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 .perfil-completude-lista a {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 11px;
-    border: 1px dashed var(--cor-selo); border-radius: 99px; color: var(--ink); text-decoration: none;
+    --botao-altura: 32px;
+    display: inline-flex; align-items: center; gap: 6px; min-height: var(--botao-altura); padding: 4px 14px;
+    border: 1px dashed var(--cor-selo); border-radius: calc(var(--botao-altura) / 2); color: var(--ink); text-decoration: none;
     font: 600 12px/1 var(--font-body); transition: background .2s ease, transform .15s ease;
 }
 .perfil-completude-lista a::before { content: "+"; font-weight: 700; color: var(--cor-selo); }
