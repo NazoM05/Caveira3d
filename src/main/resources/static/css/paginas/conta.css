@@ -236,29 +236,11 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
     font: 600 clamp(34px, 4.6vw, 52px)/1.08 var(--font-body);
     letter-spacing: -.02em; text-transform: none; text-wrap: balance;
 }
-.login-degrade .login-subtitulo { margin: 0; color: #D7E1F5; font: 500 15px/1.55 var(--font-body); }
-.login-passos { list-style: none; margin: 10px 0 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 10px; }
-.login-passo {
-    display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px;
-    border-radius: 12px; text-align: left; font: 600 14px var(--font-body);
-    background: rgba(4,6,13,.45); color: #D7E1F5;
-}
-.login-passo-numero {
-    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
-    display: grid; place-items: center; font-size: 13px; font-weight: 700;
-    background: rgba(255,255,255,.18); color: #fff;
-}
-.login-passo-ativo { background: #fff; color: #04060D; }
-.login-passo-ativo .login-passo-numero { background: #04060D; color: #fff; }
 .login-degrade .login-area { padding: 40px 24px 56px; }
 .login-degrade .login-form { max-width: 420px; }
-.login-degrade .login-form h2 {
-    margin: 0 0 8px; text-align: center; color: #fff;
-    font: 600 clamp(28px, 3.4vw, 36px)/1.15 var(--font-body);
-    letter-spacing: -.02em; text-transform: none;
-}
-.login-form-subtitulo { margin: 0 0 30px; text-align: center; color: #A9B6CC; font: 500 14px/1.5 var(--font-body); }
 .login-degrade .login-form label { color: #fff; }
+/* Login e cadastro sem o WhatsApp flutuante (pedido do Thiago: botão redundante, cobria o olho da senha) */
+.pg-login .whats-flutuante, .pg-criarConta .whats-flutuante { display: none; }
 .login-degrade .login-form input {
     min-height: 52px; padding: 14px 16px; border: 1px solid transparent; border-radius: 10px;
     background: #1A1F2B; color: #fff; font-size: 16px;
@@ -307,8 +289,8 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
 @media (max-width: 899px) {
     .login-degrade .login-marca { margin: 10px 10px 0; padding: 26px 20px; border-radius: 20px; }
     .login-degrade .login-titulo { font-size: clamp(28px, 8vw, 36px); }
-    .login-degrade .login-area { padding: 30px 20px 44px; }
-    .login-passo { min-height: 46px; padding: 8px 14px; }
+    /* 32px nas laterais: a aba Preferências na borda direita não cobre os campos */
+    .login-degrade .login-area { padding: 30px 32px 44px; }
 }
 /* Tema escuro do site não pode apagar o CTA branco nem os campos desta tela */
 :root[data-theme="dark"] .login.login-degrade .login-form { background: transparent; box-shadow: none; }

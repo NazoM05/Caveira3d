@@ -23,21 +23,12 @@
             <div class="login-marca-conteudo">
                 <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}"></a>
                 <h1 class="login-titulo" th:text="${txt['pg.login.painel']}">Acesse sua conta</h1>
-                <p class="login-subtitulo">Entre para acompanhar pedidos, favoritos e orçamentos.</p>
-                <ol class="login-passos" aria-label="Como funciona">
-                    <li class="login-passo login-passo-ativo" aria-current="step"><span class="login-passo-numero" aria-hidden="true">1</span><span>Crie sua conta</span></li>
-                    <li class="login-passo"><span class="login-passo-numero" aria-hidden="true">2</span><span>Escolha sua impressora ou filamento</span></li>
-                    <li class="login-passo"><span class="login-passo-numero" aria-hidden="true">3</span><span>Imprima sem complicação</span></li>
-                </ol>
             </div>
         </section>
 
         <!-- Formulário -->
         <section class="login-area">
             <form class="login-form" th:action="@{/perform_login}" method="post" aria-label="Formulário de acesso à conta">
-
-                <h2 th:text="${txt['pg.login.h2']}">Entrar</h2>
-                <p class="login-form-subtitulo">Informe seu e-mail e sua senha para continuar.</p>
 
                 <p class="login-erro" th:if="${param.error}" role="alert" th:text="${txt['pg.login.erro']}">E-mail ou senha incorretos.</p>
                 <p class="login-info" th:if="${param.logout}">Você saiu da sua conta.</p>
@@ -60,8 +51,6 @@
                 <button type="submit" class="login-btn" th:text="${txt['pg.login.btnEntrar']}">Entrar</button>
 
                 <p class="login-cadastro"><th:block th:text="${txt['pg.login.semConta']}">Ainda não tem conta?</th:block> <a th:href="@{/criar-conta}" th:text="${txt['pg.login.linkCriar']}">Criar conta</a></p>
-
-                <a class="login-voltar" th:href="@{/}" th:text="${txt['pg.login.voltar']}">Voltar para a loja</a>
             </form>
         </section>
 

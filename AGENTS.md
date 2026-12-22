@@ -722,3 +722,13 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   (`v=20261221-hero-glass`), `CatalogoPersonalizacao.java`, `PersonalizacaoService.java`,
   teste `ConfiguracoesCampanhasTelaTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
   (CI e prints 390px/1440px claro/escuro).
+
+- 2026-12-21 — Claude (pedido do Thiago: "muito botão redundante, muita informação desnecessária" no login e no
+  cadastro): o painel em degradê ficou só com a logo e o título (saíram o subtítulo e os 3 passos "Crie sua conta /
+  Escolha... / Imprima...", que no login nem faziam sentido); o formulário perdeu o título repetido ("Entrar"/"Criar
+  conta", o botão já diz), o subtítulo e o "Voltar para a loja" (a logo leva para a loja). O WhatsApp flutuante não
+  aparece nessas duas telas (cobria o olho da senha) e, no celular, os campos ganharam 32px de lateral para a aba
+  Preferências não cobrir a borda. Chaves sem uso tiradas de Configurações › Textos (`pg.login.h2`, `pg.login.voltar`,
+  `pg.criarConta.h2`, `pg.criarConta.voltar`). Esqueci/Redefinir senha não mudaram. CSS em `paginas/conta.css`,
+  `v=20261221-login-enxuto`. Teste: `PersonalizacaoServiceTests` (chave de exemplo trocada para `pg.login.btnEntrar`).
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-login-enxuto`.
