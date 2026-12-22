@@ -745,3 +745,14 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   No celular (até 820px), "Venha nos visitar" ocupa só a altura do vídeo (pedido do Thiago): coluna do vídeo em 44%,
   ficam título, endereço, horário e "Como chegar" (kicker, slogan, shopping e "Avalie-nos" aparecem a partir do tablet).
   Status: 🟢 CONCLUÍDO E VALIDADO (CI verde `052fa3b`; prints 390/360px e 1440px conferidos; merge PR #72). Branch `feat/claude-hero-mobile`.
+
+- 2026-12-22 — Claude (pedido do Thiago: "cheque a página inteira buscando por textos desnecessários e elementos que só
+  poluem a página, capricha na versão mobile da Hero Section"): **hero do celular** com a imagem grande (85vw, de 280 a
+  420px) sob a barra glass, que fica por cima do topo da imagem como no desktop; 64px acima deixam "Suas ideias em 3D"
+  abaixo da barra e o corte em `object-position: 76%` mantém o texto inteiro de 360 a 680px; a base da imagem se funde
+  no azul (`mask-image`) e a pílula de avisos fica logo abaixo. **Home sem o carrossel "Novidades"** (repetia os produtos
+  dos carrosséis por categoria e da grade; saem também `ProdutoService.novidades` e `ProdutoRepository.maisRecentes`, que
+  só ele usava). Faixa de vantagens compacta no celular (ícone ao lado do texto), chamada final sem o kicker "■ Orçamento
+  de impressão" (repetia o título) e sem o vão extra entre "Venha nos visitar" e a chamada final. Parcelamento nos cards
+  não mudou (é opção do painel). Teste: `MelhoriasCatalogoTests`. `v=20261222-home-polimento`.
+  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-home-polimento`.
