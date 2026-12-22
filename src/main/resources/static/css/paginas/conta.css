@@ -205,3 +205,116 @@ input[aria-invalid="true"] { border-color: #b3202a; }
   .cartao-salvo-marca { flex-basis:38px; width:38px; height:38px; }
   .carteira-saldo-icone { top:12px; right:12px; }
 }
+
+/* ---------- Login/criar conta em degradê (estilo aprovado pelo Thiago, 2026-12-21) ----------
+   Página escura dividida: painel em degradê ciano -> azul vivo -> marinho/preto
+   com os passos da loja, formulário sem cartão à direita. Só login e criar conta
+   (classe .login-degrade); esqueci/redefinir senha mantêm o visual anterior. */
+body.pg-login, body.pg-criarConta { background: #04060D; }
+.login.login-degrade { background: #04060D; color: #fff; }
+.login-degrade .login-marca {
+    position: relative; overflow: hidden; isolation: isolate;
+    margin: 12px; border-radius: 24px; padding: 32px 28px;
+    justify-content: flex-end; color: #fff;
+    background:
+        radial-gradient(circle at 18% 0%, rgba(255,255,255,.55), transparent 42%),
+        linear-gradient(180deg, var(--acento-ciano) 0%, var(--primary-color) 34%, var(--primary-escura) 68%, #04060D 100%);
+}
+/* Grão fino sobre o degradê */
+.login-degrade .login-marca::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .16;
+    background-image: radial-gradient(rgba(255,255,255,.9) .6px, transparent .7px);
+    background-size: 4px 4px;
+}
+.login-degrade .login-marca-conteudo {
+    position: relative; z-index: 1; width: 100%; max-width: 440px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+}
+.login-degrade .login-logo { align-self: center; min-height: 44px; display: grid; place-items: center; }
+.login-degrade .login-logo img { height: 40px; }
+.login-degrade .login-titulo {
+    font: 600 clamp(34px, 4.6vw, 52px)/1.08 var(--font-body);
+    letter-spacing: -.02em; text-transform: none; text-wrap: balance;
+}
+.login-degrade .login-subtitulo { margin: 0; color: #D7E1F5; font: 500 15px/1.55 var(--font-body); }
+.login-passos { list-style: none; margin: 10px 0 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.login-passo {
+    display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px;
+    border-radius: 12px; text-align: left; font: 600 14px var(--font-body);
+    background: rgba(4,6,13,.45); color: #D7E1F5;
+}
+.login-passo-numero {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 13px; font-weight: 700;
+    background: rgba(255,255,255,.18); color: #fff;
+}
+.login-passo-ativo { background: #fff; color: #04060D; }
+.login-passo-ativo .login-passo-numero { background: #04060D; color: #fff; }
+.login-degrade .login-area { padding: 40px 24px 56px; }
+.login-degrade .login-form { max-width: 420px; }
+.login-degrade .login-form h2 {
+    margin: 0 0 8px; text-align: center; color: #fff;
+    font: 600 clamp(28px, 3.4vw, 36px)/1.15 var(--font-body);
+    letter-spacing: -.02em; text-transform: none;
+}
+.login-form-subtitulo { margin: 0 0 30px; text-align: center; color: #A9B6CC; font: 500 14px/1.5 var(--font-body); }
+.login-degrade .login-form label { color: #fff; }
+.login-degrade .login-form input {
+    min-height: 52px; padding: 14px 16px; border: 1px solid transparent; border-radius: 10px;
+    background: #1A1F2B; color: #fff; font-size: 16px;
+}
+.login-degrade .login-form input::placeholder { color: #93A1B8; }
+.login-degrade .login-form input:focus {
+    outline: 2px solid var(--acento-ciano); outline-offset: 1px;
+    border-color: transparent; background: #1A1F2B;
+}
+.login-degrade .login-form input[aria-invalid="true"] { border-color: #F87171; }
+.login-degrade .campo-erro { color: #FCA5A5; font-size: 13px; }
+.login-degrade .campo-ajuda { color: #A9B6CC; font-size: 13px; }
+.login-degrade .ver-senha { color: #A9B6CC; min-width: 44px; min-height: 44px; }
+.login-degrade .ver-senha:hover, .login-degrade .ver-senha:focus-visible { color: #fff; }
+.login-degrade .login-esqueci {
+    min-height: 44px; display: inline-flex; align-items: center;
+    margin: -8px 0 14px; color: #D7E1F5; font-weight: 600;
+}
+.login-degrade .login-esqueci:hover { color: #fff; }
+.login-degrade .login-btn {
+    min-height: 54px; padding: 15px 12px; border: 1px solid #fff; border-radius: 10px;
+    background: #fff; color: #04060D; font: 700 15px var(--font-body);
+    letter-spacing: 0; text-transform: none;
+}
+.login-degrade .login-btn:hover, .login-degrade .login-btn:focus-visible {
+    background: var(--acento-ciano); border-color: var(--acento-ciano); color: #04060D;
+}
+.login-degrade .login-cadastro { color: #A9B6CC; }
+.login-degrade .login-cadastro a { color: #fff; min-height: 44px; display: inline-flex; align-items: center; }
+.login-degrade .login-voltar {
+    min-height: 44px; display: inline-flex; align-items: center;
+    color: #D7E1F5; border-bottom-color: var(--acento-ciano);
+}
+.login-degrade .login-erro { background: #7F1D1D; color: #fff; border-radius: 10px; }
+.login-degrade .login-info { background: #12294D; color: #D7E1F5; border-radius: 10px; }
+.login-degrade .login-form .login-aceite-rotulo { color: #D7E1F5; min-height: 44px; }
+.login-degrade .login-form .login-aceite-rotulo input {
+    width: 22px; height: 22px; min-height: 0; background: #1A1F2B; accent-color: var(--primary-color);
+}
+.login-degrade :focus-visible { outline: 2px solid var(--acento-ciano); outline-offset: 2px; }
+@media (min-width: 900px) {
+    .login.login-degrade { grid-template-columns: 55fr 45fr; }
+    .login-degrade .login-marca { min-height: calc(100vh - 24px); padding: 48px 40px; }
+    .login-degrade .login-area { padding: 48px 40px; }
+}
+@media (max-width: 899px) {
+    .login-degrade .login-marca { margin: 10px 10px 0; padding: 26px 20px; border-radius: 20px; }
+    .login-degrade .login-titulo { font-size: clamp(28px, 8vw, 36px); }
+    .login-degrade .login-area { padding: 30px 20px 44px; }
+    .login-passo { min-height: 46px; padding: 8px 14px; }
+}
+/* Tema escuro do site não pode apagar o CTA branco nem os campos desta tela */
+:root[data-theme="dark"] .login.login-degrade .login-form { background: transparent; box-shadow: none; }
+:root[data-theme="dark"] .login.login-degrade .login-form input:focus { background: #1A1F2B; }
+:root[data-theme="dark"] .login.login-degrade .login-form .login-btn { background: #fff; color: #04060D; }
+:root[data-theme="dark"] .login.login-degrade .login-form .login-btn:hover,
+:root[data-theme="dark"] .login.login-degrade .login-form .login-btn:focus-visible {
+    background: var(--acento-ciano); color: #04060D;
+}
