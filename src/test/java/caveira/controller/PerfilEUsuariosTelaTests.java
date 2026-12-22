@@ -327,6 +327,19 @@ class PerfilEUsuariosTelaTests {
 	}
 
 	@Test
+	void adminNaoVeAreaPerigosaNoPerfil() throws Exception {
+		Usuario admin = new Usuario();
+		admin.setUsername("po-" + System.nanoTime() + "@teste.com");
+		admin.setNome("Thiago Dono");
+		admin.setRole("ROLE_ADMIN");
+		admin.setAtivo(true);
+		usuarioRepository.save(admin);
+		mvc.perform(get("/perfil").with(user(admin.getUsername()).roles("ADMIN")))
+				.andExpect(status().isOk())
+				.andExpect(content().string(not(containsString("Encerrar minha conta"))));
+	}
+
+	@Test
 	void encerramentoSemConfirmacaoExplicitaNaoInativaConta() throws Exception {
 		mvc.perform(post("/perfil/encerrar-conta").with(comoCliente).with(csrf())
 				.param("senhaAtual", "Senha123"))

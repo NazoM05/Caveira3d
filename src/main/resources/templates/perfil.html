@@ -309,8 +309,8 @@
                 </form>
             </div>
         </section>
-        <!-- Área perigosa: encerramento voluntário da conta. -->
-        <section class="cadastro-form-box conta-area-perigosa" id="area-perigosa" aria-labelledby="areaPerigosaTitulo">
+        <!-- Área perigosa: encerramento voluntário da conta (só clientes; admin e separador não veem). -->
+        <section class="cadastro-form-box conta-area-perigosa" id="area-perigosa" aria-labelledby="areaPerigosaTitulo" th:if="${usuario.role == 'ROLE_USUARIO'}">
             <h2 class="usuario-secao-titulo" id="areaPerigosaTitulo">
                 <svg class="usuario-secao-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
                 <span>Área perigosa</span>
