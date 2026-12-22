@@ -84,7 +84,7 @@ public final class CatalogoPersonalizacao {
 						opc("geral.anuncio3", "Aviso 3", "Parcele em até {parcelas}x sem juros em toda a loja"),
 						opc("geral.anuncio4", "Aviso 4", "Troca facilitada em até 30 dias")),
 				grupo("Topo e busca",
-						t("geral.buscaPlaceholder", "Texto dentro do campo de busca", "Pesquisar..."),
+						t("geral.buscaPlaceholder", "Texto dentro do campo de busca", "Buscar impressoras, filamentos…"),
 						t("geral.buscaBotao", "Botão da busca", "Buscar")),
 				grupo("Menu lateral",
 						t("geral.menuGeralTitulo", "Título do primeiro grupo", "Geral"),

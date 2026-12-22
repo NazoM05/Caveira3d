@@ -45,6 +45,7 @@ PR aberto da rodada e pode entrar direto; o próximo PR que mexer em `berzerk.ht
 | Visual Versão G **fiel à prévia** (hero gigante, faixa microtexto, títulos enormes, citação, seção final colorida) | Muse | `feat/muse-visual-versao-g-fiel` | 🟡 implementado, validação pendente | Thiago reclamou que o #66 só trocou tokens; revisar prints/CI e mergear |
 | Vídeo do ambiente em "Venha nos visitar" (vídeo do @whelixd editado pelo Muse, provisório) | Claude (edição: Muse) | `feat/claude-video-ambiente-visita` | 🟢 na master (PR #61) | Autorização do @whelixd e vídeo próprio no checklist de pré-lançamento |
 | "Venha nos visitar": vídeo na extrema esquerda, texto ao lado (PC e celular) + rua "Botafogo" | Claude | `feat/claude-visita-video-esquerda-botafogo` | 🟡 implementado, validação pendente | Thiago revisar CI/prints e mergear (sem conflito com PR aberto) |
+| Hero glass da home sem banners (imagem "SUAS IDEIAS EM 3D" + barra glass, prévia aprovada) | Muse | `feat/muse-hero-glass` | 🟡 implementado, validação pendente | Thiago revisar CI/prints e mergear; campanhas seguem no admin/coleções, só o carrossel saiu da home; direito de uso da imagem no checklist de pré-lançamento |
 
 Atribuição das fases 2–5 é só sugestão: quem decide é o Thiago.
 

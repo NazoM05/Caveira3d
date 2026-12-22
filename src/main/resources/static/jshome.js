@@ -76,6 +76,23 @@ if (searchForm && !buscaNoServidor) {
     iniciar();
 })();
 
+// ===== Barra glass da home: fundo mais fechado ao sair do hero =====
+// Sobre a imagem escura ela é vidro translúcido; sobre o conteúdo claro,
+// a classe .rolou fecha o fundo para manter o contraste do texto.
+(function () {
+    const barraGlass = document.querySelector('.barra-glass');
+    if (!barraGlass) return;
+    let ticking = false;
+    function atualizar() {
+        ticking = false;
+        barraGlass.classList.toggle('rolou', window.scrollY > window.innerHeight * 0.55);
+    }
+    window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(atualizar); }
+    }, { passive: true });
+    atualizar();
+})();
+
 // ===== Tela de Detalhes: Galeria, Modal de Zoom e Seleção de Tamanhos =====
 (function () {
     const principal = document.getElementById('imagemPrincipal');

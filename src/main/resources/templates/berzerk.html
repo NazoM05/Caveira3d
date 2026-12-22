@@ -14,37 +14,70 @@
     <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
 </head>
 
-<body class="pg-inicio">
+<body class="pg-inicio"
+      th:with="homeHero=${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
 
-    <!-- Barra de anúncios -->
-    <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
+    <!-- Barra de anúncios (na home com hero ela vira pílula glass no rodapé do hero, abaixo) -->
+    <th:block th:unless="${homeHero}"><div th:replace="~{fragments/fragmentos :: anuncios}"></div></th:block>
 
-    <!-- Barra fixa com menu, busca e carrinho -->
-    <div class="barrabranca">
+    <!-- Barra fixa com menu, busca e carrinho (coleções, Outlet, busca e demais páginas da vitrine) -->
+    <div class="barrabranca" th:unless="${homeHero}">
         <button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button>
         <a th:replace="~{fragments/fragmentos :: logo}"></a>
 
         <form th:replace="~{fragments/fragmentos :: busca-loja}"></form>
 
         <button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button>
-    
-	</div>
-	
+    </div>
+
+    <!-- Home (1ª página, sem filtros): barra da loja flutuante em vidro fosco (glass) sobre o hero,
+         como na prévia aprovada pelo Thiago em 2026-12-21. Só o nome CAVEIRA 3D (wordmark, sem a
+         caveira), links da loja, barra de pesquisa visível ligada à busca real, favoritos, carrinho
+         e botão de orçamento. O menu lateral continua acessível pelo botão de menu (conta/admin). -->
+    <header class="barra-glass" th:if="${homeHero}">
+        <button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button>
+        <a th:replace="~{fragments/fragmentos :: logo}"></a>
+
+        <nav class="barra-glass-links" aria-label="Navegação da loja">
+            <a th:href="@{/home}">Início</a>
+            <a th:href="@{/colecao/impressoras}">Impressoras</a>
+            <a th:href="@{/colecao/filamentos}">Filamentos</a>
+            <a th:href="@{/colecao/pecas-3d}">Peças</a>
+            <a th:href="@{/outlet}">Outlet</a>
+            <a th:href="@{/sobre}">Sobre</a>
+        </nav>
+
+        <form th:replace="~{fragments/fragmentos :: busca-loja}"></form>
+
+        <button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button>
+
+        <a class="barra-glass-cta" th:href="@{/orcamento}">Pedir orçamento <span aria-hidden="true">→</span></a>
+    </header>
+
+    <!-- Hero da home no lugar dos banners de campanha (pedido do Thiago: "remova os banners").
+         As campanhas continuam cadastráveis em Admin > Configurações > Campanhas e coleções e as
+         páginas de coleção seguem no ar; só o carrossel de banners não aparece mais na home.
+         Imagem enviada pelo Thiago, recortada sem a barra da referência; origem/direito de uso
+         a confirmar ou substituir por arte própria antes do lançamento (checklist). -->
+    <section class="hero-glass" th:if="${homeHero}" aria-label="Caveira 3D — suas ideias em 3D">
+        <h1 class="hero-glass-titulo-oculto">Caveira 3D — Suas ideias em 3D</h1>
+        <img class="hero-glass-img" th:src="@{/img/hero-suas-ideias-3d.svg(v=1)}" width="1120" height="546"
+             fetchpriority="high" decoding="async"
+             alt="Impressora 3D imprimindo as letras 3D em azul brilhante, com o texto Suas ideias em 3D">
+        <div class="hero-glass-sombra" aria-hidden="true"></div>
+        <!-- Avisos da loja (frete, parcelas...) em pílula de vidro sobre o hero -->
+        <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
+    </section>
+
     <!-- Faixa de microtexto em degradê, assinatura da prévia Versão G -->
-    <div class="faixa-micro" aria-label="Resumo da loja"
-         th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
+    <div class="faixa-micro" aria-label="Resumo da loja" th:if="${homeHero}">
         <span>■ Gravataí/RS</span>
         <span>Impressoras · Filamentos · Peças</span>
         <span>WhatsApp: apenas mensagens</span>
     </div>
 
-    <!-- Banner promocional: somente na primeira página da Home (nunca no Outlet nem nas coleções). -->
-    <th:block th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and recursos.carrossel() and !#lists.isEmpty(campanhasHome)}">
-        <section th:replace="~{fragments/fragmentos :: banner-novidades}"></section>
-        <ul th:replace="~{fragments/fragmentos :: faixa-confianca}"></ul>
-    </th:block>
-	
-    <!-- Banner da coleção criada em Configurações > Campanhas -->
+    <!-- Faixa de confiança logo abaixo do hero (antes vivia dentro do bloco dos banners) -->
+    <th:block th:if="${homeHero}"><ul th:replace="~{fragments/fragmentos :: faixa-confianca}"></ul></th:block>
 
     <main class="container-produtos" id="catalogo">
         <th:block th:if="${avisoPerfil != null}"><aside th:replace="~{fragments/fragmentos :: aviso-perfil(${avisoPerfil})}"></aside></th:block>
@@ -210,7 +243,7 @@
 
     <div class="overlay" id="overlay"></div>
 
-    <script th:src="@{/jshome.js(v=18)}"></script>
+    <script th:src="@{/jshome.js(v=19)}"></script>
 
 </body>
 </html>

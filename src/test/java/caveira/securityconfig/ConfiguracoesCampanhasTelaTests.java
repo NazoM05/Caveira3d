@@ -55,10 +55,15 @@ class ConfiguracoesCampanhasTelaTests {
 	}
 
 	@Test
-	void homeTrazOCarrosselDasCampanhasEAsOpcoesDeAcessibilidade() throws Exception {
+	void homeTrazOHeroGlassSemBannersEAsOpcoesDeAcessibilidade() throws Exception {
+		// Pedido do Thiago (2026-12-21): hero com barra glass no lugar dos banners.
+		// As campanhas continuam no admin/coleções; o carrossel não aparece na home.
 		mvc.perform(get("/home")).andExpect(status().isOk())
-				.andExpect(content().string(containsString("data-hero")))
-				.andExpect(content().string(containsString("promo-camp-a0000001")))
+				.andExpect(content().string(containsString("barra-glass")))
+				.andExpect(content().string(containsString("hero-suas-ideias-3d.svg")))
+				.andExpect(content().string(containsString("Buscar impressoras, filamentos")))
+				.andExpect(content().string(containsString("faixa-confianca")))
+				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("data-hero"))))
 				.andExpect(content().string(containsString("name=\"cav-recursos\"")));
 	}
 

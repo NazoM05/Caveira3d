@@ -96,6 +96,9 @@ public class PersonalizacaoService {
 				"Dúvida antes de comprar? Chame no WhatsApp (51) 99913-3678.");
 		// Grafia da rua confirmada pelo Thiago (2026-12-21): "Botafogo", tudo junto, também em textos já salvos
 		lidos.replaceAll((chave, valor) -> valor.replace("Bota Fogo", "Botafogo"));
+		// Placeholder da busca da barra glass (prévia aprovada em 2026-12-21): troca o padrão
+		// antigo salvo no painel; placeholder personalizado com outro texto continua valendo.
+		lidos.replace("geral.buscaPlaceholder", "Pesquisar...", "Buscar impressoras, filamentos…");
 		aplicar(lidos);
 	}
 
