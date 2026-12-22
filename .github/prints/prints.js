@@ -74,6 +74,11 @@ async function contexto(browser) {
       ['admin-usuarios', '/admin/usuarios'], ['admin-configuracoes', '/admin/configuracoes'],
       ...['400', '401', '403', '405', '413', '500'].map((c) => ['erro-' + c, '/admin/previa-erro/' + c]),
     ]) await shot(pa, nome, url);
+    // dashboard com o menu lateral aberto
+    await pa.goto(BASE + '/admin/dashboard', { waitUntil: 'networkidle' });
+    await pa.click('#admMenuBtn');
+    await pa.waitForTimeout(500);
+    await pa.screenshot({ path: `${OUT}/${String(++n).padStart(2, '0')}-${CELULAR ? 'cel-' : ''}${TEMA === 'dark' ? 'esc-' : ''}admin-painel-menu.png` });
   } catch (e) { erros.push('admin: ' + e.message); }
   await c2.close();
 
