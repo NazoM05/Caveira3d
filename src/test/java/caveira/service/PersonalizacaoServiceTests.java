@@ -112,10 +112,10 @@ class PersonalizacaoServiceTests {
 	@Test
 	void restaurarSecaoVoltaSoAquelaSecao() throws Exception {
 		PersonalizacaoService s = novo();
-		s.salvarSecao(secao("pg-login"), Map.of("pg.login.h2", "Oi"));
+		s.salvarSecao(secao("pg-login"), Map.of("pg.login.btnEntrar", "Oi"));
 		s.salvarSecao(secao("pg-perfil"), Map.of("pg.perfil.h1", "Conta"));
 		s.restaurarSecao(secao("pg-login"));
-		assertEquals("Entrar", s.texto("pg.login.h2"));
+		assertEquals("Entrar", s.texto("pg.login.btnEntrar"));
 		assertEquals("Conta", s.texto("pg.perfil.h1"));
 	}
 
@@ -124,7 +124,7 @@ class PersonalizacaoServiceTests {
 		PersonalizacaoService s = novo();
 		String grande = "a".repeat(201);
 		assertThrows(IllegalArgumentException.class,
-				() -> s.salvarSecao(secao("pg-login"), Map.of("pg.login.h2", grande)));
+				() -> s.salvarSecao(secao("pg-login"), Map.of("pg.login.btnEntrar", grande)));
 	}
 
 	@Test

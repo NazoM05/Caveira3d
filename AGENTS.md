@@ -723,6 +723,15 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   teste `ConfiguracoesCampanhasTelaTests`. Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE
   (CI e prints 390px/1440px claro/escuro).
 
+- 2026-12-21 — Claude (pedido do Thiago: "muito botão redundante, muita informação desnecessária" no login e no
+  cadastro): o painel em degradê ficou só com a logo e o título (saíram o subtítulo e os 3 passos "Crie sua conta /
+  Escolha... / Imprima...", que no login nem faziam sentido); o formulário perdeu o título repetido ("Entrar"/"Criar
+  conta", o botão já diz), o subtítulo e o "Voltar para a loja" (a logo leva para a loja). O WhatsApp flutuante não
+  aparece nessas duas telas (cobria o olho da senha) e, no celular, os campos ganharam 32px de lateral para a aba
+  Preferências não cobrir a borda. Chaves sem uso tiradas de Configurações › Textos (`pg.login.h2`, `pg.login.voltar`,
+  `pg.criarConta.h2`, `pg.criarConta.voltar`). Esqueci/Redefinir senha não mudaram. CSS em `paginas/conta.css`,
+  `v=20261221-login-enxuto`. Teste: `PersonalizacaoServiceTests` (chave de exemplo trocada para `pg.login.btnEntrar`).
+  Status: 🟢 CONCLUÍDO E VALIDADO (CI verde `98eb885`; prints 390px de login e cadastro conferidos; merge PR #71). Branch `feat/claude-login-enxuto`.
 - 2026-12-21 — Claude (pedido do Thiago: "hero section bugada" no celular e "verifique toda informação redundante e
   desnecessária, remova da página principal"): **hero do celular** sem a altura fixa que deixava um vão azul em cima da
   imagem: a imagem fica inteira logo abaixo da barra glass e a pílula de avisos (frete) vem embaixo dela, numa linha e
@@ -735,4 +744,4 @@ deve dizer explicitamente que a etapa está implementada, mas ainda não conclu�
   e `ajustes-globais.css`. Os carrosséis de produto (Novidades e por categoria) e a grade não mudaram. `v=20261221-home-enxuta`.
   No celular (até 820px), "Venha nos visitar" ocupa só a altura do vídeo (pedido do Thiago): coluna do vídeo em 44%,
   ficam título, endereço, horário e "Como chegar" (kicker, slogan, shopping e "Avalie-nos" aparecem a partir do tablet).
-  Status: 🟡 IMPLEMENTADO — VALIDAÇÃO PENDENTE (aguardando CI). Branch `feat/claude-hero-mobile`, independente do PR #71.
+  Status: 🟢 CONCLUÍDO E VALIDADO (CI verde `052fa3b`; prints 390/360px e 1440px conferidos; merge PR #72). Branch `feat/claude-hero-mobile`.
