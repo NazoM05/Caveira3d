@@ -323,8 +323,11 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
 
 .pg-detalhes .btn-azul-cheio,
 .pg-detalhes .btn-azul-borda {
-    --botao-altura: 54px;
+    --botao-altura: 48px;        /* ação primária da escala do guia; primário e secundário iguais */
     margin: 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
     min-height: var(--botao-altura);
     border-radius: calc(var(--botao-altura) / 2) !important;
     font-weight: 800 !important;
@@ -337,7 +340,7 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
     background: var(--primary-color) !important;
     color: var(--primary-contrast) !important;
     border: 2px solid var(--primary-color) !important;
-    padding: 16px 24px !important;
+    padding: 0 calc(var(--botao-altura) / 2) !important;
 }
 .pg-detalhes .btn-azul-cheio:hover:not(:disabled) {
     background: var(--primary-hover) !important;
@@ -348,7 +351,7 @@ a.detalhes-avaliacao:hover { color: var(--ink); text-decoration: underline; }
     background: transparent !important;
     color: var(--primary-color) !important;
     border: 2px solid var(--primary-color) !important;
-    padding: 16px 24px !important;
+    padding: 0 calc(var(--botao-altura) / 2) !important;
 }
 .pg-detalhes .btn-azul-borda:hover:not(:disabled) { background: var(--soft) !important; color: var(--primary-color) !important; }
 

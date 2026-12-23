@@ -720,6 +720,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   varredura não apareceu campo sem uso: textos e cores de Configurações e campos do cadastro de produto são todos usados.
   Teste: `AdminEmailsPedidoTests`, `CsrfProtecaoTests`. Branch `feat/claude-sem-telas-pix-cashback`.
 
+- 2026-12-23 — Claude (pedido do Thiago: aplicar o que o guia sugere ao mergear o PR #77 do Muse): os dois itens que
+  o #77 deixou "fora do PR" foram feitos. **Alturas de botão na escala do guia** (32/40/44/48/52): `.btn-comprar`/
+  `.adm-btn`, avise-me, cadastro de carretel e chips do admin 42→44px; botão pequeno do admin 36→40; botões dos cartões
+  salvos 38→40; ações de "Meus pedidos" sem a variante de 42px; compra do produto (primário e secundário) 54→48px com
+  respiro = raio; botão do login 54→48; chamada final da home 56→52; menu e carrinho do topo 40/42/38→44 (40 no
+  celular até 480px, os dois iguais). **Links da barra glass** como pílula de 40px com respiro de 16px (≈ raio − 4,
+  faixa do guia) acima de 1440px, 12px até 1440px e 10px entre 1081 e 1280px, para os 6 links caberem com a busca. Arquivos: `base.css`,
+  `ajustes-globais.css`, `admin/comum.css`, `admin/filamentos.css`, `paginas/{conta,detalhes,home,meus-pedidos}.css`.
+  Branch `feat/claude-alturas-escala`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

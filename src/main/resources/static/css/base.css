@@ -237,8 +237,8 @@ img { max-width: 100%; }
     align-items: center;
     justify-content: center;
     gap: 4px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     background: transparent;
     color: var(--ink);
@@ -356,8 +356,8 @@ img { max-width: 100%; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     background: transparent;
     color: var(--ink);
@@ -622,7 +622,7 @@ img { max-width: 100%; }
 .avise-me-linha select, .avise-me-linha input { min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); font: 500 14px var(--font-body); }
 .avise-me-linha select { flex: 0 0 auto; }
 .avise-me-linha input { flex: 1 1 180px; min-width: 0; }
-.avise-me-linha .btn-comprar { flex: 0 0 auto; width: auto; min-height: 42px; padding: 0 18px; }
+.avise-me-linha .btn-comprar { flex: 0 0 auto; width: auto; min-height: 44px; padding: 0 18px; }
 .avise-me-ok, .avise-me-erro { margin: 0 0 10px; font: 600 13px var(--font-body); }
 .avise-me-ok { color: #2f7a4b; }
 .avise-me-erro { color: #b3202a; }
@@ -1223,9 +1223,7 @@ a.paginacao-seta:hover { border-color: var(--ink); background: transparent; }
     }
 
     .menu-btn {
-        width: 42px;
-        height: 42px;
-        min-width: 42px;
+        min-width: 44px;
         touch-action: manipulation;
     }
 
@@ -2045,9 +2043,10 @@ a.el-cart-trigger { text-decoration: none; }
 .barra-glass-links a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 10px 9px;
-    border-radius: 999px;
+    --botao-altura: 40px;
+    min-height: var(--botao-altura);
+    padding: 0 16px;              /* ≈ raio (20px − 4px, faixa aceita pelo guia) */
+    border-radius: calc(var(--botao-altura) / 2);
     color: #fff;
     font: 600 13.5px/1 var(--font-body);
     text-decoration: none;
@@ -2055,6 +2054,9 @@ a.el-cart-trigger { text-decoration: none; }
     transition: background-color .15s ease, color .15s ease;
 }
 .barra-glass-links a:hover { background: rgba(255, 255, 255, .12); color: var(--acento-ciano); }
+/* até 1440px os 6 links dividem a barra com a busca: respiro menor para a busca não cortar o texto */
+@media (max-width: 1440px) { .barra-glass-links a { padding: 0 12px; } }
+@media (max-width: 1280px) { .barra-glass-links a { padding: 0 10px; } }
 .barra-glass-links a:focus-visible { outline: 2px solid var(--acento-ciano); outline-offset: 2px; }
 /* Barra de pesquisa visível em vidro (no lugar da lupa solta), ligada à busca real */
 .barra-glass .search-form.busca-loja {
