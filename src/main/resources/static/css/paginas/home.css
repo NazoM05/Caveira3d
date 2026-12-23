@@ -580,7 +580,7 @@
 .chamada-final-btn {
     display: inline-flex;
     align-items: center;
-    min-height: 56px;
+    min-height: 52px;            /* hero: topo da escala do guia */
     padding: 0 30px;
     border-radius: 4px;
     background: var(--primary-contrast);

@@ -139,7 +139,7 @@ input[aria-invalid="true"] { border-color: #b3202a; }
 .cartao-salvo-marca { flex: none; font-size: 1.6rem; line-height: 1; }
 .cartao-salvo-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .cartao-salvo-acoes form { margin: 0; }
-.cartao-btn { min-height: 38px; padding: 0 14px; font: inherit; font-size: .85rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
+.cartao-btn { min-height: 40px; padding: 0 14px; font: inherit; font-size: .85rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
 .cartao-btn:hover { border-color: var(--ink); }
 .cartao-btn-perigo { color: #b3261e; }
 .cartao-novo { margin-top: 18px; }
@@ -261,7 +261,7 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
 }
 .login-degrade .login-esqueci:hover { color: #fff; }
 .login-degrade .login-btn {
-    min-height: 54px; padding: 15px 12px; border: 1px solid #fff; border-radius: 10px;
+    min-height: 48px; padding: 0 12px; border: 1px solid #fff; border-radius: 10px;
     background: #fff; color: #04060D; font: 700 15px var(--font-body);
     letter-spacing: 0; text-transform: none;
 }
