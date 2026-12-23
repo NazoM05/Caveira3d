@@ -31,7 +31,7 @@
 .kit-resumo-desconto { color: var(--primary-color); font-weight: 600; }
 .kit-resumo-total { padding-top: 8px; border-top: 1px solid var(--line); font-size: 18px; }
 .kit-dica { margin: 0; min-height: 1.4em; color: var(--muted); font-size: 13px; }
-.kit-botao { min-height: 48px; border: 0; border-radius: 999px; background: var(--primary-color); color: var(--primary-contrast, #fff); font: 800 13px var(--font-body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.kit-botao { --botao-altura: 48px; min-height: var(--botao-altura); padding: 0 calc(var(--botao-altura) / 2); border: 0; border-radius: calc(var(--botao-altura) / 2); background: var(--primary-color); color: var(--primary-contrast, #fff); font: 800 13px var(--font-body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 .kit-botao:hover:not(:disabled) { background: var(--primary-hover); }
 .kit-botao:disabled { opacity: .5; cursor: not-allowed; }
 .kit-nota { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }

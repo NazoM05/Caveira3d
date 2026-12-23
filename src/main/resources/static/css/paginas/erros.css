@@ -73,7 +73,7 @@
 .pagina-erro .erro-atalhos li::before { display: none; }
 .pagina-erro .erro-atalhos li[hidden] { display: none; }
 .pagina-erro .erro-nao-encontrado { max-width: 440px; margin: 14px 0 0; }
-.pagina-erro .erro-atalhos a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 1px solid var(--ink); border-radius: 999px; font: 600 12px var(--font-body); color: var(--ink); text-decoration: none; }
+.pagina-erro .erro-atalhos a { --botao-altura: 32px; display: inline-flex; align-items: center; min-height: var(--botao-altura); padding: 4px 14px; border: 1px solid var(--ink); border-radius: calc(var(--botao-altura) / 2); font: 600 12px var(--font-body); color: var(--ink); text-decoration: none; }
 .pagina-erro .erro-atalhos a:hover, .pagina-erro .erro-atalhos a:focus-visible { background: var(--ink); color: var(--bg); }
 .pagina-erro .erro-atalhos-vazio { margin: 8px 0 0; font: 500 12px var(--font-body); color: var(--muted); }
 .pagina-erro .erro-busca input {

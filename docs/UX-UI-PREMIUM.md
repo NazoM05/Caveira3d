@@ -141,16 +141,98 @@ Regras:
 - Escala de espaçamento para trabalho novo: **4, 8, 12, 16, 24, 32, 48, 64px**.
   Margem/padding/gap fora da escala precisa de justificativa no PR.
 - Raios que já existem e devem ser repetidos: **4px** botão/campo
-  (`.btn-comprar`), **6px** foto/card (`.produto-media`), **999px** pílula
-  (busca, chips), **50%** botão redondo de ícone (`.btn-favorito`). Não
-  introduza raio novo (7px, 10px, 14px avulsos) num componente isolado; se um
-  componente novo pede outro raio, ele provavelmente deve reusar um existente.
+  (`.btn-comprar`), **6px** foto/card (`.produto-media`), **pílula** com raio
+  derivado da altura (busca, chips — ver "Proporção" abaixo), **50%** botão
+  redondo de ícone (`.btn-favorito`). Não introduza raio novo (7px, 10px, 14px
+  avulsos) num componente isolado; se um componente novo pede outro raio, ele
+  provavelmente deve reusar um existente.
 - Sombra é rara neste site — e é assim que fica premium. Use sombra só para
   elemento que flutua de verdade (`.btn-favorito`, gavetas, flutuantes), suave
   e curta (referência atual: `0 2px 8px rgba(0,0,0,.16)`). Card de produto não
   tem sombra: quem separa é o fundo `--tile` e o respiro da grade.
 - Borda: 1px em `--line` sobre claro, `--primary-line` sobre escuro. Borda
   grossa ou colorida só como acento deliberado (ex.: `.busca-corrigida`).
+
+## Proporção em botões, pílulas e selos ("bonito é conta")
+
+Regra incorporada a pedido do Thiago (2026-12-22), a partir do reel do
+@josecarlosamorim.ai sobre proporção em UI (metodologia creditada no reel ao
+@ariakitjs): sem regra de proporção, cada componente erra 1–2px e a tela
+inteira passa a sensação de "tem algo errado" sem ninguém saber o quê. A
+correção é dar conta ao CSS — **o raio sai da altura, o respiro sai do raio,
+o ícone fica no centro óptico da ponta**.
+
+### As contas
+
+1. **Raio derivado da altura.** Numa pílula de altura `H`, o raio é
+   `r = H / 2`. Declare a altura uma vez e derive o resto:
+
+   ```css
+   .exemplo {
+       --botao-altura: 48px;
+       --botao-raio: calc(var(--botao-altura) / 2);   /* 24px */
+       min-height: var(--botao-altura);
+       border-radius: var(--botao-raio);
+       padding-inline: var(--botao-raio);
+   }
+   ```
+
+   `border-radius: 999px` sozinho não muda o desenho (o navegador limita o
+   raio a metade da altura), mas quebra qualquer conta derivada dele — foi
+   esse o erro do reel. Em componente de altura fixa, use a variável; 999px
+   só fica em selo de altura automática, onde nenhuma conta deriva do raio.
+2. **Respiro lateral do texto sai do raio.** A curva da ponta "come" os
+   cantos: a área comida em cada ponta é `2r²(1 − π/4)`, o que equivale a
+   uma faixa de `≈ 0,215 × r` a menos de respiro visual. Então
+   `padding-inline ≈ respiro visual desejado + 0,215r`. Na prática, com o
+   respiro desejado em torno de `0,8r`, o atalho que fecha a conta é
+   **`padding-inline ≈ r`** (aceitável entre `r − 4px` e `r + 2px`).
+   Padding lateral avulso sem relação com a altura (ex.: 14px numa pílula de
+   44px, raio 22px) deixa o texto visualmente colado na curva.
+3. **Ícone na ponta fica no centro do semicírculo.** O centro do ícone
+   coincide com o centro da ponta redonda:
+   `padding do lado do ícone = r − (tamanho do ícone / 2)`.
+   Exemplo real da busca glass: altura 44px (`r = 22px`), lupa de 18px →
+   padding direito de `22 − 9 = 13px`. Com ícone + texto, o lado do ícone
+   usa esta conta e o lado do texto usa a conta 2 — os dois paddings são
+   diferentes de propósito, não é erro.
+4. **Elemento interno concêntrico.** Pílula dentro de pílula (contador,
+   botão "×", knob de interruptor): `raio interno = raio externo − inset`,
+   e o inset é o mesmo em volta. Exemplos que já fecham no site: o "×" de
+   24px dentro da `.filtro-tag` de 36px (inset direito de 6px =
+   18 − 12) e o knob de 22px do interruptor `.cfg-sw` de 28px de altura
+   (inset de 3px = 14 − 11). Se o inset não bate com a conta, a curva
+   interna parece torta mesmo com tudo "alinhado" na grade.
+5. **Alturas de uma escala curta.** Chip pequeno 32px, chip/aba 40px,
+   padrão e alvo de toque 44px, ação primária 48px, hero 52px. Botões da
+   mesma fileira/bloco têm **a mesma altura** — primário e secundário lado a
+   lado diferindo 2px é exatamente o erro que esta regra existe para pegar.
+   Ao mudar a altura num breakpoint, mude `--botao-altura` e deixe raio e
+   respiro acompanharem; não ajuste cada valor na mão.
+
+### Exemplo numérico completo
+
+Botão primário com ícone, altura 48px: `r = 24px`, ícone de 20px à
+esquerda, texto à direita.
+
+- `border-radius: 24px` (não 999px);
+- padding esquerdo `24 − 10 = 14px` (centro do ícone sobre o centro da
+  ponta), `gap: 8px` entre ícone e texto;
+- padding direito `≈ 24px` (respiro de ~19px + correção da curva de
+  `0,215 × 24 ≈ 5px`);
+- no celular, se a altura cair para 44px, só `--botao-altura` muda:
+  raio 22px, padding esquerdo 12px, direito ≈ 22px.
+
+### Checklist de proporção (revisão de botão/pílula/selo)
+
+- [ ] Altura declarada uma vez (`--botao-altura`) e raio derivado dela?
+- [ ] `padding-inline` do texto ≈ raio (entre `r − 4px` e `r + 2px`)?
+- [ ] Ícone na ponta com o centro no centro do semicírculo
+      (`padding = r − ícone/2`)?
+- [ ] Elemento interno concêntrico (`raio interno = raio externo − inset`)?
+- [ ] Altura dentro da escala (32/40/44/48/52) e igual à dos vizinhos da
+      mesma fileira?
+- [ ] Breakpoint muda a altura pela variável, sem valores avulsos novos?
 
 ## Componentes
 
@@ -360,6 +442,7 @@ Resumo do `AGENTS.md` aplicado a trabalho visual — leia o original antes:
 
 - [ ] Uma ação primária clara por tela/bloco; hierarquia legível em 3 segundos?
 - [ ] Espaçamentos só da escala (4/8/12/16/24/32/48/64) e alinhamentos conferidos?
+- [ ] Botões/pílulas/selos na regra de proporção (raio = altura/2, respiro ≈ raio, ícone no centro da ponta)?
 - [ ] Cores só dos tokens existentes; nada fixo que o painel deveria controlar?
 - [ ] Tipografia dentro da escala; caixa-alta só em rótulo/título curto?
 - [ ] Botões e links com hover, foco visível, ativo e desabilitado?

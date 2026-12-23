@@ -85,7 +85,7 @@
 @media (max-width: 800px) {
     .institucional { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
     .institucional-menu { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px; border-left: 0; }
-    .institucional-menu a { margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; }
+    .institucional-menu a { margin: 0; padding: 8px 14px; border: 1px solid var(--line); border-radius: calc(32px / 2); font-size: 11px; }
     .institucional-menu a.atual { background: var(--primary-color); border-color: var(--primary-color); color: var(--primary-contrast); }
     .institucional-menu a.atual::before { display: none; }
     .institucional-menu a:hover { transform: none; }
@@ -694,7 +694,7 @@
     .institucional-pagina .institucional-menu::-webkit-scrollbar { display: none; }
     .institucional-pagina .institucional-menu::before { display: none; }
     .institucional-pagina .institucional-menu a {
-        flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; white-space: nowrap; scroll-snap-align: center;
+        --botao-altura: 40px; flex: none; min-height: var(--botao-altura); padding: 0 16px; border-radius: calc(var(--botao-altura) / 2); white-space: nowrap; scroll-snap-align: center;
     }
 }
 /* Páginas institucionais: coleções como links no "Sobre" e reembolso em três formas de pagamento */

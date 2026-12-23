@@ -56,7 +56,7 @@
 .config-menu a.atual .adm-ico { color: currentColor; }
 .config-menu-nome { min-width: 0; }
 .config-menu .config-contador { margin-left: auto; }
-.config-contador { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; font: 800 10px var(--font-body); }
+.config-contador { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: calc(20px / 2); font: 800 10px var(--font-body); }
 .config-menu a.atual .config-contador { background: var(--primary-contrast); color: var(--primary-color); border-color: transparent; }
 
 .config-cabecalho { margin-bottom: 20px; }
@@ -133,7 +133,7 @@
     /* Menu vira fileira de botões com ícone que rola para o lado (como os filtros de Meus pedidos) */
     .config-menu { flex-direction: row; gap: 8px; margin: 0 -16px; padding: 2px 16px 6px; overflow-x: auto; background: none; border: 0; border-radius: 0; scroll-snap-type: x proximity; scrollbar-width: none; }
     .config-menu::-webkit-scrollbar { display: none; }
-    .config-menu > a { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; scroll-snap-align: center; }
+    .config-menu > a { --botao-altura: 44px; flex: none; min-height: var(--botao-altura); padding: 0 18px; border: 1px solid var(--line); border-radius: calc(var(--botao-altura) / 2); white-space: nowrap; scroll-snap-align: center; }
     .config-menu > .config-menu-externo, .config-menu > .config-menu-titulo, .config-menu > .config-busca{ display: none !important; }
     /* A prévia em miniatura não cabe no celular: fica só o link para abrir a página em outra aba */
     .config-previa-moldura, .config-previa > p { display: none; }
@@ -171,7 +171,7 @@
 /* interruptor */
 .cfg-sw { position: relative; flex: none; width: 48px; height: 28px; cursor: pointer; }
 .cfg-sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
-.cfg-sw i { position: absolute; inset: 0; border-radius: 99px; background: var(--primary-line-forte, #bdbdbd); transition: background .2s; }
+.cfg-sw i { position: absolute; inset: 0; border-radius: calc(28px / 2); /* concentrico: knob 22 (raio 11) + inset 3 = 14 */ background: var(--primary-line-forte, #bdbdbd); transition: background .2s; }
 .cfg-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); transition: transform .2s; }
 .cfg-sw input:checked + i { background: var(--primary-color); }
 .cfg-sw input:checked + i::after { transform: translateX(20px); }
@@ -269,7 +269,7 @@
 }
 /* Configurações: abas Textos/Cores, "voltar" das páginas e índice de páginas em grupos */
 .config-abas { display: flex; gap: 8px; margin-bottom: 16px; }
-.config-abas a { min-height: 40px; padding: 0 18px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 99px; font: 700 13px var(--font-body); color: var(--ink); text-decoration: none; }
+.config-abas a { --botao-altura: 40px; min-height: var(--botao-altura); padding: 0 calc(var(--botao-altura) / 2); display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: calc(var(--botao-altura) / 2); font: 700 13px var(--font-body); color: var(--ink); text-decoration: none; }
 .config-abas a.atual { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .config-abas a:hover:not(.atual) { border-color: var(--ink); }
 .config-voltar { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; margin-bottom: 8px; font: 700 13px var(--font-body); color: var(--ink); text-decoration: none; }
