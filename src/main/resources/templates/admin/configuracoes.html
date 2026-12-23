@@ -50,8 +50,8 @@
                 </a>
                 <!-- O que se configura em outras telas do painel, para não precisar procurar -->
                 <p class="config-menu-titulo">Em outras telas</p>
-                <a class="config-menu-externo" th:href="@{/admin/pix}"><svg th:replace="~{fragments/icones :: icone('pix')}"></svg><span class="config-menu-nome">Pix (chave e QR Code)</span></a>
-                <a class="config-menu-externo" th:href="@{/admin/cashback}"><svg th:replace="~{fragments/icones :: icone('financeiro')}"></svg><span class="config-menu-nome">Cashback</span></a>
+                <a class="config-menu-externo" th:href="@{/admin/comercial} + '#pix'"><svg th:replace="~{fragments/icones :: icone('pix')}"></svg><span class="config-menu-nome">Pix (chave e QR Code)</span></a>
+                <a class="config-menu-externo" th:href="@{/admin/comercial} + '#cashback'"><svg th:replace="~{fragments/icones :: icone('financeiro')}"></svg><span class="config-menu-nome">Cashback</span></a>
                 <a class="config-menu-externo" th:href="@{/admin/comercial} + '#emails'"><svg th:replace="~{fragments/icones :: icone('email')}"></svg><span class="config-menu-nome">E-mails de pedido</span></a>
                 <a class="config-menu-externo" th:href="@{/admin/previa-erro/404}"><svg th:replace="~{fragments/icones :: icone('erro')}"></svg><span class="config-menu-nome">Páginas de erro (prévia)</span></a>
                 <a class="config-menu-externo" th:href="@{/admin/acoes}"><svg th:replace="~{fragments/icones :: icone('auditoria')}"></svg><span class="config-menu-nome">Quem mudou o quê (histórico)</span></a>

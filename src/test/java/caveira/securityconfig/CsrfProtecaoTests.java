@@ -58,7 +58,7 @@ class CsrfProtecaoTests {
 				"/admin/produto/salvar", "/admin/produto/status/1", "/admin/configuracoes/salvar",
 				"/admin/configuracoes/restaurar", "/admin/configuracoes/personalizacao/salvar",
 				"/admin/configuracoes/personalizacao/restaurar", "/admin/comercial/pix", "/admin/comercial/cashback",
-				"/admin/pix", "/admin/cashback", "/admin/pedidos/DP-1/atualizar", "/admin/pedidos/DP-1/nota-fiscal",
+				"/admin/pedidos/DP-1/atualizar", "/admin/pedidos/DP-1/nota-fiscal",
 				"/admin/pedidos/DP-1/nota-fiscal/atualizar", "/admin/pedidos/DP-1/nota-fiscal/cancelar",
 				"/admin/usuarios/1/status", "/admin/separacao/DP-1/status");
 		for (String caminho : caminhos) {

@@ -19,8 +19,8 @@ import caveira.service.PixConfiguracaoService;
 
 /**
  * Configuração comercial da loja (só ADMIN, pela regra de /admin/** no SecurityConfig): dados do recebedor
- * Pix e regras de cashback. A central fica em /admin/comercial; as telas separadas /admin/pix e
- * /admin/cashback continuam disponíveis, cada uma com os mesmos textos e redirecionamentos de antes.
+ * Pix e regras de cashback. Tudo fica na central /admin/comercial (as antigas /admin/pix e /admin/cashback
+ * só redirecionam para ela).
  */
 @Controller
 public class AdminComercialController {
@@ -87,38 +87,12 @@ public class AdminComercialController {
         return "redirect:/admin/comercial#emails";
     }
 
-    // ---------------------------------------------------------------- tela do Pix (/admin/pix)
+    // ---------------------------------------------------------------- endereços antigos
 
-    @GetMapping("/admin/pix")
-    public String telaPix(Model model) {
-        var dados = pix.atual();
-        model.addAttribute("chave", dados.chave());
-        model.addAttribute("nome", dados.nome());
-        model.addAttribute("cidade", dados.cidade());
-        return "admin/pix";
-    }
-
-    @PostMapping("/admin/pix")
-    public String salvarPixTela(@RequestParam String chave, @RequestParam String nome,
-            @RequestParam String cidade, RedirectAttributes redirect) {
-        gravarPix(chave, nome, cidade, "Dados do Pix salvos. Os próximos QR Codes usarão esta chave.", redirect);
-        return "redirect:/admin/pix";
-    }
-
-    // ---------------------------------------------------------------- tela do cashback (/admin/cashback)
-
-    @GetMapping("/admin/cashback")
-    public String telaCashback(Model model) {
-        model.addAttribute("config", configuracaoCashback());
-        return "admin/cashback";
-    }
-
-    @PostMapping("/admin/cashback")
-    public String salvarCashbackTela(@RequestParam(defaultValue = "false") boolean ativo,
-            @RequestParam BigDecimal percentual, @RequestParam BigDecimal minimoCompra,
-            @RequestParam BigDecimal limitePorCompra, RedirectAttributes redirect) {
-        gravarCashback(ativo, percentual, minimoCompra, limitePorCompra, "Configuração de cashback salva.", redirect);
-        return "redirect:/admin/cashback";
+    /** As telas avulsas de Pix e Cashback saíram (2026-12-22): os endereços antigos abrem a central. */
+    @GetMapping({"/admin/pix", "/admin/cashback"})
+    public String telasAntigas(jakarta.servlet.http.HttpServletRequest request) {
+        return "redirect:/admin/comercial#" + (request.getRequestURI().endsWith("/pix") ? "pix" : "cashback");
     }
 
     // ---------------------------------------------------------------- regras compartilhadas

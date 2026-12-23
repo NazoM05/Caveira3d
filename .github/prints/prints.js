@@ -69,8 +69,8 @@ async function contexto(browser) {
       ['admin-painel', '/admin/dashboard'], ['admin-produtos', '/admin/produto/listar'], ['admin-produto-novo', '/admin/produto/cadastrar'],
       ['admin-produto-editar', '/admin/produto/editar/1'], ['admin-produto-visualizar', '/admin/produto/visualizar/25'],
       ['admin-pedidos', '/admin/pedidos'], ['admin-separacao', '/admin/separacao'], ['admin-filamentos', '/admin/filamentos'], ['admin-orcamentos', '/admin/orcamentos'],
-      ['admin-acoes', '/admin/acoes'], ['admin-comercial', '/admin/comercial'], ['admin-cashback', '/admin/cashback'],
-      ['admin-avaliacoes', '/admin/avaliacoes'], ['admin-historico', '/admin/historico'], ['admin-pix', '/admin/pix'],
+      ['admin-acoes', '/admin/acoes'], ['admin-comercial', '/admin/comercial'],
+      ['admin-avaliacoes', '/admin/avaliacoes'], ['admin-historico', '/admin/historico'],
       ['admin-usuarios', '/admin/usuarios'], ['admin-configuracoes', '/admin/configuracoes'],
       ...['400', '401', '403', '405', '413', '500'].map((c) => ['erro-' + c, '/admin/previa-erro/' + c]),
     ]) await shot(pa, nome, url);

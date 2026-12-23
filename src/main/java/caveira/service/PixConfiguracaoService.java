@@ -41,7 +41,7 @@ public class PixConfiguracaoService {
         }
     }
 
-    /** A aba /admin/pix é a única fonte de verdade para os novos QR Codes. */
+    /** A central /admin/comercial (seção Pix) é a única fonte de verdade para os novos QR Codes. */
     public PixProperties obter() { return atual; }
 
     /** Compatibilidade com chamadas antigas; não usa fallback para evitar QR com dados divergentes da aba Pix. */

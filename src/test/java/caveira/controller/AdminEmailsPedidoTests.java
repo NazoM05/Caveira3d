@@ -66,4 +66,12 @@ class AdminEmailsPedidoTests {
 				});
 		assertTrue(repo.findById(1L).isEmpty());
 	}
+
+	@Test
+	void telasAntigasDePixECashbackAbremACentral() throws Exception {
+		mvc.perform(get("/admin/pix").with(user("admin").roles("ADMIN")))
+				.andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/admin/comercial#pix"));
+		mvc.perform(get("/admin/cashback").with(user("admin").roles("ADMIN")))
+				.andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/admin/comercial#cashback"));
+	}
 }
