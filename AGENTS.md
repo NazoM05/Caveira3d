@@ -713,6 +713,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   (zero some). Testes: `ProdutoEscalaTests`, `NfePayloadBuilderTests`.
   Branch `feat/claude-admin-campos`.
 
+- 2026-12-22 — Claude (aprovado pelo Thiago na varredura de campos sem uso do admin): saíram as **telas avulsas de Pix
+  e Cashback** (`admin/pix.html`, `admin/cashback.html` e o CSS delas em `admin/comercial.css`), que repetiam os campos
+  da central "Pix, Cashback e e-mails" (`/admin/comercial`). Os endereços antigos `/admin/pix` e `/admin/cashback`
+  redirecionam para a central (`#pix`/`#cashback`); os links de Configurações › "Em outras telas" apontam para ela. Na
+  varredura não apareceu campo sem uso: textos e cores de Configurações e campos do cadastro de produto são todos usados.
+  Teste: `AdminEmailsPedidoTests`, `CsrfProtecaoTests`. Branch `feat/claude-sem-telas-pix-cashback`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
