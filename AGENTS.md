@@ -726,7 +726,7 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   salvos 38→40; ações de "Meus pedidos" sem a variante de 42px; compra do produto (primário e secundário) 54→48px com
   respiro = raio; botão do login 54→48; chamada final da home 56→52; menu e carrinho do topo 40/42/38→44 (40 no
   celular até 480px, os dois iguais). **Links da barra glass** como pílula de 40px com respiro de 16px (≈ raio − 4,
-  faixa do guia), reduzido para 10px entre 1081 e 1280px para os 6 links caberem com a busca. Arquivos: `base.css`,
+  faixa do guia) acima de 1440px, 12px até 1440px e 10px entre 1081 e 1280px, para os 6 links caberem com a busca. Arquivos: `base.css`,
   `ajustes-globais.css`, `admin/comum.css`, `admin/filamentos.css`, `paginas/{conta,detalhes,home,meus-pedidos}.css`.
   Branch `feat/claude-alturas-escala`.
 
