@@ -240,8 +240,12 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
     50%  { transform: translate(3%, -4%) rotate(5deg) scaleX(1.18); }
     100% { transform: translate(8%, 3%) rotate(-2deg) scaleX(.9); }
 }
+/* No celular o painel é baixo e o título fica em cima da luz: fitas mais fracas para manter o contraste. */
+@media (max-width: 899px) {
+    .login-degrade .login-marca::after { opacity: .45; }
+}
 @media (prefers-reduced-motion: reduce) {
-    .login-degrade .login-marca::after { animation: none; opacity: 1; }
+    .login-degrade .login-marca::after { animation: none; }
 }
 .login-degrade .login-marca-conteudo {
     position: relative; z-index: 1; width: 100%; max-width: 440px; margin: 0 auto;
