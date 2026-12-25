@@ -226,6 +226,26 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
     background-image: radial-gradient(rgba(255,255,255,.9) .6px, transparent .7px);
     background-size: 4px 4px;
 }
+/* Luz ondulando atrás do conteúdo (referência enviada pelo Thiago, 2026-12-25), nos tons do site.
+   Fica abaixo do grão (z-index -1 dentro do isolation do painel). */
+.login-degrade .login-marca::after {
+    content: ""; position: absolute; inset: -35%; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(ellipse 9% 55% at 38% 50%, rgba(255,255,255,.85), transparent 70%),
+        radial-gradient(ellipse 16% 60% at 46% 48%, color-mix(in srgb, var(--acento-ciano) 75%, #fff), transparent 72%),
+        radial-gradient(ellipse 7% 50% at 60% 52%, rgba(255,255,255,.6), transparent 70%),
+        radial-gradient(ellipse 22% 48% at 64% 50%, color-mix(in srgb, var(--primary-color) 70%, #7aa6ff), transparent 72%);
+    filter: blur(22px); mix-blend-mode: screen; opacity: .9;
+    animation: login-luz 16s ease-in-out infinite alternate;
+}
+@keyframes login-luz {
+    0%   { transform: rotate(32deg) skewX(-14deg) translateX(-8%); }
+    50%  { transform: rotate(42deg) skewX(10deg) translateX(3%); }
+    100% { transform: rotate(26deg) skewX(-6deg) translateX(9%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .login-degrade .login-marca::after { animation: none; transform: rotate(34deg); }
+}
 .login-degrade .login-marca-conteudo {
     position: relative; z-index: 1; width: 100%; max-width: 440px; margin: 0 auto;
     display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
