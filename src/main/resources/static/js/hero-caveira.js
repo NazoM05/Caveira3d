@@ -117,8 +117,11 @@
   area.addEventListener('pointerdown', aponta, { passive: true });
   function solta() { alvoForca = 0; alvoX = 0; alvoY = 0; }
   area.addEventListener('pointerleave', solta);
-  area.addEventListener('pointerup', function (ev) { if (ev.pointerType !== 'mouse') solta(); });
-  area.addEventListener('pointercancel', solta);
+  // No celular o toque é curto: o empurrão fica meio segundo antes de soltar. Ao rolar a página o navegador cancela.
+  var espTo;
+  function soltaToque(ev) { if (ev.pointerType === 'mouse') return; clearTimeout(espTo); espTo = setTimeout(solta, 500); }
+  area.addEventListener('pointerup', soltaToque);
+  area.addEventListener('pointercancel', soltaToque);
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; retomar(); }).observe(canvas);
