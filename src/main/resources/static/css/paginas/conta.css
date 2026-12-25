@@ -217,8 +217,8 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
     margin: 12px; border-radius: 24px; padding: 32px 28px;
     justify-content: flex-end; color: #fff;
     background:
-        radial-gradient(circle at 18% 0%, rgba(255,255,255,.55), transparent 42%),
-        linear-gradient(180deg, var(--acento-ciano) 0%, var(--primary-color) 34%, var(--primary-escura) 68%, #04060D 100%);
+        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--acento-ciano) 35%, transparent), transparent 55%),
+        linear-gradient(180deg, var(--primary-escura) 0%, #070B1C 60%, #04060D 100%);
 }
 /* Grão fino sobre o degradê */
 .login-degrade .login-marca::before {
@@ -226,25 +226,22 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
     background-image: radial-gradient(rgba(255,255,255,.9) .6px, transparent .7px);
     background-size: 4px 4px;
 }
-/* Luz ondulando atrás do conteúdo (referência enviada pelo Thiago, 2026-12-25), nos tons do site.
-   Fica abaixo do grão (z-index -1 dentro do isolation do painel). */
+/* Luz ondulando atrás do conteúdo (referência em vídeo do Thiago, 2026-12-25), nos tons do site:
+   duas fitas em SVG (cores = --acento-ciano #22B8F0 e --primary-color #2B5CFF, fixas porque data URI
+   não lê variáveis). Fica abaixo do grão (z-index -1 dentro do isolation do painel). */
 .login-degrade .login-marca::after {
-    content: ""; position: absolute; inset: -35%; z-index: -1; pointer-events: none;
-    background:
-        radial-gradient(ellipse 9% 55% at 38% 50%, rgba(255,255,255,.85), transparent 70%),
-        radial-gradient(ellipse 16% 60% at 46% 48%, color-mix(in srgb, var(--acento-ciano) 75%, #fff), transparent 72%),
-        radial-gradient(ellipse 7% 50% at 60% 52%, rgba(255,255,255,.6), transparent 70%),
-        radial-gradient(ellipse 22% 48% at 64% 50%, color-mix(in srgb, var(--primary-color) 70%, #7aa6ff), transparent 72%);
-    filter: blur(22px); mix-blend-mode: screen; opacity: .9;
-    animation: login-luz 16s ease-in-out infinite alternate;
+    content: ""; position: absolute; inset: -25%; z-index: -1; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%232B5CFF' stop-opacity='0'/%3E%3Cstop offset='.35' stop-color='%2322B8F0'/%3E%3Cstop offset='.55' stop-color='%23fff'/%3E%3Cstop offset='.75' stop-color='%2322B8F0'/%3E%3Cstop offset='1' stop-color='%232B5CFF' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='10'/%3E%3C/filter%3E%3Cfilter id='c' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-linecap='round'%3E%3Cpath filter='url(%23b)' stroke-width='46' opacity='.8' d='M-40 640C90 470 70 330 200 290S330 90 450-40'/%3E%3Cpath filter='url(%23c)' stroke-width='6' d='M-40 640C90 470 70 330 200 290S330 90 450-40'/%3E%3Cpath filter='url(%23b)' stroke-width='30' opacity='.7' d='M-60 420C60 360 140 400 220 330S350 160 470 140'/%3E%3Cpath filter='url(%23c)' stroke-width='4' opacity='.9' d='M-60 420C60 360 140 400 220 330S350 160 470 140'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    animation: login-luz 14s ease-in-out infinite alternate;
 }
 @keyframes login-luz {
-    0%   { transform: rotate(32deg) skewX(-14deg) translateX(-8%); }
-    50%  { transform: rotate(42deg) skewX(10deg) translateX(3%); }
-    100% { transform: rotate(26deg) skewX(-6deg) translateX(9%); }
+    0%   { transform: translate(-7%, 5%) rotate(-7deg); }
+    50%  { transform: translate(3%, -4%) rotate(5deg) scaleX(1.18); }
+    100% { transform: translate(8%, 3%) rotate(-2deg) scaleX(.9); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .login-degrade .login-marca::after { animation: none; transform: rotate(34deg); }
+    .login-degrade .login-marca::after { animation: none; }
 }
 .login-degrade .login-marca-conteudo {
     position: relative; z-index: 1; width: 100%; max-width: 440px; margin: 0 auto;
