@@ -116,7 +116,7 @@
   area.addEventListener('pointermove', aponta, { passive: true });
   area.addEventListener('pointerdown', aponta, { passive: true });
   function solta() { alvoForca = 0; alvoX = 0; alvoY = 0; }
-  area.addEventListener('pointerleave', solta);
+  area.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') solta(); }); // no toque o leave vem logo após o up
   // No celular o toque é curto: o empurrão fica meio segundo antes de soltar. Ao rolar a página o navegador cancela.
   var espTo;
   function soltaToque(ev) { if (ev.pointerType === 'mouse') return; clearTimeout(espTo); espTo = setTimeout(solta, 500); }
