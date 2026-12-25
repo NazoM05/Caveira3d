@@ -730,6 +730,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `ajustes-globais.css`, `admin/comum.css`, `admin/filamentos.css`, `paginas/{conta,detalhes,home,meus-pedidos}.css`.
   Branch `feat/claude-alturas-escala`.
 
+- 2026-12-25 — Claude (pedido do Thiago, com vídeo de referência): **luz ondulando no painel em degradê** do login e do
+  criar conta, nos tons do site: painel agora escuro (marinho → preto, brilho ciano no topo) com duas fitas de luz
+  branco/ciano/azul em SVG no `::after` de `.login-degrade .login-marca` (abaixo do grão, 14s, parada com
+  `prefers-reduced-motion`). Arquivo: `paginas/conta.css`.
+  Branch `feat/claude-login-luz`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
