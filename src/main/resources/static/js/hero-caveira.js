@@ -1,6 +1,7 @@
 // Hero da home: a caveira da marca desenhada em partículas azuis que se desmancham num redemoinho
 // e voltam a se montar (referência em vídeo do Thiago, 2026-12-25, com a caveira no lugar da orb).
 // Sem movimento: com prefers-reduced-motion ou "Reduzir animações" do menu de acessibilidade, a caveira fica montada.
+// Reage ao mouse (e ao dedo no celular): as partículas fogem do ponteiro e a caveira inclina para ele.
 // Pausa fora da tela e com a aba escondida.
 (function () {
   var canvas = document.querySelector('[data-caveira-particulas]');
@@ -13,6 +14,8 @@
 
   var pontos = [];                // [x, y, cor, atraso, giro, raio] em coordenadas 0..1 da arte
   var largura = 0, altura = 0, dpr = 1, visivel = true, quadro = 0, inicio = performance.now();
+  // Mouse/dedo: as partículas perto do ponteiro são empurradas e voltam; a caveira inclina um pouco na direção dele.
+  var mx = -9999, my = -9999, forca = 0, alvoForca = 0, incX = 0, incY = 0, alvoX = 0, alvoY = 0;
 
   var img = new Image();
   img.onload = function () {
@@ -56,7 +59,9 @@
     ctx.clearRect(0, 0, largura, altura);
     if (!pontos.length) return;
     var h = Math.min(altura * .86, largura * .86 * proporcao), w = h / proporcao;
-    var ox = (largura - w) / 2, oy = (altura - h) / 2, cx = largura / 2, cy = altura / 2;
+    forca += (alvoForca - forca) * .08; incX += (alvoX - incX) * .06; incY += (alvoY - incY) * .06;
+    var ox = (largura - w) / 2 + incX * w * .05, oy = (altura - h) / 2 + incY * h * .04, cx = largura / 2, cy = altura / 2;
+    var raio = h * .22, raio2 = raio * raio;
     var fase = semMovimento() ? 0 : ((agora - inicio) % CICLO) / CICLO;
     var respira = semMovimento() ? 0 : Math.sin((agora - inicio) / 1600) * .012;
 
@@ -82,6 +87,10 @@
         } else {
           x = cx + (x - cx) * (1 + respira); y = cy + (y - cy) * (1 + respira);
         }
+        if (forca > .01) {
+          var px = x - mx, py = y - my, d2 = px * px + py * py;
+          if (d2 < raio2 && d2 > .01) { var d = Math.sqrt(d2), e = (1 - d / raio); e = e * Math.sqrt(e) * raio * .5 * forca; x += px / d * e; y += py / d * e; }
+        }
         ctx.fillRect(x, y, tam, tam);
         if (c > 1) { ctx.globalAlpha = .07; ctx.fillRect(x - tam * 1.5, y - tam * 1.5, tam * 4, tam * 4); ctx.globalAlpha = c === 4 ? .9 : .75; } // brilho
       }
@@ -96,6 +105,20 @@
     quadro = requestAnimationFrame(loop);
   }
   function retomar() { if (!quadro && visivel && !document.hidden && !semMovimento() && pontos.length) quadro = requestAnimationFrame(loop); }
+
+  var area = canvas.closest('section') || canvas;
+  function aponta(ev) {
+    var r = canvas.getBoundingClientRect();
+    mx = ev.clientX - r.left; my = ev.clientY - r.top; alvoForca = 1;
+    alvoX = Math.max(-1, Math.min(1, (mx - r.width / 2) / (r.width / 2)));
+    alvoY = Math.max(-1, Math.min(1, (my - r.height / 2) / (r.height / 2)));
+  }
+  area.addEventListener('pointermove', aponta, { passive: true });
+  area.addEventListener('pointerdown', aponta, { passive: true });
+  function solta() { alvoForca = 0; alvoX = 0; alvoY = 0; }
+  area.addEventListener('pointerleave', solta);
+  area.addEventListener('pointerup', function (ev) { if (ev.pointerType !== 'mouse') solta(); });
+  area.addEventListener('pointercancel', solta);
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; retomar(); }).observe(canvas);

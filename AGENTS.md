@@ -746,6 +746,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   item do checklist fechado). A mão do vídeo não entrou (seria foto de terceiro). Arquivos: `berzerk.html`,
   `paginas/home.css`, `js/hero-caveira.js`. Teste: `ConfiguracoesCampanhasTelaTests`. Branch `feat/claude-hero-caveira`.
 
+- 2026-12-25 — Claude (pedido do Thiago): a **caveira do hero reage ao mouse** (e ao dedo no celular): as partículas
+  perto do ponteiro são empurradas com queda suave e voltam quando ele sai, e a caveira inclina um pouco na direção dele
+  (`js/hero-caveira.js`, `v=2`; sem efeito com movimento reduzido). Junto: as **fitas de luz do login/criar conta mais
+  desfocadas** ("linhas muito bem definidas"): desfoque do miolo 1,6→5 e do brilho 10→18 no SVG de `paginas/conta.css`.
+  Branch `feat/claude-hero-mouse-luz-suave`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
