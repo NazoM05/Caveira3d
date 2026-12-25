@@ -428,3 +428,4 @@ Use o template de relatório do docs/COORDENACAO-IAS.md.
 - 2026-12-25 — Luz ondulando no painel do login/criar conta (Claude, branch `feat/claude-login-luz`): ✅ CI e prints 1440/390 ok.
 - 2026-12-25 — Hero da home com a caveira em partículas (Claude, branch `feat/claude-hero-caveira`): ✅ CI e prints 1440/390 ok.
 - 2026-12-25 — Caveira do hero reagindo ao mouse + luz do login mais desfocada (Claude, branch `feat/claude-hero-mouse-luz-suave`): ✅ CI ok; toque testado em emulação.
+- 2026-12-25 — Caveira do hero parada, só reage ao mouse/dedo (Claude, branch `feat/claude-hero-so-mouse`): 🟡 validação pendente (CI).

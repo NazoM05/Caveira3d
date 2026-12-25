@@ -740,7 +740,7 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   **hero da home com a caveira em partículas**. Fundo escuro, título "Suas ideias em 3D" (Anton, "em 3D" no degradê),
   slogan (`geral.slogan`), botão "Ver produtos" (#catalogo) e link "Pedir orçamento"; à direita um `<canvas>`
   (`js/hero-caveira.js`) amostra `brand/caveira-marca.png` em ~5.200 partículas (2.600 no celular) azul → ciano →
-  branco que a cada 11 s se desmancham num redemoinho e voltam a se montar. Pausa fora da tela e com a aba escondida;
+  branco que a cada 11 s se desmancham num redemoinho e voltam a se montar (redemoinho retirado depois, ver 2026-12-25 "somente reagir ao mouse"). Pausa fora da tela e com a aba escondida;
   com movimento reduzido (sistema ou Preferências) a caveira fica montada. Até 900px a caveira vai para cima e o texto
   centraliza embaixo. Saíram as imagens `hero-suas-ideias-3d.svg`/`-mobile.webp` (direito de uso nunca confirmado;
   item do checklist fechado). A mão do vídeo não entrou (seria foto de terceiro). Arquivos: `berzerk.html`,
@@ -751,6 +751,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   (`js/hero-caveira.js`, `v=2`; sem efeito com movimento reduzido). Junto: as **fitas de luz do login/criar conta mais
   desfocadas** ("linhas muito bem definidas"): desfoque do miolo 1,6→5 e do brilho 10→18 no SVG de `paginas/conta.css`.
   Branch `feat/claude-hero-mouse-luz-suave`.
+
+- 2026-12-25 — Claude (pedido do Thiago: "somente reagir ao mouse, sem aquela animação do granulado explodindo"): a
+  caveira do hero ficou **parada**; saiu o redemoinho automático de 11 s (e a respiração). Só o mouse/dedo mexe as
+  partículas, e o canvas para de redesenhar quando ninguém está mexendo (poupa bateria). `js/hero-caveira.js` `v=5`.
+  Branch `feat/claude-hero-so-mouse`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
