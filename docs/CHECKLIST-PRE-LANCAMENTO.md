@@ -123,19 +123,8 @@
   substituir por vídeo próprio da loja (tirando o crédito junto); sem vídeo
   próprio, remover o vídeo e deixar só a foto da fachada.
   Quem fornece: **cliente/loja** (vídeo), Thiago (autorização).
-- [ ] **Imagem do hero da home ("SUAS IDEIAS EM 3D") é referência de terceiro**
-  — imagem azul de impressora imprimindo as letras "3D" enviada pelo Thiago
-  em 2026-12-21 (prévia aprovada por ele), recortada sem a barra/HUD da
-  referência ("3D STUDIO") e otimizada. Onde:
-  `static/img/hero-suas-ideias-3d.svg` (JPEG embutido em base64, porque o
-  conector do GitHub das IAs só empurra texto) e `templates/berzerk.html`
-  (`.hero-glass`). No celular (até 680px) entra a versão 4:3 enviada pelo Thiago em
-  2026-12-22, `static/img/hero-suas-ideias-3d-mobile.webp` (mesma arte). Origem/direito de uso
-  **não confirmados** para as duas.
-  Antes do lançamento: confirmar a origem e o direito de uso comercial ou
-  substituir por arte própria da loja (foto/arte gerada para a Caveira 3D,
-  em arquivo binário normal .jpg/.webp). Sem direito confirmado, não subir
-  o site final com essa imagem.
+- [x] **Imagem do hero da home ("SUAS IDEIAS EM 3D")** — saiu em 2026-12-25: o hero agora é a caveira da
+  marca em partículas (`js/hero-caveira.js`), sem imagem de terceiro. Os arquivos foram apagados do repositório.
   Quem fornece: **Thiago** (origem/autorização ou arte substituta).
 
 ## 4. Condições comerciais de teste
