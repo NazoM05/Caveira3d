@@ -60,7 +60,7 @@ class ConfiguracoesCampanhasTelaTests {
 		// As campanhas continuam no admin/coleções; o carrossel não aparece na home.
 		mvc.perform(get("/home")).andExpect(status().isOk())
 				.andExpect(content().string(containsString("barra-glass")))
-				.andExpect(content().string(containsString("hero-suas-ideias-3d.svg")))
+				.andExpect(content().string(containsString("data-caveira-particulas")))
 				.andExpect(content().string(containsString("Buscar impressoras, filamentos")))
 				.andExpect(content().string(containsString("faixa-confianca")))
 				.andExpect(content().string(org.hamcrest.Matchers.not(containsString("data-hero"))))

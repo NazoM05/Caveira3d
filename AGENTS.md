@@ -736,6 +736,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `prefers-reduced-motion`). Arquivo: `paginas/conta.css`.
   Branch `feat/claude-login-luz`.
 
+- 2026-12-25 — Claude (pedido do Thiago, com vídeo de referência de uma orb de partículas, "em vez da orb, a caveira"):
+  **hero da home com a caveira em partículas**. Fundo escuro, título "Suas ideias em 3D" (Anton, "em 3D" no degradê),
+  slogan (`geral.slogan`), botão "Ver produtos" (#catalogo) e link "Pedir orçamento"; à direita um `<canvas>`
+  (`js/hero-caveira.js`) amostra `brand/caveira-marca.png` em ~5.200 partículas (2.600 no celular) azul → ciano →
+  branco que a cada 11 s se desmancham num redemoinho e voltam a se montar. Pausa fora da tela e com a aba escondida;
+  com movimento reduzido (sistema ou Preferências) a caveira fica montada. Até 900px a caveira vai para cima e o texto
+  centraliza embaixo. Saíram as imagens `hero-suas-ideias-3d.svg`/`-mobile.webp` (direito de uso nunca confirmado;
+  item do checklist fechado). A mão do vídeo não entrou (seria foto de terceiro). Arquivos: `berzerk.html`,
+  `paginas/home.css`, `js/hero-caveira.js`. Teste: `ConfiguracoesCampanhasTelaTests`. Branch `feat/claude-hero-caveira`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

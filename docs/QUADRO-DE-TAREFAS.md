@@ -426,3 +426,4 @@ Use o template de relatório do docs/COORDENACAO-IAS.md.
 
 - 2026-12-21 — Organização mobile da home + equilíbrio em telas largas (Muse, branch `feat/muse-mobile-organizado`): 🟡 validação pendente (CI e prints 390px/1920px claro/escuro).
 - 2026-12-25 — Luz ondulando no painel do login/criar conta (Claude, branch `feat/claude-login-luz`): ✅ CI e prints 1440/390 ok.
+- 2026-12-25 — Hero da home com a caveira em partículas (Claude, branch `feat/claude-hero-caveira`): ✅ CI e prints 1440/390 ok.

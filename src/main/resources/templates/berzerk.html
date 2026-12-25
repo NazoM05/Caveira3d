@@ -54,19 +54,23 @@
         <a class="barra-glass-cta" th:href="@{/orcamento}">Pedir orçamento <span aria-hidden="true">→</span></a>
     </header>
 
-    <!-- Hero da home no lugar dos banners de campanha (pedido do Thiago: "remova os banners").
-         As campanhas continuam cadastráveis em Admin > Configurações > Campanhas e coleções e as
-         páginas de coleção seguem no ar; só o carrossel de banners não aparece mais na home.
-         Imagem enviada pelo Thiago, recortada sem a barra da referência; origem/direito de uso
-         a confirmar ou substituir por arte própria antes do lançamento (checklist). -->
-    <section class="hero-glass" th:if="${homeHero}" aria-label="Caveira 3D — suas ideias em 3D">
-        <h1 class="hero-glass-titulo-oculto">Caveira 3D — Suas ideias em 3D</h1>
-        <picture>
-            <source media="(max-width: 680px)" th:srcset="@{/img/hero-suas-ideias-3d-mobile.webp(v=1)}" width="1152" height="864">
-            <img class="hero-glass-img" th:src="@{/img/hero-suas-ideias-3d.svg(v=1)}" width="1120" height="546"
-                 fetchpriority="high" decoding="async"
-                 alt="Impressora 3D imprimindo as letras 3D em azul brilhante, com o texto Suas ideias em 3D">
-        </picture>
+    <!-- Hero da home (pedido do Thiago, 2026-12-25, com vídeo de referência de uma orb de partículas):
+         a caveira da marca em partículas azuis que se desmancham e voltam (js/hero-caveira.js). As campanhas
+         continuam cadastráveis em Admin > Configurações > Campanhas e coleções; o carrossel não aparece na home. -->
+    <section class="hero-glass" th:if="${homeHero}" aria-labelledby="hero-titulo">
+        <div class="hero-caveira">
+            <div class="hero-caveira-texto">
+                <h1 class="hero-caveira-titulo" id="hero-titulo">Suas ideias <span>em 3D</span></h1>
+                <p class="hero-caveira-sub" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
+                <div class="hero-caveira-acoes">
+                    <a class="hero-caveira-btn" href="#catalogo">Ver produtos</a>
+                    <a class="hero-caveira-link" th:href="@{/orcamento}">Pedir orçamento</a>
+                </div>
+            </div>
+            <div class="hero-caveira-arte">
+                <canvas class="hero-caveira-canvas" data-caveira-particulas th:attr="data-src=@{/brand/caveira-marca.png}" aria-hidden="true"></canvas>
+            </div>
+        </div>
         <div class="hero-glass-sombra" aria-hidden="true"></div>
         <!-- Avisos da loja (frete, parcelas...) em pílula de vidro sobre o hero -->
         <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
@@ -185,6 +189,7 @@
     <div class="overlay" id="overlay"></div>
 
     <script th:src="@{/jshome.js(v=19)}"></script>
+    <script th:if="${homeHero}" th:src="@{/js/hero-caveira.js(v=1)}" defer></script>
 
 </body>
 </html>
