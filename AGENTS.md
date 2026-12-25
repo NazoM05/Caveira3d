@@ -752,6 +752,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   desfocadas** ("linhas muito bem definidas"): desfoque do miolo 1,6→5 e do brilho 10→18 no SVG de `paginas/conta.css`.
   Branch `feat/claude-hero-mouse-luz-suave`.
 
+- 2026-12-25 — Claude (pedido do Thiago: "somente reagir ao mouse, sem aquela animação do granulado explodindo"): a
+  caveira do hero fica parada e só se mexe com o mouse/dedo; saíram o redemoinho automático de 11 s e a respiração.
+  Sem ponteiro e já assentada, o canvas para de redesenhar (economiza bateria). `js/hero-caveira.js` `v=5`.
+  Branch `feat/claude-hero-sem-explosao`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
