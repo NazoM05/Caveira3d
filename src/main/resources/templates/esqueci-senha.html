@@ -9,15 +9,15 @@
     <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
 </head>
 <body class="pg-login">
-    <main class="login">
+    <main class="login login-degrade">
         <section class="login-marca">
-            <img class="login-marca-fundo" th:src="${site.logoPersonalizada} ? @{'/logo-site/' + ${site.logoArquivo}} : @{/brand/logo-caveira-branca-hd.png}" alt="" aria-hidden="true">
-            <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}"></a>
-            <h1 class="login-titulo">Recupere<br> sua conta</h1>
+            <div class="login-marca-conteudo">
+                <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}"></a>
+            </div>
         </section>
         <section class="login-area">
             <form class="login-form" th:action="@{/esqueci-senha}" method="post">
-                <h2>Esqueci minha senha</h2>
+                <h1 class="login-titulo">Esqueci minha senha</h1>
                 <p class="login-info">Informe o e-mail cadastrado. Enviaremos um código de verificação para redefinir sua senha.</p>
                 <p class="login-erro" th:if="${erro}" th:text="${erro}" role="alert"></p>
                 <label for="email">E-mail</label>
