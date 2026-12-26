@@ -772,6 +772,14 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Não usamos "quem comprou também levou": a lista vem da categoria (`ProdutoService`), não de compras reais.
   Teste: `MelhoriasCatalogoTests`. Branch `feat/claude-titulo-sugestoes`.
 
+- 2026-12-25 — Claude (pedido do Thiago: "elementos do login e criar conta mal distribuídos"): o painel em degradê
+  ficou só com a logo, no canto de cima (centro no celular, faixa de 112px), e o título ("Acesse sua conta", "Crie sua
+  conta") foi para o topo do formulário, alinhado à esquerda com os campos: uma coluna de leitura só, sem o título solto
+  no pé do painel. **Esqueci e redefinir senha** passaram ao mesmo visual (antes tinham título escuro em fundo escuro e
+  rótulos invisíveis) e perderam a logo HD de 1,8 MB que servia só de fundo (arquivo removido). Chaves
+  `pg.login.painel`/`pg.criarConta.painel` agora "Título acima do formulário". Prints 1440/390 conferidos.
+  Branch `feat/claude-login-distribuicao`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
