@@ -757,6 +757,16 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Sem ponteiro e já assentada, o canvas para de redesenhar (economiza bateria). `js/hero-caveira.js` `v=5`.
   Branch `feat/claude-hero-sem-explosao`.
 
+- 2026-12-25 — Muse (pedido do Thiago, prévia aprovada das ideias Originkit/Profitize, "menos a do
+  'venha nos visitar' mantenha como está hoje"): home ganha botão glass com luz que segue o cursor no
+  "Pedir orçamento" (barra e hero; off em touch/movimento reduzido; nunca em botão de compra), marcas
+  à venda em marquee reto lento (pausa no hover), processo numerado do orçamento em 5 passos antes da
+  chamada final (sem prazo prometido), segunda foto do card em ~300ms no hover, reveal por linha dos
+  títulos de seção e selo editorial numerado (01, 02...) nas impressoras em destaque. Seção "Venha nos
+  visitar" NÃO foi tocada. Conceitos recriados com código próprio, sem importar Originkit/Profitize.
+  Arquivos: `berzerk.html`, `css/paginas/home.css`, `css/base.css`, `jshome.js` (v=20), `fragments/css.html`
+  (`v=20261225-ideias-home`). Status: 🟡 implementado, validação pendente (CI/prints). Branch `feat/muse-ideias-home`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
