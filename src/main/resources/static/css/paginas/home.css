@@ -905,9 +905,9 @@
 @media (max-width: 900px) { .processo-passos { grid-template-columns: repeat(2, 1fr); } }
 /* Timeline (js/processo-orcamento.js põe .tl-ativa): bolinhas numeradas ligadas por linha; só o cartão do passo aberto. */
 .tl-linha, .tl-nav, .processo-passos .passo-n { display: none; }
-.processo-tl.tl-ativa .tl-linha { position: relative; display: flex; justify-content: space-between; margin: 0 0 24px; }
+.processo-tl.tl-ativa .tl-linha { position: relative; display: flex; justify-content: space-between; margin: 0 0 24px; padding: 10px 8px; } /* respiro para o brilho da bolinha aberta */
 .processo-tl.tl-ativa .tl-linha::before, .tl-progresso {
-    content: ""; position: absolute; left: 28px; right: 28px; top: 50%; height: 4px; margin-top: -2px;
+    content: ""; position: absolute; left: 36px; right: 36px; top: 50%; height: 4px; margin-top: -2px;
     border-radius: 2px; background: var(--line);
 }
 .tl-progresso { right: auto; width: 0; background: var(--acento-gradiente); transition: width .45s cubic-bezier(.2,.8,.2,1); }
@@ -945,7 +945,7 @@
 .tl-nav button:disabled { opacity: .35; cursor: default; }
 .tl-nav .tl-prox { border-color: var(--primary-color); background: var(--primary-color); color: #fff; }
 @media (max-width: 520px) {
-    .processo-tl.tl-ativa .tl-linha::before, .tl-progresso { left: 22px; right: 22px; }
+    .processo-tl.tl-ativa .tl-linha::before, .tl-progresso { left: 30px; right: 30px; }
     .tl-progresso { right: auto; }
     .tl-linha button { width: 44px; height: 44px; font-size: 20px; }
 }
