@@ -310,6 +310,10 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
 }
 @media (max-width: 899px) {
     .login-degrade .login-marca { margin: 10px 10px 0; padding: 20px; border-radius: 20px; min-height: 112px; justify-content: center; }
+    /* Telas curtas (login, esqueci/redefinir senha): ocupam a altura do celular e o painel com a luz cresce, para o
+       rodapé não aparecer no meio da tela (ajustes-globais zera o min-height do .login no celular). */
+    .pg-login .login.login-degrade { min-height: 100svh; }
+    .pg-login .login-degrade .login-marca { height: 38svh; min-height: 260px; max-height: 340px; }
     .login-degrade .login-marca-conteudo { align-items: center; }
     .login-degrade .login-form .login-titulo { font-size: clamp(26px, 7vw, 32px); margin-bottom: 22px; }
     /* 32px nas laterais: a aba Preferências na borda direita não cobre os campos */

@@ -903,4 +903,54 @@
 .processo-passos strong { display: block; margin-bottom: 6px; font: 800 15px var(--font-body); color: var(--ink); }
 .processo-passos span { font: 500 13.5px/1.5 var(--font-body); color: var(--muted); }
 @media (max-width: 900px) { .processo-passos { grid-template-columns: repeat(2, 1fr); } }
+/* Timeline (js/processo-orcamento.js põe .tl-ativa): bolinhas numeradas ligadas por linha; só o cartão do passo aberto. */
+.tl-linha, .tl-nav, .processo-passos .passo-n { display: none; }
+.processo-tl.tl-ativa .tl-linha { position: relative; display: flex; justify-content: space-between; margin: 0 0 24px; padding: 10px 8px; } /* respiro para o brilho da bolinha aberta */
+.processo-tl.tl-ativa .tl-linha::before, .tl-progresso {
+    content: ""; position: absolute; left: 36px; right: 36px; top: 50%; height: 4px; margin-top: -2px;
+    border-radius: 2px; background: var(--line);
+}
+.tl-progresso { right: auto; width: 0; background: var(--acento-gradiente); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+.tl-linha button {
+    position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px;
+    border: 2px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted);
+    font: 400 24px/1 var(--font-display); cursor: pointer;
+    transition: background .3s, border-color .3s, color .3s, transform .3s, box-shadow .3s;
+}
+.tl-linha button:hover { border-color: var(--primary-color); color: var(--primary-color); }
+.tl-linha button.feito { border-color: var(--primary-color); background: var(--soft); color: var(--primary-color); }
+/* Selecionado: degradê diagonal uniforme e brilho em volta (pedido do Thiago: "mais destacado e uniforme") */
+.tl-linha button[aria-selected="true"] {
+    border-color: transparent; color: #fff; transform: scale(1.14);
+    background: linear-gradient(135deg, var(--primary-color) 0%, color-mix(in srgb, var(--primary-color) 50%, var(--acento-ciano)) 55%, var(--acento-ciano) 100%);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--acento-ciano) 22%, transparent), 0 10px 24px color-mix(in srgb, var(--primary-color) 40%, transparent);
+}
+.tl-linha button:focus-visible, .tl-nav button:focus-visible { outline: 3px solid var(--acento-ciano); outline-offset: 3px; }
+.processo-tl.tl-ativa .processo-passos { display: block; }
+.processo-tl.tl-ativa .processo-passos li { display: none; min-height: 132px; padding: 24px 22px; }
+.processo-tl.tl-ativa .processo-passos li.ativo { display: block; animation: passo-entra .4s cubic-bezier(.2,.8,.2,1); }
+.processo-tl.tl-ativa .processo-passos li::before { content: none; }
+.processo-tl.tl-ativa .processo-passos .passo-n {
+    display: block; margin-bottom: 6px; color: var(--primary-color);
+    font: 700 12px var(--font-body); font-style: normal; letter-spacing: .12em; text-transform: uppercase;
+}
+.processo-tl.tl-ativa .processo-passos strong { font-size: 18px; }
+.processo-tl.tl-ativa .processo-passos span { font-size: 15px; }
+@keyframes passo-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.processo-tl.tl-ativa .tl-nav { display: flex; justify-content: space-between; margin-top: 16px; }
+.tl-nav button {
+    min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 22px;
+    background: #fff; color: var(--ink); font: 700 14px var(--font-body); cursor: pointer;
+}
+.tl-nav button:disabled { opacity: .35; cursor: default; }
+.tl-nav .tl-prox { border-color: var(--primary-color); background: var(--primary-color); color: #fff; }
+@media (max-width: 520px) {
+    .processo-tl.tl-ativa .tl-linha::before, .tl-progresso { left: 30px; right: 30px; }
+    .tl-progresso { right: auto; }
+    .tl-linha button { width: 44px; height: 44px; font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tl-progresso, .tl-linha button { transition: none; }
+    .processo-tl.tl-ativa .processo-passos li.ativo { animation: none; }
+}
 @media (max-width: 520px) { .processo-passos { grid-template-columns: 1fr; } .processo-orcamento { margin-top: 48px; } }

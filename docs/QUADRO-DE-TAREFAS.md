@@ -433,3 +433,4 @@ Use o template de relatório do docs/COORDENACAO-IAS.md.
 - 2026-12-25 — Título "Você também pode gostar" nas sugestões do produto (Claude, branch `feat/claude-titulo-sugestoes`): ✅ após CI.
 - 2026-12-25 — Login/criar conta/esqueci/redefinir senha redistribuídos (Claude, branch `feat/claude-login-distribuicao`): ✅ CI e prints.
 - 2026-12-25 — Otimização: webp das fotos e cache de CSS/JS (Claude, branch `feat/claude-otimiza-imagens`): ✅ após CI.
+- 2026-12-26 — Timeline do orçamento na home + login ocupando a tela no celular (Claude, branch `feat/claude-timeline-orcamento-login`): ✅ após CI e prints.
