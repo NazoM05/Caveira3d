@@ -181,13 +181,28 @@
              th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
         <div class="container-produtos">
             <h2 class="secao-titulo" id="processoTitulo">Como funciona o orçamento</h2>
-            <ol class="processo-passos">
-                <li><strong>Envie o arquivo</strong><span>Manda o modelo ou a ideia pelo formulário de orçamento.</span></li>
-                <li><strong>Analisamos e orçamos</strong><span>A gente avalia material, tamanho e acabamento.</span></li>
-                <li><strong>Você aprova</strong><span>Só imprimimos depois do teu OK no valor.</span></li>
-                <li><strong>Imprimimos</strong><span>Sua peça sai da nossa farm em Gravataí.</span></li>
-                <li><strong>Retire na loja</strong><span>Ou combine a entrega pelo WhatsApp.</span></li>
-            </ol>
+            <!-- Timeline (pedido do Thiago, 2026-12-25): js/processo-orcamento.js liga as bolinhas; sem JS fica a lista. -->
+            <div class="processo-tl" data-processo-tl>
+                <div class="tl-linha" role="tablist" aria-label="Passos do orçamento">
+                    <span class="tl-progresso" aria-hidden="true"></span>
+                    <button type="button" role="tab" id="passo-tab-1" aria-controls="passo-1" aria-label="Passo 1: Envie o arquivo">1</button>
+                    <button type="button" role="tab" id="passo-tab-2" aria-controls="passo-2" aria-label="Passo 2: Analisamos e orçamos">2</button>
+                    <button type="button" role="tab" id="passo-tab-3" aria-controls="passo-3" aria-label="Passo 3: Você aprova">3</button>
+                    <button type="button" role="tab" id="passo-tab-4" aria-controls="passo-4" aria-label="Passo 4: Imprimimos">4</button>
+                    <button type="button" role="tab" id="passo-tab-5" aria-controls="passo-5" aria-label="Passo 5: Retire na loja">5</button>
+                </div>
+                <ol class="processo-passos">
+                    <li id="passo-1" role="tabpanel" aria-labelledby="passo-tab-1"><em class="passo-n">Passo 1 de 5</em><strong>Envie o arquivo</strong><span>Manda o modelo ou a ideia pelo formulário de orçamento.</span></li>
+                    <li id="passo-2" role="tabpanel" aria-labelledby="passo-tab-2"><em class="passo-n">Passo 2 de 5</em><strong>Analisamos e orçamos</strong><span>A gente avalia material, tamanho e acabamento.</span></li>
+                    <li id="passo-3" role="tabpanel" aria-labelledby="passo-tab-3"><em class="passo-n">Passo 3 de 5</em><strong>Você aprova</strong><span>Só imprimimos depois do teu OK no valor.</span></li>
+                    <li id="passo-4" role="tabpanel" aria-labelledby="passo-tab-4"><em class="passo-n">Passo 4 de 5</em><strong>Imprimimos</strong><span>Sua peça sai da nossa farm em Gravataí.</span></li>
+                    <li id="passo-5" role="tabpanel" aria-labelledby="passo-tab-5"><em class="passo-n">Passo 5 de 5</em><strong>Retire na loja</strong><span>Ou combine a entrega pelo WhatsApp.</span></li>
+                </ol>
+                <div class="tl-nav">
+                    <button type="button" class="tl-ant">Anterior</button>
+                    <button type="button" class="tl-prox">Próximo</button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -213,6 +228,7 @@
 
     <script th:src="@{/jshome.js(v=20)}"></script>
     <script th:if="${homeHero}" th:src="@{/js/hero-caveira.js(v=6)}" defer></script>
+    <script th:src="@{/js/processo-orcamento.js(v=1)}" defer></script>
 
 </body>
 </html>

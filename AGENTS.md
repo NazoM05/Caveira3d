@@ -786,6 +786,15 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   `?v=`) com cache de 30 dias e `/brand/**` de 7 dias (`ImagensWebConfig`; antes não mandavam Cache-Control).
   Teste: `ImagensWebpTests`. Branch `feat/claude-otimiza-imagens`.
 
+- 2026-12-26 — Claude (prévia aprovada pelo Thiago): **"Como funciona o orçamento" virou timeline** na home: 5 bolinhas
+  numeradas ligadas por uma linha; clicar abre o cartão do passo, as anteriores ficam marcadas e a linha em degradê
+  avança até a aberta; selecionada com degradê diagonal uniforme e brilho (pedido dele); "Anterior/Próximo" e setas do
+  teclado (padrão de abas, `role=tab`). Sem JS a lista dos 5 passos aparece como antes. `js/processo-orcamento.js`,
+  `paginas/home.css`, `berzerk.html`. Junto: **login no celular** ocupa a altura da tela (o `ajustes-globais` zerava o
+  `min-height`) com o painel da luz mais alto (38svh, 260–340px), para o rodapé não aparecer no meio da tela; vale
+  também para esqueci/redefinir senha (mesma classe `pg-login`). Criar conta sem mudança. Branch
+  `feat/claude-timeline-orcamento-login`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
