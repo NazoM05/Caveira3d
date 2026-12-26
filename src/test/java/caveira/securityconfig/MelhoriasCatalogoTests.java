@@ -80,7 +80,7 @@ class MelhoriasCatalogoTests {
 				"busto pede estátua primeiro");
 		org.junit.jupiter.api.Assertions.assertTrue(sugestoes.stream().noneMatch(p -> p.getId().equals(organizador.getId())));
 		mvc.perform(get("/detalhes/" + organizador.getId())).andExpect(status().isOk())
-				.andExpect(content().string(containsString("Combina com")))
+				.andExpect(content().string(containsString("Você também pode gostar")))
 				// as outras cores da mesma peça aparecem como bolinhas que levam à página de cada cor
 				.andExpect(content().string(containsString("class=\"detalhes-cores\"")))
 				.andExpect(content().string(containsString("title=\"Dourado\"")));
