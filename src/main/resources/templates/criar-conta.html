@@ -22,13 +22,13 @@
         <section class="login-marca">
             <div class="login-marca-conteudo">
                 <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}"></a>
-                <h1 class="login-titulo" th:text="${txt['pg.criarConta.painel']}">Crie sua conta</h1>
             </div>
         </section>
 
         <!-- Formulário -->
         <section class="login-area">
             <form class="login-form" th:action="@{/criar-conta}" method="post">
+                <h1 class="login-titulo" th:text="${txt['pg.criarConta.painel']}">Crie sua conta</h1>
 
                 <p class="login-erro" th:if="${!erros.isEmpty()}" role="alert">Confira os campos destacados abaixo.</p>
 

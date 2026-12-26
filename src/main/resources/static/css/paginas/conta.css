@@ -215,7 +215,7 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
 .login-degrade .login-marca {
     position: relative; overflow: hidden; isolation: isolate;
     margin: 12px; border-radius: 24px; padding: 32px 28px;
-    justify-content: flex-end; color: #fff;
+    justify-content: flex-start; color: #fff;
     background:
         radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--acento-ciano) 35%, transparent), transparent 55%),
         linear-gradient(180deg, var(--primary-escura) 0%, #070B1C 60%, #04060D 100%);
@@ -240,23 +240,24 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
     50%  { transform: translate(3%, -4%) rotate(5deg) scaleX(1.18); }
     100% { transform: translate(8%, 3%) rotate(-2deg) scaleX(.9); }
 }
-/* No celular o painel é baixo e o título fica em cima da luz: fitas mais fracas para manter o contraste. */
-@media (max-width: 899px) {
-    .login-degrade .login-marca::after { opacity: .45; }
-}
 @media (prefers-reduced-motion: reduce) {
     .login-degrade .login-marca::after { animation: none; }
 }
 .login-degrade .login-marca-conteudo {
-    position: relative; z-index: 1; width: 100%; max-width: 440px; margin: 0 auto;
-    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+    position: relative; z-index: 1; width: 100%;
+    display: flex; flex-direction: column; align-items: flex-start;
 }
-.login-degrade .login-logo { align-self: center; min-height: 44px; display: grid; place-items: center; }
+/* Distribuição (2026-12-25): o painel fica só com a logo, no canto de cima; o título vai para o topo do
+   formulário, alinhado à esquerda com os campos, para a leitura seguir uma coluna só. */
+.login-degrade .login-logo { min-height: 44px; display: grid; place-items: center; }
 .login-degrade .login-logo img { height: 40px; }
-.login-degrade .login-titulo {
-    font: 600 clamp(34px, 4.6vw, 52px)/1.08 var(--font-body);
+.login-degrade .login-form .login-titulo {
+    margin: 0 0 28px; color: #fff; white-space: normal;
+    font: 700 clamp(30px, 2.6vw, 40px)/1.1 var(--font-body);
     letter-spacing: -.02em; text-transform: none; text-wrap: balance;
 }
+.login-degrade .login-form .login-titulo + .login-info { margin-top: -12px; }
+.login-degrade .login-voltar { align-self: center; margin-top: 8px; font: 600 14px var(--font-body); letter-spacing: 0; text-transform: none; }
 .login-degrade .login-area { padding: 40px 24px 56px; }
 .login-degrade .login-form { max-width: 420px; }
 .login-degrade .login-form label { color: #fff; }
@@ -308,8 +309,9 @@ body.pg-login, body.pg-criarConta { background: #04060D; }
     .login-degrade .login-area { padding: 48px 40px; }
 }
 @media (max-width: 899px) {
-    .login-degrade .login-marca { margin: 10px 10px 0; padding: 26px 20px; border-radius: 20px; }
-    .login-degrade .login-titulo { font-size: clamp(28px, 8vw, 36px); }
+    .login-degrade .login-marca { margin: 10px 10px 0; padding: 20px; border-radius: 20px; min-height: 112px; justify-content: center; }
+    .login-degrade .login-marca-conteudo { align-items: center; }
+    .login-degrade .login-form .login-titulo { font-size: clamp(26px, 7vw, 32px); margin-bottom: 22px; }
     /* 32px nas laterais: a aba Preferências na borda direita não cobre os campos */
     .login-degrade .login-area { padding: 30px 32px 44px; }
 }

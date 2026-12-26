@@ -22,13 +22,13 @@
         <section class="login-marca">
             <div class="login-marca-conteudo">
                 <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}"></a>
-                <h1 class="login-titulo" th:text="${txt['pg.login.painel']}">Acesse sua conta</h1>
             </div>
         </section>
 
         <!-- Formulário -->
         <section class="login-area">
             <form class="login-form" th:action="@{/perform_login}" method="post" aria-label="Formulário de acesso à conta">
+                <h1 class="login-titulo" th:text="${txt['pg.login.painel']}">Acesse sua conta</h1>
 
                 <p class="login-erro" th:if="${param.error}" role="alert" th:text="${txt['pg.login.erro']}">E-mail ou senha incorretos.</p>
                 <p class="login-info" th:if="${param.logout}">Você saiu da sua conta.</p>
