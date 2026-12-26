@@ -35,6 +35,21 @@ class ImagensWebpTests {
 	}
 
 	@Test
+	void fotoDeProdutoTemVersaoWebp() throws Exception {
+		mvc.perform(get("/img/cavaleiro-runico-cinza.jpg").header("Accept", "image/webp,*/*"))
+				.andExpect(status().isOk())
+				.andExpect(header().string("Content-Type", "image/webp"));
+	}
+
+	@Test
+	void cssEJsVersionadosFicamEmCache() throws Exception {
+		mvc.perform(get("/css/base.css")).andExpect(status().isOk())
+				.andExpect(header().string("Cache-Control", containsString("max-age=2592000")));
+		mvc.perform(get("/js/hero-caveira.js")).andExpect(status().isOk())
+				.andExpect(header().string("Cache-Control", containsString("max-age=2592000")));
+	}
+
+	@Test
 	void imagemSemWebpContinuaFuncionando() throws Exception {
 		mvc.perform(get("/img/faixa-pecas-3d.jpg").header("Accept", "image/webp"))
 				.andExpect(status().isOk());

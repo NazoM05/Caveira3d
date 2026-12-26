@@ -432,3 +432,4 @@ Use o template de relatório do docs/COORDENACAO-IAS.md.
 - 2026-12-25 — Caveira do hero só reage ao mouse, sem explosão automática (Claude, branch `feat/claude-hero-sem-explosao`): ✅ CI ok.
 - 2026-12-25 — Título "Você também pode gostar" nas sugestões do produto (Claude, branch `feat/claude-titulo-sugestoes`): ✅ após CI.
 - 2026-12-25 — Login/criar conta/esqueci/redefinir senha redistribuídos (Claude, branch `feat/claude-login-distribuicao`): ✅ CI e prints.
+- 2026-12-25 — Otimização: webp das fotos e cache de CSS/JS (Claude, branch `feat/claude-otimiza-imagens`): ✅ após CI.

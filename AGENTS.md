@@ -779,6 +779,12 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   rótulos invisíveis) e perderam a logo HD de 1,8 MB que servia só de fundo (arquivo removido). Chaves
   `pg.login.painel`/`pg.criarConta.painel` agora "Título acima do formulário". Prints 1440/390 conferidos.
   Branch `feat/claude-login-distribuicao`.
+- 2026-12-25 — Claude (pedido do Thiago: "talvez o site possa ser otimizado"): **imagens e cache**. Versão .webp ao
+  lado das 43 fotos de produto e do poster do vídeo (3,4 MB → 1,4 MB; o `WebpResourceResolver` já entrega a .webp na
+  mesma URL para quem aceita). A caveira do hero e o avatar do dashboard leem `img/caveira-particulas.png` (310 px,
+  35 KB / 27 KB em webp) em vez da `brand/caveira-marca.png` de 377 KB. `/css/**` e `/js/**` (sempre chamados com
+  `?v=`) com cache de 30 dias e `/brand/**` de 7 dias (`ImagensWebConfig`; antes não mandavam Cache-Control).
+  Teste: `ImagensWebpTests`. Branch `feat/claude-otimiza-imagens`.
 
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 

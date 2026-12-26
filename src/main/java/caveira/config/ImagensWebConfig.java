@@ -38,6 +38,18 @@ public class ImagensWebConfig implements WebMvcConfigurer {
 				.addResolver(new WebpResourceResolver())
 				.addResolver(new org.springframework.web.servlet.resource.PathResourceResolver());
 
+		// CSS e JS: toda página os chama com ?v= (css.html e os <script>), e o v= muda a cada alteração,
+		// então o navegador pode guardar por 30 dias sem pedir de novo. A marca muda pouco: 7 dias.
+		registry.addResourceHandler("/css/**")
+				.addResourceLocations("classpath:/static/css/")
+				.setCacheControl(CacheControl.maxAge(Duration.ofDays(30)).cachePublic());
+		registry.addResourceHandler("/js/**")
+				.addResourceLocations("classpath:/static/js/")
+				.setCacheControl(CacheControl.maxAge(Duration.ofDays(30)).cachePublic());
+		registry.addResourceHandler("/brand/**")
+				.addResourceLocations("classpath:/static/brand/")
+				.setCacheControl(CacheControl.maxAge(Duration.ofDays(7)).cachePublic());
+
 		// Fontes locais, caso sejam adicionadas ao projeto, também podem ficar em cache longo.
 		registry.addResourceHandler("/fonts/**")
 				.addResourceLocations("classpath:/static/fonts/")
