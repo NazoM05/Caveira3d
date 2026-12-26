@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Peça um orçamento na Caveira 3D: envie seu arquivo 3D ou conte sua ideia e a gente imprime.">
+
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('paginas/orcamento', null)}"></th:block>
+
+    <title th:replace="~{fragments/fragmentos :: titulo('Orçamento')}">Orçamento - Caveira 3D</title>
+    <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
+    <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
+</head>
+
+<body class="institucional-pagina pg-orcamento">
+    <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
+
+    <div class="barrabranca">
+        <button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button>
+        <a th:replace="~{fragments/fragmentos :: logo}"></a>
+        <button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button>
+    </div>
+
+    <main class="orc">
+        <section class="orc-hero">
+            <p class="orc-kicker">Orçamento sob medida</p>
+            <h1 class="orc-titulo">Deseja fazer um orçamento?</h1>
+            <p class="orc-lead">Envie seu arquivo 3D ou explique sua ideia, e a gente torna ela real.</p>
+            <ol class="orc-passos">
+                <li><strong>1. Envie</strong><span>O modelo (STL, OBJ, 3MF, STEP ou ZIP) ou uma descrição com medidas e referências.</span></li>
+                <li><strong>2. Receba o valor</strong><span>Respondemos pelo contato que você deixar, com preço, material e prazo.</span></li>
+                <li><strong>3. Imprimimos</strong><span>Aprovado o orçamento, a peça vai para a impressora e depois para a sua casa.</span></li>
+            </ol>
+        </section>
+
+        <section class="orc-caixa" aria-labelledby="orcFormTitulo">
+            <div th:if="${sucesso}" class="orc-ok" role="status">
+                <h2>Recebemos seu pedido de orçamento!</h2>
+                <p>Vamos analisar e responder pelo contato que você informou. Se quiser adiantar, chame no WhatsApp.</p>
+            </div>
+
+            <h2 class="orc-subtitulo" id="orcFormTitulo" th:unless="${sucesso}">Conte para a gente</h2>
+            <div th:if="${erro}" class="cadastro-alerta" role="alert" th:text="${erro}"></div>
+
+            <form th:unless="${sucesso}" class="orc-form" method="post" th:action="@{/orcamento}" enctype="multipart/form-data">
+                <label>Seu nome
+                    <input type="text" name="nome" maxlength="80" required autocomplete="name" th:value="${nome}">
+                </label>
+                <label>WhatsApp ou e-mail para a resposta
+                    <input type="text" name="contato" maxlength="120" required autocomplete="tel" placeholder="(51) 99999-9999" th:value="${contato}">
+                </label>
+                <label class="orc-campo-largo">Sua ideia
+                    <textarea name="descricao" rows="6" maxlength="2000"
+                              placeholder="Ex.: uma estátua de 20 cm do meu personagem de RPG, em PLA cinza para pintar. Pode mandar link de referência."
+                              th:text="${descricao}"></textarea>
+                </label>
+                <label class="orc-campo-largo orc-arquivo">Arquivo 3D (opcional, até 10 MB)
+                    <input type="file" name="arquivo" id="orcArquivo" accept=".stl,.obj,.3mf,.step,.stp,.zip">
+                    <small>STL, OBJ, 3MF, STEP ou ZIP. Sem arquivo? Só descreva a ideia acima.</small>
+                </label>
+                <!-- Campo invisível contra robôs: pessoas não veem nem preenchem -->
+                <label class="orc-mel" aria-hidden="true">Site <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+                <div class="orc-acoes">
+                    <button type="submit" class="orc-enviar">Pedir orçamento</button>
+                    <a th:if="${whatsappLink != null}" th:href="${whatsappLink}" target="_blank" rel="noopener" class="orc-whats">Prefiro falar no WhatsApp</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments/fragmentos :: rodape}"></footer>
+
+    <div th:replace="~{fragments/fragmentos :: sidebar}"></div>
+    <th:block th:replace="~{fragments/fragmentos :: carrinho-drawer}"></th:block>
+    <div class="overlay" id="overlay"></div>
+
+    <script th:src="@{/jshome.js(v=15)}"></script>
+    <script>
+        // Avisa antes de enviar: acima de 10 MB o servidor recusa e o texto digitado se perderia
+        (function () {
+            var campo = document.getElementById('orcArquivo');
+            if (!campo) return;
+            campo.addEventListener('change', function () {
+                var f = campo.files && campo.files[0];
+                campo.setCustomValidity(f && f.size > 10 * 1024 * 1024 ? 'O arquivo passou de 10 MB. Compacte em ZIP ou mande pelo WhatsApp.' : '');
+                campo.reportValidity();
+            });
+        })();
+    </script>
+</body>
+</html>

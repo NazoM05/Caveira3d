@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('paginas/conta', null)}"></th:block>
+
+    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.login.titulo']})}">Entrar | Caveira 3D</title>
+    <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
+    <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
+</head>
+
+<body class="pg-login">
+
+    <main class="login login-degrade">
+
+        <!-- Painel em degradê no tom do site (estilo aprovado pelo Thiago em 2026-12-21) -->
+        <section class="login-marca">
+            <div class="login-marca-conteudo">
+                <a class="login-logo" th:href="@{/}"><img th:src="@{/brand/caveira-texto.png(v=4)}" th:alt="${txt['geral.nomeCurto']}"></a>
+            </div>
+        </section>
+
+        <!-- Formulário -->
+        <section class="login-area">
+            <form class="login-form" th:action="@{/perform_login}" method="post" aria-label="Formulário de acesso à conta">
+                <h1 class="login-titulo" th:text="${txt['pg.login.painel']}">Acesse sua conta</h1>
+
+                <p class="login-erro" th:if="${param.error}" role="alert" th:text="${txt['pg.login.erro']}">E-mail ou senha incorretos.</p>
+                <p class="login-info" th:if="${param.logout}">Você saiu da sua conta.</p>
+                <p class="login-erro" th:if="${param.bloqueado}" role="alert">Muitas tentativas com senha errada. Aguarde 15 minutos ou use "Esqueci minha senha".</p>
+                <p class="login-erro" th:if="${param.desativada}" role="alert">Esta conta foi desativada. Fale com a loja se achar que é um engano.</p>
+                <p class="login-info" th:if="${param.perfil}">O perfil da sua conta foi alterado. Entre novamente.</p>
+                <p class="login-info" th:if="${param.email}">O e-mail de acesso da sua conta foi alterado pela loja. Entre com o novo e-mail.</p>
+                <p class="login-info" th:if="${param.conta}" role="status">Conta criada com sucesso! Entre com o seu e-mail e a senha.</p>
+                <p class="login-info" th:if="${param.contaEncerrada}" role="status">Sua conta foi encerrada. Você saiu da sua sessão e não poderá mais acessar essa conta. Os registros que precisem ser conservados seguirão os prazos legais aplicáveis.</p>
+                <p class="login-info" th:if="${param.senhaRedefinida}" role="status">Senha redefinida com sucesso. Entre com sua nova senha.</p>
+
+                <label for="username" th:text="${txt['pg.login.email']}">E-mail</label>
+                <input type="text" id="username" name="username" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="seu@email.com" required>
+
+                <label for="password" th:text="${txt['pg.login.senha']}">Senha</label>
+                <input type="password" data-ver-senha id="password" name="password" autocomplete="current-password" placeholder="Sua senha" required>
+
+                <a class="login-esqueci" th:href="@{/esqueci-senha}"  th:text="${txt['pg.login.esqueci']}">Esqueci minha senha</a>
+
+                <button type="submit" class="login-btn" th:text="${txt['pg.login.btnEntrar']}">Entrar</button>
+
+                <p class="login-cadastro"><th:block th:text="${txt['pg.login.semConta']}">Ainda não tem conta?</th:block> <a th:href="@{/criar-conta}" th:text="${txt['pg.login.linkCriar']}">Criar conta</a></p>
+            </form>
+        </section>
+
+    </main>
+
+    <footer th:replace="~{fragments/fragmentos :: rodape}"></footer>
+
+    <script th:src="@{/js/ver-senha.js(v=1)}"></script>
+</body>
+</html>

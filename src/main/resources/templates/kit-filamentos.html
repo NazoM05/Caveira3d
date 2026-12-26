@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Monte seu kit de filamentos na Caveira 3D: cores iguais ou diferentes, com desconto por quantidade.">
+
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('paginas/kit-filamentos', null)}"></th:block>
+
+    <title th:replace="~{fragments/fragmentos :: titulo('Monte seu kit de filamentos')}">Monte seu kit de filamentos - Caveira 3D</title>
+    <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
+    <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
+</head>
+
+<body class="institucional-pagina pg-kitFilamentos">
+    <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
+
+    <div class="barrabranca">
+        <button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button>
+        <a th:replace="~{fragments/fragmentos :: logo}"></a>
+        <button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button>
+    </div>
+
+    <main class="kit" data-kit th:attr="data-faixas=${#strings.listJoin(faixas.![kg + ':' + pct], ';')}">
+        <header class="kit-topo">
+            <p class="kit-kicker">Filamentos</p>
+            <h1 class="kit-titulo">Monte seu kit</h1>
+            <p class="kit-lead">Escolha as cores e a quantidade de cada uma. Pode repetir a mesma cor ou misturar. Cada carretel tem 1 kg.</p>
+            <ul class="kit-faixas" th:unless="${#lists.isEmpty(faixas)}" aria-label="Descontos por quantidade">
+                <li th:each="f : ${faixas}" th:attr="data-kg=${f.kg}">
+                    <strong th:text="|${f.kg} kg ou mais|">5 kg ou mais</strong>
+                    <span th:text="|${f.pct}% de desconto|">5% de desconto</span>
+                </li>
+            </ul>
+        </header>
+
+        <ul class="kit-lista">
+            <li class="kit-item" th:each="p : ${filamentos}"
+                th:with="tam=${p.tamanhoInicial},estoque=${tam == null ? 0 : p.estoqueDoTamanho(tam)}"
+                th:attr="data-id=${p.id},data-nome=${p.nome},data-preco=${p.preco},data-tamanho=${tam},data-estoque=${estoque},data-imagem=${p.imagemFrente != null} ? @{'/img/' + ${p.imagemFrente}} : ''">
+                <img class="kit-foto" th:src="${p.imagemFrente != null} ? @{'/img/' + ${p.imagemFrente}} : @{/img/sem-foto.svg}" alt="" width="72" height="72" loading="lazy">
+                <div class="kit-info">
+                    <a class="kit-nome" th:href="@{/detalhes/{id}(id=${p.id})}" th:text="${p.nome}">Filamento PLA 1 kg Preto</a>
+                    <span class="kit-preco" th:text="${#numbers.formatCurrency(p.preco)}">R$ 99,90</span>
+                    <span class="kit-esgotado" th:if="${estoque == 0}">Esgotado</span>
+                </div>
+                <div class="kit-qtd" th:unless="${estoque == 0}">
+                    <button type="button" class="kit-menos" th:attr="aria-label=|Tirar um: ${p.nome}|">−</button>
+                    <input type="number" class="kit-input" inputmode="numeric" min="0" value="0"
+                           th:attr="max=${estoque < 50 ? estoque : 50},aria-label=|Quantidade: ${p.nome}|">
+                    <button type="button" class="kit-mais" th:attr="aria-label=|Pôr mais um: ${p.nome}|">+</button>
+                </div>
+            </li>
+        </ul>
+        <p class="kit-vazio" th:if="${#lists.isEmpty(filamentos)}">Nenhum filamento disponível agora.</p>
+
+        <aside class="kit-resumo" aria-live="polite">
+            <p class="kit-resumo-linha"><span>Total</span><strong class="js-kit-kg">0 kg</strong></p>
+            <p class="kit-resumo-linha"><span>Preço cheio</span><span class="js-kit-cheio">R$ 0,00</span></p>
+            <p class="kit-resumo-linha kit-resumo-desconto" hidden><span class="js-kit-pct">Desconto</span><span class="js-kit-desconto">− R$ 0,00</span></p>
+            <p class="kit-resumo-linha kit-resumo-total"><span>Você paga</span><strong class="js-kit-total">R$ 0,00</strong></p>
+            <p class="kit-dica js-kit-dica"></p>
+            <button type="button" class="kit-botao js-kit-adicionar" disabled>Adicionar kit ao carrinho</button>
+            <p class="kit-nota">O desconto aparece no fechamento da compra e vale enquanto o carrinho tiver a quantidade da faixa. Não acumula com cupom nem com o Outlet.</p>
+        </aside>
+    </main>
+
+    <footer th:replace="~{fragments/fragmentos :: rodape}"></footer>
+
+    <div th:replace="~{fragments/fragmentos :: sidebar}"></div>
+    <div class="overlay" id="overlay"></div>
+    <script th:src="@{/jshome.js(v=15)}"></script>
+    <script th:src="@{/js/kit-filamentos.js(v=1)}" defer></script>
+</body>
+</html>

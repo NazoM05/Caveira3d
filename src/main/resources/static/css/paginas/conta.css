@@ -1,0 +1,329 @@
+/* =====================================================================
+   paginas/conta.css — Caveira 3D
+   Area do usuario compartilhada: login/criar conta/senha, campos de conta,
+   sidebar da conta, cartoes salvos e enderecos. Carregado como "comum" nas
+   paginas da conta, checkout, carteira, perfil e meus pedidos.
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+/* ---------- Login ---------- */
+.login { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+.login-marca { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px 24px 32px; background: var(--primary-color); color: var(--primary-contrast); }
+.login-logo { align-self: flex-start; display: block; }
+.login-logo img { display: block; height: 36px; width: auto; max-width: 100%; }
+.login-titulo { margin: 0; font: 400 clamp(44px, 12vw, 88px)/1 var(--font-display); letter-spacing: .01em; text-transform: uppercase; }
+.login-area { display: grid; place-items: center; padding: 32px 20px 48px; }
+.login-form { width: 100%; max-width: 400px; display: flex; flex-direction: column; }
+.login-form h2 { margin: 0 0 24px; font: 400 clamp(32px, 7vw, 44px)/1 var(--font-display); text-transform: uppercase; }
+.login-form label { margin-bottom: 6px; font: 600 13px var(--font-body); }
+.login-form input {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 14px;
+    background: var(--soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 500 15px var(--font-body);
+    transition: border-color .15s, background .15s;
+}
+.login-form input:focus { outline: none; border-color: var(--ink); background: #fff; }
+/* Mostrar/ocultar senha (ver-senha.js): o olho fica dentro do campo, à direita */
+.login-form .campo-senha { position: relative; display: block; margin-bottom: 18px; }
+.login-campo .campo-senha { margin-bottom: 6px; }
+.login-form .campo-senha input { margin-bottom: 0; padding-right: 52px; }
+
+
+
+
+.login-esqueci { align-self: flex-end; margin: -6px 0 20px; color: var(--muted); font: 500 13px var(--font-body); text-decoration: underline; }
+.login-esqueci:hover { color: var(--ink); }
+.login-btn {
+    width: 100%;
+    padding: 15px 12px;
+    background: var(--primary-color);
+    color: var(--primary-contrast);
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    font: 800 13px var(--font-body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+.login-btn:hover,
+.login-btn:focus-visible { background: #fff; color: var(--ink); }
+.login-cadastro { margin: 22px 0 0; text-align: center; color: var(--muted); font: 500 14px var(--font-body); }
+.login-cadastro a { color: var(--ink); font-weight: 600; text-decoration: underline; }
+.login-voltar { align-self: center; margin-top: 28px; padding-bottom: 3px; color: var(--ink); border-bottom: 2px solid var(--primary-color); font: 800 11px var(--font-body); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.login-erro, .login-info { margin: 0 0 18px; padding: 12px 14px; border-radius: 4px; font: 600 13px var(--font-body); }
+.login-erro { background: var(--primary-color); color: var(--primary-contrast); }
+.login-info { background: var(--soft); color: var(--ink); }
+/* ---------- Conta: campos com erro/ajuda (criar conta e perfil) e dados do perfil ---------- */
+.login-campo { display: flex; flex-direction: column; margin-bottom: 18px; }
+.login-campo input { margin-bottom: 6px; }
+/* Aceite dos termos no cadastro: caixinha ao lado do texto (não herda o visual dos campos de texto) */
+.login-form .login-aceite-rotulo { display: flex; align-items: flex-start; gap: 10px; font: 500 13px/1.5 var(--font-body); color: var(--ink); cursor: pointer; }
+.login-form .login-aceite-rotulo input { flex: 0 0 auto; width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; border-radius: 4px; accent-color: var(--ink); cursor: pointer; }
+.login-form .login-aceite-rotulo a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+
+
+input[aria-invalid="true"] { border-color: #b3202a; }
+.perfil-container { max-width: 920px; }
+
+
+
+
+
+
+/* Modal de zoom da galeria (frente, verso, modelo e guia de tamanhos) */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================================
+   7. Área do usuário: sidebar e página Meus pedidos (meus-pedidos.html)
+   Mobile-first: o padrão vale para telas estreitas; os @media min-width
+   só ampliam o layout. Cores vêm das variáveis do tema.
+   ===================================================================== */
+
+/* Pagamento com cartão: campos digitados na própria loja (checkout e tela do pedido) */
+.cartao-detalhe { flex-wrap: wrap; }
+.cartao-corpo { min-width: 0; flex: 1; }
+.cartao-campos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 16px; margin-top: 14px; }
+.cartao-c-numero { grid-column: span 4; }
+.cartao-c-nome { grid-column: span 2; }
+.cartao-c-validade, .cartao-c-cvv { grid-column: span 1; }
+.cartao-bandeira { margin-left: 6px; color: var(--muted); font-weight: 700; text-transform: none; letter-spacing: 0; }
+.cartao-cvv-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+.cartao-cvv-wrap input { width: 100%; padding-right: 46px !important; }
+.cartao-cvv-toggle { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 5px; color: var(--muted); background: transparent; cursor: pointer; }
+.cartao-cvv-toggle:hover, .cartao-cvv-toggle:focus-visible { color: var(--ink); background: var(--surface-2, rgba(127,127,127,.12)); }
+.cartao-cvv-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.cartao-cvv-olho { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cartao-seguranca { display: block; margin-top: 12px; }
+.cartao-parcelas { margin-top: 14px; max-width: 460px; }
+.cartao-parcelas select { width: 100%; min-height: 44px; }
+.cartao-parcelas .campo-ajuda { margin-top: 6px; }
+.cartao-pedido-form { margin-top: 14px; }
+.cartao-pedido-form .btn-comprar { margin-top: 16px; }
+.cartao-campos[hidden] { display: none; }
+
+/* Cartões salvos: lista na carteira e escolha no checkout */
+.cartoes-salvos { display: grid; gap: 10px; margin-top: 14px; }
+.cartao-opcao { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.cartao-opcao:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.cartao-opcao input { flex: none; margin: 0; }
+.cartao-opcao-vencido { opacity: .6; cursor: not-allowed; }
+.cartao-opcao-info, .cartao-salvo-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.cartao-opcao-info small, .cartao-salvo-info small { color: var(--muted); }
+.cartao-tag { flex: none; padding: 3px 9px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--ink); border-radius: 999px; }
+.cartao-tag-alerta { background: #b3261e; }
+
+.carteira-cartoes .cartoes-lista { display: grid; gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
+.cartao-salvo { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.cartao-salvo-vencido { opacity: .75; }
+.cartao-salvo-marca { flex: none; font-size: 1.6rem; line-height: 1; }
+.cartao-salvo-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.cartao-salvo-acoes form { margin: 0; }
+.cartao-btn { min-height: 40px; padding: 0 14px; font: inherit; font-size: .85rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
+.cartao-btn:hover { border-color: var(--ink); }
+.cartao-btn-perigo { color: #b3261e; }
+.cartao-novo { margin-top: 18px; }
+.cartao-novo summary { display: inline-block; padding: 10px 16px; font-weight: 700; border: 1px dashed var(--ink); border-radius: 5px; cursor: pointer; }
+.cartao-novo[open] summary { margin-bottom: 14px; }
+.cartao-padrao-check { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.carteira-aviso-ok { margin: 12px 0 0; padding: 10px 14px; color: #1b5e20; background: #e8f5e9; border-radius: 5px; }
+.carteira-nota { margin-top: 14px; color: var(--muted); }
+@media (max-width: 640px) {
+    .cartao-salvo-acoes { width: 100%; margin-left: 0; }
+}
+@media (max-width: 640px) {
+    .cartao-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cartao-c-numero, .cartao-c-nome { grid-column: span 2; }
+}
+/* =====================================================================
+   Perfil > Meus endereços (vários endereços, etiquetas e endereço padrão) e lista no checkout
+   ===================================================================== */
+.enderecos-box .cadastro-titulo { margin-bottom: 6px; }
+.enderecos-box > .adm-sub { margin: 0 0 18px; }
+.enderecos-lista { display: grid; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+.endereco-item { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.endereco-item-padrao { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+.endereco-item-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 260px; }
+.endereco-item-info strong { overflow-wrap: anywhere; }
+.endereco-item-info small { color: var(--muted); overflow-wrap: anywhere; }
+.endereco-item-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.endereco-item-tags:empty { display: none; }
+.endereco-tag { color: var(--ink); background: transparent; border: 1px solid var(--ink); }
+.endereco-novo .cadastro-form { margin-top: 4px; }
+.endereco-padrao-campo { justify-content: flex-end; padding-bottom: 12px; }
+.endereco-padrao-campo .cartao-padrao-check { margin-top: 0; font-weight: 600; }
+.endereco-novo #cepStatus:empty { display: none; }
+
+.checkout-enderecos-salvos { display: flex; flex-direction: column; gap: 8px; margin: 0 0 22px; padding: 14px 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; }
+.checkout-enderecos-salvos label { font-weight: 700; }
+.checkout-enderecos-salvos select { width: 100%; }
+
+:root[data-theme="dark"] .endereco-item { background: #1e1e1e; border-color: #383838; }
+:root[data-theme="dark"] .endereco-item-padrao { border-color: #ededed; box-shadow: inset 3px 0 0 #ededed; }
+:root[data-theme="dark"] .endereco-tag { color: #ededed; border-color: #ededed; }
+:root[data-theme="dark"] .checkout-enderecos-salvos { background: #1e1e1e; border-color: #383838; }
+
+@media (max-width: 640px) {
+    .endereco-item .cartao-salvo-acoes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-left: 0; }
+    .endereco-item .cartao-salvo-acoes .endereco-acao-padrao { grid-column: 1 / -1; }
+    .endereco-item .cartao-salvo-acoes .cartao-btn { width: 100%; }
+    .endereco-padrao-campo { padding-bottom: 0; }
+}
+/* Ícones dos cartões da área do usuário (os da sidebar estão no base.css) */
+.usuario-secao-titulo { display:flex; align-items:center; gap:11px; }
+.usuario-secao-icone { flex:none; width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.usuario-card-icone { display:grid; flex:0 0 44px; width:44px; height:44px; place-items:center; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--soft); }
+.usuario-card-icone svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.endereco-item .usuario-card-icone { align-self:center; }
+.cartao-salvo-marca { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--soft); }
+.cartao-salvo-marca svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.carteira-saldo { position:relative; }
+.carteira-saldo-icone { position:absolute; top:18px; right:20px; border-color:#ffffff55; color:inherit; background:#ffffff18; }
+.carteira-saldo-icone svg { width:25px; height:25px; }
+@media (max-width:600px) {
+  .endereco-item .usuario-card-icone { flex-basis:38px; width:38px; height:38px; }
+  .cartao-salvo-marca { flex-basis:38px; width:38px; height:38px; }
+  .carteira-saldo-icone { top:12px; right:12px; }
+}
+
+/* ---------- Login/criar conta em degradê (estilo aprovado pelo Thiago, 2026-12-21) ----------
+   Página escura dividida: painel em degradê ciano -> azul vivo -> marinho/preto
+   com os passos da loja, formulário sem cartão à direita. Só login e criar conta
+   (classe .login-degrade); esqueci/redefinir senha mantêm o visual anterior. */
+body.pg-login, body.pg-criarConta { background: #04060D; }
+.login.login-degrade { background: #04060D; color: #fff; }
+.login-degrade .login-marca {
+    position: relative; overflow: hidden; isolation: isolate;
+    margin: 12px; border-radius: 24px; padding: 32px 28px;
+    justify-content: flex-start; color: #fff;
+    background:
+        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--acento-ciano) 35%, transparent), transparent 55%),
+        linear-gradient(180deg, var(--primary-escura) 0%, #070B1C 60%, #04060D 100%);
+}
+/* Grão fino sobre o degradê */
+.login-degrade .login-marca::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .16;
+    background-image: radial-gradient(rgba(255,255,255,.9) .6px, transparent .7px);
+    background-size: 4px 4px;
+}
+/* Luz ondulando atrás do conteúdo (referência em vídeo do Thiago, 2026-12-25), nos tons do site:
+   duas fitas em SVG (cores = --acento-ciano #22B8F0 e --primary-color #2B5CFF, fixas porque data URI
+   não lê variáveis). Fica abaixo do grão (z-index -1 dentro do isolation do painel). */
+.login-degrade .login-marca::after {
+    content: ""; position: absolute; inset: -25%; z-index: -1; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%232B5CFF' stop-opacity='0'/%3E%3Cstop offset='.35' stop-color='%2322B8F0'/%3E%3Cstop offset='.55' stop-color='%23fff'/%3E%3Cstop offset='.75' stop-color='%2322B8F0'/%3E%3Cstop offset='1' stop-color='%232B5CFF' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='18'/%3E%3C/filter%3E%3Cfilter id='c' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-linecap='round'%3E%3Cpath filter='url(%23b)' stroke-width='46' opacity='.8' d='M-40 640C90 470 70 330 200 290S330 90 450-40'/%3E%3Cpath filter='url(%23c)' stroke-width='6' d='M-40 640C90 470 70 330 200 290S330 90 450-40'/%3E%3Cpath filter='url(%23b)' stroke-width='30' opacity='.7' d='M-60 420C60 360 140 400 220 330S350 160 470 140'/%3E%3Cpath filter='url(%23c)' stroke-width='4' opacity='.9' d='M-60 420C60 360 140 400 220 330S350 160 470 140'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mix-blend-mode: screen; opacity: 1; /* base.css deixa o ::after do painel com opacity 0 */
+    animation: login-luz 14s ease-in-out infinite alternate;
+}
+@keyframes login-luz {
+    0%   { transform: translate(-7%, 5%) rotate(-7deg); }
+    50%  { transform: translate(3%, -4%) rotate(5deg) scaleX(1.18); }
+    100% { transform: translate(8%, 3%) rotate(-2deg) scaleX(.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .login-degrade .login-marca::after { animation: none; }
+}
+.login-degrade .login-marca-conteudo {
+    position: relative; z-index: 1; width: 100%;
+    display: flex; flex-direction: column; align-items: flex-start;
+}
+/* Distribuição (2026-12-25): o painel fica só com a logo, no canto de cima; o título vai para o topo do
+   formulário, alinhado à esquerda com os campos, para a leitura seguir uma coluna só. */
+.login-degrade .login-logo { min-height: 44px; display: grid; place-items: center; }
+.login-degrade .login-logo img { height: 40px; }
+.login-degrade .login-form .login-titulo {
+    margin: 0 0 28px; color: #fff; white-space: normal;
+    font: 700 clamp(30px, 2.6vw, 40px)/1.1 var(--font-body);
+    letter-spacing: -.02em; text-transform: none; text-wrap: balance;
+}
+.login-degrade .login-form .login-titulo + .login-info { margin-top: -12px; }
+.login-degrade .login-voltar { align-self: center; margin-top: 8px; font: 600 14px var(--font-body); letter-spacing: 0; text-transform: none; }
+.login-degrade .login-area { padding: 40px 24px 56px; }
+.login-degrade .login-form { max-width: 420px; }
+.login-degrade .login-form label { color: #fff; }
+/* Login e cadastro sem o WhatsApp flutuante (pedido do Thiago: botão redundante, cobria o olho da senha) */
+.pg-login .whats-flutuante, .pg-criarConta .whats-flutuante { display: none; }
+.login-degrade .login-form input {
+    min-height: 52px; padding: 14px 16px; border: 1px solid transparent; border-radius: 10px;
+    background: #1A1F2B; color: #fff; font-size: 16px;
+}
+.login-degrade .login-form input::placeholder { color: #93A1B8; }
+.login-degrade .login-form input:focus {
+    outline: 2px solid var(--acento-ciano); outline-offset: 1px;
+    border-color: transparent; background: #1A1F2B;
+}
+.login-degrade .login-form input[aria-invalid="true"] { border-color: #F87171; }
+.login-degrade .campo-erro { color: #FCA5A5; font-size: 13px; }
+.login-degrade .campo-ajuda { color: #A9B6CC; font-size: 13px; }
+.login-degrade .ver-senha { color: #A9B6CC; min-width: 44px; min-height: 44px; }
+.login-degrade .ver-senha:hover, .login-degrade .ver-senha:focus-visible { color: #fff; }
+.login-degrade .login-esqueci {
+    min-height: 44px; display: inline-flex; align-items: center;
+    margin: -8px 0 14px; color: #D7E1F5; font-weight: 600;
+}
+.login-degrade .login-esqueci:hover { color: #fff; }
+.login-degrade .login-btn {
+    min-height: 48px; padding: 0 12px; border: 1px solid #fff; border-radius: 10px;
+    background: #fff; color: #04060D; font: 700 15px var(--font-body);
+    letter-spacing: 0; text-transform: none;
+}
+.login-degrade .login-btn:hover, .login-degrade .login-btn:focus-visible {
+    background: var(--acento-ciano); border-color: var(--acento-ciano); color: #04060D;
+}
+.login-degrade .login-cadastro { color: #A9B6CC; }
+.login-degrade .login-cadastro a { color: #fff; min-height: 44px; display: inline-flex; align-items: center; }
+.login-degrade .login-voltar {
+    min-height: 44px; display: inline-flex; align-items: center;
+    color: #D7E1F5; border-bottom-color: var(--acento-ciano);
+}
+.login-degrade .login-erro { background: #7F1D1D; color: #fff; border-radius: 10px; }
+.login-degrade .login-info { background: #12294D; color: #D7E1F5; border-radius: 10px; }
+.login-degrade .login-form .login-aceite-rotulo { color: #D7E1F5; min-height: 44px; }
+.login-degrade .login-form .login-aceite-rotulo input {
+    width: 22px; height: 22px; min-height: 0; background: #1A1F2B; accent-color: var(--primary-color);
+}
+.login-degrade :focus-visible { outline: 2px solid var(--acento-ciano); outline-offset: 2px; }
+@media (min-width: 900px) {
+    .login.login-degrade { grid-template-columns: 55fr 45fr; }
+    .login-degrade .login-marca { min-height: calc(100vh - 24px); padding: 48px 40px; }
+    .login-degrade .login-area { padding: 48px 40px; }
+}
+@media (max-width: 899px) {
+    .login-degrade .login-marca { margin: 10px 10px 0; padding: 20px; border-radius: 20px; min-height: 112px; justify-content: center; }
+    /* Telas curtas (login, esqueci/redefinir senha): ocupam a altura do celular e o painel com a luz cresce, para o
+       rodapé não aparecer no meio da tela (ajustes-globais zera o min-height do .login no celular). */
+    .pg-login .login.login-degrade { min-height: 100svh; }
+    .pg-login .login-degrade .login-marca { height: 38svh; min-height: 260px; max-height: 340px; }
+    .login-degrade .login-marca-conteudo { align-items: center; }
+    .login-degrade .login-form .login-titulo { font-size: clamp(26px, 7vw, 32px); margin-bottom: 22px; }
+    /* 32px nas laterais: a aba Preferências na borda direita não cobre os campos */
+    .login-degrade .login-area { padding: 30px 32px 44px; }
+}
+/* Tema escuro do site não pode apagar o CTA branco nem os campos desta tela */
+:root[data-theme="dark"] .login.login-degrade .login-form { background: transparent; box-shadow: none; }
+:root[data-theme="dark"] .login.login-degrade .login-form input:focus { background: #1A1F2B; }
+:root[data-theme="dark"] .login.login-degrade .login-form .login-btn { background: #fff; color: #04060D; }
+:root[data-theme="dark"] .login.login-degrade .login-form .login-btn:hover,
+:root[data-theme="dark"] .login.login-degrade .login-form .login-btn:focus-visible {
+    background: var(--acento-ciano); color: #04060D;
+}

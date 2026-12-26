@@ -1,0 +1,97 @@
+/* =====================================================================
+   paginas/erros.css — Caveira 3D
+   Paginas de erro e acesso negado (error/*.html, acesso-negado.html).
+   Carrega junto paginas/institucional.css como "comum".
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+/* ---------- Acesso negado (mascote) ----------
+   Usa a mesma base das páginas institucionais, mas sem o menu lateral: o bloco "Direção visual editorial"
+   acima força duas colunas com !important, então esta regra (mais específica) devolve uma coluna só. */
+.institucional-pagina .institucional.institucional-unica {
+    width: min(980px, calc(100% - 40px)) !important;
+    max-width: 980px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+.acesso-negado { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(220px, .9fr); align-items: center; gap: clamp(24px, 4vw, 56px); }
+.acesso-negado-texto > :last-child { margin-bottom: 0; }
+.acesso-negado-acoes { margin-top: 28px; }
+.acesso-negado-acoes .btn-comprar { display: inline-block; width: auto; padding: 14px 32px; text-decoration: none; }
+.acesso-negado-mascote { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+.acesso-negado-mascote img { display: block; width: min(100%, 320px); height: auto; }
+.acesso-negado-mascote figcaption { color: var(--ink); font: 400 clamp(22px, 3vw, 30px)/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+@media (max-width: 760px) {
+    .acesso-negado { grid-template-columns: minmax(0, 1fr); }
+    .acesso-negado-mascote { order: -1; }
+    .acesso-negado-mascote img { width: min(100%, 240px); }
+}
+/* Acesso negado: frase de destaque do segurança */
+.acesso-negado-titulo { font-size: clamp(44px, 7vw, 76px); line-height: 1; }
+.acesso-negado-destaque {
+    margin: 10px 0 18px;
+    font: 400 clamp(26px, 3.6vw, 40px)/1.1 var(--font-display);
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-left: 14px;
+    border-left: 6px solid var(--primary-color);
+}
+.acesso-negado-mascote img { width: min(100%, 340px); }
+.institucional-texto .acesso-negado-destaque { line-height: 1.15; }
+.institucional-texto .acesso-negado-titulo { font-size: clamp(48px, 7vw, 80px); }
+/* Erro 404: a frase é longa, então o título fica menor que o "Pare aí!" */
+.institucional-texto .perdido-titulo { font-size: clamp(34px, 5vw, 58px); line-height: 1.05; }
+/* Páginas de erro (403, 404 e 500): tudo cabe na tela sem rolar. O mascote acompanha a altura da janela
+   e textos, espaços e cartão ficam mais compactos. */
+.institucional-pagina .institucional.pagina-erro { padding-top: clamp(14px, 2.5vh, 28px); padding-bottom: clamp(16px, 3vh, 32px); }
+.institucional-pagina .pagina-erro .institucional-texto { padding: clamp(18px, 3vh, 32px) clamp(18px, 3vw, 36px); }
+.institucional-pagina .pagina-erro .acesso-negado { gap: clamp(16px, 3vw, 40px); }
+.institucional-pagina .pagina-erro .institucional-kicker { margin-bottom: 10px; }
+.institucional-pagina .pagina-erro .acesso-negado-titulo { margin-bottom: 10px; font-size: clamp(36px, min(5.5vw, 7vh), 64px); }
+.institucional-pagina .pagina-erro .perdido-titulo { font-size: clamp(28px, min(3.8vw, 5.4vh), 46px); }
+.institucional-pagina .pagina-erro .acesso-negado-destaque { margin: 6px 0 12px; font-size: clamp(20px, min(2.6vw, 3.6vh), 30px); }
+.institucional-pagina .pagina-erro .acesso-negado-texto p:not([class]) { margin: 0 0 8px; line-height: 1.55; }
+.institucional-pagina .pagina-erro .acesso-negado-acoes { margin-top: 16px; }
+.institucional-pagina .pagina-erro .acesso-negado-mascote img {
+    width: auto; max-width: 100%;
+    height: clamp(200px, calc(100svh - 300px), 440px);
+    object-fit: contain;
+}
+.institucional-pagina .pagina-erro .acesso-negado-mascote figcaption { font-size: clamp(18px, 2.4vh, 26px); }
+/* Ações: principal + secundária lado a lado, busca (404) e link do atendimento */
+.institucional-pagina .pagina-erro .acesso-negado-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.institucional-pagina .pagina-erro .acesso-negado-acoes .btn-comprar { width: auto; margin: 0; padding: 14px 24px; }
+.pagina-erro .erro-busca { display: flex; align-items: stretch; gap: 8px; max-width: 440px; margin: 14px 0 0; }
+/* Atalhos da página 404: filtrados enquanto a pessoa digita (js/erro-atalhos.js) */
+.pagina-erro .erro-atalhos { max-width: 440px; margin: 8px 0 0; }
+.pagina-erro .erro-atalhos[hidden] { display: none; }
+.pagina-erro .erro-atalhos-titulo { margin: 6px 0 0; font: 500 12px/1.5 var(--font-body); color: var(--muted); }
+/* sem o visual de cartão com bolinha das listas institucionais */
+.pagina-erro .erro-atalhos ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pagina-erro .erro-atalhos li { margin: 0; padding: 0; background: none; border: 0; line-height: 1; }
+.pagina-erro .erro-atalhos li::before { display: none; }
+.pagina-erro .erro-atalhos li[hidden] { display: none; }
+.pagina-erro .erro-nao-encontrado { max-width: 440px; margin: 14px 0 0; }
+.pagina-erro .erro-atalhos a { --botao-altura: 32px; display: inline-flex; align-items: center; min-height: var(--botao-altura); padding: 4px 14px; border: 1px solid var(--ink); border-radius: calc(var(--botao-altura) / 2); font: 600 12px var(--font-body); color: var(--ink); text-decoration: none; }
+.pagina-erro .erro-atalhos a:hover, .pagina-erro .erro-atalhos a:focus-visible { background: var(--ink); color: var(--bg); }
+.pagina-erro .erro-atalhos-vazio { margin: 8px 0 0; font: 500 12px var(--font-body); color: var(--muted); }
+.pagina-erro .erro-busca input {
+    flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px;
+    background: var(--bg); color: var(--ink); font: 400 14px var(--font-body);
+}
+.pagina-erro .erro-busca input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+.pagina-erro .erro-busca .btn-comprar { width: auto; margin: 0; padding: 0 18px; }
+.pagina-erro .erro-busca input { margin: 0; height: auto; }
+.institucional-pagina .pagina-erro .erro-ajuda { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+.pagina-erro .erro-ajuda a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+    .institucional-pagina .pagina-erro .acesso-negado { gap: 10px; }
+    .institucional-pagina .pagina-erro .acesso-negado-mascote img { height: clamp(150px, 26svh, 220px); }
+    .institucional-pagina .pagina-erro .acesso-negado-mascote figcaption { display: none; }
+    .institucional-pagina .pagina-erro .acesso-negado-texto p:not([class]) { font-size: 14px; }
+    .institucional-pagina .pagina-erro .acesso-negado-destaque { font-size: 19px; border-left-width: 4px; padding-left: 10px; }
+    .institucional-pagina .pagina-erro .acesso-negado-acoes .btn-comprar { flex: 1 1 100%; }
+    .pagina-erro .erro-busca { max-width: none; }
+    .institucional-pagina .pagina-erro .erro-ajuda { text-align: center; }
+}

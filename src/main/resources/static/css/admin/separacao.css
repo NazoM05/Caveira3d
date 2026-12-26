@@ -1,0 +1,123 @@
+/* =====================================================================
+   admin/separacao.css — Caveira 3D
+   Admin > Separacao de pedidos (Kanban e conferencia).
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+/* =====================================================================
+   2. Separação de pedidos (Kanban)
+   ===================================================================== */
+
+/* Tela de separação (Kanban). Usa as cores do site e as etiquetas .status-pedido-* da seção 1. */
+.sep { max-width: 1600px; margin: 0 auto; padding: 24px 20px 48px; font-family: 'Montserrat', sans-serif; }
+.sep-topo { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+.sep-ao-vivo { margin: 4px 0 0; font-size: 13px; opacity: .7; display: flex; align-items: center; gap: 6px; }
+.sep-ponto { width: 9px; height: 9px; border-radius: 50%; background: #b3202a; display: inline-block; }
+.sep-ponto.ok { background: #16a34a; box-shadow: 0 0 0 0 rgba(22,163,74,.5); animation: sep-pulso 2s infinite; }
+@keyframes sep-pulso { 70% { box-shadow: 0 0 0 8px rgba(22,163,74,0); } 100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); } }
+.sep-quadro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.sep-quadro-unico { grid-template-columns: 1fr; }
+.sep-quadro-unico .sep-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.sep-coluna { background: rgba(0,0,0,.04); border-radius: 14px; padding: 12px; min-height: 200px; }
+.sep-coluna h2 { margin: 0 0 12px; font-size: 14px; }
+.sep-lista { display: flex; flex-direction: column; gap: 10px; }
+.sep-cartao { background: #fff; border: 1px solid rgba(0,0,0,.1); border-radius: 12px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.sep-cartao-novo { animation: sep-chegou 2.5s ease-out; }
+@keyframes sep-chegou { 0% { box-shadow: 0 0 0 3px #16a34a; transform: scale(1.02); } 100% { box-shadow: 0 1px 2px rgba(0,0,0,.06); transform: none; } }
+.sep-cartao-topo { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sep-codigo { font: 800 19px 'Montserrat', sans-serif; letter-spacing: .02em; color: inherit; text-decoration: none; }
+.sep-codigo:hover { text-decoration: underline; }
+.sep-cliente { margin: 8px 0 4px; font-weight: 600; font-size: 15px; }
+.sep-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; opacity: .75; }
+.sep-acoes { display: flex; gap: 8px; margin-top: 12px; }
+.sep-btn { flex: 1; min-height: 44px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,.2); background: #fff; font: 600 13px 'Montserrat', sans-serif; cursor: pointer; }
+.sep-btn-principal { flex: 2; background: var(--primary-color, #0A0A0A); color: var(--primary-contrast, #fff); border-color: transparent; }
+.sep-btn:disabled { opacity: .5; cursor: wait; }
+.sep-vazio { text-align: center; opacity: .5; font-size: 13px; padding: 24px 0; margin: 0; }
+.sep-aviso { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #b3202a; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 600; }
+@media (max-width: 1100px) { .sep-quadro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .sep-quadro { grid-template-columns: 1fr; } .sep { padding: 16px 12px 40px; } }
+
+/* Link "Ver detalhes" no cartão da separação (área de toque confortável no celular) */
+
+/* Conferência do pedido (separação -> detalhes). Prefixo sepd-. Computador: 2 colunas;
+   tablet: 1 coluna com cliente/endereço lado a lado; celular: tudo empilhado. */
+.sepd { width: min(100% - 32px, 1200px); margin: 0 auto; padding: 20px 0 56px; font-family: 'Montserrat', sans-serif; }
+.sepd-rotulo { margin: 0; color: var(--muted, #666); font: 800 11px 'Montserrat', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.sepd-topo { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; margin: 12px 0 16px; padding: 18px 20px; background: #fff; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 12px; }
+.sepd-codigo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0; font: 800 clamp(1.4rem, 5vw, 2.1rem) 'Montserrat', sans-serif; letter-spacing: .02em; overflow-wrap: anywhere; }
+.sepd-data { margin: 0; font-size: 14px; }
+.sepd-situacoes { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.sepd-situacao { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.sepd-aviso { margin-bottom: 16px; padding: 14px 16px; border-radius: 10px; background: #FEF3C7; border: 1px solid #FCD34D; color: #78350F; font-weight: 700; font-size: 14px; }
+.sepd-aviso-ok { background: #DCFCE7; border-color: #86EFAC; color: #14532D; }
+
+.sepd-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 16px; align-items: start; }
+.sepd-principal, .sepd-lateral { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.sepd-bloco { min-width: 0; padding: 18px 20px; background: #fff; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 12px; }
+.sepd-bloco h2 { margin: 0 0 12px; font: 800 16px 'Montserrat', sans-serif; }
+.sepd-bloco-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+.sepd-bloco-topo h2 { margin: 0; }
+.sepd-progresso { padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.07); font: 700 12px 'Montserrat', sans-serif; }
+.sepd-progresso-ok { background: #DCFCE7; color: #14532D; }
+
+.sepd-itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sepd-item { display: grid; grid-template-columns: 44px 84px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 10px; background: #fff; transition: background .15s; }
+.sepd-item-ok { background: #F0FDF4; border-color: #86EFAC; }
+.sepd-conferir { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; cursor: pointer; }
+.sepd-check { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sepd-check-visual { width: 28px; height: 28px; border: 2px solid rgba(0,0,0,.35); border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.sepd-check:checked + .sepd-check-visual { background: #16a34a; border-color: #16a34a; }
+.sepd-check:checked + .sepd-check-visual::after { content: ""; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.sepd-check:focus-visible + .sepd-check-visual { outline: 3px solid var(--primary-color, #0A0A0A); outline-offset: 2px; }
+.sepd-foto { width: 84px; height: 105px; object-fit: cover; background: var(--tile, #f1f1f1); border-radius: 8px; }
+.sepd-item-info { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sepd-item-nome { font: 800 16px 'Montserrat', sans-serif; overflow-wrap: anywhere; }
+.sepd-item-dados { display: flex; flex-wrap: wrap; gap: 8px; }
+.sepd-chip { padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.06); font-size: 14px; }
+.sepd-chip strong { margin-left: 4px; font-size: 18px; }
+.sepd-chip-qtd { background: var(--primary-color, #0A0A0A); color: var(--primary-contrast, #fff); }
+.sepd-item-unit { font-size: 13px; color: var(--muted, #666); }
+.sepd-item-total { font: 800 16px 'Montserrat', sans-serif; white-space: nowrap; }
+
+.sepd-valores, .sepd-dados { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.sepd-valores > div, .sepd-dados > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line, rgba(0,0,0,.1)); }
+.sepd-valores > div:last-child, .sepd-dados > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.sepd-valores dt, .sepd-dados dt { color: var(--muted, #666); font: 700 13px 'Montserrat', sans-serif; }
+.sepd-valores dd, .sepd-dados dd { margin: 0; font: 700 15px 'Montserrat', sans-serif; text-align: right; overflow-wrap: anywhere; }
+.sepd-valor-total dt, .sepd-valor-total dd { color: inherit; font-size: 18px; font-weight: 800; }
+.sepd-dados dd { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.sepd-contato-acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.sepd-endereco { display: flex; flex-direction: column; gap: 4px; font-style: normal; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.sepd-endereco-nome { font-weight: 800; }
+.sepd-ficha-admin { text-align: center; text-decoration: none; }
+
+@media (max-width: 1023px) {
+    .sepd-grade { grid-template-columns: minmax(0, 1fr); }
+    .sepd-lateral { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .sepd-ficha-admin { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+    .sepd { width: min(100% - 24px, 680px); padding-top: 12px; }
+    .sepd-topo { padding: 14px; }
+    .sepd-bloco { padding: 14px; }
+    .sepd-lateral { grid-template-columns: minmax(0, 1fr); }
+    .sepd-item { grid-template-columns: 44px 64px minmax(0, 1fr); gap: 10px; padding: 10px; }
+    .sepd-foto { width: 64px; height: 80px; }
+    .sepd-item-total { grid-column: 3; justify-self: start; }
+    .sepd-valores dd, .sepd-dados dd { text-align: left; align-items: flex-start; }
+    .sepd-contato-acoes { justify-content: flex-start; }
+    .sepd-valores > div, .sepd-dados > div { flex-direction: column; }
+    .sepd-valor-total { flex-direction: row !important; justify-content: space-between; }
+}
+.status-pedido-imprimindo { background: #E0F2FE; color: #075985; border-color: #7DD3FC; }
+.status-pedido-acabamento { background: #FCE7F3; color: #831843; border-color: #F9A8D4; }
+:root[data-theme="dark"] .status-pedido-imprimindo { background: #0c2a3d; color: #7cc8f0; border-color: #1d4a66; }
+:root[data-theme="dark"] .status-pedido-acabamento { background: #3a1529; color: #f0a3c8; border-color: #632c48; }
+:where(.admin-dashboard-page) .status-imprimindo { background: #e6f4fb; color: #1f6f99; }
+:where(.admin-dashboard-page) .status-acabamento { background: #fbeef4; color: #9a3a68; }
+.sep-quadro { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1500px) { .sep-quadro { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .sep-quadro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .sep-quadro { grid-template-columns: 1fr; } }

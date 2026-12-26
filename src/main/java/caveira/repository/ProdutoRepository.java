@@ -1,0 +1,133 @@
+package caveira.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import jakarta.persistence.LockModeType;
+
+import caveira.model.Categoria;
+import caveira.model.Genero;
+import caveira.model.Produto;
+
+
+public interface ProdutoRepository extends JpaRepository<Produto, Long> {
+
+	long countByStatusTrue();
+
+	/** Todos os ativos, para os carrosséis por categoria da home. */
+	List<Produto> findByStatusTrueOrderByIdAsc();
+	Optional<Produto> findByNome(String nome);
+
+	/** Variações de cor de uma peça: produtos ativos cujo nome começa com o nome-base (ex.: "Case Commander +100 "). */
+	List<Produto> findByStatusTrueAndNomeStartingWithOrderByIdAsc(String prefixo);
+
+	List<Produto> findAllByNomeContainingIgnoreCase(String termoPesquisa);
+
+	/** Filamentos à venda fora do Outlet (página "Monte seu kit"). */
+	List<Produto> findByStatusTrueAndCategoriaAndOutletFalseOrderByNomeAsc(Categoria categoria);
+
+	/**
+	 * Catálogo da loja com filtros combináveis: cada parâmetro nulo significa "sem esse filtro".
+	 * Só produtos ativos (status = true) aparecem na vitrine; inativos ficam só no admin.
+	 * Caveira 3D: colecao nulo = vitrine inteira (as coleções são recortes temáticos do mesmo catálogo).
+	 * Gênero usa dois valores (g1 ou g2) para o Unissex aparecer tanto em Masculino quanto em Feminino.
+	 * Paginado: a ordem vem do Sort do Pageable (sempre termina em id, para as páginas não se embaralharem).
+	 */
+	@Query(value = """
+			select p from Produto p
+			where (cast(:termo as String) is null or lower(p.nome) like lower(concat('%', cast(:termo as String), '%')))
+			  and (:todasCategorias = true or p.categoria in :categorias)
+			  and (:g1 is null or p.genero = :g1 or p.genero = :g2)
+			  and p.status = true
+			  and p.outlet = :outlet
+			  and (:colecao is null or p.colecao = :colecao)
+			  and (cast(:marca as String) is null or lower(p.marca) = lower(cast(:marca as String)))
+			""", countQuery = """
+			select count(p) from Produto p
+			where (cast(:termo as String) is null or lower(p.nome) like lower(concat('%', cast(:termo as String), '%')))
+			  and (:todasCategorias = true or p.categoria in :categorias)
+			  and (:g1 is null or p.genero = :g1 or p.genero = :g2)
+			  and p.status = true
+			  and p.outlet = :outlet
+			  and (:colecao is null or p.colecao = :colecao)
+			  and (cast(:marca as String) is null or lower(p.marca) = lower(cast(:marca as String)))
+			""")
+	Page<Produto> filtrar(@Param("termo") String termo, @Param("categorias") java.util.Collection<Categoria> categorias,
+			@Param("g1") Genero g1, @Param("g2") Genero g2, @Param("outlet") boolean outlet,
+			@Param("colecao") String colecao, @Param("todasCategorias") boolean todasCategorias, @Param("marca") String marca,
+			Pageable pageable);
+
+	/**
+	 * Busca da vitrine principal: procura em TODOS os produtos ativos (coleções e Outlet inclusive), para quem digita
+	 * "suporte" na home achar também os do Outlet. Os filtros de categoria e gênero continuam valendo.
+	 */
+	@Query(value = """
+			select p from Produto p
+			where lower(p.nome) like lower(concat('%', cast(:termo as String), '%'))
+			  and (:todasCategorias = true or p.categoria in :categorias)
+			  and (:g1 is null or p.genero = :g1 or p.genero = :g2)
+			  and p.status = true
+			  and (cast(:marca as String) is null or lower(p.marca) = lower(cast(:marca as String)))
+			""", countQuery = """
+			select count(p) from Produto p
+			where lower(p.nome) like lower(concat('%', cast(:termo as String), '%'))
+			  and (:todasCategorias = true or p.categoria in :categorias)
+			  and (:g1 is null or p.genero = :g1 or p.genero = :g2)
+			  and p.status = true
+			  and (cast(:marca as String) is null or lower(p.marca) = lower(cast(:marca as String)))
+			""")
+	Page<Produto> buscarEmTudo(@Param("termo") String termo, @Param("categorias") java.util.Collection<Categoria> categorias,
+			@Param("g1") Genero g1, @Param("g2") Genero g2, @Param("todasCategorias") boolean todasCategorias,
+			@Param("marca") String marca, Pageable pageable);
+
+	/** Categoria e marca de cada produto com marca: o cadastro mostra só as marcas da categoria escolhida. */
+	@Query("select distinct p.categoria, p.marca from Produto p where p.marca is not null and p.categoria is not null")
+	List<Object[]> categoriasEMarcas();
+
+	/** Marcas das impressoras à venda, para o menu "Impressoras" por marca. */
+	@Query("select distinct p.marca from Produto p where p.categoria = caveira.model.Categoria.IMPRESSORA"
+			+ " and p.status = true and p.marca is not null order by p.marca")
+	List<String> marcasDeImpressora();
+
+	/** Marcas já usadas no catálogo, para o cadastro do produto oferecer as existentes. */
+	@Query("select distinct p.marca from Produto p where p.marca is not null order by p.marca")
+	List<String> marcas();
+
+	/** Material (coluna tipo) e marca dos filamentos à venda, para o menu "Filamentos" (PLA → FusionX, Elegoo...). */
+	@Query("select distinct p.tipo, p.marca from Produto p where p.categoria = caveira.model.Categoria.FILAMENTO"
+			+ " and p.status = true and p.marca is not null and p.tipo is not null order by p.tipo, p.marca")
+	List<Object[]> materiaisEMarcasDeFilamento();
+
+	/** Nomes dos produtos ativos (base da correção de digitação da busca). */
+	@Query("select p.nome from Produto p where p.status = true")
+	List<String> nomesAtivos();
+
+	/** Candidatos a "Complete o look": ativos, fora do Outlet, da mesma coleção (ou do catálogo normal), sem o próprio. */
+	@Query("""
+			select p from Produto p
+			where p.status = true and p.outlet = false and p.id <> :id
+			  and ((:colecao is null and p.colecao is null) or p.colecao = :colecao)
+			""")
+	List<Produto> candidatosSugestao(@Param("colecao") String colecao, @Param("id") Long id);
+
+	// UPDATE direto: não dispara @PreUpdate, então "atualizadoEm" não muda a cada visita à página.
+	@Modifying(clearAutomatically = true)
+	@Query("update Produto p set p.visualizacoes = coalesce(p.visualizacoes, 0) + 1 where p.id = :id")
+	int incrementarVisualizacoes(@Param("id") Long id);
+
+	/**
+	 * Carrega o produto travando a linha até o fim da transação. Usado na finalização da compra:
+	 * duas pessoas comprando o último item ao mesmo tempo não conseguem baixar o mesmo estoque.
+	 */
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select p from Produto p where p.id = :id")
+	Optional<Produto> buscarParaAtualizar(@Param("id") Long id);
+}

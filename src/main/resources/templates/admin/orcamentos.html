@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('paginas/orcamento', 'admin/comum')}"></th:block>
+
+    <title th:replace="~{fragments/fragmentos :: titulo('Orçamentos')}">Orçamentos - Caveira 3D</title>
+    <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
+</head>
+
+<body class="admin-ui pg-adminOrcamentos">
+
+    <div class="barrabranca">
+        <button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button>
+        <a th:replace="~{fragments/fragmentos :: logo}"></a>
+    </div>
+
+    <main class="listagem-container">
+        <header class="adm-topo">
+            <div>
+                <h1 class="adm-titulo">Orçamentos</h1>
+                <p class="adm-sub">Pedidos enviados pela página Orçamento da loja, mais novos primeiro.
+                    · <strong th:text="${#lists.size(orcamentos.?[!respondido])} + ' para responder'">0 para responder</strong></p>
+            </div>
+            <a class="adm-voltar" th:href="@{/admin/dashboard}">← Painel</a>
+        </header>
+
+        <section class="listagem-painel ativo" aria-label="Pedidos de orçamento">
+            <table class="listagem-tabela orc-tabela">
+                <thead><tr><th scope="col">Recebido</th><th scope="col">Cliente</th><th scope="col">Ideia</th><th scope="col">Arquivo</th><th scope="col">Situação</th></tr></thead>
+                <tbody>
+                    <tr th:each="o : ${orcamentos}" th:classappend="${o.respondido} ? 'orc-respondido'">
+                        <td data-rotulo="Recebido" th:text="${#temporals.format(o.criadoEm, 'dd/MM/yyyy HH:mm')}">20/12/2026 10:00</td>
+                        <td data-rotulo="Cliente"><strong th:text="${o.nome}">Nome</strong><br><span th:text="${o.contato}">contato</span></td>
+                        <td data-rotulo="Ideia" class="orc-ideia" th:text="${o.descricao ?: '—'}">Descrição</td>
+                        <td data-rotulo="Arquivo">
+                            <a th:if="${o.arquivoNome != null}" th:href="@{/admin/orcamentos/{id}/arquivo(id=${o.id})}" download
+                               th:text="${o.arquivoNome} + ' (' + ${o.arquivoTamanho} + ')'">modelo.stl</a>
+                            <span th:if="${o.arquivoNome == null}">—</span>
+                        </td>
+                        <td data-rotulo="Situação">
+                            <form method="post" th:action="@{/admin/orcamentos/{id}/respondido(id=${o.id})}">
+                                <button type="submit" class="adm-btn adm-btn-sec adm-btn-pq" th:text="${o.respondido} ? 'Respondido ✓' : 'Marcar respondido'">Marcar respondido</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(orcamentos)}" class="listagem-vazio"><td colspan="5">Nenhum pedido de orçamento ainda.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/fragmentos :: sidebar}"></div>
+    <div class="overlay" id="overlay"></div>
+    <script th:src="@{/jshome.js(v=15)}"></script>
+</body>
+</html>

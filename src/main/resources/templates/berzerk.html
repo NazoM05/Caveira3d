@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- CSS da página: base + comum + página + ajustes globais (ver AGENTS.md) -->
+    <th:block th:replace="~{fragments/css :: css('paginas/home', null)}"></th:block>
+
+    <title th:replace="~{fragments/fragmentos :: titulo(${txt['pg.inicio.titulo']})}">Caveira 3D</title>
+    <link rel="icon" type="image/png" sizes="256x256" th:href="@{/brand/favicon.png(v=2)}">
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico(v=2)}">
+    <link rel="apple-touch-icon" th:href="@{/brand/apple-touch-icon.png(v=2)}">
+</head>
+
+<body class="pg-inicio"
+      th:with="homeHero=${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
+
+    <!-- Barra de anúncios (na home com hero ela vira pílula glass no rodapé do hero, abaixo) -->
+    <th:block th:unless="${homeHero}"><div th:replace="~{fragments/fragmentos :: anuncios}"></div></th:block>
+
+    <!-- Barra fixa com menu, busca e carrinho (coleções, Outlet, busca e demais páginas da vitrine) -->
+    <div class="barrabranca" th:unless="${homeHero}">
+        <button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button>
+        <a th:replace="~{fragments/fragmentos :: logo}"></a>
+
+        <form th:replace="~{fragments/fragmentos :: busca-loja}"></form>
+
+        <button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button>
+    </div>
+
+    <!-- Home (1ª página, sem filtros): barra da loja flutuante em vidro fosco (glass) sobre o hero,
+         como na prévia aprovada pelo Thiago em 2026-12-21. Só o nome CAVEIRA 3D (wordmark, sem a
+         caveira), links da loja, barra de pesquisa visível ligada à busca real, favoritos, carrinho
+         e botão de orçamento. O menu lateral continua acessível pelo botão de menu (conta/admin). -->
+    <header class="barra-glass" th:if="${homeHero}">
+        <button th:replace="~{fragments/fragmentos :: botao-sidebar}"></button>
+        <a th:replace="~{fragments/fragmentos :: logo}"></a>
+
+        <nav class="barra-glass-links" aria-label="Navegação da loja">
+            <a th:href="@{/home}">Início</a>
+            <a th:href="@{/colecao/impressoras}">Impressoras</a>
+            <a th:href="@{/colecao/filamentos}">Filamentos</a>
+            <a th:href="@{/colecao/pecas-3d}">Peças</a>
+            <a th:href="@{/outlet}">Outlet</a>
+            <a th:href="@{/sobre}">Sobre</a>
+        </nav>
+
+        <form th:replace="~{fragments/fragmentos :: busca-loja}"></form>
+
+        <button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button>
+
+        <a class="barra-glass-cta btn-luz" th:href="@{/orcamento}">Pedir orçamento <span aria-hidden="true">→</span></a>
+    </header>
+
+    <!-- Hero da home (pedido do Thiago, 2026-12-25, com vídeo de referência de uma orb de partículas):
+         a caveira da marca em partículas azuis que se desmancham e voltam (js/hero-caveira.js). As campanhas
+         continuam cadastráveis em Admin > Configurações > Campanhas e coleções; o carrossel não aparece na home. -->
+    <section class="hero-glass" th:if="${homeHero}" aria-labelledby="hero-titulo">
+        <div class="hero-caveira">
+            <div class="hero-caveira-texto">
+                <h1 class="hero-caveira-titulo" id="hero-titulo">Suas ideias <span>em 3D</span></h1>
+                <p class="hero-caveira-sub" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
+                <div class="hero-caveira-acoes">
+                    <a class="hero-caveira-btn" href="#catalogo">Ver produtos</a>
+                    <a class="hero-caveira-link btn-luz" th:href="@{/orcamento}">Pedir orçamento</a>
+                </div>
+            </div>
+            <div class="hero-caveira-arte">
+                <canvas class="hero-caveira-canvas" data-caveira-particulas th:attr="data-src=@{/img/caveira-particulas.png}" aria-hidden="true"></canvas>
+            </div>
+        </div>
+        <div class="hero-glass-sombra" aria-hidden="true"></div>
+        <!-- Avisos da loja (frete, parcelas...) em pílula de vidro sobre o hero -->
+        <div th:replace="~{fragments/fragmentos :: anuncios}"></div>
+    </section>
+
+    <!-- Faixa de confiança logo abaixo do hero (antes vivia dentro do bloco dos banners) -->
+    <th:block th:if="${homeHero}"><ul th:replace="~{fragments/fragmentos :: faixa-confianca}"></ul></th:block>
+
+    <!-- Marcas em marquee reto lento (ideia Profitize/Originkit aprovada 2026-12-25): só marcas à venda -->
+    <div class="marcas-marquee" th:if="${homeHero and marcasFiltro != null and !#lists.isEmpty(marcasFiltro)}" aria-label="Marcas parceiras">
+        <div class="marcas-marquee-trilho">
+            <span class="marcas-marquee-grupo"><span th:each="m : ${marcasFiltro}" th:text="${m}">Marca</span></span>
+            <span class="marcas-marquee-grupo" aria-hidden="true"><span th:each="m : ${marcasFiltro}" th:text="${m}">Marca</span></span>
+        </div>
+    </div>
+
+    <main class="container-produtos" id="catalogo">
+        <th:block th:if="${avisoPerfil != null}"><aside th:replace="~{fragments/fragmentos :: aviso-perfil(${avisoPerfil})}"></aside></th:block>
+
+        <th:block th:if="${faixaColecao != null}"><section th:replace="~{fragments/fragmentos :: faixa-colecao(${faixaColecao})}"></section></th:block>
+
+        <!-- Carrosséis por categoria (pedido do Thiago): produtos separados por categoria,
+             reaproveitando o trilho/setas de Novidades; categoria sem produto não vem do servidor. -->
+        <section class="novidades categoria-carrossel" th:each="carrossel : ${carrosseisCategorias}" th:classappend="${#strings.containsIgnoreCase(carrossel.ancora(), 'impressora')} ? 'destaque-editorial'"
+                 aria-roledescription="carrossel" th:attr="aria-labelledby=${'categoria-' + carrossel.ancora()}" data-novidades>
+            <div class="novidades-cab">
+                <h2 class="secao-titulo" th:id="${'categoria-' + carrossel.ancora()}" th:text="${carrossel.titulo()}">Categoria</h2>
+                <div class="novidades-setas">
+                    <button type="button" class="novidades-seta" data-novidades-passo="-1" th:attr="aria-label=${'Produtos anteriores de ' + carrossel.titulo()}">&#8249;</button>
+                    <button type="button" class="novidades-seta" data-novidades-passo="1" th:attr="aria-label=${'Próximos produtos de ' + carrossel.titulo()}">&#8250;</button>
+                </div>
+            </div>
+            <div class="novidades-trilho" tabindex="0" th:attr="aria-label=${'Produtos de ' + carrossel.titulo() + ', role para o lado'}">
+                <th:block th:each="produto : ${carrossel.produtos()}"><div th:replace="~{fragments/fragmentos :: card-produto(${produto})}"></div></th:block>
+            </div>
+        </section>
+
+        <h2 class="secao-titulo" th:if="${faixaColecao == null}" th:text="${paginaColecao} ? ${colecaoTitulo} : (${paginaOutlet} ? 'Outlet' : (${ordem != null} ? ${ordem.titulo} : ${txt['pg.inicio.tituloSecao']}))">Produtos</h2>
+
+        <!-- Subtítulo da coleção (frase da campanha em Configurações > Campanhas e coleções) -->
+        <p class="colecao-subtitulo" th:if="${paginaColecao != null and faixaColecao == null}" th:text="${campanhaAtual != null and !#strings.isEmpty(campanhaAtual.texto())} ? ${campanhaAtual.texto()} : 'Peças impressas sob encomenda na cor que você escolher.'">Peças impressas sob encomenda na cor que você escolher.</p>
+
+        <!-- Filtros combináveis: categoria + termo de busca -->
+        <div th:replace="~{fragments/fragmentos :: filtros-catalogo}"></div>
+
+        <!-- Busca corrigida: nada com o termo digitado, mas achou com a palavra mais parecida -->
+        <p class="busca-corrigida" th:if="${buscaCorrigida != null}" role="status">
+            Nada com "<span th:text="${busca}">moleton</span>". Mostrando resultados para
+            "<strong th:text="${buscaCorrigida}">suporte</strong>".
+        </p>
+
+        <div class="produtos-grid">
+
+            <th:block th:each="produto : ${listaProdutos}"><div th:replace="~{fragments/fragmentos :: card-produto(${produto})}"></div></th:block>
+
+        </div>
+
+        <section class="catalogo-sem-resultados" th:if="${#lists.isEmpty(listaProdutos)}" aria-live="polite">
+            <h2 th:text="${filtrosAtivos} ? 'Nenhum produto encontrado' : 'Nenhum produto disponível'">Nenhum produto encontrado</h2>
+            <p th:text="${filtrosAtivos} ? 'Não encontramos itens com os filtros ou a busca informada.' : 'No momento não há produtos para exibir.'">Não encontramos itens com os filtros ou a busca informada.</p>
+            <a class="btn-comprar" th:href="${paginaColecao} ? @{${colecaoCaminho}} : (${paginaOutlet} ? @{/outlet} : @{/home})"
+               th:text="${filtrosAtivos} ? 'Limpar filtros' : 'Ver todos os produtos'">Limpar filtros</a>
+        </section>
+
+        <!-- Paginação: aparece só com mais de uma página (mantém os filtros ativos) -->
+        <nav th:replace="~{fragments/fragmentos :: paginacao}"></nav>
+    </main>
+
+    <!-- Orçamento e loja física na mesma largura da grade de produtos (mesmo contêiner) -->
+    <div class="container-produtos home-secoes">
+        <!-- Seção da loja física: só na 1ª página da home sem filtros (endereço de Configurações › Textos) -->
+        <section class="visita" aria-labelledby="visitaTitulo"
+                 th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao) and !#strings.isEmpty(txt['geral.rodapeEndereco'])}"
+                 th:with="endereco=${#strings.contains(txt['geral.rodapeEndereco'], ' | CEP ')} ? ${#strings.substringBefore(txt['geral.rodapeEndereco'], ' | CEP ')} : ${txt['geral.rodapeEndereco']}">
+            <div class="visita-foto">
+                <picture>
+                    <source type="image/webp" th:srcset="@{/img/fachada-caveira.webp(v=1)}">
+                    <img th:src="@{/img/fachada-caveira.jpg(v=1)}" width="1200" height="900" loading="lazy"
+                         alt="Letreiro da loja Caveira 3D, com a caveira de boné azul, na fachada em Gravataí">
+                </picture>
+                <!-- Vídeo do ambiente por cima da foto: o jshome.js só dá play quando visível e sem movimento reduzido;
+                     se o vídeo falhar, ele sai e a foto da fachada aparece -->
+                <video class="visita-video" muted loop playsinline preload="none" width="576" height="832"
+                       th:poster="@{/img/ambiente-loja-poster.jpg(v=1)}" aria-label="Vídeo do ambiente de uma loja 3D, por @whelixd">
+                    <source th:src="@{/img/ambiente-loja.mp4(v=1)}" type="video/mp4">
+                </video>
+                <a class="visita-credito" href="https://www.instagram.com/reel/DhBlbo1Sf9n/" target="_blank" rel="noopener">Vídeo: @whelixd</a>
+            </div>
+            <div class="visita-texto">
+                <p class="visita-kicker">Loja física</p>
+                <h2 class="visita-titulo" id="visitaTitulo">Venha nos visitar</h2>
+                <p class="visita-slogan" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
+                <p class="visita-endereco" th:text="${#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco}">Rua Botafogo, 761 - Loja 12, Vila Branca, Gravataí/RS</p>
+                <p class="visita-horario" th:if="${#strings.contains(endereco, ' · ')}" th:text="${#strings.capitalize(#strings.substringAfter(endereco, ' · '))}">Das 10h às 19h</p>
+                <p class="visita-sub">Dentro do <strong>Willi Garden Mall</strong>.</p>
+                <div class="visita-acoes">
+                    <a class="visita-btn" target="_blank" rel="noopener"
+                       th:href="${'https://www.google.com/maps/search/?api=1&query=' + #uris.escapeQueryParam(#strings.contains(endereco, ' · ') ? #strings.substringBefore(endereco, ' · ') : endereco)}">Como chegar</a>
+                    <a class="visita-link" th:if="${#strings.startsWith(txt['geral.avaliacaoLink'], 'https://')}" th:href="${txt['geral.avaliacaoLink']}"
+                       target="_blank" rel="noopener" th:text="${txt['geral.avaliacaoBotao']}">Avalie-nos no Google</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Processo do orçamento em 5 passos (ideia Profitize aprovada 2026-12-25); sem prazo prometido -->
+    <section class="processo-orcamento" aria-labelledby="processoTitulo"
+             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
+        <div class="container-produtos">
+            <h2 class="secao-titulo" id="processoTitulo">Como funciona o orçamento</h2>
+            <!-- Timeline (pedido do Thiago, 2026-12-25): js/processo-orcamento.js liga as bolinhas; sem JS fica a lista. -->
+            <div class="processo-tl" data-processo-tl>
+                <div class="tl-linha" role="tablist" aria-label="Passos do orçamento">
+                    <span class="tl-progresso" aria-hidden="true"></span>
+                    <button type="button" role="tab" id="passo-tab-1" aria-controls="passo-1" aria-label="Passo 1: Envie o arquivo">1</button>
+                    <button type="button" role="tab" id="passo-tab-2" aria-controls="passo-2" aria-label="Passo 2: Analisamos e orçamos">2</button>
+                    <button type="button" role="tab" id="passo-tab-3" aria-controls="passo-3" aria-label="Passo 3: Você aprova">3</button>
+                    <button type="button" role="tab" id="passo-tab-4" aria-controls="passo-4" aria-label="Passo 4: Imprimimos">4</button>
+                    <button type="button" role="tab" id="passo-tab-5" aria-controls="passo-5" aria-label="Passo 5: Retire na loja">5</button>
+                </div>
+                <ol class="processo-passos">
+                    <li id="passo-1" role="tabpanel" aria-labelledby="passo-tab-1"><em class="passo-n">Passo 1 de 5</em><strong>Envie o arquivo</strong><span>Manda o modelo ou a ideia pelo formulário de orçamento.</span></li>
+                    <li id="passo-2" role="tabpanel" aria-labelledby="passo-tab-2"><em class="passo-n">Passo 2 de 5</em><strong>Analisamos e orçamos</strong><span>A gente avalia material, tamanho e acabamento.</span></li>
+                    <li id="passo-3" role="tabpanel" aria-labelledby="passo-tab-3"><em class="passo-n">Passo 3 de 5</em><strong>Você aprova</strong><span>Só imprimimos depois do teu OK no valor.</span></li>
+                    <li id="passo-4" role="tabpanel" aria-labelledby="passo-tab-4"><em class="passo-n">Passo 4 de 5</em><strong>Imprimimos</strong><span>Sua peça sai da nossa farm em Gravataí.</span></li>
+                    <li id="passo-5" role="tabpanel" aria-labelledby="passo-tab-5"><em class="passo-n">Passo 5 de 5</em><strong>Retire na loja</strong><span>Ou combine a entrega pelo WhatsApp.</span></li>
+                </ol>
+                <div class="tl-nav">
+                    <button type="button" class="tl-ant">Anterior</button>
+                    <button type="button" class="tl-prox">Próximo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chamada-final" aria-labelledby="chamadaFinalTitulo"
+             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
+        <div class="chamada-final-interno">
+            <h2 class="chamada-final-titulo" id="chamadaFinalTitulo">Sua próxima peça<br>começa aqui.</h2>
+            <p class="chamada-final-sub">Manda o arquivo ou a ideia pra gente e recebe o orçamento pelo WhatsApp.</p>
+            <div class="chamada-final-acoes">
+                <a class="chamada-final-btn" th:href="@{/orcamento}">Pedir orçamento</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé (textos, links e dados da empresa são genéricos: troque pelos seus) -->
+    <footer th:replace="~{fragments/fragmentos :: rodape}"></footer>
+
+    <div th:replace="~{fragments/fragmentos :: sidebar}"></div>
+
+    <th:block th:replace="~{fragments/fragmentos :: carrinho-drawer}"></th:block>
+
+    <div class="overlay" id="overlay"></div>
+
+    <script th:src="@{/jshome.js(v=20)}"></script>
+    <script th:if="${homeHero}" th:src="@{/js/hero-caveira.js(v=6)}" defer></script>
+    <script th:src="@{/js/processo-orcamento.js(v=1)}" defer></script>
+
+</body>
+</html>

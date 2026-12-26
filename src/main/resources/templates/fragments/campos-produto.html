@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+    Campos compartilhados pelas telas "Novo produto" (cadastrar) e "Editar produto" (form),
+    para as duas ficarem sempre iguais. Uso:
+        <div th:replace="~{fragments/campos-produto :: descricao(${produto})}"></div>
+        <div th:replace="~{fragments/campos-produto :: tamanhos(${produto})}"></div>
+        <div th:replace="~{fragments/campos-produto :: imagens(${produto})}"></div>
+-->
+
+<!-- Categoria (obrigatória) -->
+<div th:fragment="categoria(produto)" class="cadastro-campo adm-c3">
+    <label for="categoria">Categoria</label>
+    <select id="categoria" name="categoria" required>
+        <option value="" th:selected="${produto.categoria == null}">Selecione...</option>
+        <option th:each="c : ${categorias}" th:value="${c.name()}" th:text="${c.rotulo}"
+                th:selected="${produto.categoria == c}">Suporte</option>
+    </select>
+</div>
+
+<!-- Coluna antiga de gênero (veio da loja de roupas): só vai no banco como UNISSEX, não aparece em tela -->
+<input th:fragment="genero(produto)" type="hidden" name="genero" value="UNISSEX">
+
+<!-- Outlet: ao marcar, revela o percentual de desconto aplicado na vitrine -->
+<div th:fragment="outlet(produto)" class="cadastro-campo adm-c6">
+    <span class="adm-rotulo">Oferta Outlet</span>
+    <label class="adm-chip adm-chip-outlet">
+        <input type="checkbox" id="produtoOutlet" name="outlet" value="true" th:checked="${produto.outlet}">
+        <span>Adicionar este produto ao Outlet</span>
+    </label>
+    <div id="campoDescontoOutlet" class="cadastro-campo campo-desconto-outlet"
+         th:hidden="${!produto.outlet}">
+        <label for="descontoOutlet">Percentual de desconto (%)</label>
+        <input type="number" id="descontoOutlet" name="descontoOutlet" min="1" max="100" step="1"
+               placeholder="Ex.: 30" th:value="${produto.descontoOutlet}" th:required="${produto.outlet}">
+        <p class="adm-ajuda">O desconto será destacado nos cards do Outlet e aplicado ao preço exibido.</p>
+    </div>
+    <script>
+        (function () {
+            var flag = document.getElementById('produtoOutlet');
+            var campo = document.getElementById('campoDescontoOutlet');
+            var percentual = document.getElementById('descontoOutlet');
+            if (!flag || !campo || !percentual) return;
+            function atualizar() {
+                campo.hidden = !flag.checked;
+                percentual.required = flag.checked;
+                percentual.disabled = !flag.checked;
+                if (!flag.checked) percentual.value = '';
+            }
+            flag.addEventListener('change', atualizar);
+            atualizar();
+        })();
+    </script>
+</div>
+
+<!-- Descrição -->
+<div th:fragment="descricao(produto)" class="cadastro-campo adm-c6">
+    <label for="descricao">Descrição</label>
+    <textarea id="descricao" name="descricao" rows="4" maxlength="1000"
+              placeholder="Medidas, material, acabamento, cuidados..."
+              th:text="${produto.descricao}"></textarea>
+</div>
+
+<!-- Marca: escolhe uma das marcas já cadastradas ou digita uma nova (a nova vale mais que a marcada) -->
+<div th:fragment="marca(produto)" class="cadastro-campo adm-c6">
+    <span class="adm-rotulo" id="rotuloMarca">Marca</span>
+    <div class="adm-chips" role="radiogroup" aria-labelledby="rotuloMarca">
+        <label class="adm-chip">
+            <input type="radio" name="marca" value="" th:checked="${#strings.isEmpty(produto.marca)}">
+            <span>Sem marca</span>
+        </label>
+        <label class="adm-chip adm-marca-opcao" th:each="m : ${marcas}" th:attr="data-categorias=${m.value}">
+            <input type="radio" name="marca" th:value="${m.key}" th:checked="${m.key == produto.marca}">
+            <span th:text="${m.key}">FusionX</span>
+        </label>
+    </div>
+    <p class="adm-ajuda" id="marcaAjuda">Aparecem as marcas já usadas na categoria escolhida (impressoras, filamentos...).</p>
+    <label class="adm-marca-nova" for="marcaNova">Ou adicione uma nova marca
+        <input type="text" id="marcaNova" name="marcaNova" maxlength="40" placeholder="Ex.: Creality" autocomplete="off">
+    </label>
+    <script>
+        // Mostra só as marcas da categoria escolhida; sem categoria, todas. Marca escondida que estava marcada vira "Sem marca".
+        (function () {
+            var sel = document.getElementById('categoria');
+            if (!sel) return;
+            function filtrar() {
+                var cat = sel.value;
+                document.querySelectorAll('.adm-marca-opcao').forEach(function (op) {
+                    var serve = !cat || (' ' + op.getAttribute('data-categorias') + ' ').indexOf(' ' + cat + ' ') >= 0;
+                    op.hidden = !serve;
+                    var r = op.querySelector('input');
+                    if (!serve && r.checked) { r.checked = false; document.querySelector('input[name="marca"][value=""]').checked = true; }
+                });
+            }
+            sel.addEventListener('change', filtrar);
+            filtrar();
+        })();
+    </script>
+</div>
+
+<!-- Impressão 3D: materiais oferecidos (o 1º marcado é o padrão, já incluso no preço) e ficha técnica -->
+<div th:fragment="impressao3d(produto)" class="cadastro-campo adm-c6">
+    <span class="adm-rotulo" id="rotuloMateriais">Materiais oferecidos</span>
+    <p class="adm-ajuda">O primeiro marcado é o padrão e já está no preço; os outros somam a diferença de acréscimo (PETG + R$ 8,00, PLA Silk + R$ 5,00). Nada marcado = só PLA.</p>
+    <div class="adm-chips" role="group" aria-labelledby="rotuloMateriais">
+        <label th:each="m : ${produto.materiaisOpcoes}" class="adm-chip" th:title="${m.descricao}">
+            <input type="checkbox" name="materiais" th:value="${m.name()}"
+                   th:checked="${produto.materiais != null and produto.materiaisDisponiveis.contains(m)}">
+            <span th:text="${m.rotulo}">PLA</span>
+        </label>
+    </div>
+
+    <span class="adm-rotulo adm-rotulo-espaco">Ficha técnica (opcional)</span>
+    <p class="adm-ajuda">Aparece na página do produto. O peso também dá baixa no estoque de filamento quando o pedido vai para "Imprimindo".</p>
+    <div class="adm-ficha">
+        <label>Medidas <input type="text" name="dimensoes" maxlength="60" placeholder="10 x 8 x 7 cm" th:value="${produto.dimensoes}"></label>
+        <label>Peso (g) <input type="number" name="pesoGramas" min="0" max="20000" step="1" th:value="${produto.pesoGramas}"></label>
+        <label>Tempo de impressão (min) <input type="number" name="tempoImpressaoMin" min="0" max="10000" step="1" th:value="${produto.tempoImpressaoMin}"></label>
+        <label>Altura de camada (mm) <input type="number" name="alturaCamadaMm" min="0.04" max="1" step="0.01" th:value="${produto.alturaCamadaMm}"></label>
+        <label>Preenchimento (%) <input type="number" name="preenchimentoPct" min="0" max="100" step="1" th:value="${produto.preenchimentoPct}"></label>
+        <label>Garantia / assistência <input type="text" name="garantia" maxlength="80" placeholder="12 meses de fábrica + assistência na loja" th:value="${produto.garantia}"></label>
+    </div>
+
+    <label class="adm-rotulo adm-rotulo-espaco" for="especificacoes">Especificações técnicas (opcional)</label>
+    <p class="adm-ajuda">Para impressoras e filamentos. Uma por linha, no formato "Rótulo: valor" (até 20 linhas). Só preencha com dado do fabricante; vazio não aparece na página.</p>
+    <textarea id="especificacoes" name="especificacoes" rows="6" maxlength="1000"
+              placeholder="Área de impressão: 220 x 220 x 250 mm&#10;Velocidade máxima: 250 mm/s&#10;Temperatura do bico: até 260 °C"
+              th:text="${produto.especificacoes}"></textarea>
+</div>
+
+<!-- Escala da peça (no banco: Único/P/M/G) + estoque de cada uma marcada. Impressora e filamento: só "Único". -->
+<div th:fragment="tamanhos(produto)" class="cadastro-campo adm-c6">
+    <span class="adm-rotulo" id="rotuloTamanhos">Escala e estoque</span>
+    <p class="adm-ajuda">Impressoras e filamentos usam "Único". Peças impressas podem ter escala Pequena, Média e Grande. Para cada opção marcada, informe a quantidade em estoque.</p>
+
+    <div class="adm-chips" role="group" aria-labelledby="rotuloTamanhos">
+        <label th:each="t : ${produto.tamanhosOpcoes}" class="adm-chip" th:classappend="${T(caveira.model.Produto).temEscala(t)} ? 'js-escala-peca'">
+            <input type="checkbox" name="tamanho" th:value="${t}"
+                   th:checked="${produto.tamanhosDisponiveis.contains(t)}">
+            <span th:text="${T(caveira.model.Produto).rotuloEscala(t)}"></span>
+        </label>
+    </div>
+
+    <div class="adm-estoque" id="estoqueCampos">
+        <label th:each="t : ${produto.tamanhosOpcoes}" class="adm-estoque-item" th:with="rotulo=${T(caveira.model.Produto).rotuloEscala(t)}"
+               th:classappend="${produto.tamanhosDisponiveis.contains(t)} ? '' : 'oculto'"
+               th:attr="data-tamanho=${t}">
+            <span class="adm-estoque-rotulo" th:text="${rotulo}"></span>
+            <input type="number" min="0" step="1" inputmode="numeric" placeholder="0"
+                   th:name="|estoque[${t}]|"
+                   th:value="${produto.estoque.get(t)}"
+                   th:disabled="${!produto.tamanhosDisponiveis.contains(t)}"
+                   th:attr="aria-label=|Estoque: ${rotulo}|">
+        </label>
+    </div>
+
+    <script>
+        // Mostra o campo de estoque só dos tamanhos marcados (campo oculto não é enviado)
+        (function () {
+            var caixa = document.getElementById('estoqueCampos');
+            document.querySelectorAll('input[name="tamanho"]').forEach(function (chk) {
+                chk.addEventListener('change', function () {
+                    var itens = caixa.querySelectorAll('.adm-estoque-item');
+                    itens.forEach(function (item) {
+                        if (item.getAttribute('data-tamanho') === chk.value) {
+                            item.classList.toggle('oculto', !chk.checked);
+                            item.querySelector('input').disabled = !chk.checked;
+                        }
+                    });
+                });
+            });
+            // Impressora e filamento não têm escala: só "Único" fica à vista (escala marcada é desmarcada)
+            var sel = document.getElementById('categoria');
+            function escalas() {
+                var semEscala = sel && (sel.value === 'IMPRESSORA' || sel.value === 'FILAMENTO');
+                document.querySelectorAll('.js-escala-peca').forEach(function (chip) {
+                    chip.hidden = semEscala;
+                    var chk = chip.querySelector('input');
+                    if (semEscala && chk.checked) { chk.checked = false; chk.dispatchEvent(new Event('change')); }
+                });
+            }
+            if (sel) { sel.addEventListener('change', escalas); escalas(); }
+        })();
+    </script>
+</div>
+
+<!-- Um campo de upload com prévia: título, imagem atual/selecionada e o input de arquivo -->
+<div th:fragment="uploadImagem(campo, titulo, arquivoAtual)" class="upload-card"
+     th:with="urlAtual=${arquivoAtual != null and !#strings.isEmpty(arquivoAtual)} ? @{'/img/' + ${arquivoAtual}}">
+    <label class="adm-rotulo" th:for="${campo}" th:text="${titulo}">Imagem</label>
+    <div class="upload-previa">
+        <img class="upload-img" alt="Prévia da imagem"
+             th:src="${urlAtual}" th:attr="data-original=${urlAtual}" th:hidden="${urlAtual == null}">
+        <span class="upload-vazio" th:hidden="${urlAtual != null}">Nenhuma imagem selecionada</span>
+    </div>
+    <input type="file" th:id="${campo}" th:name="${campo}" accept="image/*">
+    <p class="adm-ajuda"
+       th:text="${urlAtual != null} ? 'Para trocar a imagem, escolha um novo arquivo (opcional).' : 'Escolha uma imagem (JPG, PNG, WEBP...). Opcional.'"></p>
+</div>
+
+<!-- Imagens do produto: Frente sempre visível; Verso, Peça em uso e Medidas em "Adicionar mais fotos" -->
+<div th:fragment="imagens(produto)" class="cadastro-campo adm-c6">
+    <span class="adm-rotulo">Imagens do produto</span>
+    <p class="adm-ajuda">Todas são opcionais. Na edição, só as posições em que você escolher um novo arquivo são trocadas; as demais continuam como estão.</p>
+
+    <div class="upload-par">
+        <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemFrente', '1. Imagem da Frente', ${produto.imagemFrente})}"></div>
+    </div>
+    <!-- Fotos extras escondidas até alguém usar: abre sozinho quando o produto já tem alguma delas -->
+    <details class="upload-mais" th:open="${!#strings.isEmpty(produto.imagemCostas) or !#strings.isEmpty(produto.imagemModelo) or !#strings.isEmpty(produto.imagemGuiaTamanhos)}">
+        <summary>Adicionar mais fotos (verso, peça em uso e medidas)</summary>
+        <div class="upload-par">
+            <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemCostas', '2. Imagem do verso', ${produto.imagemCostas})}"></div>
+            <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemModelo', '3. Foto da peça em uso', ${produto.imagemModelo})}"></div>
+        </div>
+        <div class="upload-par">
+            <div th:replace="~{fragments/campos-produto :: uploadImagem('arquivoImagemGuiaTamanhos', '4. Medidas da peça', ${produto.imagemGuiaTamanhos})}"></div>
+        </div>
+    </details>
+
+    <script>
+        // Prévia da imagem escolhida; se o usuário cancelar a escolha, volta para a imagem atual (se houver)
+        (function () {
+            document.querySelectorAll('.upload-card input[type="file"]').forEach(function (entrada) {
+                var card = entrada.closest('.upload-card');
+                var img = card.querySelector('.upload-img');
+                var vazio = card.querySelector('.upload-vazio');
+                var urlTemp = null;
+
+                function mostrar(url) {
+                    if (url) {
+                        img.src = url;
+                        img.hidden = false;
+                        vazio.hidden = true;
+                    } else {
+                        img.removeAttribute('src');
+                        img.hidden = true;
+                        vazio.hidden = false;
+                    }
+                }
+
+                entrada.addEventListener('change', function () {
+                    if (urlTemp) { URL.revokeObjectURL(urlTemp); urlTemp = null; }
+                    var arquivo = entrada.files[0];
+                    if (arquivo && arquivo.type.indexOf('image/') === 0) {
+                        urlTemp = URL.createObjectURL(arquivo);
+                        mostrar(urlTemp);
+                    } else {
+                        if (arquivo) { entrada.value = ''; } // não é imagem: descarta
+                        mostrar(img.getAttribute('data-original'));
+                    }
+                });
+            });
+        })();
+    </script>
+</div>
+
+</body>
+</html>

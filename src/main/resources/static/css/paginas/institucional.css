@@ -1,0 +1,712 @@
+/* =====================================================================
+   paginas/institucional.css — Caveira 3D
+   Paginas institucionais (sobre, frete, trocas, privacidade, termos).
+   Ordem de carregamento (fragments/css.html): base -> comum -> pagina
+   -> ajustes-globais -> cores do painel. Ver AGENTS.md.
+   ===================================================================== */
+
+/* ---------- Páginas institucionais (Sobre nós, Frete, Trocas, Privacidade) ---------- */
+
+.institucional {
+    max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px;
+    display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start;
+    font-family: var(--font-body);
+}
+/* Página de uma coluna só, sem o menu institucional (ex.: acesso negado) */
+.institucional.institucional-unica { max-width: 760px; grid-template-columns: minmax(0, 1fr); }
+.institucional-menu { position: sticky; top: 20px; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+.institucional-menu a {
+    margin-left: -1px; padding: 10px 0 10px 16px; border-left: 2px solid transparent;
+    color: var(--muted); font: 700 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    position: relative;
+    transition: color .15s, transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+.institucional-menu a:hover { color: var(--ink); transform: translateX(3px); }
+.institucional-menu a.atual { color: var(--ink); }
+/* Barra da página atual: desce de cima para baixo quando a página abre */
+.institucional-menu a.atual::before {
+    content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px;
+    background: var(--primary-color); transform-origin: top;
+}
+
+.institucional-texto { max-width: 720px; color: #333; font: 500 15px/1.75 var(--font-body); }
+.institucional-kicker { margin: 0 0 8px; color: var(--muted); font: 800 11px var(--font-body); letter-spacing: .18em; text-transform: uppercase; }
+.institucional-texto .adm-titulo { margin-bottom: 16px; color: var(--ink); }
+.institucional-lead { margin: 0 0 28px; color: var(--ink); font: 600 18px/1.6 var(--font-body); }
+.institucional-data { margin: -16px 0 28px; color: var(--muted); font-size: 13px; }
+.institucional-texto h2 { margin: 36px 0 10px; color: var(--ink); font: 400 24px/1.1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+.institucional-texto p { margin: 0 0 12px; }
+.institucional-texto ul, .institucional-texto ol { margin: 0 0 12px; padding-left: 20px; }
+.institucional-texto li { margin-bottom: 6px; }
+.institucional-texto li::marker { color: var(--ink); }
+.institucional-texto strong { color: var(--ink); }
+.institucional-texto a:not(.btn-comprar) { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+
+.institucional-acoes { margin-top: 32px; }
+.institucional-acoes .btn-comprar { display: inline-block; width: auto; padding: 14px 32px; }
+
+/* Páginas legais: conteúdo sempre visível, sem depender de animações ou IntersectionObserver. */
+.pg-privacidade .institucional-texto > *,
+.pg-termos .institucional-texto > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* ---------- Transição entre as páginas institucionais ----------
+   Entrada: o menu desliza e o conteúdo sobe em cascata (título, texto, blocos), do mais importante
+   para o menos. Saída: ao clicar no menu o conteúdo some rápido (institucional.js) e a próxima
+   página entra. O menu fica parado para o cliente manter a referência de onde está. */
+@keyframes inst-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes inst-sai { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes inst-menu-entra { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes inst-barra { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.institucional-texto > * { animation: inst-entra .5s cubic-bezier(.22, 1, .36, 1) both; animation-delay: .4s; }
+.institucional-texto > :nth-child(1) { animation-delay: .04s; }
+.institucional-texto > :nth-child(2) { animation-delay: .09s; }
+.institucional-texto > :nth-child(3) { animation-delay: .14s; }
+.institucional-texto > :nth-child(4) { animation-delay: .19s; }
+.institucional-texto > :nth-child(5) { animation-delay: .24s; }
+.institucional-texto > :nth-child(6) { animation-delay: .29s; }
+.institucional-texto > :nth-child(7) { animation-delay: .34s; }
+.institucional-menu a { animation: inst-menu-entra .45s cubic-bezier(.22, 1, .36, 1) both; }
+.institucional-menu a:nth-child(2) { animation-delay: .05s; }
+.institucional-menu a:nth-child(3) { animation-delay: .1s; }
+.institucional-menu a:nth-child(4) { animation-delay: .15s; }
+.institucional-menu a.atual::before { animation: inst-barra .5s cubic-bezier(.22, 1, .36, 1) .12s both; }
+.institucional-texto.saindo { animation: inst-sai .16s ease-in both; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+    .institucional-texto > *, .institucional-menu a, .institucional-menu a.atual::before,
+    .institucional-texto.saindo, .mapa-frete-info.troca { animation: none; }
+    .institucional-menu a:hover { transform: none; }
+}
+
+@media (max-width: 800px) {
+    .institucional { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    .institucional-menu { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px; border-left: 0; }
+    .institucional-menu a { margin: 0; padding: 8px 14px; border: 1px solid var(--line); border-radius: calc(32px / 2); font-size: 11px; }
+    .institucional-menu a.atual { background: var(--primary-color); border-color: var(--primary-color); color: var(--primary-contrast); }
+    .institucional-menu a.atual::before { display: none; }
+    .institucional-menu a:hover { transform: none; }
+    
+}
+
+/* Organização responsiva do conteúdo institucional: hierarquia e leitura consistentes em todas as páginas. */
+.institucional { width:min(100% - 40px,1080px); }
+.institucional-texto { min-width:0; }
+.institucional-texto h2 { padding-top:18px; border-top:1px solid var(--line); }
+.institucional-texto h2:first-of-type { margin-top:26px; }
+.institucional-texto p { max-width:68ch; }
+.institucional-texto ul, .institucional-texto ol { display:grid; gap:9px; padding-left:0; list-style:none; }
+.institucional-texto li { position:relative; margin:0; padding:12px 14px 12px 34px; background:var(--soft); border:1px solid var(--line); border-radius:4px; line-height:1.6; }
+.institucional-texto li::before { content:""; position:absolute; left:15px; top:20px; width:6px; height:6px; background:var(--primary-color); border-radius:50%; }
+.institucional-texto li::marker { content:""; }
+
+.institucional-acoes { display:flex; flex-wrap:wrap; gap:12px; }
+@media(max-width:800px) {
+    .institucional { width:min(100% - 28px,680px); }
+    .institucional-texto h2 { margin-top:28px; padding-top:14px; }
+    .institucional-texto li { padding:11px 12px 11px 30px; }
+    .institucional-texto li::before { left:12px; }
+}
+@media(max-width:480px) {
+    .institucional { padding-left:0; padding-right:0; }
+    .institucional-lead { font-size:16px; }
+    
+}
+
+/* ===== Mapa de prazos de entrega (Frete e Entrega) ===== */
+.mapa-frete { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: center; margin: 20px 0 16px; }
+.mapa-frete-mapa { min-width: 0; }
+.mapa-brasil-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mapa-estado { fill: var(--tile); stroke: var(--bg); stroke-width: 1; stroke-linejoin: round; cursor: pointer; transition: fill .15s ease; outline: none; }
+.mapa-estado:hover, .mapa-estado.ativo { fill: var(--primary-color); }
+.mapa-estado:focus-visible { fill: var(--primary-color); stroke: var(--ink); stroke-width: 2; }
+.mapa-rotulo { fill: var(--muted); font: 700 11px var(--font-body); letter-spacing: .04em; text-anchor: middle; dominant-baseline: middle; pointer-events: none; transition: fill .15s ease; }
+.mapa-rotulo.pequeno { font-size: 8px; }
+.mapa-rotulo.ativo { fill: var(--primary-contrast); }
+.mapa-frete-info { display: flex; flex-direction: column; gap: 6px; min-height: 180px; justify-content: center; padding: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+.mapa-frete-info p { margin: 0; }
+.mapa-frete-regiao { color: var(--muted); font: 800 11px var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+.mapa-frete-nome { color: var(--ink); font: 400 26px/1.1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+.institucional-texto .mapa-frete-prazo { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; color: var(--ink); }
+.mapa-frete-prazo span { font: 400 44px/1 var(--font-display); }
+.mapa-frete-prazo small { color: var(--muted); font: 800 11px var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
+.institucional-texto .mapa-frete-real { color: var(--ink); font-size: 13px; line-height: 1.5; }
+.mapa-frete-real-lista { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+.mapa-frete-dica { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.institucional-texto .mapa-frete-gratis { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink); font: 700 13px/1.4 var(--font-body); }
+.mapa-frete-lista { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 6px; }
+.mapa-frete-lista summary { padding: 12px 16px; color: var(--ink); font: 800 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.mapa-frete-lista table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mapa-frete-lista th { padding: 8px 16px; color: var(--muted); font: 800 11px var(--font-body); letter-spacing: .08em; text-align: left; text-transform: uppercase; border-top: 1px solid var(--line); }
+.mapa-frete-lista td { padding: 8px 16px; border-top: 1px solid var(--line); }
+.mapa-frete-lista td:last-child { white-space: nowrap; color: var(--ink); font-weight: 700; }
+@media (max-width: 800px) {
+    .mapa-frete { grid-template-columns: 1fr; }
+    .mapa-frete-info { min-height: 0; }
+}
+/* Ao trocar de estado o cartão de prazo reage com um leve "respiro" (classe posta pelo mapa-frete.js) */
+@keyframes mapa-info-troca { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mapa-frete-info.troca { animation: mapa-info-troca .28s cubic-bezier(.22, 1, .36, 1); }
+@media (max-width: 480px) {
+    .mapa-frete-lista th:nth-child(2), .mapa-frete-lista td:nth-child(2) { display: none; }
+}
+.mapa-frete-info [hidden] { display: none !important; }
+/* ===== Refinamento visual institucional e carteira ===== */
+
+.institucional-pagina .institucional {
+    gap: clamp(24px, 4vw, 52px);
+    padding-top: clamp(28px, 4vw, 48px);
+}
+.institucional-pagina .institucional-menu {
+    padding: 14px 0;
+    border-left: 1px solid var(--line);
+}
+.institucional-pagina .institucional-menu::before {
+    content: "INFORMAÇÕES";
+    display: block;
+    padding: 0 16px 13px;
+    color: var(--muted);
+    font: 800 10px var(--font-body);
+    letter-spacing: .16em;
+}
+.institucional-pagina .institucional-menu a {
+    padding-top: 13px;
+    padding-bottom: 13px;
+    line-height: 1.45;
+}
+.institucional-pagina .institucional-texto {
+    max-width: none;
+    padding: clamp(22px, 4vw, 42px);
+    background: var(--inst-card);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    box-shadow: 0 12px 34px rgba(0,0,0,.035);
+}
+.institucional-pagina .institucional-texto .adm-titulo {
+    margin: 0 0 16px;
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+}
+.institucional-pagina .institucional-kicker {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    margin-bottom: 14px;
+    padding: 6px 10px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    letter-spacing: .14em;
+}
+.institucional-pagina .institucional-lead {
+    max-width: 62ch;
+    margin-bottom: 30px;
+    color: #424242;
+    font-size: clamp(16px, 2vw, 18px);
+    font-weight: 500;
+    line-height: 1.75;
+}
+.institucional-pagina .institucional-data {
+    display: inline-block;
+    margin: -12px 0 24px;
+    padding: 8px 11px;
+    background: var(--soft);
+    border-radius: 3px;
+}
+.institucional-pagina .institucional-texto h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 14px;
+    padding-top: 22px;
+    font-size: clamp(20px, 2.4vw, 25px);
+    line-height: 1.2;
+    border-top: 1px solid var(--line);
+}
+.institucional-pagina .institucional-texto h2::before {
+    content: "";
+    flex: 0 0 4px;
+    height: 22px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+.institucional-pagina .institucional-texto p {
+    max-width: 72ch;
+    color: #454545;
+    line-height: 1.8;
+}
+.institucional-pagina .institucional-texto ul,
+.institucional-pagina .institucional-texto ol {
+    gap: 10px;
+    margin: 14px 0 20px;
+}
+.institucional-pagina .institucional-texto li {
+    padding: 14px 16px 14px 38px;
+    background: #f7f7f6;
+    border-color: #e8e8e6;
+    border-radius: 5px;
+    line-height: 1.7;
+}
+.institucional-pagina .institucional-texto li::before {
+    top: 22px;
+    width: 7px;
+    height: 7px;
+}
+
+.institucional-pagina .institucional-acoes { margin-top: 28px; }
+.institucional-pagina .institucional-acoes .btn-comprar { min-width: 210px; text-align: center; }
+
+/* Carteira: destaque neutro alinhado à identidade monocromática da loja. */
+
+
+
+
+
+@media (max-width: 800px) {
+    .institucional-pagina .institucional { gap: 16px; }
+    .institucional-pagina .institucional-menu {
+        padding: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+    }
+    .institucional-pagina .institucional-menu::before {
+        flex: 0 0 100%;
+        padding: 2px 4px 6px;
+    }
+    .institucional-pagina .institucional-menu a {
+        flex: 1 1 auto;
+        text-align: center;
+        line-height: 1.35;
+    }
+    .institucional-pagina .institucional-texto { padding: 22px 18px; }
+}
+@media (max-width: 480px) {
+    .institucional-pagina .institucional { width: calc(100% - 24px); }
+    .institucional-pagina .institucional-texto { padding: 20px 15px; }
+    .institucional-pagina .institucional-texto .adm-titulo { font-size: 32px; }
+    .institucional-pagina .institucional-texto h2 { margin-top: 26px; }
+    .institucional-pagina .institucional-texto li { padding: 12px 12px 12px 30px; }
+    .institucional-pagina .institucional-texto li::before { left: 12px; }
+}
+
+/* ===== Experiência editorial das páginas institucionais ===== */
+.institucional-pagina .institucional-texto { overflow: hidden; }
+.institucional-pagina .inst-hero {
+    display:grid; grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr); gap:clamp(24px,4vw,52px);
+    align-items:stretch; padding-bottom:clamp(28px,4vw,48px); border-bottom:1px solid var(--line);
+}
+.institucional-pagina .inst-hero-copy { min-width:0; }
+.institucional-pagina .inst-hero-copy .institucional-lead,
+.institucional-pagina .inst-page-head .institucional-lead { max-width:68ch; margin-bottom:0; }
+.institucional-pagina .inst-hero-aside {
+    display:flex; flex-direction:column; justify-content:space-between; min-height:250px; padding:clamp(22px,3vw,34px);
+    color:#fff; background:#171717; border-radius:5px; position:relative; overflow:hidden;
+}
+.institucional-pagina .inst-hero-aside:after { content:""; position:absolute; width:210px; height:210px; right:-85px; bottom:-105px; border:1px solid #ffffff35; border-radius:50%; box-shadow:0 0 0 24px #ffffff0a,0 0 0 48px #ffffff08; }
+.institucional-pagina .inst-aside-eyebrow,.institucional-pagina .inst-index,.institucional-pagina .inst-summary-label { font-size:10px; font-weight:800; letter-spacing:.16em; }
+.institucional-pagina .inst-hero-aside strong { display:block; max-width:14ch; margin:30px 0 12px; font-size:clamp(25px,3vw,36px); line-height:1.08; letter-spacing:-.035em; }
+.institucional-pagina .inst-hero-aside p { color:#d0d0d0!important; font-size:14px; line-height:1.7; }
+.institucional-pagina .inst-aside-mark { margin-top:26px; color:#aaa; font-size:9px; font-weight:800; letter-spacing:.18em; }
+.institucional-pagina .inst-section { margin-top:clamp(34px,5vw,58px); }
+.institucional-pagina .inst-section-heading { max-width:760px; margin-bottom:22px; }
+.institucional-pagina .inst-index { display:block; margin-bottom:12px; color:#777; }
+.institucional-pagina .inst-section-heading h2,.institucional-pagina .inst-contact-panel h2 { display:block; margin:0 0 10px; padding:0; border:0; font-size:clamp(23px,3vw,31px); letter-spacing:-.025em; }
+.institucional-pagina .inst-section-heading h2:before,.institucional-pagina .inst-contact-panel h2:before { display:none; }
+.institucional-pagina .inst-section-heading p { margin:0; color:#666; }
+.institucional-pagina .inst-feature-grid,.institucional-pagina .inst-policy-grid,.institucional-pagina .inst-privacy-cards,.institucional-pagina .inst-rights-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.institucional-pagina .inst-feature-card,.institucional-pagina .inst-policy-card,.institucional-pagina .inst-privacy-cards>div,.institucional-pagina .inst-rights-grid>div {
+    min-width:0; padding:22px; background:#f7f7f6; border:1px solid #e8e8e6; border-radius:5px;
+}
+.institucional-pagina .inst-card-number,.institucional-pagina .inst-privacy-cards>div>span,.institucional-pagina .inst-rights-grid>div>b { display:inline-flex; margin-bottom:22px; color:#888; font-size:11px; font-weight:800; letter-spacing:.12em; }
+.institucional-pagina .inst-feature-card h3,.institucional-pagina .inst-policy-card h3,.institucional-pagina .inst-privacy-cards h3,.institucional-pagina .inst-rights-grid h3 { margin:0 0 9px; font-size:17px; }
+.institucional-pagina .inst-feature-card p,.institucional-pagina .inst-policy-card p,.institucional-pagina .inst-privacy-cards p,.institucional-pagina .inst-rights-grid p { margin:0; color:#606060; font-size:14px; line-height:1.75; }
+.institucional-pagina .inst-benefit-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.institucional-pagina .inst-benefit { display:flex; gap:14px; padding:20px; border:1px solid var(--line); border-radius:5px; }
+.institucional-pagina .inst-icon { display:grid; flex:0 0 34px; width:34px; height:34px; place-items:center; background:#ececea; border-radius:50%; font-weight:800; }
+.institucional-pagina .inst-benefit h3,.institucional-pagina .inst-check-grid h3,.institucional-pagina .inst-refund-grid h3 { margin:0 0 7px; font-size:16px; }
+.institucional-pagina .inst-benefit p,.institucional-pagina .inst-check-grid p,.institucional-pagina .inst-refund-grid p { margin:0; color:#666; font-size:14px; line-height:1.7; }
+.institucional-pagina .inst-contact-panel { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:44px; padding:clamp(22px,4vw,34px); background:#f3f3f1; border:1px solid var(--line); border-radius:5px; }
+.institucional-pagina .inst-contact-panel h2 { margin-bottom:8px; }
+.institucional-pagina .inst-contact-panel p { margin:0; }
+.institucional-pagina .inst-contact-link { flex:0 0 auto; color:var(--ink); font-weight:800; text-decoration:none; border-bottom:1px solid currentColor; padding:8px 0; }
+.institucional-pagina .inst-contact-link span { margin-left:8px; }
+.institucional-pagina .inst-page-head { padding-bottom:28px; border-bottom:1px solid var(--line); }
+.institucional-pagina .inst-shipping-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:24px 0 4px; }
+.institucional-pagina .inst-summary-card { display:flex; flex-direction:column; min-height:142px; padding:22px; background:#f6f6f4; border:1px solid #e7e7e4; border-radius:5px; }
+.institucional-pagina .inst-summary-label { color:#777; }
+.institucional-pagina .inst-summary-card strong { margin:16px 0 5px; color:#171717; font-size:clamp(24px,3vw,32px); line-height:1; }
+.institucional-pagina .inst-summary-card small { color:#666; font-size:12px; }
+.institucional-pagina .inst-two-column,.institucional-pagina .inst-refund-grid,.institucional-pagina .inst-privacy-split,.institucional-pagina .inst-retention-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.institucional-pagina .inst-info-panel,.institucional-pagina .inst-refund-grid>div,.institucional-pagina .inst-privacy-split>div,.institucional-pagina .inst-retention-grid>div { padding:24px; background:#f7f7f6; border:1px solid #e8e8e6; border-radius:5px; }
+.institucional-pagina .inst-info-panel h3,.institucional-pagina .inst-privacy-split h3 { margin:0 0 12px; font-size:18px; }
+.institucional-pagina .inst-info-panel p,.institucional-pagina .inst-privacy-split p,.institucional-pagina .inst-retention-grid p { margin:0 0 9px; color:#555; font-size:14px; line-height:1.75; }
+.institucional-pagina .inst-info-panel p:last-child { margin-bottom:0; }
+.institucional-pagina .inst-info-panel-dark { color:#fff; background:#1b1b1b; border-color:#1b1b1b; }
+.institucional-pagina .inst-info-panel-dark p { color:#ddd; }
+.institucional-pagina .inst-step-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; counter-reset:inst-step; }
+.institucional-pagina .inst-step { padding:22px; background:#f7f7f6; border:1px solid #e8e8e6; border-radius:5px; }
+.institucional-pagina .inst-step>span { display:grid; width:34px; height:34px; margin-bottom:22px; place-items:center; color:#fff; background:#1b1b1b; border-radius:50%; font-size:11px; font-weight:800; }
+.institucional-pagina .inst-step h3 { margin:0 0 8px; font-size:17px; }
+.institucional-pagina .inst-step p { margin:0; color:#606060; font-size:14px; line-height:1.7; }
+.institucional-pagina .inst-step-grid-vertical { grid-template-columns:1fr; gap:0; }
+.institucional-pagina .inst-step-grid-vertical .inst-step { display:grid; grid-template-columns:42px minmax(140px,.45fr) 1fr; gap:14px; align-items:center; border-radius:0; border-bottom:0; }
+.institucional-pagina .inst-step-grid-vertical .inst-step:first-child { border-radius:5px 5px 0 0; }
+.institucional-pagina .inst-step-grid-vertical .inst-step:last-child { border-bottom:1px solid #e8e8e6; border-radius:0 0 5px 5px; }
+.institucional-pagina .inst-step-grid-vertical .inst-step>span { margin:0; }
+.institucional-pagina .inst-step-grid-vertical .inst-step h3 { margin:0; }
+.institucional-pagina .inst-check-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.institucional-pagina .inst-check-grid>div { padding:22px; border:1px solid var(--line); border-radius:5px; }
+.institucional-pagina .inst-check-symbol { display:block; margin-bottom:16px; font-size:22px; font-weight:800; }
+.institucional-pagina .inst-policy-card { background:#fff; }
+.institucional-pagina .inst-policy-tag { display:inline-block; margin-bottom:18px; padding:6px 8px; background:#f0f0ee; color:#555; font-size:9px; font-weight:800; letter-spacing:.1em; }
+.institucional-pagina .inst-policy-card>strong { display:block; margin:0 0 12px; font-size:14px; }
+.institucional-pagina .inst-refund-grid>div { position:relative; padding-top:30px; }
+.institucional-pagina .inst-refund-icon { display:block; margin-bottom:16px; font-size:24px; }
+.institucional-pagina .inst-bottom-note { display:grid; grid-template-columns:1fr auto; gap:6px 20px; align-items:center; margin-top:36px; padding:22px 24px; background:#1b1b1b; color:#fff; border-radius:5px; }
+.institucional-pagina .inst-bottom-note strong { font-size:16px; }
+.institucional-pagina .inst-bottom-note span { color:#ccc; font-size:13px; }
+.institucional-pagina .inst-bottom-note a { grid-column:2; grid-row:1 / span 2; color:#fff; font-size:13px; font-weight:800; text-decoration:none; border-bottom:1px solid #aaa; padding:8px 0; }
+.institucional-pagina .inst-privacy-intro { display:flex; gap:16px; align-items:flex-start; margin:22px 0; padding:22px; background:#f4f4f2; border:1px solid var(--line); border-radius:5px; }
+.institucional-pagina .inst-privacy-mark { display:grid; flex:0 0 34px; width:34px; height:34px; place-items:center; background:#1b1b1b; color:#fff; border-radius:50%; font-weight:800; }
+.institucional-pagina .inst-privacy-intro strong { display:block; margin-bottom:5px; }
+.institucional-pagina .inst-privacy-intro p { margin:0; font-size:14px; }
+.institucional-pagina .inst-toc { margin:24px 0 36px; padding:22px; border:1px solid var(--line); border-radius:5px; }
+.institucional-pagina .inst-toc>strong { display:block; margin-bottom:14px; color:#777; font-size:10px; letter-spacing:.15em; }
+.institucional-pagina .inst-toc>div { display:flex; flex-wrap:wrap; gap:8px; }
+.institucional-pagina .inst-toc a { padding:9px 12px; color:#222; background:#f4f4f2; border-radius:3px; font-size:12px; text-decoration:none; }
+.institucional-pagina .inst-toc a:hover { background:#e8e8e5; }
+.institucional-pagina .inst-privacy-section { padding:28px 0; border-top:1px solid var(--line); scroll-margin-top:24px; }
+.institucional-pagina .inst-privacy-section>h2 { display:block; margin:0 0 14px; padding:0; border:0; font-size:clamp(21px,2.5vw,27px); }
+.institucional-pagina .inst-privacy-section>h2:before { display:none; }
+.institucional-pagina .inst-privacy-section>p { margin:0 0 16px; }
+.institucional-pagina .inst-privacy-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.institucional-pagina .inst-privacy-cards>div { background:#f8f8f7; }
+.institucional-pagina .inst-privacy-purpose { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.institucional-pagina .inst-privacy-purpose p { display:flex; gap:14px; align-items:flex-start; margin:0; padding:16px; background:#f7f7f6; border:1px solid #e8e8e6; border-radius:4px; }
+.institucional-pagina .inst-privacy-purpose b { color:#888; font-size:11px; }
+.institucional-pagina .inst-privacy-purpose span { color:#444; font-size:14px; line-height:1.65; }
+.institucional-pagina .inst-privacy-callout { margin-top:14px; padding:20px; background:#1b1b1b; color:#fff; border-radius:5px; }
+.institucional-pagina .inst-privacy-callout p { margin:5px 0 0; color:#ddd; }
+.institucional-pagina .inst-muted-note { margin-top:16px!important; padding:13px 16px; background:#f6f6f4; border-left:3px solid #777; font-size:13px; }
+.institucional-pagina .inst-third-party-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.institucional-pagina .inst-third-party-list>div { padding:20px; border:1px solid var(--line); border-radius:5px; }
+.institucional-pagina .inst-third-party-list h3 { margin:0 0 8px; font-size:16px; }
+.institucional-pagina .inst-third-party-list p { margin:0; color:#555; font-size:13px; line-height:1.7; }
+.institucional-pagina .inst-retention-grid strong { display:block; margin-bottom:8px; }
+.institucional-pagina .inst-rights-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.institucional-pagina .inst-inline-contact { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; margin-top:18px; padding:15px 18px; background:#f5f5f3; border:1px solid var(--line); border-radius:4px; }
+.institucional-pagina .inst-inline-contact span { color:#666; font-size:13px; }
+.institucional-pagina .inst-inline-contact a { color:#171717; font-weight:800; }
+.institucional-pagina .inst-policy-summary .inst-summary-card strong { font-size:clamp(26px,3vw,34px); }
+.institucional-pagina .inst-map-section .mapa-frete { margin-top:18px; }
+
+@media (max-width: 900px) {
+ .institucional-pagina .inst-hero { grid-template-columns:1fr; }
+ .institucional-pagina .inst-hero-aside { min-height:190px; }
+ .institucional-pagina .inst-feature-grid,.institucional-pagina .inst-benefit-list,.institucional-pagina .inst-check-grid,.institucional-pagina .inst-third-party-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 620px) {
+ .institucional-pagina .inst-shipping-summary,.institucional-pagina .inst-step-grid,.institucional-pagina .inst-feature-grid,.institucional-pagina .inst-policy-grid,.institucional-pagina .inst-benefit-list,.institucional-pagina .inst-check-grid,.institucional-pagina .inst-two-column,.institucional-pagina .inst-refund-grid,.institucional-pagina .inst-privacy-split,.institucional-pagina .inst-retention-grid,.institucional-pagina .inst-privacy-cards,.institucional-pagina .inst-privacy-purpose,.institucional-pagina .inst-third-party-list,.institucional-pagina .inst-rights-grid { grid-template-columns:1fr; }
+ .institucional-pagina .inst-step-grid-vertical .inst-step { grid-template-columns:38px 1fr; }
+ .institucional-pagina .inst-step-grid-vertical .inst-step p { grid-column:2; }
+ .institucional-pagina .inst-contact-panel { align-items:flex-start; flex-direction:column; }
+ .institucional-pagina .inst-bottom-note { grid-template-columns:1fr; }
+ .institucional-pagina .inst-bottom-note a { grid-column:1; grid-row:auto; justify-self:start; }
+ .institucional-pagina .inst-summary-card { min-height:120px; }
+ .institucional-pagina .inst-toc>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .institucional-pagina .inst-toc a { text-align:center; }
+}
+
+/* ===== Refinamento de interação e ocupação das páginas institucionais ===== */
+.institucional-pagina .institucional {
+    width:min(1440px, calc(100% - 64px));
+    grid-template-columns:minmax(190px, .23fr) minmax(0, 1fr);
+    gap:clamp(28px, 4vw, 64px);
+    align-items:start;
+}
+.institucional-pagina .institucional-menu { top:24px; padding-top:10px; }
+.institucional-pagina .institucional-texto { width:100%; max-width:none; min-width:0; padding:clamp(28px, 4vw, 58px); background:#fff; border:1px solid #e9e9e6; border-radius:10px; box-shadow:0 14px 44px rgba(20,20,18,.045); }
+.institucional-pagina .inst-hero,
+.institucional-pagina .inst-page-head { position:relative; }
+.institucional-pagina .inst-page-head { padding:clamp(10px, 2vw, 22px) 0 34px; }
+.institucional-pagina .inst-page-head:after,
+.institucional-pagina .inst-hero:after { content:""; position:absolute; right:0; bottom:0; width:min(28%, 190px); height:4px; border-radius:9px; background:linear-gradient(90deg,#222,#b7b7b1); }
+.institucional-pagina .inst-page-head .adm-titulo,
+.institucional-pagina .inst-hero-copy .adm-titulo { font-size:clamp(34px, 4.3vw, 58px); line-height:1.02; letter-spacing:-.045em; }
+.institucional-pagina .institucional-lead { max-width:74ch; font-size:clamp(16px,1.4vw,19px); line-height:1.75; color:#4b4b47; }
+.institucional-pagina .inst-section { position:relative; margin-top:clamp(42px,5vw,72px); }
+.institucional-pagina .inst-section-heading { max-width:900px; margin-bottom:26px; }
+.institucional-pagina .inst-section-heading h2,
+.institucional-pagina .inst-contact-panel h2,
+.institucional-pagina .inst-privacy-section>h2 { line-height:1.15; }
+.institucional-pagina .inst-feature-grid,
+.institucional-pagina .inst-policy-grid,
+.institucional-pagina .inst-benefit-list,
+.institucional-pagina .inst-check-grid,
+.institucional-pagina .inst-third-party-list { gap:16px; }
+.institucional-pagina .inst-feature-card,
+.institucional-pagina .inst-policy-card,
+.institucional-pagina .inst-privacy-cards>div,
+.institucional-pagina .inst-rights-grid>div,
+.institucional-pagina .inst-summary-card,
+.institucional-pagina .inst-info-panel,
+.institucional-pagina .inst-step,
+.institucional-pagina .inst-check-grid>div,
+.institucional-pagina .inst-refund-grid>div,
+.institucional-pagina .inst-privacy-split>div,
+.institucional-pagina .inst-retention-grid>div,
+.institucional-pagina .inst-third-party-list>div {
+    border-radius:9px; transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease, background-color .28s ease;
+}
+.institucional-pagina .inst-feature-card:hover,
+.institucional-pagina .inst-policy-card:hover,
+.institucional-pagina .inst-privacy-cards>div:hover,
+.institucional-pagina .inst-rights-grid>div:hover,
+.institucional-pagina .inst-summary-card:hover,
+.institucional-pagina .inst-info-panel:not(.inst-info-panel-dark):hover,
+.institucional-pagina .inst-step:hover,
+.institucional-pagina .inst-check-grid>div:hover,
+.institucional-pagina .inst-refund-grid>div:hover,
+.institucional-pagina .inst-privacy-split>div:hover,
+.institucional-pagina .inst-retention-grid>div:hover,
+.institucional-pagina .inst-third-party-list>div:hover {
+    transform:translateY(-4px); border-color:#c9c9c3; box-shadow:0 14px 30px rgba(0,0,0,.07);
+}
+.institucional-pagina .inst-feature-card:before,
+.institucional-pagina .inst-policy-card:before { content:""; display:block; width:34px; height:3px; margin:-2px 0 18px; background:#292929; border-radius:4px; transition:width .25s ease; }
+.institucional-pagina .inst-feature-card:hover:before,
+.institucional-pagina .inst-policy-card:hover:before { width:64px; }
+.institucional-pagina .inst-card-number,
+.institucional-pagina .inst-privacy-cards>div>span,
+.institucional-pagina .inst-rights-grid>div>b { padding:6px 9px; background:#ececea; border-radius:4px; }
+.institucional-pagina .inst-summary-card { position:relative; overflow:hidden; min-height:158px; padding:26px; }
+.institucional-pagina .inst-summary-card:after { content:""; position:absolute; width:108px; height:108px; right:-48px; bottom:-55px; border:1px solid #00000018; border-radius:50%; box-shadow:0 0 0 14px #00000005,0 0 0 28px #00000004; pointer-events:none; }
+.institucional-pagina .inst-step-grid:not(.inst-step-grid-vertical) .inst-step { min-height:205px; }
+.institucional-pagina .inst-privacy-section { padding:clamp(28px,3vw,42px) 0; }
+.institucional-pagina .inst-toc { position:relative; background:linear-gradient(135deg,#fff 0%,#f7f7f5 100%); border-radius:9px; }
+.institucional-pagina .inst-toc a { border:1px solid transparent; transition:background .2s ease, transform .2s ease, border-color .2s ease; }
+.institucional-pagina .inst-toc a:hover,
+.institucional-pagina .inst-toc a[aria-current="location"] { background:#222; color:#fff; border-color:#222; transform:translateY(-2px); }
+.institucional-pagina .inst-contact-panel,
+.institucional-pagina .inst-bottom-note { border-radius:9px; }
+.institucional-pagina .inst-contact-panel { position:relative; overflow:hidden; }
+.institucional-pagina .inst-contact-panel:after { content:""; position:absolute; width:170px; height:170px; right:12%; top:-120px; border:1px solid #00000018; border-radius:50%; box-shadow:0 0 0 20px #00000005,0 0 0 40px #00000004; pointer-events:none; }
+.institucional-pagina .inst-contact-link,
+.institucional-pagina .inst-bottom-note a { transition:opacity .2s ease, transform .2s ease; }
+.institucional-pagina .inst-contact-link:hover,
+.institucional-pagina .inst-bottom-note a:hover { opacity:.72; transform:translateX(3px); }
+
+
+
+
+
+
+
+
+
+.institucional-pagina .inst-privacy-section:target { animation:inst-target-pulse .8s ease; }
+@keyframes inst-target-pulse { 0%{background:#f1f1ee} 100%{background:transparent} }
+@media (max-width:900px) {
+ .institucional-pagina .institucional { width:min(calc(100% - 36px), 900px); grid-template-columns:1fr; gap:18px; }
+ .institucional-pagina .institucional-menu { position:relative; top:auto; flex-direction:row; flex-wrap:wrap; gap:6px; border:1px solid var(--line); border-radius:8px; padding:10px; }
+ .institucional-pagina .institucional-texto { padding:clamp(22px,4vw,38px); }
+}
+@media (max-width:620px) {
+ .institucional-pagina .institucional { width:calc(100% - 22px); }
+ .institucional-pagina .institucional-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .institucional-pagina .institucional-menu a { min-height:42px; display:flex; align-items:center; justify-content:center; padding:8px; }
+ .institucional-pagina .institucional-texto { padding:22px 17px; border-radius:7px; }
+ .institucional-pagina .inst-page-head .adm-titulo,
+ .institucional-pagina .inst-hero-copy .adm-titulo { font-size:clamp(32px,9vw,42px); }
+ .institucional-pagina .inst-hero { grid-template-columns:1fr; }
+ .institucional-pagina .inst-hero-aside { min-height:205px; }
+ .institucional-pagina .inst-summary-card { min-height:132px; }
+ 
+}
+
+
+/* ===== Direcao visual editorial: paginas institucionais ===== */
+.institucional-pagina .institucional{width:min(1480px,calc(100% - 72px))!important;max-width:1480px!important;grid-template-columns:minmax(190px,230px) minmax(0,1fr)!important;gap:clamp(30px,4.2vw,66px)!important}
+.institucional-pagina .institucional-texto{max-width:none!important;padding:clamp(34px,4.2vw,68px)!important;border-radius:12px!important;box-shadow:0 18px 54px rgba(20,20,18,.055)!important}
+.institucional-pagina .inst-hero-aside{min-width:0;isolation:isolate;background:linear-gradient(145deg,#171717 0%,#242424 100%)!important}
+.institucional-pagina .inst-hero-aside strong{color:#fff!important;max-width:100%!important;font-size:clamp(24px,2.5vw,34px)!important;line-height:1.08!important;overflow-wrap:anywhere;text-wrap:balance}
+.institucional-pagina .inst-hero-aside p{color:#e2e2e2!important;max-width:34ch}
+.institucional-pagina .inst-page-head{padding:clamp(12px,2vw,24px) 0 38px!important}
+.institucional-pagina .inst-page-head .institucional-lead{max-width:76ch!important}
+.institucional-pagina .inst-section{margin-top:clamp(48px,5.2vw,78px)!important}
+.institucional-pagina .inst-section-heading{max-width:100%!important;margin-bottom:28px!important}
+.institucional-pagina .inst-section-heading h2,.institucional-pagina .inst-privacy-section>h2{font-size:clamp(25px,2.7vw,34px)!important;text-wrap:balance}
+.institucional-pagina .inst-feature-grid,.institucional-pagina .inst-policy-grid,.institucional-pagina .inst-benefit-list,.institucional-pagina .inst-check-grid,.institucional-pagina .inst-third-party-list{gap:18px!important}
+.institucional-pagina .inst-feature-card,.institucional-pagina .inst-policy-card,.institucional-pagina .inst-privacy-cards>div,.institucional-pagina .inst-rights-grid>div,.institucional-pagina .inst-summary-card,.institucional-pagina .inst-info-panel,.institucional-pagina .inst-step,.institucional-pagina .inst-check-grid>div,.institucional-pagina .inst-refund-grid>div,.institucional-pagina .inst-privacy-split>div,.institucional-pagina .inst-retention-grid>div,.institucional-pagina .inst-third-party-list>div,.institucional-pagina .inst-benefit{min-width:0;position:relative;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.025);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease,background-color .3s ease!important}
+.institucional-pagina .inst-feature-card:after,.institucional-pagina .inst-policy-card:after,.institucional-pagina .inst-privacy-cards>div:after,.institucional-pagina .inst-rights-grid>div:after,.institucional-pagina .inst-step:after,.institucional-pagina .inst-check-grid>div:after{content:"";position:absolute;width:112px;height:112px;right:-66px;bottom:-72px;border:1px solid rgba(0,0,0,.07);border-radius:50%;box-shadow:0 0 0 15px rgba(0,0,0,.018),0 0 0 30px rgba(0,0,0,.012);pointer-events:none;transition:transform .45s ease,opacity .3s ease}
+.institucional-pagina .inst-feature-card:hover:after,.institucional-pagina .inst-policy-card:hover:after,.institucional-pagina .inst-privacy-cards>div:hover:after,.institucional-pagina .inst-rights-grid>div:hover:after,.institucional-pagina .inst-step:hover:after,.institucional-pagina .inst-check-grid>div:hover:after{transform:scale(1.18);opacity:.75}
+.institucional-pagina .inst-feature-card:hover,.institucional-pagina .inst-policy-card:hover,.institucional-pagina .inst-privacy-cards>div:hover,.institucional-pagina .inst-rights-grid>div:hover,.institucional-pagina .inst-summary-card:hover,.institucional-pagina .inst-info-panel:not(.inst-info-panel-dark):hover,.institucional-pagina .inst-step:hover,.institucional-pagina .inst-check-grid>div:hover,.institucional-pagina .inst-refund-grid>div:hover,.institucional-pagina .inst-privacy-split>div:hover,.institucional-pagina .inst-retention-grid>div:hover,.institucional-pagina .inst-third-party-list>div:hover,.institucional-pagina .inst-benefit:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(0,0,0,.085);border-color:#c7c7c1}
+.institucional-pagina .inst-shipping-summary{margin:28px 0 8px!important;gap:16px!important}
+.institucional-pagina .inst-summary-card{min-height:172px!important;padding:26px!important}
+.institucional-pagina .inst-two-column,.institucional-pagina .inst-refund-grid,.institucional-pagina .inst-privacy-split,.institucional-pagina .inst-retention-grid{gap:18px!important}
+.institucional-pagina .inst-step-grid:not(.inst-step-grid-vertical) .inst-step{min-height:220px!important}
+.institucional-pagina .inst-toc{padding:22px!important;border:1px solid #e8e8e6}
+.institucional-pagina .inst-toc>div{gap:9px!important}
+.institucional-pagina .inst-toc a{padding:10px 14px!important;border-radius:5px}
+.institucional-pagina .inst-privacy-section{scroll-margin-top:36px}
+.institucional-pagina .inst-bottom-note{margin-top:clamp(42px,5vw,70px)!important;padding:clamp(24px,3vw,38px)!important}
+
+
+@media(max-width:1000px){.institucional-pagina .institucional{width:min(calc(100% - 40px),900px)!important;grid-template-columns:1fr!important;gap:20px!important}}
+@media(max-width:700px){.institucional-pagina .institucional{width:calc(100% - 24px)!important;padding-top:22px}.institucional-pagina .institucional-texto{padding:24px 18px!important}.institucional-pagina .inst-feature-grid,.institucional-pagina .inst-policy-grid,.institucional-pagina .inst-benefit-list,.institucional-pagina .inst-check-grid,.institucional-pagina .inst-third-party-list,.institucional-pagina .inst-step-grid,.institucional-pagina .inst-shipping-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}.institucional-pagina .inst-hero{grid-template-columns:1fr!important}.institucional-pagina .inst-hero-aside{min-height:220px}}
+@media(max-width:480px){.institucional-pagina .institucional{width:calc(100% - 18px)!important}.institucional-pagina .institucional-texto{padding:21px 15px!important}.institucional-pagina .inst-feature-grid,.institucional-pagina .inst-policy-grid,.institucional-pagina .inst-benefit-list,.institucional-pagina .inst-check-grid,.institucional-pagina .inst-third-party-list,.institucional-pagina .inst-step-grid,.institucional-pagina .inst-shipping-summary,.institucional-pagina .inst-two-column,.institucional-pagina .inst-refund-grid,.institucional-pagina .inst-privacy-split,.institucional-pagina .inst-retention-grid,.institucional-pagina .inst-privacy-cards,.institucional-pagina .inst-rights-grid{grid-template-columns:1fr!important}.institucional-pagina .inst-step-grid-vertical .inst-step{grid-template-columns:38px 1fr!important}.institucional-pagina .inst-step-grid-vertical .inst-step p{grid-column:2}.institucional-pagina .inst-summary-card{min-height:125px!important}}
+@media(prefers-reduced-motion:reduce){.institucional-pagina .inst-feature-card,.institucional-pagina .inst-policy-card,.institucional-pagina .inst-privacy-cards>div,.institucional-pagina .inst-rights-grid>div,.institucional-pagina .inst-summary-card,.institucional-pagina .inst-info-panel,.institucional-pagina .inst-step,.institucional-pagina .inst-check-grid>div,.institucional-pagina .inst-refund-grid>div,.institucional-pagina .inst-privacy-split>div,.institucional-pagina .inst-retention-grid>div,.institucional-pagina .inst-third-party-list>div,.institucional-pagina .inst-benefit{transition:none!important}}
+
+/* ===== Contraste e iconografia das paginas institucionais ===== */
+
+.institucional-pagina .institucional-texto{color:#171717;background:#fff}
+.institucional-pagina .institucional-texto p,
+.institucional-pagina .institucional-texto li,
+.institucional-pagina .institucional-texto small,
+.institucional-pagina .institucional-texto label,
+.institucional-pagina .institucional-texto .institucional-lead,
+.institucional-pagina .institucional-texto .institucional-data,
+.institucional-pagina .institucional-texto .inst-section-heading>p,
+.institucional-pagina .institucional-texto .inst-privacy-intro p,
+.institucional-pagina .institucional-texto .inst-benefit p{color:#454545!important}
+.institucional-pagina .institucional-texto h1,
+.institucional-pagina .institucional-texto h2,
+.institucional-pagina .institucional-texto h3,
+.institucional-pagina .institucional-texto strong,
+.institucional-pagina .institucional-texto b{color:#171717}
+.institucional-pagina .institucional-texto a{color:#171717!important;text-decoration-thickness:1px;text-underline-offset:3px}
+.institucional-pagina .institucional-menu a{color:#333!important;font-weight:700}
+.institucional-pagina .institucional-menu a.atual{color:#111!important;background:#f0f0ee;border-color:#d4d4d0}
+
+/* ===== Menu de abas das páginas institucionais em tela estreita (até 1000px, quando o layout vira uma coluna) =====
+   Mantém a linguagem do PC: rótulo "INFORMAÇÕES", textos em maiúsculas e a aba atual destacada
+   (fundo cinza + barra escura). Este é o único bloco que define o menu nessas larguras. */
+@media (max-width: 1000px) {
+    .institucional-pagina .institucional-menu {
+        position: static; top: auto;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+        padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    }
+    .institucional-pagina .institucional-menu::before {
+        grid-column: 1 / -1; padding: 0 2px 4px;
+    }
+    .institucional-pagina .institucional-menu a {
+        min-width: 0; min-height: 46px; margin: 0; padding: 10px 12px;
+        display: flex; align-items: center; justify-content: center;
+        background: #fff; border: 1px solid var(--line); border-radius: 6px;
+        font-size: 11px; line-height: 1.3; letter-spacing: .06em; text-align: center;
+    }
+    .institucional-pagina .institucional-menu a:hover { transform: none; }
+    .institucional-pagina .institucional-menu a.atual {
+        background: #f0f0ee; border-color: #171717;
+        box-shadow: inset 0 -3px 0 var(--primary-color);
+    }
+    .institucional-pagina .institucional-menu a.atual::before { display: none; }
+}
+@media (min-width: 621px) and (max-width: 1000px) {
+    .institucional-pagina .institucional-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.institucional-pagina .inst-index,.institucional-pagina .inst-summary-label,
+.institucional-pagina .inst-policy-tag,.institucional-pagina .inst-card-number,
+.institucional-pagina .inst-privacy-cards>div>span,
+.institucional-pagina .inst-toc>strong{color:#292929!important;font-weight:800}
+.institucional-pagina .inst-summary-card small{color:#454545!important}
+/* numero do passo: texto branco sobre o circulo escuro (contraste) */
+.institucional-pagina .inst-step>span{color:#fff!important;background:#1b1b1b!important;font-weight:800}
+.institucional-pagina .inst-topic-mark{display:flex;align-items:center;gap:15px;min-height:64px;margin:0 0 26px;padding:13px 17px;border:1px solid #dededb;border-radius:8px;background:linear-gradient(105deg,#f7f7f5,#fff);color:#171717}
+.institucional-pagina .inst-topic-mark>span{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:7px;background:#171717;color:#fff}
+.institucional-pagina .inst-topic-mark svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.institucional-pagina .inst-topic-mark strong{font-size:11px;letter-spacing:.14em;font-weight:900;color:#171717!important}
+.institucional-pagina .inst-topic-mark i{height:1px;flex:1;background:#d5d5d1}
+.institucional-pagina .inst-feature-card,.institucional-pagina .inst-policy-card,
+.institucional-pagina .inst-privacy-cards>div,.institucional-pagina .inst-rights-grid>div,
+.institucional-pagina .inst-summary-card,.institucional-pagina .inst-info-panel,
+.institucional-pagina .inst-step,.institucional-pagina .inst-check-grid>div,
+.institucional-pagina .inst-refund-grid>div,.institucional-pagina .inst-privacy-split>div,
+.institucional-pagina .inst-retention-grid>div,.institucional-pagina .inst-third-party-list>div,
+.institucional-pagina .inst-benefit{border:1px solid #dededb!important;background-color:#fff}
+.institucional-pagina .inst-info-panel-dark{background:#171717!important;border-color:#171717!important}
+.institucional-pagina .inst-privacy-callout{background:#171717!important;color:#fff!important;border-color:#171717!important}
+.institucional-pagina .inst-info-panel-dark h3,.institucional-pagina .inst-info-panel-dark p,
+.institucional-pagina .inst-info-panel-dark strong{color:#fff!important}
+.institucional-pagina .inst-bottom-note{background:#171717!important;color:#fff!important}
+.institucional-pagina .inst-bottom-note strong,.institucional-pagina .inst-bottom-note span{color:#fff!important}
+.institucional-pagina .inst-bottom-note a{color:#fff!important;border-color:#fff!important}
+.institucional-pagina .inst-privacy-intro,.institucional-pagina .inst-toc{border-color:#d8d8d4!important;background:#f8f8f6!important}
+.institucional-pagina .inst-privacy-intro strong{color:#171717!important}
+.institucional-pagina .inst-toc a{color:#292929!important;border:1px solid #e0e0dc}
+.institucional-pagina .inst-topic-mark,.institucional-pagina .inst-feature-card,
+.institucional-pagina .inst-policy-card,.institucional-pagina .inst-summary-card,
+.institucional-pagina .inst-step,.institucional-pagina .inst-benefit{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+@media(max-width:700px){.institucional-pagina .inst-topic-mark{margin-bottom:18px;padding:11px 12px}.institucional-pagina .inst-topic-mark strong{font-size:9px;letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.institucional-pagina .inst-topic-mark,.institucional-pagina .inst-feature-card,.institucional-pagina .inst-policy-card,.institucional-pagina .inst-summary-card,.institucional-pagina .inst-step,.institucional-pagina .inst-benefit{transition:none!important}}
+/* Frete e entrega: contraste explícito nos três cartões da etapa de envio.
+   Evita que regras globais/cores personalizadas deixem texto e fundo escuros. */
+.institucional-pagina.pg-frete .inst-step-grid .inst-step {
+    color: #202020 !important;
+    background: #f7f7f5 !important;
+    border: 1px solid #deded9 !important;
+}
+
+.institucional-pagina.pg-frete .inst-step-grid .inst-step h3,
+.institucional-pagina.pg-frete .inst-step-grid .inst-step p {
+    color: #292929 !important;
+}
+
+.institucional-pagina.pg-frete .inst-step-grid .inst-step > span {
+    color: #fff !important;
+    background: #292929 !important;
+    border: 1px solid #292929 !important;
+}
+
+@media (max-width: 640px) {
+    .institucional-pagina.pg-frete .inst-step-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    .institucional-pagina.pg-frete .inst-step-grid .inst-step {
+        min-height: 0 !important;
+        padding: 18px !important;
+    }
+
+    .institucional-pagina.pg-frete .inst-step-grid .inst-step > span {
+        margin-bottom: 12px;
+    }
+}
+/* Institucional: faixa de foto com legenda (ex.: "Cuidado em cada etapa" em Frete e Entrega) */
+.inst-foto-faixa { margin: 28px 0 0; }
+.inst-foto-faixa img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.inst-foto-faixa figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.inst-foto-faixa figcaption strong { color: var(--ink); font-size: 1rem; }
+/* Páginas institucionais no celular: as 5 abas em grade de 2 colunas quebravam em alturas desiguais
+   ("Política de Privacidade" em duas linhas, "Termos" sozinho). Agora são uma fileira que rola para o lado. */
+@media (max-width: 620px) {
+    .institucional-pagina .institucional-menu {
+        display: flex; flex-wrap: nowrap; gap: 8px; margin: 0 -14px; padding: 2px 14px 6px;
+        overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    }
+    .institucional-pagina .institucional-menu::-webkit-scrollbar { display: none; }
+    .institucional-pagina .institucional-menu::before { display: none; }
+    .institucional-pagina .institucional-menu a {
+        --botao-altura: 40px; flex: none; min-height: var(--botao-altura); padding: 0 16px; border-radius: calc(var(--botao-altura) / 2); white-space: nowrap; scroll-snap-align: center;
+    }
+}
+/* Páginas institucionais: coleções como links no "Sobre" e reembolso em três formas de pagamento */
+.institucional-pagina a.inst-feature-card { color: inherit; text-decoration: none; }
+.institucional-pagina a.inst-feature-card:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (min-width: 761px) { .institucional-pagina .inst-refund-grid:has(> div:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Guia de filamentos: tabela comparativa (rola de lado no celular) */
+.guia-tabela-rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 14px; }
+.guia-tabela { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; color: var(--ink); }
+.guia-tabela th, .guia-tabela td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.guia-tabela thead th { background: var(--soft); font-weight: 800; letter-spacing: .04em; }
+.guia-tabela tbody th { width: 26%; font-weight: 700; color: var(--muted); }
+.guia-tabela tbody tr:last-child th, .guia-tabela tbody tr:last-child td { border-bottom: 0; }
+.pg-guia-filamentos .inst-bottom-note a + a { margin-left: 16px; }
