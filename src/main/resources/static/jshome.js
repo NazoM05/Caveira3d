@@ -607,3 +607,27 @@ iniciarNovidades(document);
         else video.pause();
     }, { threshold: 0.25 }).observe(video);
 })();
+
+
+/* Ideias Originkit/Profitize aprovadas em 2026-12-25: luz do botão glass e
+   reveal dos títulos de seção. Sem efeito em touch/movimento reduzido. */
+(function () {
+    var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduzido && window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.btn-luz').forEach(function (btn) {
+            btn.addEventListener('pointermove', function (e) {
+                var r = btn.getBoundingClientRect();
+                btn.style.setProperty('--luz-x', ((e.clientX - r.left) / r.width * 100) + '%');
+                btn.style.setProperty('--luz-y', ((e.clientY - r.top) / r.height * 100) + '%');
+            });
+        });
+    }
+    if (reduzido || !('IntersectionObserver' in window)) return;
+    var titulos = document.querySelectorAll('.pg-inicio .secao-titulo');
+    var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('revelado'); obs.unobserve(en.target); }
+        });
+    }, { threshold: 0.2 });
+    titulos.forEach(function (t) { t.classList.add('reveal-pendente'); obs.observe(t); });
+})();

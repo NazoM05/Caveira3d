@@ -38,7 +38,7 @@
 /* Vitrine: a imagem inteira é um link para os detalhes */
 a.produto-media { display: block; cursor: pointer; color: inherit; text-decoration: none; }
 a.produto-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.produto-media img { transition: transform .5s ease, opacity .45s ease; }
+.produto-media img { transition: transform .3s ease, opacity .3s ease; } /* segunda foto no hover ~300ms (2026-12-25) */
 
 /* Hover: a imagem da frente some suavemente e as costas aparecem (só se houver foto das costas) */
 .produto-media .img-costas { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }

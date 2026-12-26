@@ -51,7 +51,7 @@
 
         <button th:replace="~{fragments/fragmentos :: botao-carrinho}"></button>
 
-        <a class="barra-glass-cta" th:href="@{/orcamento}">Pedir orçamento <span aria-hidden="true">→</span></a>
+        <a class="barra-glass-cta btn-luz" th:href="@{/orcamento}">Pedir orçamento <span aria-hidden="true">→</span></a>
     </header>
 
     <!-- Hero da home (pedido do Thiago, 2026-12-25, com vídeo de referência de uma orb de partículas):
@@ -64,7 +64,7 @@
                 <p class="hero-caveira-sub" th:unless="${#strings.isEmpty(txt['geral.slogan'])}" th:text="${txt['geral.slogan']}">O maior Showroom de impressoras 3D do Rio Grande do Sul</p>
                 <div class="hero-caveira-acoes">
                     <a class="hero-caveira-btn" href="#catalogo">Ver produtos</a>
-                    <a class="hero-caveira-link" th:href="@{/orcamento}">Pedir orçamento</a>
+                    <a class="hero-caveira-link btn-luz" th:href="@{/orcamento}">Pedir orçamento</a>
                 </div>
             </div>
             <div class="hero-caveira-arte">
@@ -79,6 +79,14 @@
     <!-- Faixa de confiança logo abaixo do hero (antes vivia dentro do bloco dos banners) -->
     <th:block th:if="${homeHero}"><ul th:replace="~{fragments/fragmentos :: faixa-confianca}"></ul></th:block>
 
+    <!-- Marcas em marquee reto lento (ideia Profitize/Originkit aprovada 2026-12-25): só marcas à venda -->
+    <div class="marcas-marquee" th:if="${homeHero and marcasFiltro != null and !#lists.isEmpty(marcasFiltro)}" aria-label="Marcas parceiras">
+        <div class="marcas-marquee-trilho">
+            <span class="marcas-marquee-grupo"><span th:each="m : ${marcasFiltro}" th:text="${m}">Marca</span></span>
+            <span class="marcas-marquee-grupo" aria-hidden="true"><span th:each="m : ${marcasFiltro}" th:text="${m}">Marca</span></span>
+        </div>
+    </div>
+
     <main class="container-produtos" id="catalogo">
         <th:block th:if="${avisoPerfil != null}"><aside th:replace="~{fragments/fragmentos :: aviso-perfil(${avisoPerfil})}"></aside></th:block>
 
@@ -86,7 +94,7 @@
 
         <!-- Carrosséis por categoria (pedido do Thiago): produtos separados por categoria,
              reaproveitando o trilho/setas de Novidades; categoria sem produto não vem do servidor. -->
-        <section class="novidades categoria-carrossel" th:each="carrossel : ${carrosseisCategorias}"
+        <section class="novidades categoria-carrossel" th:each="carrossel : ${carrosseisCategorias}" th:classappend="${#strings.containsIgnoreCase(carrossel.ancora(), 'impressora')} ? 'destaque-editorial'"
                  aria-roledescription="carrossel" th:attr="aria-labelledby=${'categoria-' + carrossel.ancora()}" data-novidades>
             <div class="novidades-cab">
                 <h2 class="secao-titulo" th:id="${'categoria-' + carrossel.ancora()}" th:text="${carrossel.titulo()}">Categoria</h2>
@@ -168,6 +176,21 @@
         </section>
     </div>
 
+    <!-- Processo do orçamento em 5 passos (ideia Profitize aprovada 2026-12-25); sem prazo prometido -->
+    <section class="processo-orcamento" aria-labelledby="processoTitulo"
+             th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
+        <div class="container-produtos">
+            <h2 class="secao-titulo" id="processoTitulo">Como funciona o orçamento</h2>
+            <ol class="processo-passos">
+                <li><strong>Envie o arquivo</strong><span>Manda o modelo ou a ideia pelo formulário de orçamento.</span></li>
+                <li><strong>Analisamos e orçamos</strong><span>A gente avalia material, tamanho e acabamento.</span></li>
+                <li><strong>Você aprova</strong><span>Só imprimimos depois do teu OK no valor.</span></li>
+                <li><strong>Imprimimos</strong><span>Sua peça sai da nossa farm em Gravataí.</span></li>
+                <li><strong>Retire na loja</strong><span>Ou combine a entrega pelo WhatsApp.</span></li>
+            </ol>
+        </div>
+    </section>
+
     <section class="chamada-final" aria-labelledby="chamadaFinalTitulo"
              th:if="${paginacao != null and paginacao.paginaAtual == 1 and !filtrosAtivos and (paginaOutlet == null or !paginaOutlet) and (paginaColecao == null or !paginaColecao)}">
         <div class="chamada-final-interno">
@@ -188,7 +211,7 @@
 
     <div class="overlay" id="overlay"></div>
 
-    <script th:src="@{/jshome.js(v=19)}"></script>
+    <script th:src="@{/jshome.js(v=20)}"></script>
     <script th:if="${homeHero}" th:src="@{/js/hero-caveira.js(v=5)}" defer></script>
 
 </body>

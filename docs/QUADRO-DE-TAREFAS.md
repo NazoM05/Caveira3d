@@ -21,6 +21,7 @@ PR aberto da rodada e pode entrar direto; o próximo PR que mexer em `berzerk.ht
 
 | Tarefa | Responsável | Branch / PR | Status | Próximo passo |
 | --- | --- | --- | --- | --- |
+| Ideias Originkit/Profitize na home (sem mexer na visita) | Muse | `feat/muse-ideias-home` | 🟡 implementado, validação pendente | CI verde + OK do Thiago para mergear |
 | Logo/wordmark menor na barra | Grok | `feat/logo-wordmark-espacamento` · PR #7 | 🟡 aguardando merge | Thiago revisar e mergear (1º da pilha) |
 | Quebra do CSS por página | Muse | `feat/css-por-pagina` · PR #8 | 🟡 aguardando CI/revisão | Merge depois do #7, trocando a base para `master` |
 | Sistema de coordenação das IAs | Muse | `feat/coordenacao-ias` | 🟡 em andamento | Abrir PR empilhado sobre o #8 |
