@@ -1,0 +1,4 @@
+sha: d1dcbae85541c204e2097a8899d07bd0974b646c
+branch: master
+run: https://github.com/NazoM05/Caveira3d/actions/runs/51962901576
+testes: 593 falhas: 0 erros: 0 pulados: 0
