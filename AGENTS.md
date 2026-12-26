@@ -767,6 +767,11 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Arquivos: `berzerk.html`, `css/paginas/home.css`, `css/base.css`, `jshome.js` (v=20), `fragments/css.html`
   (`v=20261225-ideias-home`). Status: 🟡 implementado, validação pendente (CI/prints). Branch `feat/muse-ideias-home`.
 
+- 2026-12-25 — Claude (pedido do Thiago): título das sugestões da página do produto "Combina com" → **"Você também
+  pode gostar"** (padrão `pg.detalhes.recomendados` e troca do padrão antigo salvo no painel em `PersonalizacaoService`).
+  Não usamos "quem comprou também levou": a lista vem da categoria (`ProdutoService`), não de compras reais.
+  Teste: `MelhoriasCatalogoTests`. Branch `feat/claude-titulo-sugestoes`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar

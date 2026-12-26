@@ -430,3 +430,4 @@ Use o template de relatório do docs/COORDENACAO-IAS.md.
 - 2026-12-25 — Hero da home com a caveira em partículas (Claude, branch `feat/claude-hero-caveira`): ✅ CI e prints 1440/390 ok.
 - 2026-12-25 — Caveira do hero reagindo ao mouse + luz do login mais desfocada (Claude, branch `feat/claude-hero-mouse-luz-suave`): ✅ CI ok; toque testado em emulação.
 - 2026-12-25 — Caveira do hero só reage ao mouse, sem explosão automática (Claude, branch `feat/claude-hero-sem-explosao`): ✅ CI ok.
+- 2026-12-25 — Título "Você também pode gostar" nas sugestões do produto (Claude, branch `feat/claude-titulo-sugestoes`): ✅ após CI.

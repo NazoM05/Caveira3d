@@ -99,6 +99,8 @@ public class PersonalizacaoService {
 		// Placeholder da busca da barra glass (prévia aprovada em 2026-12-21): troca o padrão
 		// antigo salvo no painel; placeholder personalizado com outro texto continua valendo.
 		lidos.replace("geral.buscaPlaceholder", "Pesquisar...", "Buscar impressoras, filamentos…");
+		// Título das sugestões da página do produto (pedido do Thiago, 2026-12-25): troca o padrão antigo salvo no painel.
+		lidos.replace("pg.detalhes.recomendados", "Combina com", "Você também pode gostar");
 		aplicar(lidos);
 	}
 

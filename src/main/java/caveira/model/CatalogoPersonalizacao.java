@@ -252,7 +252,7 @@ public final class CatalogoPersonalizacao {
 								t("pg.detalhes.btnComprar", "Botão comprar agora", "Comprar agora"),
 								t("pg.detalhes.btnCarrinho", "Botão adicionar ao carrinho", "Adicionar ao carrinho"),
 								t("pg.detalhes.vendidoPor", "Texto antes do nome da loja", "Vendido por"),
-								t("pg.detalhes.recomendados", "Título das sugestões (peças que combinam)", "Combina com"))),
+								t("pg.detalhes.recomendados", "Título das sugestões (peças que combinam)", "Você também pode gostar"))),
 				pagina("favoritos", "Lista de desejos", "Produtos marcados com o coração.", "/favoritos",
 						grupo("Página", t("pg.favoritos.titulo", "Nome da página (aba do navegador)", "Lista de desejos"),
 								t("pg.favoritos.h1", "Título", "Lista de desejos"),
