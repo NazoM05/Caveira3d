@@ -772,6 +772,13 @@ os testes. Ao reabrir uma etapa, preservar o motivo e atualizar a evidência.
   Não usamos "quem comprou também levou": a lista vem da categoria (`ProdutoService`), não de compras reais.
   Teste: `MelhoriasCatalogoTests`. Branch `feat/claude-titulo-sugestoes`.
 
+- 2026-12-25 — Claude (pedido do Thiago: "talvez o site possa ser otimizado"): **imagens e cache**. Versão .webp ao
+  lado das 43 fotos de produto e do poster do vídeo (3,4 MB → 1,4 MB; o `WebpResourceResolver` já entrega a .webp na
+  mesma URL para quem aceita). A caveira do hero e o avatar do dashboard leem `img/caveira-particulas.png` (310 px,
+  35 KB / 27 KB em webp) em vez da `brand/caveira-marca.png` de 377 KB. `/css/**` e `/js/**` (sempre chamados com
+  `?v=`) com cache de 30 dias e `/brand/**` de 7 dias (`ImagensWebConfig`; antes não mandavam Cache-Control).
+  Teste: `ImagensWebpTests`. Branch `feat/claude-otimiza-imagens`.
+
 ## 5. Ritual obrigatório para todo agente em cada tarefa
 
 ### Antes de editar
