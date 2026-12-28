@@ -89,7 +89,7 @@
                 <tbody>
                     <tr th:each="produto : ${ativos}" class="produtos-linha" th:attr="data-categoria=${produto.categoria != null ? produto.categoria.name() : ''},data-genero=${produto.genero != null ? produto.genero.name() : ''},data-busca=${produto.nome}">
                         <td class="listagem-col-foto">
-                            <img th:src="${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : 'https://placehold.co/80x100/ffb6c1/ffffff?text=Sem+foto'"
+                            <img th:src="${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : @{/img/sem-foto.svg}"
                                  th:alt="${produto.nome}" alt="Produto" width="56" height="70" loading="lazy">
                         </td>
                         <td class="listagem-col-nome">
@@ -143,7 +143,7 @@
                 <tbody>
                     <tr th:each="produto : ${inativos}" class="produtos-linha listagem-linha-inativa" th:attr="data-categoria=${produto.categoria != null ? produto.categoria.name() : ''},data-genero=${produto.genero != null ? produto.genero.name() : ''},data-busca=${produto.nome}">
                         <td class="listagem-col-foto">
-                            <img th:src="${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : 'https://placehold.co/80x100/ffb6c1/ffffff?text=Sem+foto'"
+                            <img th:src="${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : @{/img/sem-foto.svg}"
                                  th:alt="${produto.nome}" alt="Produto" width="56" height="70" loading="lazy">
                         </td>
                         <td class="listagem-col-nome">

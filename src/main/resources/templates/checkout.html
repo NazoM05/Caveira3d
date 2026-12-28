@@ -172,7 +172,7 @@
                                 <strong th:text="${f.rotulo}">Pix</strong>
                                 <small th:switch="${f.name()}">
                                     <th:block th:case="'PIX'" th:text="${resumo.pctPix > 0} ? |Aprovação imediata · ${resumo.pctPix}% de desconto nos produtos| : 'Aprovação imediata'">Aprovação imediata</th:block>
-                                    <th:block th:case="'CARTAO'" th:text="${recursos.parcelas() > 1} ? ${'Crédito em até 12x, até ' + recursos.parcelas() + 'x sem juros'} : 'Crédito em até 12x, processado pelo Asaas'">Crédito em até 12x</th:block>
+                                    <th:block th:case="'CARTAO'" th:text="${recursos.parcelas() > 1} ? ${'Crédito em até 12x, até ' + recursos.parcelas() + 'x sem juros'} : 'Crédito em até 12x, pagamento seguro'">Crédito em até 12x</th:block>
                                     <th:block th:case="*">Vencimento em 3 dias corridos</th:block>
                                 </small>
                             </span>
@@ -182,8 +182,8 @@
                         <div class="checkout-pagamento-icone" aria-hidden="true">▣</div>
                         <div class="cartao-corpo">
                             <strong>Cartão de crédito selecionado</strong>
-                            <p th:if="${!cartoesDisponivel or #lists.isEmpty(cartoesSalvos)}">Preencha os dados do cartão abaixo e escolha em quantas vezes pagar. O pagamento é processado pelo Asaas ao clicar em “Confirmar pedido”.</p>
-                            <p th:if="${cartoesDisponivel and !#lists.isEmpty(cartoesSalvos)}">Escolha um cartão da sua carteira ou use outro e em quantas vezes pagar. O pagamento é processado pelo Asaas ao clicar em “Confirmar pedido”.</p>
+                            <p th:if="${!cartoesDisponivel or #lists.isEmpty(cartoesSalvos)}">Preencha os dados do cartão abaixo e escolha em quantas vezes pagar. O pagamento é processado com segurança ao clicar em “Confirmar pedido”.</p>
+                            <p th:if="${cartoesDisponivel and !#lists.isEmpty(cartoesSalvos)}">Escolha um cartão da sua carteira ou use outro e em quantas vezes pagar. O pagamento é processado com segurança ao clicar em “Confirmar pedido”.</p>
                             <!-- Cartões da carteira (/carteira). O id escolhido vai em cartaoSalvoId; "novo" = digitar outro cartão (campos abaixo) -->
                             <div class="cartoes-salvos" data-cartoes-salvos role="radiogroup" aria-label="Cartões salvos na carteira"
                                  th:if="${cartoesDisponivel and !#lists.isEmpty(cartoesSalvos)}">
@@ -211,14 +211,14 @@
                             <th:block th:if="${cartoesDisponivel and (cartoesSalvos == null or #lists.size(cartoesSalvos) < cartoesLimite)}"><th:block th:replace="~{fragments/cartao :: salvar}"></th:block></th:block>
                             <th:block th:replace="~{fragments/cartao :: parcelas(${recursos.opcoesParcelamento(cupomDesconto != null ? resumo.total.subtract(cupomDesconto) : resumo.total)}, 'totalValor')}"></th:block>
                             <small class="cartao-seguranca" th:if="${cartoesDisponivel and #lists.isEmpty(cartoesSalvos)}">Quer pagar mais rápido da próxima vez? Salve seu cartão na <a th:href="@{/carteira}">sua carteira</a>.</small>
-                            <small class="cartao-seguranca">Os dados digitados aqui são enviados com segurança, usados só para esta cobrança e não ficam guardados nesta loja. Os cartões da carteira guardam apenas um código seguro do Asaas e os 4 últimos dígitos (nunca o número completo nem o CVV).</small>
+                            <small class="cartao-seguranca">Os dados digitados aqui são enviados com segurança, usados só para esta cobrança e não ficam guardados nesta loja. Os cartões da carteira guardam apenas um código seguro e os 4 últimos dígitos (nunca o número completo nem o CVV).</small>
                         </div>
                     </div>
                     <div class="checkout-pagamento-detalhe checkout-boleto" id="detalheBoleto" hidden>
                         <div class="checkout-pagamento-icone" aria-hidden="true">▤</div>
                         <div class="checkout-boleto-corpo">
                             <strong>Boleto bancário</strong>
-                            <p>O boleto é gerado automaticamente ao confirmar o pedido, já com os dados de frete. Ele é emitido pelo Asaas e fica disponível na próxima tela, com o PDF para imprimir e a linha digitável para copiar.</p>
+                            <p>O boleto é gerado automaticamente ao confirmar o pedido, já com o frete. Na próxima tela você abre o PDF para imprimir ou copia o código para pagar no app do banco.</p>
                             <dl class="checkout-boleto-resumo" aria-live="polite">
                                 <div><dt>Frete incluído no boleto</dt><dd id="boletoFrete">—</dd></div>
                                 <div><dt>Valor do boleto</dt><dd id="boletoTotal">—</dd></div>
@@ -226,21 +226,20 @@
 
                             <h3 class="checkout-boleto-titulo">Como pagar</h3>
                             <ol class="checkout-boleto-passos">
-                                <li>Confira os dados de entrega e clique em <strong>Gerar boleto</strong> (ou em “Confirmar pedido”).</li>
-                                <li>Na tela do pedido, abra o PDF do boleto ou copie a <strong>linha digitável</strong>.</li>
+                                <li>Confira os dados de entrega e clique em <strong>Confirmar pedido</strong>.</li>
+                                <li>Na tela do pedido, abra o PDF do boleto ou copie o <strong>código de pagamento</strong>.</li>
                                 <li>Pague no app do seu banco, no internet banking, em caixa eletrônico, casa lotérica ou agência bancária, até o vencimento.</li>
-                                <li>Aguarde a compensação: o pedido é atualizado automaticamente assim que o banco confirmar o pagamento.</li>
+                                <li>Pronto: assim que o banco confirmar o pagamento, seu pedido é atualizado automaticamente.</li>
                             </ol>
 
                             <ul class="checkout-boleto-avisos">
                                 <li><strong>Vencimento:</strong> 3 dias corridos após a emissão do boleto.</li>
-                                <li><strong>Compensação:</strong> pode levar até 3 dias úteis depois do pagamento.</li>
+                                <li><strong>Confirmação:</strong> pode levar até 3 dias úteis depois do pagamento.</li>
                                 <li><strong>Valor:</strong> o boleto sai com o total do pedido, já com frete e desconto de cashback, se usado.</li>
                                 <li><strong>Atenção:</strong> pague somente o boleto emitido por esta loja, conferindo o valor e o beneficiário antes de confirmar.</li>
                             </ul>
 
-                            <button type="submit" class="btn-comprar checkout-gerar-boleto" th:disabled="${resumo.temErros}">Gerar boleto</button>
-                            <small>Ao clicar, seu pedido é confirmado e o boleto é gerado em seguida.</small>
+                            <small>Um único botão confirma tudo: o <strong>Confirmar pedido</strong> ao lado do resumo gera o boleto em seguida.</small>
                         </div>
                     </div>
                     <p class="campo-erro" th:if="${erros.containsKey('formaPagamento')}" th:text="${erros['formaPagamento']}" role="alert"></p>
@@ -688,11 +687,9 @@
             const form = pagina.querySelector('form.checkout-grid');
             form?.addEventListener('submit', () => {
                 const botao = form.querySelector('.checkout-confirmar');
-                const botaoBoleto = form.querySelector('.checkout-gerar-boleto');
                 const pagandoComCartao = form.querySelector('input[name="formaPagamento"]:checked')?.value === 'CARTAO';
                 setTimeout(() => {
                     if (botao) { botao.disabled = true; botao.textContent = pagandoComCartao ? 'Processando pagamento...' : 'Enviando...'; }
-                    if (botaoBoleto) { botaoBoleto.disabled = true; botaoBoleto.textContent = 'Gerando boleto...'; }
                 }, 0);
             });
         })();

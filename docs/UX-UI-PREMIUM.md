@@ -234,6 +234,44 @@ esquerda, texto à direita.
       mesma fileira?
 - [ ] Breakpoint muda a altura pela variável, sem valores avulsos novos?
 
+## As 7 regras da tela que não grita (reel @theecommguy)
+
+Referência trazida pelo Thiago em 2026-12-28: reel do @theecommguy
+redesenhando a página de acompanhamento de pedido. Tese: **para de fazer
+todo botão ser primário**. Vale para qualquer tela/card do site, não só
+pedidos — vasculhe cada página e veja onde se aplica.
+
+1. **Um botão principal por tela/card** — a ação que importa agora
+   (pagar o Pix, acompanhar, finalizar compra). Secundárias discretas ou
+   atrás de "Mais ações", a um toque de distância, nunca competindo em
+   tamanho/cor com a principal.
+2. **Linguagem humana** — nada de código técnico, status cru ou sigla de
+   sistema ("IN_TRANSIT_02" vira "A caminho"). Se houver data real no
+   sistema, diga como gente ("chega quinta"); sem dado real, não invente.
+3. **Progresso visível** — processo em etapas mostra a trilha
+   (Recebido → Pago → Preparando → A caminho → Entregue), com a etapa
+   atual marcada. Vale para pedido, checkout e orçamento.
+4. **Foto real do item** — onde há produto/pedido, a foto dele, nunca
+   ícone genérico de caixa.
+5. **Nomes antes de números** — título do card é o nome do produto;
+   código do pedido, ID e SKU são secundários, em texto menor.
+6. **Sem botão repetido** — nada de "Ver detalhes" em todo card se o
+   título/card já leva ao mesmo lugar: título clicável com chevron.
+7. **Cor só no que importa** — etiqueta colorida só onde pede atenção
+   (aguardando pagamento, erro, prazo vencendo). Status normal é texto
+   neutro. Desconto continua vermelho e ação azul — são o padrão da loja,
+   não grito.
+
+### Checklist das 7 regras (revisão de tela/card)
+
+- [ ] Um único botão principal, e é a ação que importa agora?
+- [ ] Secundárias discretas ou atrás de "Mais ações"?
+- [ ] Nenhum código/status técnico visível para o cliente?
+- [ ] Processo em etapas com trilha de progresso e etapa atual marcada?
+- [ ] Foto real onde há item; nome do produto antes de código/ID?
+- [ ] Nenhum botão repetido levando ao mesmo destino do card/título?
+- [ ] Cor de destaque só onde pede atenção de verdade?
+
 ## Componentes
 
 ### Botões
@@ -441,6 +479,7 @@ Resumo do `AGENTS.md` aplicado a trabalho visual — leia o original antes:
 ## Checklist de revisão UX/UI (colar no PR)
 
 - [ ] Uma ação primária clara por tela/bloco; hierarquia legível em 3 segundos?
+- [ ] Tela/card passa nas 7 regras (um principal, linguagem humana, progresso, foto, nome antes do código, sem repetido, cor só no que importa)?
 - [ ] Espaçamentos só da escala (4/8/12/16/24/32/48/64) e alinhamentos conferidos?
 - [ ] Botões/pílulas/selos na regra de proporção (raio = altura/2, respiro ≈ raio, ícone no centro da ponta)?
 - [ ] Cores só dos tokens existentes; nada fixo que o painel deveria controlar?

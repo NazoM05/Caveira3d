@@ -58,7 +58,7 @@
 .login-cadastro a { color: var(--ink); font-weight: 600; text-decoration: underline; }
 .login-voltar { align-self: center; margin-top: 28px; padding-bottom: 3px; color: var(--ink); border-bottom: 2px solid var(--primary-color); font: 800 11px var(--font-body); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
 .login-erro, .login-info { margin: 0 0 18px; padding: 12px 14px; border-radius: 4px; font: 600 13px var(--font-body); }
-.login-erro { background: var(--primary-color); color: var(--primary-contrast); }
+.login-erro { background: #FDECEA; color: #8F1D22; border: 1px solid #F3B8BC; }
 .login-info { background: var(--soft); color: var(--ink); }
 /* ---------- Conta: campos com erro/ajuda (criar conta e perfil) e dados do perfil ---------- */
 .login-campo { display: flex; flex-direction: column; margin-bottom: 18px; }

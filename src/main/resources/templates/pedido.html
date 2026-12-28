@@ -41,14 +41,30 @@
             <p>
                 Feito em <span th:text="${pedido.criadoEmFormatado}">01/01/2026</span>.
                 Pagamento por <strong th:text="${pedido.formaPagamento.rotulo}">Pix</strong><th:block th:if="${pedido.parcelado and pedido.status.name() != 'AGUARDANDO_PAGAMENTO' and pedido.status.name() != 'CANCELADO'}" th:text="${' em ' + pedido.parcelasCartao + 'x de R$ ' + #numbers.formatDecimal(pedido.totalCartao / pedido.parcelasCartao, 1, 'POINT', 2, 'COMMA') + (pedido.jurosCartao.signum() > 0 ? ' (total no cartão R$ ' + #numbers.formatDecimal(pedido.totalCartao, 1, 'POINT', 2, 'COMMA') + ', com juros)' : ' sem juros')}"></th:block>.
-                Situação: <span class="status-pedido" th:classappend="'status-pedido-' + ${pedido.status.classe}" th:text="${pedido.status.rotulo}">Aguardando pagamento</span>
+                Situação: <strong th:classappend="${pedido.status.name() == 'AGUARDANDO_PAGAMENTO'} ? 'pedido-status-atencao' : (${pedido.status.name() == 'CANCELADO'} ? 'pedido-status-cancelado')"
+                          th:text="${pedido.status.rotulo}">Aguardando pagamento</strong>
             </p>
+            <!-- Progresso do pedido em etapas (7 regras @theecommguy) -->
+            <ol class="pedido-progresso" th:if="${pedido.status.name() != 'CANCELADO'}" aria-label="Progresso do pedido"
+                th:with="st=${pedido.status.name()},
+                         etapa=${st == 'AGUARDANDO_PAGAMENTO' ? 0 :
+                                 st == 'PAGO' ? 1 :
+                                 (st == 'IMPRIMINDO' or st == 'ACABAMENTO' or st == 'EM_SEPARACAO' or st == 'SEPARADO') ? 2 :
+                                 st == 'ENVIADO' ? 3 : 4}">
+                <li th:each="nome, i : ${ {'Recebido','Pago','Preparando','A caminho','Entregue'} }"
+                    th:classappend="${i.index < etapa} ? 'pedido-etapa-feita' : (${i.index == etapa} ? 'pedido-etapa-atual')"
+                    th:attr="aria-current=${i.index == etapa} ? 'step'">
+                    <span class="pedido-etapa-ponto" aria-hidden="true"></span>
+                    <span class="pedido-etapa-nome" th:text="${nome}">Recebido</span>
+                </li>
+            </ol>
             <p th:if="${pedido.codigoRastreio != null}">
-                Rastreio: <strong th:text="${pedido.codigoRastreio}">AA123456789BR</strong>
+                <span th:text="${pedido.status.name() == 'ENVIADO'} ? 'A caminho — código de rastreio' : 'Código de rastreio'">Código de rastreio</span>
+                <strong th:text="${pedido.codigoRastreio}">AA123456789BR</strong>
             </p>
             <div class="cadastro-alerta cadastro-alerta-aviso" role="note"
                  th:if="${pedido.estornoLinkBoleto != null and pedido.estornoStatus != 'CONFIRMADO'}">
-                <p><strong>Reembolso do boleto:</strong> informe a conta bancária de quem pagou (CPF de quem fez a compra) no site do Asaas para receber o valor.</p>
+                <p><strong>Reembolso do boleto:</strong> informe a conta bancária de quem pagou (CPF de quem fez a compra) na página segura de reembolso para receber o valor.</p>
                 <p><a class="adm-btn" th:href="${pedido.estornoLinkBoleto}" target="_blank" rel="noopener noreferrer">Informar conta para reembolso ↗</a></p>
             </div>
             <p class="cadastro-alerta cadastro-alerta-ok" role="status"
@@ -85,7 +101,7 @@
 
         <section class="cadastro-form-box checkout-box" th:if="${!pixDisponivel and pedido.aguardandoPix}">
             <h2>Pagamento Pix indisponível</h2>
-            <p>O Asaas ainda não está configurado neste ambiente. O pedido foi registrado, mas o pagamento Pix será liberado quando a integração Sandbox estiver ativada.</p>
+            <p>O pagamento Pix está temporariamente indisponível. Seu pedido foi registrado — fale com a loja no WhatsApp para concluir o pagamento.</p>
         </section>
 
         <section class="cadastro-form-box checkout-box pedido-cobranca" th:if="${pedido.status.name() == 'AGUARDANDO_PAGAMENTO' and pedido.formaPagamento.name() == 'CARTAO'}">
@@ -93,8 +109,8 @@
             <!-- cartaoMensagem: motivo da recusa, enviado pelo servidor (flash) depois de uma tentativa com cartão -->
             <p class="campo-erro" th:if="${cartaoMensagem != null}" th:text="${cartaoMensagem}" role="alert">Cartão não aprovado.</p>
             <p class="campo-erro" th:if="${pagamentoErro and cartaoMensagem == null}" role="alert" th:text="${pagamentoMensagem != null} ? ${pagamentoMensagem} : 'Não foi possível processar o pagamento. Você pode tentar novamente abaixo.'">Não foi possível processar o pagamento.</p>
-            <p>Seu pedido está reservado. Informe os dados do cartão para pagar <strong th:text="${'R$ ' + #numbers.formatDecimal(pedido.total, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong> à vista ou parcelado. O pagamento é processado pelo Asaas e os dados do cartão não ficam guardados nesta loja.</p>
-            <p class="campo-erro" th:if="${!asaasDisponivel}" role="status">O pagamento online não está configurado neste ambiente. A equipe precisa habilitar o Asaas para liberar esta cobrança.</p>
+            <p>Seu pedido está reservado. Informe os dados do cartão para pagar <strong th:text="${'R$ ' + #numbers.formatDecimal(pedido.total, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong> à vista ou parcelado. O pagamento é processado em ambiente seguro e os dados do cartão não ficam guardados nesta loja.</p>
+            <p class="campo-erro" th:if="${!asaasDisponivel}" role="status">O pagamento online está temporariamente indisponível. Fale com a loja no WhatsApp para concluir o pagamento.</p>
             <form class="cartao-pedido-form" th:if="${asaasDisponivel}" id="formCartaoPedido"
                   th:action="@{'/pedido/' + ${pedido.id} + '/cartao'}" method="post" novalidate>
                 <th:block th:replace="~{fragments/cartao :: campos(null)}"></th:block>
@@ -103,14 +119,14 @@
             </form>
             <!-- Pedidos antigos, criados quando o cartão ainda usava a página hospedada do Asaas, mantêm esse link -->
             <p th:if="${pedido.asaasInvoiceUrl != null and !#strings.isEmpty(pedido.asaasInvoiceUrl)}">
-                <small>Prefere pagar na página do Asaas? <a th:href="${pedido.asaasInvoiceUrl}" target="_blank" rel="noopener noreferrer">Abrir página segura</a></small>
+                <small>Prefere pagar na página segura? <a th:href="${pedido.asaasInvoiceUrl}" target="_blank" rel="noopener noreferrer">Abrir página segura</a></small>
             </p>
         </section>
 
         <section class="cadastro-form-box checkout-box pedido-cobranca" th:if="${pedido.status.name() == 'AGUARDANDO_PAGAMENTO' and pedido.formaPagamento.name() == 'BOLETO'}">
             <h2>Boleto bancário</h2>
-            <p class="campo-erro" th:if="${pagamentoErro}" role="alert" th:text="${pagamentoMensagem != null} ? ${pagamentoMensagem} : 'Não foi possível gerar o boleto. Confira a configuração do Asaas e tente novamente.'">Não foi possível gerar o boleto.</p>
-            <p>O boleto é emitido pelo Asaas. Após o pagamento, a confirmação ocorre automaticamente quando o banco compensar o título.</p>
+            <p class="campo-erro" th:if="${pagamentoErro}" role="alert" th:text="${pagamentoMensagem != null} ? ${pagamentoMensagem} : 'Não foi possível gerar o boleto agora. Tente de novo ou fale com a loja no WhatsApp.'">Não foi possível gerar o boleto.</p>
+            <p>Depois de pagar o boleto, a confirmação é automática — pode levar 1 dia útil para o banco avisar a loja.</p>
             <dl class="checkout-boleto-resumo">
                 <div><dt>Subtotal</dt><dd th:text="${'R$ ' + #numbers.formatDecimal(pedido.subtotal, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</dd></div>
                 <div th:if="${pedido.frete != null}">
@@ -119,7 +135,7 @@
                 </div>
                 <div><dt>Valor do boleto</dt><dd th:text="${'R$ ' + #numbers.formatDecimal(pedido.total, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</dd></div>
             </dl>
-            <p class="campo-erro" th:if="${!asaasDisponivel}" role="status">O pagamento online não está configurado neste ambiente. A equipe precisa habilitar o Asaas para liberar esta cobrança.</p>
+            <p class="campo-erro" th:if="${!asaasDisponivel}" role="status">O pagamento online está temporariamente indisponível. Fale com a loja no WhatsApp para concluir o pagamento.</p>
             <a class="btn-comprar" th:if="${pedido.asaasBankSlipUrl != null and !#strings.isEmpty(pedido.asaasBankSlipUrl)}"
                th:href="${pedido.asaasBankSlipUrl}" target="_blank" rel="noopener noreferrer">Abrir / imprimir boleto (PDF)</a>
             <form id="formGerarBoleto" th:unless="${pedido.asaasBankSlipUrl != null and !#strings.isEmpty(pedido.asaasBankSlipUrl)}"
@@ -198,7 +214,7 @@
                 <section class="cadastro-form-box checkout-box" th:if="${notaFiscalDisponivel}">
                     <h2>Nota fiscal</h2>
                     <a class="adm-btn adm-btn-sec" th:href="@{'/pedido/' + ${pedido.id} + '/nota-fiscal/danfe'}"
-                       target="_blank" rel="noopener noreferrer">Abrir DANFE (PDF)</a>
+                       target="_blank" rel="noopener noreferrer">Abrir nota fiscal (PDF)</a>
                 </section>
             </div>
 
@@ -226,7 +242,7 @@
                         <dd th:text="${'R$ ' + #numbers.formatDecimal(pedido.total, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</dd>
                     </div>
                 </dl>
-                <a class="btn-comprar" th:href="@{/home}" th:text="${txt['pg.pedido.btnContinuar']}">Continuar comprando</a>
+                <a th:class="${pedido.status.name() == 'AGUARDANDO_PAGAMENTO'} ? 'btn-secundario pedido-continuar' : 'btn-comprar'" th:href="@{/home}" th:text="${txt['pg.pedido.btnContinuar']}">Continuar comprando</a>
             </aside>
         </div>
     </main>

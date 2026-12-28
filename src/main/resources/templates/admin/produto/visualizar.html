@@ -25,7 +25,7 @@
     </div>
 
     <main class="cadastro-container"
-          th:with="foto=${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : 'https://placehold.co/400x500/e5e5e5/0a0a0a?text=Sem+foto'">
+          th:with="foto=${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : @{/img/sem-foto.svg}">
 
         <a class="adm-voltar" th:href="@{/admin/produto/listar}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
@@ -102,7 +102,7 @@
         </section>
 
         <!-- Insights e métricas -->
-        <h2 class="vis-secao">Insights e métricas</h2>
+        <h2 class="vis-secao">Desempenho</h2>
 
         <section class="vis-metricas">
             <article class="vis-card">

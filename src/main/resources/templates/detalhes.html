@@ -119,8 +119,6 @@
                    th:text="${avaliacaoResumo.mediaTexto()} + ' ' + ${avaliacaoResumo.estrelas()} + ' (' + ${avaliacaoResumo.total()} + (${avaliacaoResumo.total() == 1} ? ' avaliação)' : ' avaliações)')">4.9 ★★★★★ (12 avaliações)</a>
 
                 <div class="detalhes-faixa-preco">
-                    <p class="preco-antigo preco-antigo-outlet" th:if="${produto.outlet}"
-                       th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}">R$ 199,90</p>
                     <p class="preco detalhes-preco">
                         <del class="preco-outlet-antigo" th:if="${produto.outlet and produto.descontoOutlet != null}"
                              th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></del>
@@ -392,7 +390,7 @@
                         <a class="produto-media" th:classappend="${temCostas} ? 'tem-costas'"
                            th:href="@{'/detalhes/' + ${rec.id}}" th:aria-label="'Ver detalhes de ' + ${rec.nome}">
                             <img class="img-frente"
-                                 th:src="${rec.imagemFrente != null} ? @{'/img/' + ${rec.imagemFrente}} : 'https://placehold.co/400x500/e5e5e5/0a0a0a?text=Sem+foto'"
+                                 th:src="${rec.imagemFrente != null} ? @{'/img/' + ${rec.imagemFrente}} : @{/img/sem-foto.svg}"
                                  th:alt="${rec.nome}" alt="Produto" loading="lazy">
                             <img class="img-costas" th:if="${temCostas}"
                                  th:src="@{'/img/' + ${rec.imagemCostas}}"
