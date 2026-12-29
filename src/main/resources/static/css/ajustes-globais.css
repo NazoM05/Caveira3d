@@ -1933,7 +1933,7 @@ html[data-acess-animacoes] .rodape::after { display: none; }
     background: var(--primary-color) !important; border-color: var(--primary-color) !important;
 }
 :root .pg-detalhes .js-add-carrinho.motion-feito::after { color: #fff; }
-@keyframes mo-entra-blur { from { opacity: 0; filter: blur(8px); transform: scale(.85); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes mo-entra-blur { from { opacity: 0; filter: blur(8px); transform: scale(.95); } to { opacity: 1; filter: none; transform: none; } }
 
 /* 10. A peça voa até a sacola */
 .motion-voa {
@@ -1962,7 +1962,7 @@ html[data-acess-animacoes] .rodape::after { display: none; }
 .menu-btn::before, .menu-btn::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 2px; margin: -1px 0 0 -10px;
     border-radius: 2px; background: currentColor; opacity: 0; filter: blur(4px);
-    transition: opacity .2s var(--mo-ease), filter .2s var(--mo-ease), transform .24s var(--mo-mola);
+    transition: opacity .2s var(--mo-ease), filter .2s var(--mo-ease), transform .2s var(--mo-inout, ease-in-out);
 }
 .menu-btn::before { transform: rotate(0deg) scale(.6); }
 .menu-btn::after { transform: rotate(0deg) scale(.6); }
@@ -2055,6 +2055,49 @@ html[data-acess-animacoes] .rodape::after { display: none; }
 .detalhes-tamanhos button { min-width: 44px; min-height: 44px; }
 .btn-comprar { min-height: 48px; }
 /* Página do produto: os botões de compra ficam no fluxo da página (sem barra flutuante no celular) */
+
+/* =====================================================================
+   10 regras de animação (reel @theecommguy, pedido do Thiago 2026-12-28)
+   1 cascata 50ms · 2 dropdown 150-250ms · 3 saída < entrada ·
+   4 popover nasce em .95 · 5 squash no switch · 6 antecipação ·
+   7 follow-through · 8 arco (peça voando, motion.js) · 9 ease-in-out ·
+   10 sem bounce no cotidiano (mola só em deleite: favorito, contador)
+   ===================================================================== */
+:root { --mo-inout: cubic-bezier(.45, 0, .25, 1); --mo-entra: .24s; --mo-sai: .15s; }
+
+/* 1. Cascata: grades e listas entram em onda, 50ms entre itens (teto no 8º) */
+@media (prefers-reduced-motion: no-preference) {
+    .produtos-grid > *, .novidades-trilho > *, .mp-lista > * { animation: mo-sobe .36s var(--mo-ease) backwards; }
+    .produtos-grid > :nth-child(2), .novidades-trilho > :nth-child(2), .mp-lista > :nth-child(2) { animation-delay: .05s; }
+    .produtos-grid > :nth-child(3), .novidades-trilho > :nth-child(3), .mp-lista > :nth-child(3) { animation-delay: .1s; }
+    .produtos-grid > :nth-child(4), .novidades-trilho > :nth-child(4), .mp-lista > :nth-child(4) { animation-delay: .15s; }
+    .produtos-grid > :nth-child(5), .novidades-trilho > :nth-child(5), .mp-lista > :nth-child(5) { animation-delay: .2s; }
+    .produtos-grid > :nth-child(6), .novidades-trilho > :nth-child(6), .mp-lista > :nth-child(6) { animation-delay: .25s; }
+    .produtos-grid > :nth-child(7), .novidades-trilho > :nth-child(7), .mp-lista > :nth-child(7) { animation-delay: .3s; }
+    .produtos-grid > :nth-child(n+8), .novidades-trilho > :nth-child(n+8), .mp-lista > :nth-child(n+8) { animation-delay: .35s; }
+}
+
+/* 4+7. Modal/popover nasce em scale(.95) e o conteúdo assenta logo depois */
+.zoom-modal:not([hidden]) .zoom-figura, .modal-content, .adm-modal {
+    animation: mo-pop var(--mo-entra) var(--mo-inout) both;
+}
+@keyframes mo-pop { from { opacity: 0; transform: scale(.95) translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .zoom-modal:not([hidden]) .zoom-figura, .modal-content, .adm-modal { animation: none !important; }
+}
+
+/* 5. Squash & stretch: o knob do switch estica enquanto desliza */
+.cfg-sw i::after, .pref-sw::after { transition: transform .2s var(--mo-inout), width .2s var(--mo-inout); }
+.cfg-sw:active i::after { width: 27px; }
+.cfg-sw input:checked:active + i::after { transform: translateX(15px); }
+.pref-tema:active .pref-sw::after { width: 18px; }
+.pref-tema[aria-checked="true"]:active .pref-sw::after { transform: translateX(12px); }
+
+/* 6. Antecipação: botão principal recua 1px antes de confirmar no clique */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn-comprar:active, .visita-btn:active, .orc-enviar:active { transform: translateY(1px) scale(.99); }
+}
+
 /* Reduzir movimento: tudo acima vira estado final, sem animação */
 @media (prefers-reduced-motion: reduce) {
     .motion-onda, .motion-faisca, .motion-voa { display: none !important; }
@@ -2216,9 +2259,9 @@ html.barra-recolhida .barrabranca { transform: translateY(-100%); }
     details::details-content {
         opacity: 0;
         transform: translateY(-4px);
-        transition: opacity .28s ease, transform .28s ease, content-visibility .28s allow-discrete;
+        transition: opacity .15s ease, transform .15s ease, content-visibility .15s allow-discrete;
     }
-    details[open]::details-content { opacity: 1; transform: none; }
+    details[open]::details-content { opacity: 1; transform: none; transition-duration: .24s; }
 }
 details > summary { cursor: pointer; }
 details > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

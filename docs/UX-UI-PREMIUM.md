@@ -272,6 +272,43 @@ pedidos — vasculhe cada página e veja onde se aplica.
 - [ ] Nenhum botão repetido levando ao mesmo destino do card/título?
 - [ ] Cor de destaque só onde pede atenção de verdade?
 
+## As 10 regras de animação (reel @theecommguy)
+
+Segunda referência do mesmo autor, trazida pelo Thiago em 2026-12-28
+("aplica lá"): como a interface se move. Tokens em `ajustes-globais.css`
+(seção Motion): `--mo-ease` (saída suave), `--mo-inout`, `--mo-entra`
+(.24s), `--mo-sai` (.15s), `--mo-mola` (só deleite).
+
+1. **Cascata** — listas/grades entram em onda, ~50ms entre itens, com
+   teto (8º em diante mesmo atraso) pra não virar espera.
+2. **Dropdown em 150–250ms** — mais lento, a UI parece "pensando".
+3. **Saída mais curta que entrada** — ninguém assiste algo indo embora
+   (toast, acordeão, gaveta).
+4. **Popover/modal nasce em scale(.95)**, nunca do zero, com origem no
+   ponto que o chamou.
+5. **Squash & stretch** — knob de switch estica enquanto desliza.
+6. **Antecipação** — mini recuo antes do movimento/clique grande.
+7. **Follow-through** — contêiner chega, conteúdo assenta logo depois.
+8. **Arco, não reta** — o que é arremessado (peça voando pra sacola)
+   viaja em arco; reta é robô.
+9. **Ease-in-out** pro que se move na tela; saída suave pra entrada.
+10. **Sem bounce no cotidiano** — mola só em deleite (favorito,
+    contador da sacola); menu, diálogo e navegação não quicam.
+
+Tudo respeita `prefers-reduced-motion` e o interruptor de acessibilidade
+"reduzir animações": estado final direto, sem movimento.
+
+### Checklist das 10 regras (revisão de animação)
+
+- [ ] Lista/grade entra em cascata de ~50ms, com teto?
+- [ ] Dropdown/menu abre em 150–250ms?
+- [ ] Saída mais curta que a entrada correspondente?
+- [ ] Popover/modal nasce em .95, com origem certa?
+- [ ] Switch com squash; clique grande com antecipação?
+- [ ] Deslocamento em arco e ease-in-out onde se move?
+- [ ] Bounce só em deleite, nunca em navegação/diálogo?
+- [ ] Reduced-motion e acessibilidade desligam tudo?
+
 ## Componentes
 
 ### Botões
@@ -480,6 +517,7 @@ Resumo do `AGENTS.md` aplicado a trabalho visual — leia o original antes:
 
 - [ ] Uma ação primária clara por tela/bloco; hierarquia legível em 3 segundos?
 - [ ] Tela/card passa nas 7 regras (um principal, linguagem humana, progresso, foto, nome antes do código, sem repetido, cor só no que importa)?
+- [ ] Animação passa nas 10 regras (cascata, dropdown 150–250ms, saída curta, nasce em .95, squash, antecipação, arco, ease-in-out, sem bounce cotidiano, reduced-motion)?
 - [ ] Espaçamentos só da escala (4/8/12/16/24/32/48/64) e alinhamentos conferidos?
 - [ ] Botões/pílulas/selos na regra de proporção (raio = altura/2, respiro ≈ raio, ícone no centro da ponta)?
 - [ ] Cores só dos tokens existentes; nada fixo que o painel deveria controlar?
