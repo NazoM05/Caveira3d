@@ -74,3 +74,41 @@
     .mp-total { flex-direction: column; align-items: flex-start; gap: 4px; }
     .mp-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 }
+
+/* --- 7 regras do reel @theecommguy (pedido do Thiago, 2026-12-28) ---
+   Nome antes do código, um botão principal, progresso visível,
+   cor só no que pede atenção. Ver docs/UX-UI-PREMIUM.md. */
+.mp-titulo { display: inline-flex; align-items: baseline; gap: 6px; color: var(--ink); font: 800 16px/1.35 var(--font-body); text-decoration: none; overflow-wrap: anywhere; }
+.mp-titulo:hover { text-decoration: underline; }
+.mp-titulo:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mp-chevron { color: var(--muted); font-size: 18px; line-height: 1; }
+.mp-status { flex: 0 0 auto; color: var(--muted); font: 700 12px var(--font-body); }
+.mp-status-atencao { padding: 4px 10px; color: #5C4400; background: #FFF3BF; border: 1px solid #E0B000; border-radius: calc(24px / 2); }
+.mp-status-cancelado { color: #b3202a; text-decoration: line-through; }
+
+/* Trilha de progresso: Recebido → Pago → Preparando → A caminho → Entregue */
+.mp-progresso { display: flex; margin: 14px 0 2px; padding: 0; list-style: none; }
+.mp-progresso li { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.mp-progresso li::before { content: ""; position: absolute; top: 5px; left: -50%; width: 100%; height: 2px; background: var(--line); }
+.mp-progresso li:first-child::before { display: none; }
+.mp-etapa-ponto { position: relative; z-index: 1; width: 12px; height: 12px; background: var(--bg); border: 2px solid var(--line); border-radius: 50%; }
+.mp-etapa-nome { color: var(--muted); font: 600 10px/1.3 var(--font-body); }
+.mp-progresso .mp-etapa-feita::before { background: var(--primary-color); }
+.mp-progresso .mp-etapa-feita .mp-etapa-ponto { background: var(--primary-color); border-color: var(--primary-color); }
+.mp-progresso .mp-etapa-atual::before { background: var(--primary-color); }
+.mp-progresso .mp-etapa-atual .mp-etapa-ponto { border-color: var(--primary-color); box-shadow: 0 0 0 4px var(--soft); }
+.mp-progresso .mp-etapa-atual .mp-etapa-nome { color: var(--ink); font-weight: 800; }
+.mp-cancelado { margin: 12px 0 0; color: var(--muted); font: 500 13px/1.5 var(--font-body); }
+
+/* "Mais ações": secundárias escondidas atrás de um toque */
+.mp-mais { position: relative; }
+.mp-btn-mais { list-style: none; cursor: pointer; }
+.mp-btn-mais::-webkit-details-marker { display: none; }
+.mp-mais-menu { display: grid; gap: 2px; margin-top: 8px; padding: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+.mp-mais-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); border-radius: 4px; font: 600 13px var(--font-body); text-decoration: none; }
+.mp-mais-menu a:hover { background: var(--soft); }
+.mp-mais-menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+@media (min-width: 560px) {
+    .mp-mais-menu { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 5; min-width: 260px; margin-top: 0; box-shadow: 0 12px 32px rgb(7 20 46 / .16); }
+}

@@ -156,7 +156,7 @@
                             <p class="adm-ajuda">Para devolver o dinheiro, depois de receber a peça cancele o pedido (o estoque volta e o estorno é pedido ao Asaas).</p>
                             <div class="adm-devolucao-acoes">
                                 <button type="submit" name="status" value="APROVADA" class="btn-comprar adm-btn" th:if="${d.status == 'ABERTA'}">Aprovar</button>
-                                <button type="submit" name="status" value="CONCLUIDA" class="btn-comprar adm-btn">Concluir</button>
+                                <button type="submit" name="status" value="CONCLUIDA" th:class="${d.status == 'ABERTA'} ? 'btn-comprar btn-secundario adm-btn' : 'btn-comprar adm-btn'">Concluir</button>
                                 <button type="submit" name="status" value="RECUSADA" class="adm-btn adm-btn-sec">Recusar</button>
                             </div>
                         </form>

@@ -58,7 +58,7 @@
             <span class="comercial-status" th:classappend="${emails.ativo} ? ' on' : ' off'" th:text="${emails.ativo} ? 'E-mails ligados' : 'E-mails desligados'">E-mails desligados</span>
             <h2 class="comercial-h2">E-mails de pedido</h2>
             <p class="desc">Avisos automáticos ao cliente conforme o pedido avança. Desligados por padrão: nenhum e-mail de pedido sai enquanto a chave abaixo estiver desligada. A recuperação de senha não depende desta chave.</p>
-            <p class="desc" th:unless="${smtpConfigurado}"><strong>Atenção:</strong> o SMTP ainda não está configurado (SMTP_HOST, SMTP_USERNAME, SMTP_PASSWORD e SMTP_FROM). Mesmo ligada, a chave não envia nada até configurar.</p>
+            <p class="desc" th:unless="${smtpConfigurado}"><strong>Atenção:</strong> o envio de e-mails ainda não está configurado no servidor. Mesmo ligada, a chave não envia nada até configurar. <small>(SMTP_HOST, SMTP_USERNAME, SMTP_PASSWORD e SMTP_FROM)</small></p>
             <form class="comercial-form" method="post" th:action="@{/admin/comercial/emails}">
                 <label class="comercial-check"><input type="checkbox" name="ativo" value="true" th:checked="${emails.ativo}"> Enviar e-mails de pedido aos clientes</label>
                 <label class="comercial-check"><input type="checkbox" name="pedidoRecebido" value="true" th:checked="${emails.pedidoRecebido}"> Pedido recebido (aguardando pagamento)</label>

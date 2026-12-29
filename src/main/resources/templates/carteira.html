@@ -97,7 +97,7 @@
                     <tbody><tr th:each="m : ${movimentos}">
                         <td th:text="${#temporals.format(m.criadoEm,'dd/MM/yyyy HH:mm')}"></td>
                         <td th:text="${m.descricao}"></td>
-                        <td><span class="tipo-mov" th:text="${m.tipo}"></span></td>
+                        <td><span class="tipo-mov" th:text="${m.tipo == 'CREDITO' ? 'Entrou' : (m.tipo == 'DEBITO' ? 'Usado' : (m.tipo == 'ESTORNO' ? 'Estornado' : m.tipo))}"></span></td>
                         <td th:text="|R$ ${#numbers.formatDecimal(m.valor,1,'POINT',2,'COMMA')}|"></td>
                     </tr></tbody>
                 </table>

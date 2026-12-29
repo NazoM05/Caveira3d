@@ -434,3 +434,4 @@ Use o template de relatório do docs/COORDENACAO-IAS.md.
 - 2026-12-25 — Login/criar conta/esqueci/redefinir senha redistribuídos (Claude, branch `feat/claude-login-distribuicao`): ✅ CI e prints.
 - 2026-12-25 — Otimização: webp das fotos e cache de CSS/JS (Claude, branch `feat/claude-otimiza-imagens`): ✅ após CI.
 - 2026-12-26 — Timeline do orçamento na home + login ocupando a tela no celular (Claude, branch `feat/claude-timeline-orcamento-login`): ✅ após CI e prints.
+- 2026-12-28 — 7 regras do reel @theecommguy na página de pedidos (Muse, branch `feat/muse-pedidos-um-botao-principal`): nome do produto como título, um botão principal contextual, trilha de progresso, status neutro com cor só em atenção, secundárias em "Mais ações"; regras registradas no guia UX/UI. Auditoria do site todo em andamento. 🟡 validação pendente (prints e OK do Thiago).

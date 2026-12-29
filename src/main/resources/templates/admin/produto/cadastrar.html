@@ -102,14 +102,14 @@
             <p class="cadastro-filtro-status" id="filtroStatus" role="status" aria-live="polite" hidden></p>
             <div class="produtos-grid" id="gridProdutos">
                 <div th:each="produto : ${listaProdutos}" class="produto-card" th:attr="data-nome=${#strings.toLowerCase(produto.nome)}">
-                    <img th:src="${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : 'https://placehold.co/400x500/ffb6c1/ffffff?text=Sem+foto'"
+                    <img th:src="${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : @{/img/sem-foto.svg}"
                          th:alt="${produto.nome}" alt="Produto" loading="lazy">
  
                     <h3 th:text="${produto.nome}"></h3>
                     <p class="preco" th:text="'R$ ' + ${#numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></p>
  
                     <div class="cadastro-acoes-card">
-                        <a th:href="@{'/admin/produto/visualizar/' + ${produto.id}}" class="btn-comprar adm-btn adm-btn-pq">Ver</a>
+                        <a th:href="@{'/admin/produto/visualizar/' + ${produto.id}}" class="btn-comprar btn-secundario adm-btn adm-btn-pq">Ver</a>
                         <a th:href="@{'/admin/produto/editar/' + ${produto.id}}" class="adm-btn adm-btn-sec adm-btn-pq">Editar</a>
  
                     </div>

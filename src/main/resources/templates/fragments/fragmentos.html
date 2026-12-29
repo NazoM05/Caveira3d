@@ -738,7 +738,7 @@
             <a class="produto-media" th:classappend="${temCostas} ? 'tem-costas'"
                th:href="@{'/detalhes/' + ${produto.id}}" th:aria-label="'Ver detalhes de ' + ${produto.nome}">
                 <img class="img-frente"
-                     th:src="${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : 'https://placehold.co/400x500/e5e5e5/0a0a0a?text=Sem+foto'"
+                     th:src="${produto.imagemFrente != null} ? @{'/img/' + ${produto.imagemFrente}} : @{/img/sem-foto.svg}"
                      th:alt="${produto.nome}" alt="Produto" loading="lazy">
                 <img class="img-costas" th:if="${temCostas}"
                      th:src="@{'/img/' + ${produto.imagemCostas}}"

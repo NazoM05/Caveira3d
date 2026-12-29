@@ -49,20 +49,46 @@
         </section>
 
         <ul class="mp-lista" aria-label="Lista de pedidos da sua conta" th:unless="${#lists.isEmpty(pedidos)}">
-            <li class="mp-card" th:each="p : ${pedidos}">
+            <li class="mp-card" th:each="p : ${pedidos}"
+                th:with="st=${p.status.name()},
+                         etapa=${st == 'AGUARDANDO_PAGAMENTO' ? 0 :
+                                 st == 'PAGO' ? 1 :
+                                 (st == 'IMPRIMINDO' or st == 'ACABAMENTO' or st == 'EM_SEPARACAO' or st == 'SEPARADO') ? 2 :
+                                 st == 'ENVIADO' ? 3 :
+                                 st == 'ENTREGUE' ? 4 : -1}">
+                <!-- Nome do produto é o título; código e data são secundários -->
                 <div class="mp-card-topo">
                     <div class="mp-ident">
-                        <a class="mp-codigo" th:href="@{'/pedido/' + ${p.id}}" th:text="${p.codigo}">DP-000000-AAAA</a>
-                        <span class="mp-data" th:text="${p.criadoEmFormatado}">01/01/2026 às 12:00</span>
+                        <a class="mp-titulo" th:href="@{'/pedido/' + ${p.id}}">
+                            <span th:text="${#lists.isEmpty(p.itens)} ? 'Pedido sem itens' : ${p.itens[0].nomeProduto}">Produto</span>
+                            <span class="mp-chevron" aria-hidden="true">›</span>
+                        </a>
+                        <span class="mp-data">
+                            <span th:text="${p.codigo}">DP-000000-AAAA</span> ·
+                            <span th:text="${p.criadoEmFormatado}">01/01/2026 às 12:00</span>
+                        </span>
                     </div>
-                    <span class="status-pedido" th:classappend="'status-pedido-' + ${p.status.classe}"
+                    <!-- Cor só no que pede atenção: aguardando pagamento e cancelado -->
+                    <span class="mp-status"
+                          th:classappend="${st == 'AGUARDANDO_PAGAMENTO'} ? 'mp-status-atencao' : (${st == 'CANCELADO'} ? 'mp-status-cancelado')"
                           th:text="${p.status.rotulo}">Aguardando pagamento</span>
                 </div>
 
+                <!-- Progresso do pedido em etapas, sem código técnico -->
+                <ol class="mp-progresso" th:if="${etapa >= 0}" aria-label="Progresso do pedido">
+                    <li th:each="nome, i : ${ {'Recebido','Pago','Preparando','A caminho','Entregue'} }"
+                        th:classappend="${i.index < etapa} ? 'mp-etapa-feita' : (${i.index == etapa} ? 'mp-etapa-atual')"
+                        th:attr="aria-current=${i.index == etapa} ? 'step'">
+                        <span class="mp-etapa-ponto" aria-hidden="true"></span>
+                        <span class="mp-etapa-nome" th:text="${nome}">Recebido</span>
+                    </li>
+                </ol>
+                <p class="mp-cancelado" th:if="${etapa < 0}">Este pedido foi cancelado. Se foi engano, fale com a loja no WhatsApp.</p>
+
                 <div class="mp-corpo">
                     <div class="mp-fotos">
-                        <th:block th:each="item, st : ${p.itens}">
-                            <img class="mp-foto" th:if="${st.index < 3}"
+                        <th:block th:each="item, st2 : ${p.itens}">
+                            <img class="mp-foto" th:if="${st2.index < 3}"
                                  th:src="${item.imagem != null} ? @{'/img/' + ${item.imagem}} : @{/img/sem-foto.svg}"
                                  th:alt="${item.nomeProduto}" loading="lazy">
                         </th:block>
@@ -70,17 +96,15 @@
                               th:text="'+' + ${#lists.size(p.itens) - 3}">+2</span>
                     </div>
                     <div class="mp-resumo">
-                        <p class="mp-itens">
-                            <span th:text="${#lists.isEmpty(p.itens)} ? 'Pedido sem itens' : ${p.itens[0].nomeProduto}">Produto</span>
-                            <span th:if="${#lists.size(p.itens) > 1}"
-                                  th:text="' e mais ' + ${#lists.size(p.itens) - 1} + (${#lists.size(p.itens) - 1} == 1 ? ' item' : ' itens')">e mais 1 item</span>
-                        </p>
+                        <p class="mp-itens" th:if="${#lists.size(p.itens) > 1}"
+                           th:text="'E mais ' + ${#lists.size(p.itens) - 1} + (${#lists.size(p.itens) - 1} == 1 ? ' item neste pedido' : ' itens neste pedido')">E mais 1 item neste pedido</p>
                         <p class="mp-meta">
                             <span th:text="${p.quantidadeTotal} + (${p.quantidadeTotal} == 1 ? ' peça' : ' peças')">1 peça</span>
-                            <span th:if="${p.formaPagamento != null}" th:text="'Pagamento: ' + ${p.formaPagamento.rotulo} + ${p.parcelado and p.status.name() != 'AGUARDANDO_PAGAMENTO' and p.status.name() != 'CANCELADO' ? ' em ' + p.parcelasCartao + 'x' : ''}">Pagamento: Pix</span>
+                            <span th:if="${p.formaPagamento != null}" th:text="'Pagamento: ' + ${p.formaPagamento.rotulo} + ${p.parcelado and st != 'AGUARDANDO_PAGAMENTO' and st != 'CANCELADO' ? ' em ' + p.parcelasCartao + 'x' : ''}">Pagamento: Pix</span>
                         </p>
                         <p class="mp-rastreio" th:if="${p.codigoRastreio != null and !#strings.isEmpty(p.codigoRastreio)}">
-                            Rastreio: <strong th:text="${p.codigoRastreio}">AA123456789BR</strong>
+                            <span th:text="${st == 'ENVIADO'} ? 'A caminho — código de rastreio' : 'Código de rastreio'">Código de rastreio</span>
+                            <strong th:text="${p.codigoRastreio}">AA123456789BR</strong>
                         </p>
                     </div>
                 </div>
@@ -90,10 +114,19 @@
                         <small>Total</small>
                         <strong th:text="|R$ ${#numbers.formatDecimal(p.total,1,'POINT',2,'COMMA')}|">R$ 0,00</strong>
                     </p>
+                    <!-- Um botão principal, o que importa agora; o resto em "Mais ações" -->
                     <div class="mp-acoes">
                         <a class="mp-btn mp-btn-destaque" th:if="${p.aguardandoPix}"
                            th:href="@{'/pedido/' + ${p.id}}">Pagar com Pix</a>
-                        <a class="mp-btn" th:href="@{'/pedido/' + ${p.id}}">Ver detalhes</a>
+                        <a class="mp-btn mp-btn-destaque" th:if="${!p.aguardandoPix and etapa >= 0 and etapa < 4}"
+                           th:href="@{'/pedido/' + ${p.id}}">Acompanhar pedido</a>
+                        <details class="mp-mais">
+                            <summary class="mp-btn mp-btn-mais">Mais ações</summary>
+                            <div class="mp-mais-menu">
+                                <a th:href="@{'/pedido/' + ${p.id}}">Ver detalhes do pedido</a>
+                                <a href="https://wa.me/5551999133678" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a>
+                            </div>
+                        </details>
                     </div>
                 </div>
             </li>
