@@ -213,3 +213,46 @@
 - [ ] **Revisar a lista de materiais do guia após alterações no catálogo** — os links são montados dinamicamente a partir dos filamentos ativos fora do Outlet; materiais não cadastrados não devem ser anunciados como disponíveis. Quem confere: **Thiago/loja**.
 
 - [ ] Conferir visual mobile (390px) e desktop largo (1920px) da home após a organização mobile (PR da branch `feat/muse-mobile-organizado`) antes do lançamento.
+
+## 7. Segurança, LGPD e operação (auditoria dos 40 itens, 2027-01-01)
+
+> Auditoria da Caveira contra a lista "40 coisas pro seu app feito com IA não
+> virar processo" (@tiagohenriqueon), pedida pelo Thiago. Placar: 19 ok,
+> 14 parcial, 7 falta. Segurança já está forte (CSRF, BCrypt, papéis, limite
+> de login, webhook com token); abaixo só o que falta/parcial e ainda não
+> estava neste checklist.
+
+- [ ] **Excluir conta pelo cliente** — hoje não há autoexclusão; a política
+  menciona o direito, mas sem fluxo na conta. Implementar exclusão/anonimização
+  respeitando pedidos e nota fiscal. Quem faz: **equipe**, decisão do Thiago.
+- [ ] **Direitos LGPD na tela** — ver/corrigir/levar os dados sem depender de
+  e-mail manual (exportar dados da conta). Quem faz: **equipe**.
+- [ ] **Prazo de retenção definido** — quanto tempo cadastro, conversa/pedido
+  e nota ficam guardados, escrito na política final. Quem decide: **Thiago/cliente**.
+- [ ] **Base legal e motivo de cada dado** — explicitar na política final
+  (contrato, consentimento, obrigação legal) e por que cada campo existe.
+  Quem fornece: **Thiago/cliente** (revisão jurídica recomendada).
+- [ ] **Opt-in de promoções separado** — aceite de termos já existe no
+  cadastro; aviso promocional precisa de consentimento próprio, desligável.
+  Quem faz: **equipe**.
+- [ ] **Aviso de cookies** — hoje só cookie de sessão; se entrar analytics ou
+  pixel, banner com aceitar/recusar antes. Quem decide: **Thiago**.
+- [ ] **Fornecedores que tocam nos dados** — registrar Render, Asaas, Melhor
+  Envio e e-mail na política final e guardar os contratos/termos aceitos.
+  Quem fornece: **Thiago/cliente**.
+- [ ] **Backup automático testado** — procedimento já documentado em
+  `docs/BANCO-DE-DADOS.md` (pg_dump + retenção), falta automatizar fora do
+  Render e testar restauração mensal, incluindo `uploads/`.
+  ⚠️ O Postgres gratuito do Render expira em **2027-01-03**: exportar/migrar antes.
+  Quem faz: **Thiago/equipe**.
+- [ ] **Alerta de invasão e log de login** — hoje há log de ações do admin
+  (RegistroAdmin); falta registrar tentativas de login e alertar acesso estranho.
+  Quem faz: **equipe**.
+- [ ] **Plano de emergência e aviso de vazamento** — documento curto: quem faz
+  o quê se o site cair ou vazar dado, e como avisar clientes/ANPD (LGPD).
+  Quem decide: **Thiago/cliente**.
+- [ ] **Renovação de pacotes automática** — ligar Dependabot (ou equivalente)
+  para Spring/Java e revisar alertas; hoje a atualização é manual.
+  Quem faz: **equipe**.
+- [ ] **Prazo para corrigir bug** — definir SLA interno (ex.: crítico em 24h)
+  e canal para o cliente reportar. Quem decide: **Thiago/cliente**.
